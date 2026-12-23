@@ -44,7 +44,8 @@ check(flows == ['.github/workflows/android.yml'], 'chỉ còn một workflow', f
 wf = read('.github/workflows/android.yml')
 on = re.search(r'^on:\n((?:  .*\n|\n)+)', wf, re.M).group(1)
 check('workflow_dispatch' in on and not re.search(r'\b(push|schedule|pull_request|release|workflow_run)\b', on), 'chỉ chạy khi bấm tay', on)
-check('contents: read' in wf and not re.search(r'contents: write|secrets\.|softprops|gh release|wrangler|assembleRelease|bundleRelease', wf), 'không tạo tag, release, triển khai máy chủ hay ký bản phát hành')
+check(not re.search(r'secrets\.|softprops|wrangler|assembleRelease|bundleRelease', wf), 'không triển khai máy chủ, không dùng secrets hay ký bản phát hành')
+check('gh release create' in wf and '--prerelease' in wf and 'upload-artifact' not in wf and re.findall(r'^\s+(\w[\w-]*): write$', wf, re.M) == ['contents'], 'APK debug lên Releases dạng pre-release, chỉ có quyền ghi contents')
 check('assembleDebug' in wf, 'chỉ dựng APK debug')
 
 print('Tài nguyên cũ')

@@ -38,7 +38,7 @@ Android (Capacitor WebView)
 
 ## Tạo APK debug
 
-Trên GitHub: đẩy thư mục này lên một repository riêng tư, vào **Actions → Vozneli - build APK debug (chạy tay) → Run workflow**, tải APK ở mục **Artifacts**. Workflow không tự chạy, không dùng secret và không phát hành.
+Trên GitHub: đẩy thư mục này lên một repository riêng tư, vào **Actions → Vozneli - build APK debug (chạy tay) → Run workflow**, tải APK ở mục **Releases** (bản pre-release `debug-<số lần chạy>`). Workflow không tự chạy và không dùng secret. APK ký bằng khóa debug, không phải bản phát hành.
 
 Mỗi máy chạy của GitHub tự sinh khóa debug khác nhau, nên có thể phải gỡ bản debug cũ trước khi cài bản mới. Hãy xuất bản sao lưu trước khi gỡ.
 

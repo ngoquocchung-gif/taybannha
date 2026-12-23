@@ -8,7 +8,7 @@
 
 - `bot/product.json` là nguồn chung cho tên, `applicationId`, `debugSuffix`, `titles`, `stage` và danh sách `features`. `tools/build.py` thay `__APP_NAME__`, `__APP_ID__`, `__APP_FILE__`; `android/app/build.gradle` và `capacitor.config.json` phải khớp (`tools/test_identity.py`).
 - ID `vn.vozneli.spanish`, bản debug thêm `.dev` một lần bằng `applicationIdSuffix`. Firebase, AdMob, RevenueCat không có trong Gradle, npm, manifest. `tools/*-worker` chỉ là mã tham khảo, tên `vozneli-…-dev`, không có ID cơ sở dữ liệu, không có lịch chạy.
-- Một workflow `.github/workflows/android.yml`, chỉ `workflow_dispatch`, chỉ `assembleDebug`, quyền `contents: read`, không dùng secret.
+- Một workflow `.github/workflows/android.yml`, chỉ `workflow_dispatch`, chỉ `assembleDebug`, đưa APK lên GitHub Releases dạng pre-release với tag `debug-<run_number>`; chỉ có quyền `contents: write`, không dùng secret, không dùng artifact.
 
 ### 0.2 Bật tắt tính năng
 
