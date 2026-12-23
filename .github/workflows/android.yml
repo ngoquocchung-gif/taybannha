@@ -1,0 +1,65 @@
+name: Vozneli - build APK debug (chạy tay)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk-debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      APP_VERSION_CODE: ${{ github.run_number }}
+      APP_VERSION_NAME: 0.1.${{ github.run_number }}
+      STRICT_PATCHES: '1'
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Cài phụ thuộc
+        run: |
+          npm ci
+          python3 -m pip install --quiet requests pillow
+
+      - name: Build web
+        run: python3 tools/build.py bot
+
+      - name: Test
+        run: bash tools/test_all.sh
+
+      - name: Capacitor sync
+        run: npx cap sync android
+
+      - name: Gradle assembleDebug
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Đặt tên APK
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/Vozneli-${APP_VERSION_NAME}-debug.apk"
+          sha256sum dist/*.apk | tee -a "$GITHUB_STEP_SUMMARY"
+          du -h dist/*.apk | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vozneli-debug-apk
+          path: dist/*.apk
+          retention-days: 14
