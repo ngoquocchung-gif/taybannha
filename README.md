@@ -15,7 +15,7 @@ Mã nguồn tách từ app Engmio của cùng chủ dự án. Hai app có ID, v�
 - Phiên dịch hai chiều giữa ngôn ngữ người học và tiếng Tây Ban Nha, nhắc hỏi lại khi giờ hoặc con số không khớp. Lịch sử mặc định tắt, xóa được.
 - Tiến độ theo ngữ pháp, nghe, phản xạ, chính tả. Sao lưu và khôi phục.
 - Lộ trình A1 đến C2: mỗi trình độ sáu mục tiêu, mười hai tình huống, một bài đọc hoặc nghe và một nhiệm vụ mới; bài tìm trình độ. Nội dung chưa có giáo viên duyệt.
-- Từ vựng: 1000 mục trong 50 ngày, 5 chủ đề (giao tiếp hằng ngày, du lịch, nấu ăn và nhà hàng, nhà cửa và việc nhà, sức khỏe và cơ thể), ôn theo lịch, sơ đồ tư duy, luyện nghe và viết.
+- Từ vựng: 1200 mục trong 60 ngày, 6 chủ đề (giao tiếp hằng ngày, du lịch, nấu ăn và nhà hàng, nhà cửa và việc nhà, sức khỏe và cơ thể, công việc và văn phòng), ôn theo lịch, sơ đồ tư duy, luyện nghe và viết.
 - Thư viện cộng đồng: chia sẻ và lấy bài học, audio từ vựng. Chỉ hiện khi build có `COMMUNITY_LIBRARY_URL`.
 - PRO: chín tình huống tiếng Tây Ban Nha cho khách sạn, nhà hàng, chăm sóc khách hàng.
 
