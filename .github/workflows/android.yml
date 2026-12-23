@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk-debug:
@@ -16,6 +16,8 @@ jobs:
       STRICT_PATCHES: '1'
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v5
         with:
@@ -58,8 +60,15 @@ jobs:
           sha256sum dist/*.apk | tee -a "$GITHUB_STEP_SUMMARY"
           du -h dist/*.apk | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: vozneli-debug-apk
-          path: dist/*.apk
-          retention-days: 14
+      - name: Đưa APK lên Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: debug-${{ github.run_number }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.apk --clobber
+          else
+            gh release create "$TAG" dist/*.apk --target "$GITHUB_SHA" --prerelease --title "Vozneli ${APP_VERSION_NAME} debug" --notes "Bản thử nội bộ, ký bằng khóa debug. Xuất bản sao lưu trước khi gỡ bản cũ."
+          fi
+          echo "https://github.com/${GH_REPO}/releases/tag/${TAG}" | tee -a "$GITHUB_STEP_SUMMARY"
