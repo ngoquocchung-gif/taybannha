@@ -60,7 +60,7 @@
 
 ### 0.4e Từ vựng
 
-- 200 từ, 20 ngày, ở `bot/content/es/vocab.json`; sinh bằng `tools/gen_vocab.py` từ `tools/vocab_src/`. ID từ không đổi khi sửa nghĩa.
+- 200 từ, 10 ngày, mỗi ngày 20 từ, ở `bot/content/es/vocab.json`; sinh bằng `tools/gen_vocab.py` từ `tools/vocab_src/`. ID từ không đổi khi sửa nghĩa.
 - Tiến độ, lịch ôn, mục tiêu ngày: `bot/system/words.py` (bảng `words_*`). Trang: `bot/webapp/palabras.html` với `palabras.js`, `palabras_core.js`, `palabras_map.js`.
 - Audio: một gói mỗi ngày, vùng và giọng, lưu ở IndexedDB `vozneli_word_audio` (`src/word_audio.js`). Chỉ tạo khi người học bấm. Mọi lượt tạo giọng, kể cả giọng đọc của bài, đi qua `src/tts_queue.js` để không vượt hạn mức ngày.
 

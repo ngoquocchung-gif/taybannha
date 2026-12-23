@@ -14,7 +14,7 @@ Mã nguồn tách từ app Engmio của cùng chủ dự án. Hai app có ID, v�
 - Gọi giáo viên trực tiếp (Lily, Leo), 25 chủ đề A1 đến C1, tối đa 4 phút mỗi cuộc, không giới hạn số cuộc.
 - Phiên dịch hai chiều giữa ngôn ngữ người học và tiếng Tây Ban Nha, nhắc hỏi lại khi giờ hoặc con số không khớp. Lịch sử mặc định tắt, xóa được.
 - Tiến độ theo ngữ pháp, nghe, phản xạ, chính tả. Sao lưu và khôi phục.
-- Từ vựng: 200 từ trong 20 ngày, ôn theo lịch, bản đồ từ, luyện nghe và viết.
+- Từ vựng: 200 từ trong 10 ngày, ôn theo lịch, sơ đồ tư duy, luyện nghe và viết.
 - Thư viện cộng đồng: chia sẻ và lấy bài học, audio từ vựng. Chỉ hiện khi build có `COMMUNITY_LIBRARY_URL`.
 - PRO: chín tình huống tiếng Tây Ban Nha cho khách sạn, nhà hàng, chăm sóc khách hàng.
 
