@@ -34,7 +34,7 @@ def speech(text):
 
 
 def count(text):
-    return re.search(r'(\d+)(?:/| of )1800', text).group(1)
+    return re.search(r'(\d+)(?:/| of )2000', text).group(1)
 
 
 class WordRun(Run):
@@ -82,7 +82,7 @@ def learn(run):
     f = run.words()
     run.shot('w-1-home')
     text = f.locator('#view').inner_text()
-    run.check('Trang chính: 1800 mục, 9 chủ đề, 90 ngày, 20 mục mới', '1800' in text and f.locator('.pw-topic').count() == 9 and f.locator('[data-day]').count() == 90 and f.locator('[data-day]:visible').count() == 10 and '20' in f.locator('[data-a=learn]').inner_text(), text[:200])
+    run.check('Trang chính: 2000 mục, 10 chủ đề, 100 ngày, 20 mục mới', '2000' in text and f.locator('.pw-topic').count() == 10 and f.locator('[data-day]').count() == 100 and f.locator('[data-day]:visible').count() == 10 and '20' in f.locator('[data-a=learn]').inner_text(), text[:200])
     f.locator('[data-a=settings]').click()
     run.shot('w-2-settings')
     f.locator('#goal').select_option('5')
@@ -105,7 +105,7 @@ def learn(run):
     run.check('Học đủ 5 thẻ của hôm nay', len(set(seen)) == 5 and '5' in f.locator('.vz-end h1').inner_text(), seen)
     f.locator('[data-a=home]').click()
     run.wait(f, "!document.querySelector('[data-a=learn]')")
-    run.check('Đủ mục tiêu thì không mời học thêm, tiến độ 5/1800', '5/1800' in f.locator('.pw-top').inner_text(), f.locator('.pw-top').inner_text())
+    run.check('Đủ mục tiêu thì không mời học thêm, tiến độ 5/2000', '5/2000' in f.locator('.pw-top').inner_text(), f.locator('.pw-top').inner_text())
     run.close_app()
     run.shift = DAY + 60000
     p.evaluate("(n) => localStorage.setItem('__shift', n)", run.shift)

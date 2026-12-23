@@ -85,9 +85,15 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 - Nội dung, ID, ngày học và mã gói âm thanh không đổi, tiến độ và giọng đã tạo giữ nguyên.
 - Mô phỏng 6.000 mục, CPU chậm 6 lần: nạp và dựng danh sách từ khoảng 1.000 ms còn khoảng 45 ms.
 
+## 24/12/2026 · Từ vựng công nghệ và internet (S23)
+
+- Thêm chủ đề Công nghệ và internet: 200 mục B1, năm ngôn ngữ. Tổng 2000 mục trong 100 ngày; ID và ngày của 1800 mục cũ giữ nguyên.
+- `gen_vocab.py`: số nhiều từ mượn (`robots`, `blogs`), giống cái của tính từ đuôi -dor, `st=-` để bỏ trọng âm của từ đọc theo tiếng Anh, chặn tính từ khác nhau giữa hai vùng.
+- Sửa ba mục cũ: `pícnic` viết có dấu; `acogedor`, `trabajador` có thêm dạng giống cái.
+
 ## Chưa xác minh
 
-- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 1800 mục từ vựng chưa có giáo viên duyệt.
+- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 2000 mục từ vựng chưa có giáo viên duyệt.
 
 - Cài và mở APK, cài cạnh Engmio. GitHub đã build, kiểm APK và đưa bản debug 0.1.15 (21 MB) lên Releases ngày 23/12/2026; chưa có kết quả thử trên máy thật.
 - Tên Vozneli chưa tra cứu xong nhãn hiệu; quyền dùng ảnh Lily, Leo chưa được chủ dự án xác nhận.

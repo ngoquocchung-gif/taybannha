@@ -16,7 +16,7 @@ PER_DAY = 20
 STRONG, WEAK, TILDE = 'aeoáéó', 'iuü', 'áéíóú'
 VOWEL = STRONG + WEAK + 'íú'
 ONSETS = {a + b for a in 'pbcgf' for b in 'rl'} | {'tr', 'dr', 'ch', 'll', 'rr', 'qu', 'gu'}
-EXTRA = {'pl', 'f', 'fem', 'ch', 'v', 'n.en', 'n.vi', 'n.fr', 'n.pt', 'hit'}
+EXTRA = {'pl', 'f', 'fem', 'ch', 'v', 'n.en', 'n.vi', 'n.fr', 'n.pt', 'hit', 'st'}
 EXPLAIN = ('vi', 'en', 'fr', 'pt-BR')
 
 
@@ -86,6 +86,8 @@ def plural(word):
         return word + 's'
     if word.endswith('z'):
         return word[:-1] + 'ces'
+    if word[-1] in 'bcfgkmptvw':
+        return word + 's'
     base, parts = word, syllables(word)
     if word[-1] == 'n' and len(parts) > 1 and not any(c in TILDE for c in word):
         at = len(parts) - 2
@@ -107,7 +109,7 @@ def noun(text, forced, feminine):
     if forced == '-':
         return row
     guess = plural(word)
-    if forced and forced != guess and forced != word:
+    if forced and forced not in (guess, word, word + 's', word + 'es'):
         raise ValueError(f'{text}: số nhiều {forced} khác quy tắc {guess}')
     row['pl'] = forced or guess
     row['plArt'] = 'las' if row['g'] == 'f' else 'los'
@@ -192,12 +194,16 @@ def entry(es, pos, gloss, definition, ex, told, extra, branch, meta):
         item['noun'] = merge(rows)
         bare = [r['w'] for r in rows]
     if pos == 'adj':
+        if two[0] != two[1]:
+            raise ValueError(f'{es}: tính từ hai vùng khác nhau thì ghi một từ dùng chung và chú thích')
         forced = extra.get('pl')
         if forced and plain(forced) != plain(plural(two[0])):
             raise ValueError(f'{es}: số nhiều {forced} khác quy tắc')
         item['adj'] = {'pl': forced or plural(two[0])}
         if two[0].endswith('o'):
             item['adj']['f'] = two[0][:-1] + 'a'
+        elif re.search(r'[dts]or$', two[0]):
+            item['adj']['f'] = two[0] + 'a'
     elif 'pl' in extra and pos != 'noun':
         raise ValueError(f'{es}: chỉ danh từ và tính từ có số nhiều')
     if pos == 'verb':
@@ -212,7 +218,7 @@ def entry(es, pos, gloss, definition, ex, told, extra, branch, meta):
             item['verb']['present'] = forms
         elif 'v' not in extra:
             raise ValueError(f'{es}: thiếu bảng chia')
-    if all(' ' not in b and b[0].isalpha() for b in bare):
+    if extra.get('st') != '-' and all(' ' not in b and b[0].isalpha() for b in bare):
         rows = [{'s': syllables(b)} for b in bare]
         for r in rows:
             r['i'] = stressed(r['s'])
