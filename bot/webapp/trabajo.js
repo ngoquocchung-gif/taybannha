@@ -2,7 +2,7 @@
   'use strict';
   const I = window.AppI18n, U = window.EsUI, { t, esc, say } = U, Api = window.WorkApi, app = window.AppWebView, view = document.getElementById('view');
   const ui = (o) => say(o, I.ui()), date = (s) => new Date(s * 1000).toLocaleDateString(I.ui(), { day: 'numeric', month: 'numeric', year: 'numeric' });
-  let screen = 'home', card = null, mine = 0;
+  let screen = 'home', card = null, mine = 0, shut = app.pro.locked('career');
 
   const fail = (e) => { view.innerHTML = `<div class="vz-end"><h1>${esc(t('k.failed'))}</h1><p class="vz-muted">${esc(e.message)}</p><div class="vz-acts"><button type="button" class="vz-btn pri" data-go="home">${esc(t('k.retry'))}</button></div></div>`; };
   async function show(next) {
@@ -57,7 +57,7 @@
     else if (row) location.href = 'leccion.html?id=' + encodeURIComponent(row.dataset.lesson);
     else if (e.target.closest('[data-pro]')) app.pro.openPaywall({ feature: 'career' });
   });
-  app.pro.onChange(() => show(app.pro.locked('career') ? 'home' : screen));
+  app.pro.onChange(() => { const now = app.pro.locked('career'); if (now === shut) return; shut = now; show(now ? 'home' : screen); });
   U.back(() => { if (screen === 'home') return false; show('home'); return true; });
   show(new URLSearchParams(location.search).get('mode') === 'review' ? 'review' : 'home');
 })();

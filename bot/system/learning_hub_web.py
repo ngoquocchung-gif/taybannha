@@ -154,7 +154,7 @@ async def explain_api(request):
                  f"Today's plan ({plan['plan']['daily_minutes']} min):\n" + '\n'.join(lines))
         ctx = language.language_context(student)
         s = 'simple Spanish' if language.support_is_target(ctx) else ctx['support_name_en']
-        prompt = (f'You are an English-learning assistant for {language.learner_phrase(ctx)}. Using ONLY the data below, write 2-3 '
+        prompt = (f'You are a Spanish-learning assistant for {language.learner_phrase(ctx)}. Using ONLY the data below, write 2-3 '
                   f'sentences in natural {s} that briefly explain why this plan makes sense, plus one encouraging line. Do NOT add new '
                   'activities, do NOT mention scores, do NOT assess the level, do NOT use any number or level code that is not in the '
                   'data. Return only the paragraph.\n\n' + facts)

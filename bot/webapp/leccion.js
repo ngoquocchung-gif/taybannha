@@ -28,7 +28,8 @@
     return `<li class="vz-item"><button type="button" class="vz-row" data-id="${esc(x.lessonId)}"><span class="ic" aria-hidden="true">${esc(x.icon)}</span><span class="tx"><b>${esc(ui(x.title))}</b><small>${esc(x.level)} · ${esc(ui(x.goal))}</small>${s.completed ? `<span class="vz-tag">✓ ${esc(t('l.done_mark'))}</span>` : p && p.d ? `<span class="vz-tag due">${p.d}/${p.n}</span>` : ''}</span></button>${own ? `<button type="button" class="vz-del" data-del="${esc(x.lessonId)}" aria-label="${esc(t('l.delete'))}: ${esc(ui(x.title))}"><span aria-hidden="true">🗑</span></button>` : ''}</li>`;
   }
   async function list() {
-    const mine = AI ? await Files.all() : [];
+    const turn = ++opening, mine = AI ? await Files.all() : [];
+    if (turn !== opening) return;
     app.setTitle(t('l.title')); view.className = 'vz-page';
     view.innerHTML = `${AI ? `<h2>${esc(t('l.mine'))}</h2>${mine.length ? `<ul class="vz-rows">${mine.map((x) => row(x, true)).join('')}</ul>` : `<p class="vz-muted">${esc(t('l.mine_empty'))}</p>`}
       <div class="vz-acts"><button type="button" class="vz-btn pri" data-create>${esc(t('c.title'))}</button>${net() ? `<button type="button" class="vz-btn" data-community>${esc(I.t('cl.title'))}</button>` : ''}</div><h2>${esc(t('l.ready'))}</h2>` : ''}<ul class="vz-rows">${LOCAL.map((x) => row(x)).join('')}</ul>`;
@@ -54,9 +55,8 @@
     return `<p class="vz-note" id="audioState">${esc(t(voiceState === 'stale' ? 'a.stale' : 'l.no_audio'))}${U.voice.supported() ? ' ' + esc(t('l.device_voice')) + '.' : ''}</p>${canMake() ? `<div class="vz-acts"><button type="button" class="vz-btn" data-audio>${esc(t('a.make'))}</button></div>` : ''}`;
   }
   function playerHtml() { return player ? `<div class="vz-player"><button type="button" class="vz-btn pri" data-play><span aria-hidden="true">▶</span> <span class="lb">${esc(t('a.play'))}</span></button><button type="button" class="vz-btn" data-replay>${esc(t('a.again'))}</button></div>` : ''; }
-  async function loadAudio() {
+  function loadAudio(found) {
     if (player) { player.destroy(); player = null; }
-    const found = await window.LessonVoice.find(L, await window.LessonVoice.buildScript(L, U.support(), L.targetLocale || U.locale()));
     voiceState = found.state;
     if (found.state !== 'ready') return;
     player = window.LessonPlayer.create(found.blob, found.durationMs, found.timeline, {
@@ -184,15 +184,18 @@
     if (id === 'review') wrap();
   }
   function flip(b, target) { const on = target.hidden; target.hidden = !on; b.setAttribute('aria-expanded', String(on)); }
+  let opening = 0;
+  const voiceOf = async (x) => window.LessonVoice.find(x, await window.LessonVoice.buildScript(x, U.support(), x.targetLocale || U.locale()));
   async function open(id) {
-    const r = await resolve(id).catch(() => null);
+    const mine = ++opening, r = await resolve(id).catch(() => null), found = r && r.lesson ? await voiceOf(r.lesson) : null;
+    if (mine !== opening) return;
     if (!r) { if (!gone) location.replace(new URL('trabajo.html', location.href).href); return; }
     if (!r.lesson) {
       view.className = 'vz-page'; app.setTitle(t('l.title'));
       view.innerHTML = `<div class="vz-end"><div class="ico" aria-hidden="true">📭</div><h1>${esc(t('l.not_found'))}</h1><p class="vz-muted">${esc(t('l.needs_create'))}</p><div class="vz-acts"><button type="button" class="vz-btn pri" id="all">${esc(t('l.all'))}</button></div></div>`;
       view.querySelector('#all').onclick = list; return;
     }
-    L = r.lesson; S = load(); await loadAudio(); if (picture) URL.revokeObjectURL(picture); picture = L.imageBlob ? URL.createObjectURL(L.imageBlob) : ''; cards.clear(); page = '';
+    L = r.lesson; S = load(); loadAudio(found); if (picture) URL.revokeObjectURL(picture); picture = L.imageBlob ? URL.createObjectURL(L.imageBlob) : ''; cards.clear(); page = '';
     if (new URLSearchParams(location.search).get('id') !== id) history.replaceState(null, '', location.pathname + '?id=' + encodeURIComponent(id));
     app.setTitle(ui(L.title)); view.className = 'vz-lesson';
     LV.render(view, { title: ui(L.title), level: L.level }, { key: L.lessonId, compact: true, sections: sections(), onPage, onFinish: complete });

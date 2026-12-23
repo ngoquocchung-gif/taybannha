@@ -11,15 +11,15 @@
   const SECTIONS = Lx.map([
     { id: 'start', ic: '🚀', c: '#9d2449', t: K('start'), s: K('start_s'), blocks: [{ steps: steps('start', 4) }, { acts: [['@@vz.home.t_lessons', 'webapp:/webapp/leccion']] }] },
     { id: 'lesson', ic: '📖', c: '#2563eb', t: K('lesson'), s: K('lesson_s'), blocks: [{ list: list('lesson', 1, 4) }] },
-    { id: 'path', ic: '🧭', c: '#1d4ed8', t: '@@vz.m.title', s: '@@vz.m.sub', blocks: [{ list: list('path', 1, 4) }, { acts: [['@@vz.m.title', 'webapp:/webapp/camino']] }] },
-    { id: 'ai', ic: '✨', c: '#be185d', t: K('ai'), s: K('ai_s'), blocks: [{ list: list('ai', 1, 3) }, { acts: [['@@vz.c.title', 'webapp:/webapp/crear']] }] },
-    { id: 'words', ic: '🧠', c: '#0369a1', t: K('words'), s: K('words_s'), blocks: [{ list: list('words', 1, 3) }, { acts: [['@@vz.w.title', 'webapp:/webapp/palabras']] }] },
-    { id: 'skills', ic: '🎧', c: '#0f766e', t: K('skills'), s: K('skills_s'), blocks: [{ list: list('skills', 1, 3) }, { acts: [['@@vz.s.title', 'webapp:/webapp/sonidos']] }] },
-    { id: 'teacher', ic: '📞', c: '#c2410c', t: K('teacher'), s: K('teacher_s'), blocks: [{ list: list('teacher', 1, 4) }, { acts: [['@@app.html.tutor.gap_giao_vien', 'webapp:/webapp/profesor']] }] },
-    { id: 'interp', ic: '🌐', c: '#1d4ed8', t: K('interp'), s: K('interp_s'), blocks: [{ list: list('interp', 1, 3) }, { acts: [['@@vz.ip.title', 'webapp:/webapp/interprete']] }] },
-    { id: 'grammar', ic: '🧩', c: '#7c3aed', t: K('grammar'), s: K('grammar_s'), blocks: [{ list: list('grammar', 1, 2) }, { acts: [['@@vz.home.t_grammar', 'webapp:/webapp/grammar'], ['@@vz.home.t_verbs', 'webapp:/webapp/grammar#/verbs']] }] },
-    { id: 'review', ic: '🔁', c: '#b45309', t: K('review'), s: K('review_s'), blocks: [{ list: list('review', 1, 3) }, { acts: [['@@vz.home.review_title', 'webapp:/webapp/practica?mode=review']] }] },
-    { id: 'work', ic: '💼', c: '#4d7c0f', t: K('work'), s: K('work_s'), blocks: [{ list: list('work', 1, 3) }, { acts: [['@@pro.title_career', 'webapp:/webapp/trabajo']] }] },
+    { id: 'path', f: 'course', ic: '🧭', c: '#1d4ed8', t: '@@vz.m.title', s: '@@vz.m.sub', blocks: [{ list: list('path', 1, 4) }, { acts: [['@@vz.m.title', 'webapp:/webapp/camino']] }] },
+    { id: 'ai', f: 'ai_lessons', ic: '✨', c: '#be185d', t: K('ai'), s: K('ai_s'), blocks: [{ list: list('ai', 1, 3) }, { acts: [['@@vz.c.title', 'webapp:/webapp/crear']] }] },
+    { id: 'words', f: 'vocab', ic: '🧠', c: '#0369a1', t: K('words'), s: K('words_s'), blocks: [{ list: list('words', 1, 3) }, { acts: [['@@vz.w.title', 'webapp:/webapp/palabras']] }] },
+    { id: 'skills', f: 'practice', ic: '🎧', c: '#0f766e', t: K('skills'), s: K('skills_s'), blocks: [{ list: list('skills', 1, 3) }, { acts: [['@@vz.s.title', 'webapp:/webapp/sonidos']] }] },
+    { id: 'teacher', f: 'teacher', ic: '📞', c: '#c2410c', t: K('teacher'), s: K('teacher_s'), blocks: [{ list: list('teacher', 1, 4) }, { acts: [['@@app.html.tutor.gap_giao_vien', 'webapp:/webapp/profesor']] }] },
+    { id: 'interp', f: 'interpreter', ic: '🌐', c: '#1d4ed8', t: K('interp'), s: K('interp_s'), blocks: [{ list: list('interp', 1, 3) }, { acts: [['@@vz.ip.title', 'webapp:/webapp/interprete']] }] },
+    { id: 'grammar', f: 'grammar', ic: '🧩', c: '#7c3aed', t: K('grammar'), s: K('grammar_s'), blocks: [{ list: list('grammar', 1, 2) }, { acts: [['@@vz.home.t_grammar', 'webapp:/webapp/grammar'], ['@@vz.home.t_verbs', 'webapp:/webapp/grammar#/verbs']] }] },
+    { id: 'review', f: 'practice', ic: '🔁', c: '#b45309', t: K('review'), s: K('review_s'), blocks: [{ list: list('review', 1, 3) }, { acts: [['@@vz.home.review_title', 'webapp:/webapp/practica?mode=review']] }] },
+    { id: 'work', f: 'career', ic: '💼', c: '#4d7c0f', t: K('work'), s: K('work_s'), blocks: [{ list: list('work', 1, 3) }, { acts: [['@@pro.title_career', 'webapp:/webapp/trabajo']] }] },
     { id: 'lang', ic: '🌎', c: '#0e7490', t: K('lang'), s: K('lang_s'), blocks: [{ list: list('lang', 1, 3) }] },
     { id: 'backup', ic: '💾', c: '#475569', t: K('backup'), s: K('backup_s'), blocks: [{ steps: steps('backup', 2) }, { note: K('backup_note') }] },
     { id: 'key', ic: '🔑', c: '#d97706', t: K('key'), s: K('key_s'), blocks: [{ p: K('key_p') }, { steps: steps('key', 3) }, { warn: K('key_warn') }, { acts: [[K('key_open'), 'url:' + AISTUDIO], [K('key_enter'), 'keys']] }] },
@@ -45,11 +45,13 @@
     return '';
   }
 
+  const shown = () => { const on = (root.AppProduct || {}).features || {}; return SECTIONS.filter((s) => !s.f || on[s.f] === true); };
+
   function render(el, ctx = {}) {
-    const open = ctx.open || null;
+    const open = ctx.open || null, rows = shown();
     el.innerHTML = `<div class="ghero"><div class="ghi">📘</div><div><h2>${Lx('vz.guide.hero')}</h2><p>${Lx('vz.guide.hero_s')}</p></div></div>
-      <div class="gchips">${SECTIONS.map((s) => `<button data-go="${s.id}">${s.ic} ${esc(s.t.split(' (')[0])}</button>`).join('')}</div>
-      ${SECTIONS.map((s) => `<details class="gsec" id="g-${s.id}" style="--gc:${s.c}"${s.id === open ? ' open' : ''}>
+      <div class="gchips">${rows.map((s) => `<button data-go="${s.id}">${s.ic} ${esc(s.t.split(' (')[0])}</button>`).join('')}</div>
+      ${rows.map((s) => `<details class="gsec" id="g-${s.id}" style="--gc:${s.c}"${s.id === open ? ' open' : ''}>
         <summary><span class="gi">${s.ic}</span><span class="gt"><b>${esc(s.t)}</b><small>${esc(s.s)}</small></span><span class="gx">⌄</span></summary>
         <div class="gbody">${s.blocks.map(block).join('')}</div></details>`).join('')}
       <p class="gfoot">${Lx('guide.render.can_ho_tro_them_chup_man')}</p>`;

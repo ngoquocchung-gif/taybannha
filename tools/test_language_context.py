@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import re
 import sys
 import types
 from pathlib import Path
@@ -46,6 +47,18 @@ i18n.set_locale('vi', 'vi', '', 'es-ES')
 b = language.bank_key('grammar')
 i18n.set_locale('vi', 'en', '', 'es-ES')
 check(len({a, b, language.bank_key('grammar')}) == 3, 'kho câu hỏi tách theo ngôn ngữ giải thích và vùng', (a, b))
+
+from system import image
+image.generate = lambda prompt, *a, **k: prompt
+drawn = image.make_image_prompt('Two friends order coffee.', 'A1')
+check('Spanish-learning' in drawn and 'describe in Spanish' in drawn, 'lời dặn vẽ tranh cho bài nói: học và tả bằng tiếng Tây Ban Nha', drawn[:200])
+OLD = re.compile(r'learn(?:ing|ers? of)? English|English[- ](?:learn|tutor|teacher|conversation|grammar)|describe in English|teach(?:ing)? English')
+VOICE_OF_ENGLISH_SUPPORT = {'bot/system/i18n.py', 'bot/system/tts.py', 'src/i18n.js'}
+sources = [*(APP / 'bot' / 'system').rglob('*.py'), *(APP / 'bot' / 'system').rglob('*.txt'), *(APP / 'bot' / 'webapp').glob('*.js'), *(APP / 'src').glob('*.js'), *(APP / 'android/app/src/main/java').rglob('*.java')]
+kept = {str(f.relative_to(APP)): m.group(0) for f in sources if (m := OLD.search(f.read_text(encoding='utf-8')))}
+voiced = {str(f.relative_to(APP)) for f in sources if re.search(r'\ben[-_](?:US|GB)\b', f.read_text(encoding='utf-8'))}
+check(not kept, 'mã đang chạy không còn lời dặn dạy tiếng Anh', kept)
+check(voiced <= VOICE_OF_ENGLISH_SUPPORT, 'giọng tiếng Anh chỉ dùng để đọc lời giải thích tiếng Anh', voiced)
 
 print('Hồ sơ tiếng mẹ đẻ')
 files = sorted(p.stem for p in (APP / 'bot' / 'i18n' / 'l1').glob('*.json'))

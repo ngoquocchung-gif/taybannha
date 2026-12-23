@@ -1,0 +1,60 @@
+{
+  "en": {
+    "short": "Learn Spanish by handling real situations. Lessons work offline.",
+    "full": [
+      "Order a coffee, answer the question you did not expect, then try again in another shop. Vozneli teaches Spanish through situations like these.",
+      "",
+      "WITHOUT AN INTERNET CONNECTION OR AN ACCOUNT",
+      "• {lessons} ready lessons for beginners with dialogue, questions, writing and a role play",
+      "• {grammar} grammar topics and {verbs} verb tables",
+      "• {sounds} pronunciation units, {readings} readings and repeat-after-me practice",
+      "• {words} words over {days} days, with spaced review",
+      "• Mistakes come back in a new situation after 1, 3 and 7 days",
+      "",
+      "MEXICO OR SPAIN",
+      "Choose a region. Vocabulary, voices and speech recognition follow it. Correct answers from the other region are still accepted, with a note.",
+      "",
+      "WITH YOUR OWN GOOGLE GEMINI API KEY",
+      "• Create lessons on your topic",
+      "• Practise speaking, listening and writing with feedback",
+      "• Call an AI teacher and choose from {topics} topics",
+      "• Interpret between Spanish and your language",
+      "These features need an internet connection. Google sets the limits and any charges for your key. AI can make mistakes.",
+      "",
+      "FREE AND PRO",
+      "Free: calls are unlimited in number, up to {minutes} minutes each, and a short video plays before each call. There are ads.",
+      "PRO (subscription): no ads, no time limit on calls, and {career} work situations in hotels, restaurants and customer service. PRO does not include an API key.",
+      "",
+      "Explanations in English, Vietnamese, Spanish, French or Brazilian Portuguese. For people aged 18 and over. Results in the app are not a certificate."
+    ]
+  },
+  "vi": {
+    "short": "Học tiếng Tây Ban Nha qua tình huống thật. Bài có sẵn học không cần mạng.",
+    "full": [
+      "Gọi một ly cà phê, trả lời câu hỏi bất ngờ, rồi tự làm lại ở một quán khác. Vozneli dạy tiếng Tây Ban Nha qua những tình huống như vậy.",
+      "",
+      "KHÔNG CẦN MẠNG, KHÔNG CẦN TÀI KHOẢN",
+      "• {lessons} bài có sẵn cho người mới học, gồm hội thoại, câu hỏi, phần tự viết và đóng vai",
+      "• {grammar} chủ điểm ngữ pháp và bảng chia {verbs} động từ",
+      "• {sounds} bài luyện âm, {readings} bài đọc và phần nghe rồi nhại lại",
+      "• {words} từ vựng trong {days} ngày, có lịch ôn",
+      "• Câu từng sai quay lại trong tình huống mới sau 1, 3 và 7 ngày",
+      "",
+      "MEXICO HOẶC TÂY BAN NHA",
+      "Bạn chọn vùng. Từ vựng, giọng đọc và nhận dạng giọng nói đi theo vùng đó. Câu đúng của vùng kia vẫn được nhận, có ghi chú.",
+      "",
+      "KHI CÓ API KEY GOOGLE GEMINI CỦA BẠN",
+      "• Tạo bài theo chủ đề bạn muốn",
+      "• Luyện nói, nghe, viết và nhận nhận xét",
+      "• Gọi giáo viên AI, chọn trong {topics} chủ đề",
+      "• Phiên dịch giữa tiếng Tây Ban Nha và ngôn ngữ của bạn",
+      "Các phần này cần mạng. Hạn mức và chi phí của key do Google quy định. AI có thể sai.",
+      "",
+      "MIỄN PHÍ VÀ PRO",
+      "Miễn phí: không giới hạn số cuộc gọi, mỗi cuộc tối đa {minutes} phút, có một video ngắn trước mỗi cuộc. Có quảng cáo.",
+      "PRO (thuê bao): không quảng cáo, không giới hạn thời gian mỗi cuộc gọi và {career} tình huống công việc ở khách sạn, nhà hàng, chăm sóc khách hàng. PRO không gồm API key.",
+      "",
+      "Lời giải thích bằng tiếng Việt, Anh, Tây Ban Nha, Pháp hoặc Bồ Đào Nha (Brazil). Dành cho người từ 18 tuổi. Kết quả trong app không phải chứng chỉ."
+    ]
+  }
+}

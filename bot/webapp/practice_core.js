@@ -62,7 +62,7 @@
   PX.keyBanner = function () {
     let none = false; try { none = !!(window.AppWebView && AppWebView.keys && AppWebView.keys.count && AppWebView.keys.count() === 0); } catch (_) {}
     let open = false; try { open = localStorage.getItem('vz_keyban_open') === '1'; } catch (_) {}
-    return none ? '<div class="ex-warn ex-fold' + (open ? ' open' : '') + '"><button type="button" class="ex-fold-h" data-fold aria-expanded="' + open + '"><b>' + Hx('wp.key_title') + '</b><i aria-hidden="true">▾</i></button><span>' + Hx('wp.key_text') + '</span><div class="ex-keys"><button class="ex-btn pri sm" data-keys>' + Hx('wp.key_btn') + '</button><button class="ex-btn soft sm" data-studio>🌐 ' + Hx('app.key_sheet.mo_google_ai_studio') + '</button><button class="ex-btn ghost sm" data-video>' + Hx('kv.btn') + '</button></div></div>' : '';
+    return none ? '<div class="ex-warn ex-fold' + (open ? ' open' : '') + '"><button type="button" class="ex-fold-h" data-fold aria-expanded="' + open + '"><b>' + Hx('wp.key_title') + '</b><i aria-hidden="true">▾</i></button><span>' + Hx('wp.key_text') + '</span><div class="ex-keys"><button class="ex-btn pri sm" data-keys>' + Hx('wp.key_btn') + '</button><button class="ex-btn soft sm" data-studio>🌐 ' + Hx('app.key_sheet.mo_google_ai_studio') + '</button></div></div>' : '';
   };
   PX.bindKeys = function (root) {
     const b = (root || PX.view).querySelector('[data-keys]'); if (!b) return;
@@ -73,7 +73,6 @@
       try { localStorage.setItem('vz_keyban_open', open ? '1' : '0'); } catch (_) {}
     };
     b.parentNode.querySelector('[data-studio]').onclick = () => window.AppWebView.openLink('https://aistudio.google.com/apikey');
-    b.parentNode.querySelector('[data-video]').onclick = () => window.AppWebView.openKeyVideo();
     b.onclick = () => { try { if (window.AppWebView && AppWebView.openKeys && AppWebView.openKeys(document.title.split(' · ')[0])) return; } catch (_) {} EX.toast(Lx('wp.key_hint')); };
   };
 
@@ -145,20 +144,22 @@
     const u = URL.createObjectURL(new Blob([u8], { type: mime || 'audio/wav' })); (keep ? kept : urls).add(u); return u;
   };
   PX.freeUrl = function (u) { if (!u) return; try { URL.revokeObjectURL(u); } catch (_) {} kept.delete(u); urls.delete(u); };
-  const sayCache = new Map(); let sayAudio = null;
+  const sayCache = new Map(); let sayAudio = null, sayTurn = 0;
   PX.say = async function (text, btn) {
     text = String(text || '').trim(); if (!text) return;
     try { if (sayAudio) { sayAudio.pause(); sayAudio = null; } EX.stopSpeak(); } catch (_) {}
-    const setBusy = (on) => { if (btn) btn.classList.toggle('busy', on); };
-    if (text.split(/\s+/).length <= 3 && EX.canSpeak()) { setBusy(true); const done = await EX.speak(text); setBusy(false); if (done) return; }
+    const mine = ++sayTurn, key = window.AppI18n.targetLocale() + '|' + text, setBusy = (on) => { if (btn) btn.classList.toggle('busy', on); };
+    if (text.split(/\s+/).length <= 3 && EX.canSpeak()) { setBusy(true); const done = await EX.speak(text); setBusy(false); if (done || mine !== sayTurn) return; }
     setBusy(true);
     try {
-      let u = sayCache.get(text);
-      if (!u) { const j = await PX.api('POST', '/api/practice/tts', { text }); u = PX.b64ToUrl(j.audio_data, j.mime, true); sayCache.set(text, u); }
+      let u = sayCache.get(key);
+      if (!u) { const j = await PX.api('POST', '/api/practice/tts', { text }); u = PX.b64ToUrl(j.audio_data, j.mime, true); sayCache.set(key, u); }
+      if (mine !== sayTurn) { setBusy(false); return; }
       sayAudio = new Audio(u); sayAudio.onended = () => setBusy(false); sayAudio.onerror = () => setBusy(false);
       await sayAudio.play();
     } catch (_) {
       setBusy(false);
+      if (mine !== sayTurn) return;
       setBusy(true); const done = await EX.speak(text); setBusy(false);
       if (!done) EX.toast(Lx('wp.say_fail'), 'err');
     }

@@ -180,8 +180,8 @@
     const url = String(req.url || ''), path = pathOf(url), method = String(req.method || 'GET').toUpperCase();
     if (/\/api\/(vip\/)?career(\/|$)/.test(path) && !/\/career\/history\/?$/.test(path) && !isPro()) return reply(402, { pro_required: true, feature: CAREER, message: Lx('pro.locked') });
     if (method !== 'POST') return null;
-    let feature = INTERP.test(url) ? 'interp' : '';
-    if (SETUP.test(url)) { let b = {}; try { b = JSON.parse(req.bodyText || '{}') || {}; } catch (_) { b = {}; } feature = b.channel === 'voice_live' ? 'voice' : 'teacher'; }
+    let feature = INTERP.test(path) ? 'interp' : '';
+    if (SETUP.test(path)) { let b = {}; try { b = JSON.parse(req.bodyText || '{}') || {}; } catch (_) { b = {}; } feature = b.channel === 'voice_live' ? 'voice' : 'teacher'; }
     return feature && Tickets.required(feature) && !Tickets.pick(feature, 'reserved') ? reply(403, { reward_required: true, feature, message: Lx('rw.body_' + feature) }) : null;
   }
 

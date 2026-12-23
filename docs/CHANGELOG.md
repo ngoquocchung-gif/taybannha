@@ -41,11 +41,20 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 - **Từ vựng (S23):** thêm chủ đề Du lịch và đi lại (200 mục A2), tổng 400 mục trong 20 ngày. Danh sách ngày và sơ đồ chia theo chủ đề. Có công cụ kiểm tra từng lô; mục đã phát hành không đổi ID hay ngày. Kế hoạch 6.000 mục chưa xong.
 - **Sửa lỗi:** câu đúng như "no me gusta trabajar los sábados" bị báo sai số; mã gói audio từ vựng chỉ nhận tới ngày 99; chính tả số nhiều "países".
 
+## 23/12/2026 · Rà soát, kiểm thử, chuẩn bị phát hành (S24–S27)
+
+- **Sửa lỗi mất dữ liệu (S24):** bản sao lưu báo thành công dù thiếu kho bài; câu hỏi trước khi khôi phục nói "gộp thêm" trong khi dữ liệu bị thay; bản tự lưu cũ bị ghi đè khi khôi phục sau cài lại không đọc được, nay hỏi Thử lại, Để sau, Bỏ bản cũ.
+- **Sửa lỗi phát sai:** chạm hai bài liền nhau thì giọng bài trước gắn vào bài sau; chạm hai câu liền nhau thì đọc chồng; kết quả chấm bài nghe về muộn ghi vào bài đang mở.
+- **Sửa lỗi khác:** đang ôn cho công việc mà rời app rồi quay lại thì mất câu đang gõ; lời nhắc AI vẽ tranh và giải thích kế hoạch còn nói dạy tiếng Anh; gọi giáo viên lúc mất mạng lại báo AI quá tải; nút Xem video lấy key không làm gì (đã bỏ); báo cáo AI nói "đã ghi nhận" dù chưa có nơi nhận.
+- **Kiểm thử (S25):** `e2e_audit.py`, `e2e_device.py`, `measure.py`, `check_apk.py`. Workflow kiểm APK trước khi đưa lên Releases.
+- **Phát hành (S26):** `docs/RELEASE.md`, `store/`, `release_check.py`; bản công khai dừng build khi thiếu cấu hình, tự ẩn lộ trình chưa duyệt. Chính sách nói rõ lịch sử phiên dịch có trong bản sao lưu Google, nội dung gửi khi tạo audio từ vựng và giải thích kế hoạch. Bỏ hai ảnh động giáo viên không dùng (1,7 MB).
+
 ## Chưa xác minh
 
 - Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 400 mục từ vựng chưa có giáo viên duyệt.
 
-- Cài và mở APK, cài cạnh Engmio. GitHub đã build được APK debug 0.1.1, 19 MB, nhưng chưa tải về được do hết dung lượng artifact.
+- Cài và mở APK, cài cạnh Engmio. GitHub đã build được APK debug 0.1.1, 19 MB; bước đưa lên Releases và bước kiểm APK mới chưa chạy trên GitHub.
+- Tên Vozneli chưa tra cứu xong nhãn hiệu; quyền dùng ảnh Lily, Leo chưa được chủ dự án xác nhận.
 - Máy Android thật: giọng đọc, nhận dạng tiếng nói, quyền micro, TalkBack, xoay máy, thông báo.
 - Khôi phục API key sau khi gỡ và cài lại, có và không có Google Play Services.
 - Gọi Gemini thật cho giọng đọc, luyện nói, giáo viên và phiên dịch: độ trễ, chất lượng giọng, giọng vùng, tỉ lệ dịch đúng. Mới thử với máy chủ giả.

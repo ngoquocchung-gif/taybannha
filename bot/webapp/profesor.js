@@ -91,7 +91,7 @@
     const mine = (fn) => (...a) => { if (s.call === pass) fn(...a); };
     return {
       status: mine((state, text) => { const was = s.state; s.state = state; s.note = text; if (state === 'dropped' || state === 'ended' || was === 'dropped') call(); else status(); }),
-      error: mine((e) => { s.error = e.message; }),
+      error: mine((e) => { s.error = navigator.onLine === false && !e.mic ? I.t('rw.offline') : e.message; }),
       clock: mine((used, left) => { const el = document.getElementById('clock'); if (el) el.textContent = left === Infinity ? Calls.format(used) : Calls.format(left); }),
       speaking: mine((on) => { s.speaking = on; status(); }),
       level: mine((v) => { const el = document.getElementById('level'); if (el) el.style.transform = `scaleX(${v.toFixed(2)})`; }),

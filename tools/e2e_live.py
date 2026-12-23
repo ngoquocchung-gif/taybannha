@@ -215,6 +215,16 @@ def interpreter(run):
     run.check('Rời trang: micro không chạy nền', not run.mic())
 
 
+def refused_mic(run):
+    run.page.evaluate("localStorage.removeItem('__mic')")
+    f = run.go('/webapp/profesor', 'profesor.html')
+    f.click('[data-a=lesson]')
+    run.wait(f, "/micro/i.test(document.querySelector('[role=alert]')?.textContent || '')")
+    run.check('Từ chối micro khi gọi giáo viên: chỉ chỗ bật quyền, có lối quay lại', 'Quyền' in f.inner_text('[role=alert]') and f.locator('.vz-acts [data-a=home]').count() == 1 and not run.mic(), f.inner_text('#view')[:200])
+    run.close_app()
+    run.page.evaluate("localStorage.setItem('__mic', 'tone')")
+
+
 def slow_mic(run):
     slow = "() => { const m = navigator.mediaDevices, real = m.getUserMedia; m.getUserMedia = (c) => new Promise((r) => setTimeout(r, 700)).then(() => real.call(m, c)); }"
     for link, path, act, name in [('/webapp/profesor', 'profesor.html', '[data-a=lesson]', 'gọi giáo viên'), ('/webapp/interprete', 'interprete.html', '[data-a=start]', 'phiên dịch')]:
@@ -272,6 +282,7 @@ def main():
         teacher(run)
         interpreter(run)
         slow_mic(run)
+        refused_mic(run)
         layout(run, [('/webapp/profesor', 'profesor.html', None), ('/webapp/profesor', 'profesor.html', '[data-topic]'), ('/webapp/profesor', 'profesor.html', '[data-a=who]'), ('/webapp/interprete', 'interprete.html', None)])
         run.check('Không gọi máy chủ nào khác', not run.external, str(run.external[:5]))
         noise = [e for e in run.errors if '503' not in e]

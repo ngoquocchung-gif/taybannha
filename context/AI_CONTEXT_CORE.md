@@ -13,6 +13,7 @@
 ### 0.2 Bật tắt tính năng
 
 - `features` trong `bot/product.json`: đang bật `lessons`, `ai_lessons`, `grammar`, `practice`, `speaking`, `listening`, `writing`, `quiz`, `teacher`, `voice`, `interpreter`, `vocab`, `career`, `course`, `community`, `ads`, `pro`, `progress`, `guide`, `backup`, `keys`. Chỉ `chat` đang tắt.
+- `check_release_config()` trong `tools/build.py` dừng build khi `stage` khác `internal` mà thiếu tên nhà phát triển, email, nơi nhận báo cáo, video thưởng hay khóa thanh toán; `course` tự tắt khi chưa có trình độ nào được duyệt. Bảng cấu hình ở `docs/RELEASE.md`.
 - `check_live_gate()` trong `tools/build.py` dừng build khi `stage` khác `internal` mà có tính năng Live nhưng thiếu `ADMOB_REWARDED_ID`: chưa có video thưởng thật trước cuộc gọi.
 - Tắt một tính năng có tác dụng ở mọi tầng: `FEATURE_FILES`/`SHARED_FILES` trong `tools/build.py` không đóng tệp vào `www/`; `bot/system/product.py` chặn lệnh, liên kết (`link_enabled`) và gợi ý; `src/app.js` ẩn lối vào và từ chối route; khối `<!--feature:x-->…<!--/feature-->` trong `src/privacy.html`, `src/terms.html` bị cắt khi build.
 - Không bật cờ khi nội dung bên trong còn dạy tiếng Anh. Khi bật, chuyển test tương ứng ra khỏi `tools/pending/` (xem `tools/pending/README.md`).
@@ -93,6 +94,11 @@
 - Mục `register: "usted"`: câu dùng tú bị báo lỗi `formality`, bảng đổi ở `tuteo` trong `grading.json`. Mục `mode: "reply"` chấm bốn phần bằng từ khóa: xin lỗi, xưng hô, xác nhận, phương án. Bộ chấm này không đánh giá toàn bộ ngữ pháp.
 - Bảng `career_attempts`, `career_progress` không bị xóa khi đổi quyền. Câu sai chờ ôn tới khi trả lời đúng trong phần ôn.
 
+### 0.4k Phản hồi về muộn
+
+- Mọi trang con có thao tác bất đồng bộ phải giữ một số thứ tự lượt (`opening` ở `leccion.js`, `sayTurn` ở `practice_core.js`, `turn` ở `comunidad.js`, `mine` ở nơi khác) và bỏ kết quả của lượt cũ. `tools/e2e_audit.py` kiểm các ca này.
+- `AppPro.onChange` bắn mỗi lần app trở lại màn hình, không chỉ khi quyền đổi. Trang nghe sự kiện này phải tự so trạng thái cũ.
+
 ### 0.5 Chấm câu
 
 - `bot/webapp/es_grader.js` và `bot/system/es_grader.py` là hai bản của một thuật toán; sửa một bên phải sửa bên kia, `tools/test_es_grader.py` so từng ca.
@@ -107,7 +113,8 @@
 ### 0.7 Dữ liệu trên máy
 
 - localStorage tiền tố `vz_`; IndexedDB `vozneli_chat`, `vozneli_lessons`, `vozneli_lesson_files`, `vozneli_vocab`, `vozneli_word_audio`; SQLite `vozneli.db`; thư mục lưu bền `vozneli_persist`.
-- Sao lưu tay: `.vozbackup` có `productId`, `target`, `schemaVersion`. Kiểm tra xong mới ghi, lỗi giữa chừng thì trả lại trạng thái cũ. Từ chối `.eatbackup` và gói thiếu định danh. Không bao giờ chứa API key.
+- Sao lưu tay: `.vozbackup` có `productId`, `target`, `schemaVersion`. Kiểm tra xong mới ghi, lỗi giữa chừng thì trả lại trạng thái cũ. Từ chối `.eatbackup` và gói thiếu định danh. Không bao giờ chứa API key. Khôi phục là **thay thế**, không gộp. Một kho không đọc được thì `buildFullPack()` báo lỗi, không tạo gói thiếu.
+- Khôi phục tự động sau cài lại mà không đọc được gói: đặt `vz_restore_held`, `persistContent()` không ghi đè `content.vozbackup` cho tới khi người học thử lại thành công hoặc chọn bỏ bản cũ (`askHeld()` trong `src/app.js`).
 - API key: `PersistStore` (Block Store, tối đa 4096 byte) và `keys.json` trong `vozneli_persist` (Auto Backup). Quá 4096 byte thì ghi dấu tràn và dùng `keys.json`. Người học xóa key trong app thì bản lưu bền cũng rỗng. Việc khôi phục sau gỡ app còn tùy tài khoản Google và cài đặt sao lưu của máy.
 
 > Tài liệu định hướng đọc mã cho AI/Claude Code, phản ánh trạng thái hiện tại của source.

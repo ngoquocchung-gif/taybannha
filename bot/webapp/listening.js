@@ -57,6 +57,7 @@
   }
 
   function begin(data) {
+    sending = false;
     L = { data, url: PX.b64ToUrl(data.audio_data, data.mime, true), qi: data.index || 0, results: [], player: null };
     L.results = (data.results || []).map((r, n) => ({ q: data.questions[n].question, options: data.questions[n].options, picked: LETTERS.indexOf(r.picked), right: LETTERS.indexOf(r.right), correct: !!r.correct, why: r.explanation || '' }));
     data.audio_data = '';
@@ -120,10 +121,11 @@
   async function choose(k) {
     if (sending) return;
     sending = true;
-    const d = L.data, i = L.qi, q = d.questions[i];
+    const mine = L, d = L.data, i = L.qi, q = d.questions[i];
     const opts = EX.qsa('.px-opt', view); opts.forEach((o) => { o.disabled = true; });
     try {
       const j = await PX.api('POST', '/api/practice/listening/answer', { attempt_id: d.attempt_id, index: i, answer: LETTERS[k] });
+      if (mine !== L) return;
       const right = LETTERS.indexOf(j.right);
       opts.forEach((o, n) => { o.classList.add(n === right ? 'ok' : n === k ? 'bad' : 'dim'); });
       EX.$('fb').innerHTML = '<div class="px-fb ' + (j.correct ? 'ok' : 'bad') + '"><b>' + Hx(j.correct ? 'wp.correct' : 'wp.wrong', { a: j.right }) + '</b>' + esc(j.explanation || '') + '</div>';
@@ -135,10 +137,11 @@
       nx.onclick = () => { if (last) result(); else { L.qi = j.next_index; question(); } };
       try { nb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_) {}
     } catch (e) {
+      if (mine !== L) return;
       opts.forEach((o) => { o.disabled = false; });
       if (e.status === 409 || e.status === 404) { PX.fail(e, null, Lx('ls.home_btn'), home); }
       else EX.toast(PX.msg(e), 'err');
-    } finally { sending = false; }
+    } finally { if (mine === L) sending = false; }
   }
 
   function result() {

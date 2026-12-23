@@ -126,17 +126,13 @@ Source code hiện tại là bằng chứng thực tế về trạng thái tri�
 
 Tiết kiệm context nhưng không bỏ qua dependency cần thiết; yêu cầu đúng file khi thiếu quyền truy cập; sửa đúng phạm vi; bảo vệ tương thích và dữ liệu; duy trì hai bản đồ luôn phản ánh kiến trúc thực tế.
 
-## 11. Đóng gói ZIP sau mỗi lần thay đổi source code
-
-Sau khi hoàn thành một yêu cầu có sửa, thêm, xóa hoặc di chuyển source code:
+## 11. Giao kết quả sau mỗi lần thay đổi source code
 
 1. Cập nhật `context/APP_CODE_MAP.md` và `context/AI_CONTEXT_CORE.md` theo quy định ở trên trước khi đóng gói.
-2. Tạo một file ZIP chứa toàn bộ source project ở trạng thái mới nhất, bao gồm các file code đã sửa và toàn bộ thư mục `context/`.
-3. Giữ nguyên cấu trúc thư mục gốc để người dùng có thể giải nén và đưa lên GitHub.
-4. Không chỉ đóng gói riêng các file đã sửa.
-5. Loại trừ `.git/`, cache, file tạm, môi trường ảo, thư mục build có thể tái tạo và thông tin bí mật/credential; không loại trừ source hoặc asset cần thiết để build app. Nếu chưa chắc một thư mục có cần thiết hay không, giữ lại và ghi rõ.
-6. Kiểm tra ZIP sau khi tạo: mở được, có đủ `CLAUDE.md`, `context/`, source liên quan và giữ đúng cấu trúc thư mục.
-7. Đặt tên ZIP có tên dự án và dấu thời gian/phiên bản; báo đường dẫn file ZIP và tóm tắt file đã thay đổi.
-8. Nếu chỉ sửa tài liệu hướng dẫn mà không thay đổi source code, vẫn xuất ZIP đầy đủ khi người dùng yêu cầu gói dự án hoặc khi nhiệm vụ đang yêu cầu tạo bản phát hành để đưa lên GitHub.
+2. Giao một ZIP **chỉ gồm tệp sửa và tệp mới**, giữ đúng cấu trúc thư mục để giải nén đè lên repo. Chỉ giao toàn bộ dự án khi chủ dự án yêu cầu.
+3. Kèm danh sách tệp cần xóa. Thêm đúng các tệp đó vào `REMOVED` trong `tools/build.py` để CI tự dọn nếu repo chưa xóa.
+4. Không kèm `.git/`, `node_modules/`, `www/`, cache, `test-shots/`, dữ liệu chạy thử, khóa ký, thông tin bí mật.
+5. Kiểm tra trước khi giao: áp ZIP và danh sách xóa lên bản nguồn đã nhận trong thư mục sạch, chạy `npm ci`, build nghiêm ngặt và `tools/test_all.sh`.
+6. Ghi tên ZIP có thời gian, dung lượng và SHA-256.
 
-Không được tuyên bố đã tạo ZIP nếu chưa thực sự tạo và kiểm tra file. Nếu không thể tạo ZIP trong môi trường hiện tại, phải báo rõ và cung cấp danh sách file thay đổi.
+Không được tuyên bố đã tạo ZIP nếu chưa thực sự tạo và kiểm tra tệp.

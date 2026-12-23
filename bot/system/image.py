@@ -10,10 +10,10 @@ _CF_COOLDOWN_TTL = 10 * 60
 
 
 def make_image_prompt(content, level='A1'):
-    p = f'''Create ONE production-ready English-learning illustration prompt for FLUX.2 Klein 4B based on this lesson.
+    p = f'''Create ONE production-ready Spanish-learning illustration prompt for FLUX.2 Klein 4B based on this lesson.
 Level: {level}
 Lesson: {content[:10000]}
-Show a clear real-world scene that helps the learner understand the vocabulary/dialogue immediately. Modern editorial educational photography/illustration, natural lighting, friendly, realistic, strong composition, no text, no letters, no logos, no watermark, no fake statistics, no UI, no poster. Keep the scene simple enough for a learner to describe in English. Return only the image prompt in English.'''
+Show a clear real-world scene that helps the learner understand the vocabulary/dialogue immediately. Modern editorial educational photography/illustration, natural lighting, friendly, realistic, strong composition, no text, no letters, no logos, no watermark, no fake statistics, no UI, no poster. Keep the scene simple enough for a learner to describe in Spanish. Return only the image prompt in English.'''
     return generate(p, 60)
 
 

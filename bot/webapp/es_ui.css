@@ -98,7 +98,7 @@ body.vz{font:400 var(--vz-fs)/1.55 var(--font);overflow-wrap:break-word}
 .vz-bub{max-width:88%;align-self:flex-start;padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--c-surface-2)}
 .vz-bub.r{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--c-primary-soft)}
 .vz-bub .who{display:block;color:var(--c-muted);font-size:13.5px}
-.vz-bub button.ln{display:block;width:100%;padding:4px 0;border:0;background:none;text-align:start;font-size:17px;line-height:1.4}
+.vz-bub button.ln{display:block;width:100%;min-height:36px;padding:4px 0;border:0;background:none;text-align:start;font-size:17px;line-height:1.4}
 .vz-bub .mean{display:block;margin-top:2px;color:var(--c-text-2);font-size:15px}
 .vz-word{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--c-border)}
 .vz-word p.flip{flex:1;margin:0;padding:14px 0}

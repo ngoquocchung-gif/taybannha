@@ -1752,7 +1752,7 @@
             c2.querySelector('#repOk').onclick = closeSheet;
             c2.querySelector('#repMail').onclick = () => { closeSheet(); openExternal(`mailto:${cfg.reportEmail}?subject=${encodeURIComponent(Lx('app.report.english_ai_tutor_bao_cao_noi'))}&body=${encodeURIComponent(this.format(rep))}`); };
           });
-          else toast(Lx('app.report.da_ghi_nhan_bao_cao_cam'));
+          else toast(Lx(cfg.reportForm ? 'app.report.da_ghi_nhan_bao_cao_cam' : 'vz.report_local'), 6000);
         };
       }, { onClose: () => $('sheet').classList.remove('top') });
     },
@@ -2421,8 +2421,7 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
     const { bytes } = await Server.call('export_db');
     const idb = [];
     for (const d of BACKUP_IDB) {
-      try { idb.push(await EB.dumpDb(d.name, { skipStores: d.audioStore && !includeAudio ? [d.audioStore] : [] })); }
-      catch (e) { console.warn('backup idb', d.name, e); }
+      idb.push(await EB.dumpDb(d.name, { skipStores: d.audioStore && !includeAudio ? [d.audioStore] : [] }));
     }
     return EB.pack({ db: bytes, idb, localStorage: EB.filterLocalStorage(localStorage), build: BUILD, includeAudio });
   }
@@ -2481,10 +2480,11 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
     }
     return { n };
   }
+  const HELD = 'vz_restore_held';
   let persisting = false;
   async function persistContent(force) {
     const P = window.AppPersist;
-    if (persisting || !P || !P.ready() || !window.EatBackup || !Server.ready || !LS.get('vz_onboarded', false)) return;
+    if (persisting || !P || !P.ready() || !window.EatBackup || !Server.ready || !LS.get('vz_onboarded', false) || LS.get(HELD, false)) return;
     if (!force && !P.due()) return;
     persisting = true;
     try { const r = await P.saveContent(await buildFullPack(false)); if (!r.ok) console.warn('[persist] content', r.reason, r.size || ''); }
@@ -2493,7 +2493,9 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
   }
   async function restorePersisted() {
     const P = window.AppPersist;
-    if (!P || !P.available() || LS.get('vz_onboarded', false)) return false;
+    if (!P || !P.available()) return false;
+    if (LS.get(HELD, false)) return askHeld();
+    if (LS.get('vz_onboarded', false)) return false;
     const [keys, pack] = await Promise.all([P.loadKeys(), P.loadContent()]);
     if (keys && !appKeys().gemini.length) {
       const g = Array.isArray(keys.gemini) ? keys.gemini.filter((x) => typeof x === 'string' && x) : [];
@@ -2502,11 +2504,27 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
       if (Array.isArray(keys.cloudflare) && keys.cloudflare.length) LS.set('vz_cloudflare', keys.cloudflare);
     }
     if (!pack || !window.EatBackup) return false;
+    const done = await applyPersisted(pack);
+    return done == null ? askHeld() : done;
+  }
+  async function applyPersisted(pack) {
     try {
       const pkg = await window.EatBackup.unpack(pack);
       await applyBackup(pkg);
+      localStorage.removeItem(HELD);
       return !!pkg.localStorage;
-    } catch (e) { console.warn('[persist] restore', e); return false; }
+    } catch (e) { console.warn('[persist] restore', e); LS.set(HELD, true); return null; }
+  }
+  async function askHeld() {
+    $('boot').hidden = true;
+    for (;;) {
+      const pick = await dialog({ title: Lx('vz.held.title'), message: Lx('vz.held.text'), dismiss: 'later', buttons: [{ id: 'retry', text: Lx('vz.held.retry') }, { id: 'later', type: 'cancel', text: Lx('vz.held.later') }, { id: 'drop', type: 'destructive', text: Lx('vz.held.drop') }] });
+      if (pick === 'drop') { if (!confirm(Lx('vz.held.sure'))) continue; localStorage.removeItem(HELD); return false; }
+      if (pick !== 'retry') return false;
+      const pack = await window.AppPersist.loadContent(), done = pack ? await applyPersisted(pack) : null;
+      if (done != null) return done;
+      toast(Lx('vz.held.failed'), 6000);
+    }
   }
   async function importFull(data) {
     const EB = window.EatBackup;

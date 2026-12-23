@@ -23,6 +23,14 @@ PYODIDE_FILES = [
 ]
 PRODUCT = json.loads((APP / 'bot' / 'product.json').read_text(encoding='utf-8'))
 FEATURES = PRODUCT['features']
+
+
+def ready_levels(levels, stage):
+    return [x for x in levels if x['reviewed'] or stage == 'internal']
+
+
+if not ready_levels(json.loads((APP / 'bot' / 'content' / 'es' / 'course.json').read_text(encoding='utf-8'))['levels'], PRODUCT['stage']):
+    FEATURES['course'] = False
 FEATURE_FILES = {
     'vocab': ('palabras',),
     'career': ('trabajo',),
@@ -221,7 +229,7 @@ def build_content():
         (WWW / 'webapp' / 'palabras_data.js').write_text('window.VOCAB=' + json.dumps(words, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
     if FEATURES.get('course') is True:
         course = es_content.load('course')
-        levels = [x for x in course['levels'] if x['reviewed'] or PRODUCT['stage'] == 'internal']
+        levels = ready_levels(course['levels'], PRODUCT['stage'])
         (WWW / 'webapp' / 'camino_data.js').write_text('window.COURSE=' + json.dumps(levels, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
     (WWW / 'webapp' / 'es_content.js').write_text('window.ES_CONTENT=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
     log('nội dung tiếng Tây Ban Nha:', len(data['lessons']), 'bài,', len(data['grammar']['topics']), 'chủ điểm,', len(data['bank']['items']), 'câu')
@@ -236,7 +244,7 @@ def build_bot_zip():
                 if p.is_dir() or set(rel.parts) & PY_SKIP_DIRS or p.suffix in ('.pyc',):
                     continue
                 z.write(p, 'bot/' + rel.as_posix())
-        z.write(APP / 'bot' / 'product.json', 'bot/product.json')
+        z.writestr('bot/product.json', json.dumps(PRODUCT, ensure_ascii=False))
         for p in sorted((SRC / 'content' / 'es').rglob('*.json')):
             if p.name != 'course.json':
                 z.write(p, 'bot/' + p.relative_to(SRC).as_posix())
@@ -314,7 +322,7 @@ def write_app_config(build):
         raise SystemExit('COMMUNITY_LIBRARY_URL phải là địa chỉ https của Worker Vozneli (tên miền có chữ "vozneli").')
     cfg['community'] = {'url': cl_url if re.match(r'^https://[^\s/]+', cl_url) else ''}
     (WWW / 'app.config.json').write_text(json.dumps(cfg, ensure_ascii=False), encoding='utf-8')
-    (WWW / 'privacy.html').write_text(render_privacy(env('DEVELOPER_NAME'), env('CONTACT_EMAIL'), cfg['pro'], cfg['community']), encoding='utf-8')
+    (WWW / 'privacy.html').write_text(render_privacy(env('DEVELOPER_NAME'), env('CONTACT_EMAIL'), cfg['pro'], cfg['community'], 'reportForm' in cfg or bool(cfg['reportEmail'])), encoding='utf-8')
     (WWW / 'terms.html').write_text(render_terms(env('DEVELOPER_NAME'), env('CONTACT_EMAIL')), encoding='utf-8')
     log('gói PRO:', 'thanh toán Google Play qua RevenueCat' if cfg['pro']['rcKey'] else 'chưa mở bán', '| Free:', ', '.join(f'{k}={v}' for k, v in PRODUCT['free'].items()))
     log('thư viện cộng đồng:', ('Cloudflare Worker ' + cfg['community']['url']) if cfg['community']['url'] else 'TẮT (COMMUNITY_LIBRARY_URL trống hoặc không phải https) – bài học chỉ lưu trên máy')
@@ -337,7 +345,7 @@ def render_terms(developer='', email=''):
     return t.replace('__DEVELOPER__', developer or '[DEVELOPER]').replace('__CONTACT_EMAIL__', email or '[CONTACT EMAIL]')
 
 
-def render_privacy(developer='', email='', pro=None, community=None):
+def render_privacy(developer='', email='', pro=None, community=None, reports=False):
     t = brand((APP / 'src' / 'privacy.html').read_text(encoding='utf-8'))
     pro = pro or {}
     community = community or {}
@@ -353,7 +361,8 @@ def render_privacy(developer='', email='', pro=None, community=None):
     summary = '<span data-i18n="priv.%s"></span>' % ('server' if community.get('url') else 'noserver')
     if community.get('url'):
         summary += ' <span data-i18n="priv.community_note"></span>'
-    t = t.replace('__PRO_ROWS__', ''.join(rows)).replace('__SUMMARY__', summary)
+    report_row = '<tr><td data-i18n="priv.report_name"></td><td data-i18n="priv.report_data"></td><td data-i18n="priv.report_use"></td></tr>' if reports and FEATURES.get('ai_lessons') else ''
+    t = t.replace('__PRO_ROWS__', ''.join(rows)).replace('__REPORT_ROW__', report_row).replace('__SUMMARY__', summary)
     return (t.replace('__DEVELOPER__', developer or '[DEVELOPER]').replace('__CONTACT_EMAIL__', email or '[CONTACT EMAIL]')
              .replace('__UPDATED__', time.strftime('%d/%m/%Y')))
 
@@ -373,6 +382,25 @@ def check_live_gate():
         sys.exit(f'Chưa được bật {live} trong bản công khai khi chưa có đơn vị video thưởng ADMOB_REWARDED_ID.')
 
 
+def release_config():
+    env = lambda k: bool(os.environ.get(k, '').strip())
+    on = lambda f: FEATURES.get(f) is True
+    return [
+        ('DEVELOPER_NAME', True, env('DEVELOPER_NAME')),
+        ('CONTACT_EMAIL', True, env('CONTACT_EMAIL')),
+        ('REPORT_FORM_ID', on('ai_lessons'), env('REPORT_FORM_ID') and env('REPORT_FORM_ENTRY')),
+        ('ADMOB_REWARDED_ID', on('teacher') or on('voice') or on('interpreter'), env('ADMOB_REWARDED_ID')),
+        ('REVENUECAT_ANDROID_KEY', on('pro'), env('REVENUECAT_ANDROID_KEY')),
+        ('COMMUNITY_LIBRARY_URL', False, env('COMMUNITY_LIBRARY_URL')),
+    ]
+
+
+def check_release_config():
+    missing = [name for name, needed, ready in release_config() if needed and not ready]
+    if PRODUCT['stage'] != 'internal' and missing:
+        sys.exit('Chưa đủ cấu hình cho bản công khai: ' + ', '.join(missing))
+
+
 def write_product():
     data = {k: PRODUCT[k] for k in ('productId', 'name', 'stage', 'free', 'tts', 'titles', 'features')}
     (WWW / 'product.js').write_text('window.AppProduct=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
@@ -387,6 +415,8 @@ REMOVED = (
     'bot/webapp/app-theme-live.css',
     'bot/webapp/career_english*',
     'bot/webapp/hoc_homnay.html',
+    'bot/webapp/leo_talk.webp',
+    'bot/webapp/lily_talk.webp',
     'bot/webapp/live_translator.js',
     'bot/webapp/taobai.html',
     'bot/webapp/teacher_content.js',
@@ -402,12 +432,17 @@ REMOVED = (
     'tools/pending/browser_test_listening_cloud.js',
     'tools/pending/e2e_ads*.py',
     'tools/pending/e2e_community.py',
+    'tools/pending/e2e_contrast.py',
     'tools/pending/e2e_key_video.py',
     'tools/pending/e2e_language.py',
     'tools/pending/e2e_live_pro.py',
+    'tools/pending/e2e_offline.py',
+    'tools/pending/e2e_page_races.py',
     'tools/pending/e2e_pro_exploits.py',
     'tools/pending/e2e_rewarded_sessions.py',
+    'tools/pending/e2e_swipe_nav.py',
     'tools/pending/e2e_v6_list_audio.py',
+    'tools/pending/measure*.py',
     'tools/pending/test_career_english.py',
     'tools/pending/test_v6_l10n.py',
     'tools/pending/webcheck.py',
@@ -442,6 +477,7 @@ def main():
     if not (SRC / 'system' / 'learner.py').exists():
         sys.exit(f'BOT_SRC không đúng: {SRC} (thiếu system/learner.py)')
     check_live_gate()
+    check_release_config()
     if WWW.exists():
         shutil.rmtree(WWW)
     WWW.mkdir(parents=True)

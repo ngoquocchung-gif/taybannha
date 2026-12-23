@@ -19,7 +19,7 @@ Mã nguồn tách từ app Engmio của cùng chủ dự án. Hai app có ID, v�
 - Thư viện cộng đồng: chia sẻ và lấy bài học, audio từ vựng. Chỉ hiện khi build có `COMMUNITY_LIBRARY_URL`.
 - PRO: chín tình huống tiếng Tây Ban Nha cho khách sạn, nhà hàng, chăm sóc khách hàng.
 
-Bản thử nội bộ (`stage: internal`) dùng video giả lập trước mỗi cuộc gọi và có công tắc Dùng thử PRO ở Cá nhân; không có quảng cáo hay thanh toán thật. Bản phát hành cần `ADMOB_REWARDED_ID` riêng, nếu thiếu `tools/build.py` dừng. Tính năng `chat` đang tắt trong `bot/product.json`.
+Bản thử nội bộ (`stage: internal`) dùng video giả lập trước mỗi cuộc gọi và có công tắc Dùng thử PRO ở Cá nhân; không có quảng cáo hay thanh toán thật. Bản phát hành cần cấu hình riêng, thiếu thì `tools/build.py` dừng; xem `docs/RELEASE.md`. Tính năng `chat` đang tắt trong `bot/product.json`.
 
 ## Kiến trúc
 
@@ -41,12 +41,13 @@ Android (Capacitor WebView)
 | `src/` | Vỏ app |
 | `pyshims/`, `vendor/pyodide/` | Runtime Python trong WebView |
 | `tools/` | Build và kiểm thử; `tools/pending/` là test của tính năng đang tắt |
+| `store/` | Mô tả, biểu tượng, ảnh cho trang cửa hàng |
 | `android/` | Dự án Android |
 | `context/`, `CLAUDE.md` | Tài liệu cho AI viết mã |
 
 ## Tạo APK debug
 
-Trên GitHub: đẩy thư mục này lên một repository riêng tư, vào **Actions → Vozneli - build APK debug (chạy tay) → Run workflow**, tải APK ở mục **Releases** (bản pre-release `debug-<số lần chạy>`). Workflow không tự chạy và không dùng secret. APK ký bằng khóa debug, không phải bản phát hành.
+Trên GitHub: đẩy thư mục này lên một repository riêng tư, vào **Actions → Vozneli - build APK debug (chạy tay) → Run workflow**, tải APK ở mục **Releases** (bản pre-release `debug-<số lần chạy>`). Workflow không tự chạy và không dùng secret. Trước khi đưa APK lên, `tools/check_apk.py` kiểm tên gói, quyền, tệp bên trong và khóa bị lộ. APK ký bằng khóa debug, không phải bản phát hành.
 
 Mỗi máy chạy của GitHub tự sinh khóa debug khác nhau, nên có thể phải gỡ bản debug cũ trước khi cài bản mới. Hãy xuất bản sao lưu trước khi gỡ.
 
@@ -64,13 +65,15 @@ cd android && bash gradlew assembleDebug
 ```bash
 bash tools/test_all.sh
 RUN_E2E=1 bash tools/test_all.sh
+python3 tools/measure.py
+python3 tools/release_check.py
 ```
 
-Lệnh đầu cần `requests` và `pillow`. Lệnh sau cần Playwright, Chromium và `www/` đã build.
+Lệnh đầu cần `requests` và `pillow`. Lệnh thứ hai và `measure.py` cần Playwright, Chromium và `www/` đã build.
 
 ## Tài liệu
 
-`context/AI_CONTEXT_CORE.md` mục 0 và `context/APP_CODE_MAP.md` mục 0A mô tả phần đang chạy. `docs/CHANGELOG.md` ghi thay đổi và việc chưa xác minh.
+`context/AI_CONTEXT_CORE.md` mục 0 và `context/APP_CODE_MAP.md` mục 0A mô tả phần đang chạy. `docs/CHANGELOG.md` ghi thay đổi và việc chưa xác minh. `docs/RELEASE.md` ghi cấu hình, quyền tài sản, cách tắt từng phần và việc chủ dự án cần xác nhận.
 
 ## Dữ liệu và thư viện bên thứ ba
 

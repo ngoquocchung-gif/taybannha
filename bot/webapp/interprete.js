@@ -133,7 +133,7 @@
       };
       U.voice.stop(); call();
       await it.start();
-    } catch (e) { s.error = e.message; s.state = s.call && s.call.canResume() && s.turns.length ? 'failed' : 'ended'; awake(false); if (s.call) s.call.run(false); call(); } finally { s.busy = false; }
+    } catch (e) { s.error = navigator.onLine === false && !(s.call && s.call.setup) ? I.t('rw.offline') : e.message; s.state = s.call && s.call.canResume() && s.turns.length ? 'failed' : 'ended'; awake(false); if (s.call) s.call.run(false); call(); } finally { s.busy = false; }
   }
   async function hangup() {
     const it = s.it, pass = s.call; if (!it) return;

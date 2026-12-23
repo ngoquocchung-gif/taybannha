@@ -21,4 +21,4 @@ Các file trong `context/` là hướng dẫn cho AI và bản đồ nội bộ 
 
 ## Quy tắc duy trì
 
-Khi thay đổi cấu trúc hoặc hợp đồng kỹ thuật, Claude phải cập nhật tài liệu tương ứng trong `context/`. Không tự suy diễn quan hệ chưa kiểm chứng; ghi `CHƯA XÁC MINH` khi cần. Sau các thay đổi source code, tạo ZIP toàn bộ dự án theo `PROJECT_RULES.md`.
+Khi thay đổi cấu trúc hoặc hợp đồng kỹ thuật, Claude phải cập nhật tài liệu tương ứng trong `context/`. Không tự suy diễn quan hệ chưa kiểm chứng; ghi `CHƯA XÁC MINH` khi cần. Sau các thay đổi source code, giao ZIP các tệp thay đổi theo mục 11 của `PROJECT_RULES.md`.

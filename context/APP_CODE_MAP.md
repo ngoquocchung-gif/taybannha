@@ -29,8 +29,11 @@
 | Kế hoạch, điểm từng kỹ năng, gợi ý | `bot/system/learning_hub.py`, `bot/system/learning_hub_web.py`, `bot/webapp/learning_events.js` | `test_learning_hub.py` |
 | Giọng đọc và nhận dạng của máy | `src/inpage.js`, `android/app/src/main/java/vn/vozneli/spanish/` | `test_ux.mjs`, `test_packaging.py` |
 | Sao lưu, khôi phục, lưu bền key | `src/backup_pack.js`, `src/persist.js`, `src/app.js`, `bot/system/backup.py`, `android/app/src/main/res/xml/` | `test_backup_pack.mjs`, `test_persist.mjs`, `e2e_vozneli.py` |
-| Hướng dẫn, quyền riêng tư, điều khoản | `src/guide.js`, `src/privacy.html`, `src/terms.html` | `test_i18n.py` |
-| Build APK debug | `.github/workflows/android.yml`, `tools/build.py`, `android/` | `test_packaging.py` |
+| Hướng dẫn, quyền riêng tư, điều khoản | `src/guide.js`, `src/privacy.html`, `src/terms.html` | `test_i18n.py`, `test_release.py` |
+| Build APK debug, kiểm APK | `.github/workflows/android.yml`, `tools/build.py`, `tools/check_apk.py`, `android/` | `test_packaging.py`, `test_check_apk.py` |
+| Cổng phát hành, trang cửa hàng | `docs/RELEASE.md`, `release_config()` trong `tools/build.py`, `tools/release_check.py`, `tools/store_shots.py`, `store/` | `test_release.py` |
+| Tám rủi ro xuyên tầng (sai câu, sai vùng, sao lưu, trang ẩn, cuộc gọi) | `tools/e2e_audit.py` | `e2e_audit.py` |
+| Màu, chữ to, RTL, vuốt, Back, tải lại, thiếu mạng hoặc micro; số đo | `tools/e2e_device.py`, `tools/measure.py` | `e2e_device.py` |
 
 Route đang mở: `/webapp/palabras`, `/webapp/comunidad`, `/webapp/trabajo` (thêm `?mode=review`), `/webapp/profesor` (thêm `?topic=`), `/webapp/interprete`, `/webapp/sonidos`, `/webapp/speaking`, `/webapp/listening`, `/webapp/writing`, `/webapp/quiz`, `/webapp/leccion?id=…`, `/webapp/crear` (thêm `?localize=<id bài>`), `/webapp/grammar`, `/webapp/practica?mode=review|speak|quick` (thêm `&goal=`, `&skill=`).
 
@@ -49,6 +52,8 @@ python3 tools/e2e_language.py
 python3 tools/e2e_course.py
 python3 tools/e2e_community.py
 python3 tools/e2e_pro.py
+python3 tools/e2e_audit.py
+python3 tools/e2e_device.py
 ```
 
 `test_all.sh` không cần trình duyệt, mạng hay key. `e2e_vozneli.py` cần Playwright và Chromium, chặn mọi địa chỉ ngoài máy. Test của tính năng đang tắt nằm ở `tools/pending/`, không chạy trong CI; bảng bước mở lại ở `tools/pending/README.md`.
@@ -532,8 +537,6 @@ Chọn đúng nhóm theo yêu cầu:
 - `src/worker.js` (message `keys`, call `models*`)
 
 **Mở rộng:** `bot/system/plan_driver.py`, `bot/system/ai_usage.py`, `bot/env.example`, `tools/build.py` (scrub env, build bot.zip), `tools/test_models.py`, `tools/test_model_registry.py`, `tools/test_quota.py`, trang `bot/webapp/api-key.html` (`?back=`/`from=`), `src/inpage.js` (`AppWebView.models`, `AppWebView.keys`, `keyBanner()`, `friendlyError`, `openKeyVideo`).
-
-**Video hướng dẫn lấy API key:** `KeyVideo` trong `src/app.js` (bảng trượt `kind='key-video'`, **đổi video chỉ sửa một dòng `const KEY_VIDEO_URL` trong `src/app.js`** (link YouTube dạng `shorts/`, `youtu.be/`, `watch?v=`), iframe `https://www.youtube.com/embed/<ID>?playsinline=1&rel=0&enablejsapi=1&origin=…` khung 9:16, chỉ tạo khi bấm; đóng/Back/Escape gỡ iframe; nhận `onError` qua postMessage của YouTube → hiện lỗi; nút mở đúng `KEY_VIDEO_URL` bằng `openExternal`), mở từ banner chưa có key của vỏ app và qua `AppHost.openKeyVideo()` từ banner trong WebApp; CSS `.kv-*` trong `src/app.css`; CSP `frame-src 'self' https://www.youtube.com` trong `src/index.html` (`tools/test_security.mjs` kiểm tra). Chuỗi `kv.*`. Test: `tools/pending/e2e_key_video.py`.
 
 ### 7.8. TTS / phát âm / giọng đọc không đúng / audio bị lỗi
 
