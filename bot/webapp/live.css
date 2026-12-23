@@ -7,10 +7,6 @@
 .vz-levels{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:14px 0 6px;padding:4px;border-radius:var(--r-md);background:var(--c-surface-2)}
 .vz-levels button{min-height:44px;padding:0;border:0;border-radius:var(--r-sm);background:transparent}
 .vz-levels [aria-checked=true]{background:var(--c-primary-fill);color:var(--c-on-primary);font-weight:var(--fw-bold)}
-.vz-start{display:grid;gap:8px;margin:12px 0}
-.vz-check{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;padding:14px 0;border-top:1px solid var(--c-border)}
-.vz-check input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--c-primary)}
-.vz-check small{display:block;color:var(--c-muted);font-size:14px}
 .vz-who{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vz-who button{display:grid;justify-items:center;gap:8px;padding:16px 8px;border:2px solid var(--c-border);border-radius:var(--r-lg);background:var(--c-surface)}
 .vz-who [aria-checked=true]{border-color:var(--c-primary);background:var(--c-primary-soft)}

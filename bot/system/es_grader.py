@@ -242,6 +242,12 @@ class Grader:
             return finish(direct, text, [])
         if rule:
             return self._wrong([{'code': rule['code'], 'found': text, 'fix': rule['fix']}], rule.get('intent') or 'done', region=self._region(text, locale))
+        if item.get('register') == 'usted':
+            words = text.split(' ')
+            found = [w for w in words if w in self.d['tuteo']]
+            if found:
+                hit = self._accepts(item, ' '.join(self.d['tuteo'].get(w, w) for w in words))
+                return self._wrong([{'code': 'formality', 'found': ', '.join(found), 'fix': ', '.join(f"{w} → {self.d['tuteo'][w]}" for w in found) if hit else item['model']}], 'done' if hit else 'missed')
         fixed, errs = self._agreement(text)
         if errs:
             hit = self._accepts(item, fixed)

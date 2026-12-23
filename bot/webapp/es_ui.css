@@ -129,3 +129,7 @@ body.vz{font:400 var(--vz-fs)/1.55 var(--font);overflow-wrap:break-word}
 .vz-cmp .vz-acts{margin-top:8px}
 .vz-big{display:flex;justify-content:center;gap:16px;margin:8px 0 18px}
 .vz-big .vz-say{min-width:72px;min-height:72px;font-size:28px}
+.vz-start{display:grid;gap:8px;margin:12px 0}
+.vz-check{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;padding:14px 0;border-top:1px solid var(--c-border)}
+.vz-check input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--c-primary)}
+.vz-check small{display:block;color:var(--c-muted);font-size:14px}

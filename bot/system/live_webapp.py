@@ -659,13 +659,13 @@ def add_routes(app):
     app.router.add_get('/api/vip/lesson/jobs', vip_lesson_jobs)
     app.router.add_get('/api/vip/lesson/config', vip_lesson_config)
     app.router.add_post('/api/vip/lesson/delete', vip_lesson_delete)
-    from system import vocab6000_web
-    vocab6000_web.add_routes(app)
+    from system import words_web
+    words_web.add_routes(app)
     from system import learning_hub_web
     learning_hub_web.add_routes(app)
     from system import practice_web
     practice_web.add_routes(app)
     from system import community_web
     community_web.add_routes(app)
-    from system import career_english_web
-    career_english_web.add_routes(app)
+    from system import career_web
+    career_web.add_routes(app)

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const U = window.EsUI, { t, esc, say, store } = U, Core = window.VipLessonCore, Files = window.LessonFiles, I = window.AppI18n, app = window.AppWebView;
-  const view = document.getElementById('view'), IDEAS = window.ES_CONTENT.ideas, LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  const view = document.getElementById('view'), CL = window.CommunityLib, IDEAS = window.ES_CONTENT.ideas, LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   const JOB = 'vz_vip_active_job', DRAFT = 'vz_vip_draft_', FORM = 'vz_crear_form';
   const geminiState = {};
   const form = Object.assign({ topic: '', level: LEVELS.includes(localStorage.getItem('vz_user_level')) ? localStorage.getItem('vz_user_level') : 'A1' }, store.get(FORM, {}));
@@ -92,10 +92,12 @@
     home(r.retry === 'new' ? r.error + ' ' + t('c.again') : r.error, r.code);
   }
 
+  const share = (id) => { if (CL && CL.state().consent) CL.share(id).catch((e) => console.warn('[community]', e)); };
   function done(lesson, noImage) {
     control = null;
     view.innerHTML = `<div class="vz-end"><div class="ico" aria-hidden="true">${esc(lesson.icon)}</div><h1>${esc(say(lesson.title, I.ui()))}</h1><p class="vz-muted">${esc(t('c.done'))}${noImage ? ' ' + esc(t('c.no_image')) : ''}</p>
       <div class="vz-acts"><button type="button" class="vz-btn pri" id="open">${esc(t('c.open'))}</button><button type="button" class="vz-btn" id="voice">${esc(t('a.make'))}</button><button type="button" class="vz-btn" id="more">${esc(t('c.more'))}</button></div></div>`;
+    share(lesson.lessonId);
     view.querySelector('#voice').onclick = () => { location.href = 'crear.html?audio=' + encodeURIComponent(lesson.lessonId); };
     view.querySelector('#open').onclick = () => { location.href = 'leccion.html?id=' + encodeURIComponent(lesson.lessonId); };
     view.querySelector('#more').onclick = () => { form.topic = ''; home(); };
@@ -131,7 +133,7 @@
   }
 
   async function audio(id) {
-    const V = window.LessonVoice, lesson = window.ES_CONTENT.lessons.find((x) => x.lessonId === id) || await Files.get(id);
+    const V = window.LessonVoice, lesson = window.ES_CONTENT.lessons.find((x) => x.lessonId === id) || (window.WorkApi && window.WorkApi.owns(id) ? await window.WorkApi.lesson(id).catch(() => null) : await Files.get(id));
     if (!Files.valid(lesson)) { home(t('l.not_found')); return; }
     const script = await V.buildScript(lesson, U.support(), lesson.targetLocale || U.locale()), back = () => { location.replace('leccion.html?id=' + encodeURIComponent(id)); };
     app.setTitle(t('a.make'));
@@ -156,13 +158,19 @@
         const config = await api.get('/api/vip/lesson/config');
         const gemini = Core.createGemini({ fetch: (url, init) => window.fetch(url, init), getKeys: keys, models: [], ttsModels: config.tts_models, ttsVoiceCatalog: config.tts_voice_catalog, limits: config.limits, state: geminiState, signal: control.signal });
         const tools = { gemini, store: V.store };
-        if (!ready) { await V.speak(tools, lesson, script); if (mine !== tick) return; step('speak', 'ok', ''); at = 'time'; step('time', 'run', ''); }
+        if (!ready) {
+          await window.parent.AppTts.run('lesson:' + V.recordId(lesson, script), async (budget) => {
+            budget.spend();
+            try { return await V.speak(tools, lesson, script); } catch (e) { if (e.kind === 'quota') budget.pause(); throw e; }
+          }, control.signal);
+          if (mine !== tick) return; step('speak', 'ok', ''); at = 'time'; step('time', 'run', '');
+        }
         const timeline = await V.time(tools, lesson, script);
         if (mine !== tick) return;
         if (timeline.state === 'failed') show(t('a.time_failed')); else back();
       } catch (e) {
         if (mine !== tick) return;
-        const text = e.name === 'ScriptError' ? t('a.bad_script') : Core.apiErrorVi(e, t('a.make'));
+        const text = e.name === 'ScriptError' ? t('a.bad_script') : e.kind === 'tts_budget' || e.kind === 'tts_paused' ? U.ttsNote(e) : Core.apiErrorVi(e, t('a.make'));
         show(at === 'time' && !ready ? t('a.saved_no_time') + ' ' + text : text, e.kind);
       }
     }

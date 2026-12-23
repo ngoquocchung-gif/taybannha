@@ -20,7 +20,7 @@ def offset_minutes() -> int:
     if current is not None:
         return current
     try:
-        return int(round(float(os.environ.get('REVIEW_TZ_OFFSET') or os.environ.get('VOCAB6000_TZ_OFFSET') or 7) * 60))
+        return int(round(float(os.environ.get('REVIEW_TZ_OFFSET') or 7) * 60))
     except ValueError:
         return 420
 

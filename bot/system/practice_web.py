@@ -11,7 +11,7 @@ import time
 
 from aiohttp import web
 
-from system import community_library, config, i18n, language, learner
+from system import config, i18n, language, learner
 from system.live_webapp import _current_user, _json_body
 
 _NO_CACHE = {'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0', 'Pragma': 'no-cache', 'Expires': '0'}
@@ -442,7 +442,6 @@ async def speaking_new_api(request):
                 from commands import speaking as cmd
                 ch = await cmd._new_challenge(uid, 'free')
                 sid = learner.start_speaking_session(uid, ch, mode='free')
-                await asyncio.to_thread(community_library.offer_practice, 'speaking', ch, level)
                 out = {'session_id': sid, 'kind': 'task', 'level': level, 'challenge': _challenge_dict(ch)}
         return _ok(_speak_fields(out, level))
     return await _guard('speaking_new', run)
@@ -567,63 +566,10 @@ async def listening_new_api(request):
                 raise _UserError('generate_failed', str(exc), 502)
         learner.start_listening_attempt(attempt_id)
         att = learner.get_listening_attempt(attempt_id)
-        lesson_id = (att or {}).get('lesson_id')
-        await asyncio.to_thread(community_library.offer_practice, 'listening', dict(att or {}, id=f'L{lesson_id}' if lesson_id else f'A{attempt_id}'), level)
         return _ok(_listening_payload(att, mp3))
     return await _guard('listening_new', run)
 
 
-_MASTER_ID = re.compile(r'^master_[a-z0-9_]{3,80}$')
-
-
-async def listening_cloud_api(request):
-    async def run():
-        uid = _uid(request)
-        level = _clean_level(request.query.get('level'), _student(uid)['level'])
-        from commands import listening as cmd
-        support, bank = language.language_context()['support'], cmd._support()
-        await asyncio.to_thread(learner.assign_listening_support, bank)
-        await asyncio.to_thread(community_library.offer_existing_listening)
-        ids = await asyncio.to_thread(learner.listening_cloud_ids, bank)
-        return _ok({'level': level, 'locale': support, 'exclude': ids})
-    return await _guard('listening_cloud', run)
-
-
-async def listening_import_api(request):
-    async def run():
-        uid = _uid(request)
-        data = await _json_body(request, _MAX_AUDIO_BODY + 256 * 1024)
-        level = _clean_level(data.get('level'), _student(uid)['level'])
-        master = data.get('master') if isinstance(data.get('master'), dict) else {}
-        mid = str(master.get('master_lesson_id') or '')
-        if not _MASTER_ID.match(mid):
-            raise _UserError('invalid', _t('pw.no_data'), 400)
-        audio = data.get('audio') if isinstance(data.get('audio'), dict) else {}
-        raw = b''
-        if audio.get('data'):
-            try:
-                raw = base64.b64decode(str(audio['data']), validate=True)
-            except (binascii.Error, ValueError):
-                raw = b''
-        try:
-            duration = float(audio.get('duration_ms') or 0) / 1000.0 or None
-        except (TypeError, ValueError):
-            duration = None
-        voice = audio.get('voice') if isinstance(audio.get('voice'), str) else ''
-        from commands import listening as cmd
-        async with _lock('listening_new'):
-            try:
-                attempt_id, lesson_id, mp3, had_audio, support = await cmd.import_cloud(uid, level, mid, data.get('content'), raw, voice, duration)
-            except ValueError:
-                raise _UserError('invalid', _t('pw.no_data'), 422)
-            except cmd.ListeningError as exc:
-                raise _UserError('generate_failed', str(exc), 502)
-        await asyncio.to_thread(community_library.record_listening_download, lesson_id, mid, support.split('@')[0], level, str(master.get('title') or ''),
-                                str(audio.get('audio_id') or '') if had_audio else '')
-        learner.start_listening_attempt(attempt_id)
-        att = learner.get_listening_attempt(attempt_id)
-        return _ok(dict(_listening_payload(att, mp3), source='community', master_lesson_id=mid))
-    return await _guard('listening_import', run)
 
 
 async def listening_answer_api(request):
@@ -690,7 +636,6 @@ async def writing_new_api(request):
             ch = await cmd._new_challenge(uid, mode)
             attempt_id = learner.start_writing_attempt(uid, ch)
         level = _clean_level(ch.get('level'), _student(uid)['level'])
-        await asyncio.to_thread(community_library.offer_practice, 'writing', ch, level)
         return _ok(_writing_payload(attempt_id, ch, mode, level))
     return await _guard('writing_new', run)
 
@@ -902,7 +847,6 @@ async def quiz_start_api(request):
                     batch = await asyncio.to_thread(ai.generate_json, cmd._question_prompt(level, QUIZ_TOPICS[key], cmd._BATCH_SIZE), 120)
                     normalized = cmd._normalize_batch(batch)
                     learner.save_quiz_batch(level, bank, normalized)
-                    await asyncio.to_thread(community_library.offer_practice, 'quiz', {'title': f'{key.capitalize()} quiz', 'topic': key, 'questions': normalized}, level)
                 except Exception as exc:
                     if learner.quiz_bank_count(level, bank) < 5:
                         raise
@@ -1240,8 +1184,6 @@ def add_routes(app):
     app.router.add_post('/api/practice/speaking/new', speaking_new_api)
     app.router.add_post('/api/practice/speaking/evaluate', speaking_evaluate_api)
     app.router.add_post('/api/practice/listening/new', listening_new_api)
-    app.router.add_get('/api/practice/listening/cloud', listening_cloud_api)
-    app.router.add_post('/api/practice/listening/import', listening_import_api)
     app.router.add_post('/api/practice/listening/answer', listening_answer_api)
     app.router.add_get('/api/practice/listening/history', listening_history_api)
     app.router.add_post('/api/practice/writing/new', writing_new_api)

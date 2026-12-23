@@ -164,7 +164,7 @@
     try { audio = await deps.gemini.speak(p, {}); }
     catch (e) { if (e.ttsStatus !== 'unknown') await deps.store.patch(id, { sentAt: 0 }); throw e; }
     const blob = new Blob([audio.bytes], { type: audio.mime }), durationMs = (audio.mime === 'audio/wav' && Core.wavDurationMs(audio.bytes)) || await Core.measureBlobDuration(blob);
-    return deps.store.patch(id, { audioBlob: blob, durationMs, scriptHash: script.hash, script: script.segments, voiceOf: p.voiceOf, timeline: null, model: audio.model, sentAt: 0, createdAt: Date.now() });
+    return deps.store.patch(id, { audioBlob: blob, durationMs, scriptHash: script.hash, script: script.segments, voiceOf: p.voiceOf, timeline: null, shared: false, model: audio.model, sentAt: 0, createdAt: Date.now() });
   }
   async function time(deps, lesson, script) {
     const id = recordId(lesson, script), rec = await deps.store.get(id), g = deps.gemini;

@@ -88,7 +88,7 @@ def main_menu(vip=False):
     return InlineKeyboardMarkup(inline_keyboard=[
         [_btn(tr('bot.menu.main_menu.hoc_hom_nay'), 'menu:lesson'), _btn(tr('bot.menu.main_menu.luyen_noi'), 'menu:speaking')],
         [_btn(tr('bot.menu.main_menu.tu_vung'), 'menu:vocab'), _btn(tr('bot.menu.main_menu.ngu_phap'), 'menu:grammar')],
-        [InlineKeyboardButton(text=tr('bot.menu.main_menu.6000_tu_mindmap'), web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/tu6000/'))] if config.WEBAPP_BASE_URL else [_btn(tr('bot.menu.main_menu.6000_tu_mindmap'), 'v6:home')],
+        [InlineKeyboardButton(text=tr('bot.menu.main_menu.tu_vung'), web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/palabras'))] if config.WEBAPP_BASE_URL else [_btn(tr('bot.menu.main_menu.tu_vung'), 'v6:home')],
         [_btn(tr('bot.menu.main_menu.luyen_nghe'), 'menu:listening'), _btn(tr('bot.menu.main_menu.hoi_thoai_ai'), 'menu:chat')],
         [InlineKeyboardButton(text='🎙️ AI Live · VIP', web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/profesor'))] if config.WEBAPP_BASE_URL else [_btn('🎙️ AI Live · VIP', 'menu:chat')],
         [InlineKeyboardButton(text=tr('bot.menu.main_menu.phien_dich_giong_noi_live'), web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/interprete'))] if config.WEBAPP_BASE_URL and vip else [_btn(tr('bot.menu.main_menu.phien_dich_live_vip'), 'vip:plans')],
@@ -140,7 +140,6 @@ def chat_menu():
 
 def vocab_menu():
     return InlineKeyboardMarkup(inline_keyboard=[
-        [_btn(tr('bot.menu.vocab_menu.lo_trinh_6000_tu'), 'v6:home'), _btn(tr('bot.menu.vocab_menu.hoc_6000_tu_hom_nay'), 'v6:start')],
         [_btn(tr('bot.menu.vocab_menu.hoc_tu_moi'), 'vocab:new'), _btn(tr('bot.menu.vocab_menu.on_tu_da_hoc'), 'vocab:review')],
         [_btn(tr('bot.menu.vocab_menu.tu_hay_quen'), 'vocab:weak'), _btn(tr('bot.menu.vocab_menu.kho_tu_vung'), 'vocab:stats')],
         [_btn(tr('bot.menu.vocab_menu.doi_song'), 'vocab:topic:daily'), _btn('💼 Business', 'vocab:topic:business')],

@@ -449,7 +449,7 @@
     this.call.onTick = function (used, left) { self.emit('clock', used, left); };
     this.call.onUp = function (left) {
       if (left <= 0) { self.timeUp = true; self.stop('time'); return; }
-      if (left <= WRAP_MS && self.state === 'live' && !self.ending) { self.timeUp = true; self.end(); }
+      if (left <= WRAP_MS && self.state === 'live' && !self.ending && !self.timeUp) { self.timeUp = true; self.end(); }
     };
   };
 
@@ -842,7 +842,10 @@
         break;
       }
     }
-    if (this.state === 'ending') this.stop('ended');
+    if (this.state !== 'ending') return;
+    if (!this.timeUp) { this.stop('ended'); return; }
+    this.ending = false;
+    this.setState('live', '');
   };
 
   LiveTeacherClient.prototype.stop = function (reason) {
@@ -935,16 +938,6 @@
   LiveTeacherClient.lessonResume = lessonResume;
   LiveTeacherClient.version = 'VOZNELI_1';
   global.LiveTeacherClient = LiveTeacherClient;
-
-  global.addEventListener('message', function (ev) {
-    var d = ev && ev.data;
-    if (!d || d.type !== 'app-pro-timeup') return;
-    if (ev.source && global.parent && ev.source !== global.parent) return;
-    for (var i = 0; i < LIVE_CLIENTS.length; i++) {
-      var c = LIVE_CLIENTS[i];
-      if (c && c.active && !c.ending) { c.timeUp = true; try { c.end(); } catch (e) { try { c.stop('user'); } catch (_) {} } }
-    }
-  });
 
   var LEVEL_KEY = 'vz_live_level';
   var USER_KEY = 'vz_user_level';

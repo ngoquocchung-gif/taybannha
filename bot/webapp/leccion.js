@@ -1,15 +1,17 @@
 (function () {
   'use strict';
-  const U = window.EsUI, { t, esc, say } = U, C = window.ES_CONTENT, G = U.grader, LV = window.LessonView, app = window.AppWebView;
-  const view = document.getElementById('view'), LOCAL = C.lessons, AI = !!C.ideas, Files = window.LessonFiles;
+  const I = window.AppI18n, U = window.EsUI, { t, esc, say } = U, C = window.ES_CONTENT, G = U.grader, LV = window.LessonView, app = window.AppWebView;
+  const view = document.getElementById('view'), LOCAL = C.lessons, AI = !!C.ideas, Files = window.LessonFiles, CL = window.CommunityLib, Work = window.WorkApi;
   const ui = (o) => say(o, window.AppI18n.ui());
   const cards = new Set();
+  let gone = false; window.addEventListener('pagehide', () => { gone = true; });
   let L = null, S = null, picture = '', player = null, voiceState = 'none';
   const itemOf = (id) => (L.items && L.items[id]) || G.items[id];
 
   async function resolve(id) {
     const local = LOCAL.find((x) => x.lessonId === id);
     if (local) return { source: 'local', lesson: local };
+    if (Work && Work.owns(id)) return { source: 'work', lesson: await Work.lesson(id) };
     const file = await Files.get(id);
     return Files.valid(file) ? { source: 'downloaded', lesson: file } : { source: 'create', lesson: null };
   }
@@ -29,7 +31,7 @@
     const mine = AI ? await Files.all() : [];
     app.setTitle(t('l.title')); view.className = 'vz-page';
     view.innerHTML = `${AI ? `<h2>${esc(t('l.mine'))}</h2>${mine.length ? `<ul class="vz-rows">${mine.map((x) => row(x, true)).join('')}</ul>` : `<p class="vz-muted">${esc(t('l.mine_empty'))}</p>`}
-      <div class="vz-acts"><button type="button" class="vz-btn pri" data-create>${esc(t('c.title'))}</button></div><h2>${esc(t('l.ready'))}</h2>` : ''}<ul class="vz-rows">${LOCAL.map((x) => row(x)).join('')}</ul>`;
+      <div class="vz-acts"><button type="button" class="vz-btn pri" data-create>${esc(t('c.title'))}</button>${net() ? `<button type="button" class="vz-btn" data-community>${esc(I.t('cl.title'))}</button>` : ''}</div><h2>${esc(t('l.ready'))}</h2>` : ''}<ul class="vz-rows">${LOCAL.map((x) => row(x)).join('')}</ul>`;
     view.querySelectorAll('[data-id]').forEach((b) => { b.onclick = () => open(b.dataset.id); });
     view.querySelectorAll('[data-del]').forEach((b) => { b.onclick = () => app.showConfirm(t('l.delete_ask'), (yes) => { if (yes) remove(mine.find((x) => x.lessonId === b.dataset.del)); }); });
   }
@@ -41,6 +43,7 @@
     list();
   }
 
+  const isWork = () => L.origin === 'work';
   const canMake = () => AI && Array.isArray(L.scenes);
   function lineBtn(id, text, gender) {
     if (!player) return U.sayBtn(text, gender);
@@ -67,7 +70,22 @@
   function introHtml() {
     const foreign = AI && L.supports && !L.supports.includes(U.support());
     return `${picture ? `<img class="vz-hero" src="${picture}" alt="">` : ''}<p class="vz-muted">${esc(t('l.goal'))}</p><p class="vz-prompt">${esc(ui(L.goal))}</p><div id="audioBox"></div>${foreign ? `<p class="vz-note">${esc(t('l.other_support', { made: window.AppI18n.nameOf(L.supports[0]), support: window.AppI18n.nameOf(U.support()) }))}</p><div class="vz-acts"><button type="button" class="vz-btn" data-localize>${esc(t('c.localize_go'))}</button></div>` : ''}
-      <div class="vz-acts"><button type="button" class="vz-btn pri" data-open="dialogue">${esc(t('l.start'))}</button></div>`;
+      <div class="vz-acts"><button type="button" class="vz-btn pri" data-open="dialogue">${esc(t('l.start'))}</button></div><div id="shareBox">${shareHtml()}</div>`;
+  }
+  const net = () => !!CL && CL.state().enabled;
+  function shareHtml() {
+    if (!net() || L.origin !== 'ai' || L.community) return '';
+    const on = CL.isShared(L.lessonId);
+    return `<p class="vz-muted" role="status">${on ? esc(I.t('cl.sent')) : ''}</p><div class="vz-acts"><button type="button" class="vz-btn" data-share="${on ? 'off' : 'on'}">${esc(I.t(on ? 'cl.withdraw' : 'cl.share'))}</button></div>`;
+  }
+  function toggleShare(b) {
+    const id = L.lessonId, box = view.querySelector('#shareBox'), show = (text, end) => { if (L.lessonId !== id) return; if (end) box.innerHTML = shareHtml(); else b.disabled = true; box.querySelector('[role=status]').textContent = text; };
+    if (b.dataset.share === 'on') CL.ask(id, show); else { show(''); CL.withdraw(id).then((r) => show(r.ok ? I.t('cl.withdrawn') : CL.message(r), r)); }
+  }
+  function syncShared() {
+    const id = L.lessonId;
+    if (!net() || L.origin !== 'ai') return;
+    CL.share(id).then(() => CL.refresh(L)).then((fresh) => { if (fresh && L.lessonId === id && LV.current() === 'intro') open(id); }).catch((e) => console.warn('[community]', e));
   }
   function dialogueHtml() {
     const order = [];
@@ -82,26 +100,32 @@
   function wordsHtml() {
     return `<p class="vz-muted">${esc(t('l.tap_word'))}</p>${L.glossary.map((w) => { const es = U.regional(w.text); return `<div class="vz-word"><button type="button" class="flip" aria-expanded="false"><b lang="es">${esc(es)}</b><small lang="${esc(U.support())}" hidden>${esc(say(w.gloss))}${w.note ? '. ' + esc(say(w.note)) : ''}</small></button>${U.sayBtn(es)}</div>`; }).join('')}`;
   }
+  function caseHtml() {
+    const c = who(L.case.character);
+    return `<div class="vz-chat"><div class="vz-bub"><span class="who">${esc(c.name)}</span><span class="vz-line"><span lang="es">${esc(L.case.say)}</span>${U.sayBtn(L.case.say, c.gender)}</span></div></div><div id="caseSlot" style="margin-top:18px"></div>`;
+  }
   const slots = (type) => acts(type).map((a) => `<div class="slot" data-act="${esc(a.id)}"></div>`).join('');
 
   function sections() {
     const make = (id, icon, label, html) => ({ id, icon, title: t('l.' + label), short: t('l.' + label), html });
     return [make('intro', '🎯', 'intro', introHtml()), make('dialogue', '💬', 'dialogue', dialogueHtml()), make('vocab', '📚', 'words', wordsHtml()), make('quiz', '✅', 'choose', slots('choice')),
-      make('write', '✍️', 'write', slots('open')), make('speak', '🎭', 'roleplay', '<div id="rp"></div>'), make('practice', '🔁', 'transfer', slots('transfer')), make('review', '🏁', 'wrap', '<div id="wrap"></div>')];
+      make('write', '✍️', 'write', slots('open')), ...(isWork() ? [make('address', '🤝', 'address', `<p class="vz-muted">${esc(t('k.address_sub'))}</p>${slots('usted')}`)] : []), make('speak', '🎭', 'roleplay', '<div id="rp"></div>'), make('practice', '🔁', 'transfer', slots('transfer')), ...(isWork() ? [make('case', '🧯', 'case', caseHtml())] : []), make('review', '🏁', 'wrap', '<div id="wrap"></div>')];
   }
-  const GROUP = { quiz: 'choice', write: 'open', practice: 'transfer' };
+  const GROUP = { quiz: 'choice', write: 'open', practice: 'transfer', address: 'usted' };
   function settle() {
     Object.entries(GROUP).forEach(([page, type]) => { if (acts(type).every((a) => S.done[a.id])) LV.complete(page); });
     if (S.path.length && L.roleplay.nodes[S.node].end) LV.complete('speak');
+    if (S.done.case) LV.complete('case');
     if (S.completed) LV.complete('review');
   }
+  const attempts = () => (isWork() ? Work.attempt(L.lessonId, 'lesson') : null);
   function mountActivity(a) {
-    const slot = view.querySelector(`[data-act="${a.id}"]`), item = itemOf(a.item);
+    const slot = view.querySelector(a.id === 'case' ? '#caseSlot' : `[data-act="${a.id}"]`), item = itemOf(a.item);
     if (S.done[a.id]) {
       slot.innerHTML = `<div class="vz-card ok"><p class="vz-prompt" lang="${esc(U.support())}">${esc(say(item.prompt))}</p><p class="vz-tag">✓ ${esc(t('l.done_mark'))}</p><p class="vz-line"><span lang="es">${esc(item.mode === 'choice' ? item.choices[item.correct] : U.regional(item.model))}</span></p></div>`;
       return;
     }
-    cards.add(U.card(slot, item, { module: 'lesson', mic: item.mode === 'open', onError: ({ code }) => { S.errors[a.item] = { code, fixed: false }; save(); wrap(); },
+    cards.add(U.card(slot, item, { module: 'lesson', mic: item.mode !== 'choice', onAttempt: attempts(), onError: ({ code }) => { S.errors[a.item] = { code, fixed: false }; save(); wrap(); },
       onDone: ({ failed }) => { S.done[a.id] = 1; if (failed && S.errors[a.item]) S.errors[a.item].fixed = true; save(); settle(); wrap(); } }));
   }
 
@@ -119,7 +143,7 @@
       return;
     }
     let tag = '';
-    cards.add(U.card(turn, itemOf(n.item), { module: 'lesson', mic: true, why: t('l.your_turn'), nextLabel: t('p.next'), onError: ({ code }) => { S.errors[n.item] = { code, fixed: false }; save(); wrap(); },
+    cards.add(U.card(turn, itemOf(n.item), { module: 'lesson', mic: true, onAttempt: attempts(), why: t('l.your_turn'), nextLabel: t('p.next'), onError: ({ code }) => { S.errors[n.item] = { code, fixed: false }; save(); wrap(); },
       onDone: (r) => {
         tag = r.tag; if (r.failed && S.errors[n.item]) S.errors[n.item].fixed = true;
         const next = n.next || n.branches[tag];
@@ -131,11 +155,11 @@
   function wrap() {
     const box = view.querySelector('#wrap'); if (!box) return;
     const errs = Object.entries(S.errors), left = LV.pending().filter((id) => id !== 'review');
-    const names = { intro: 'intro', dialogue: 'dialogue', vocab: 'words', quiz: 'choose', write: 'write', speak: 'roleplay', practice: 'transfer' };
+    const names = { intro: 'intro', dialogue: 'dialogue', vocab: 'words', quiz: 'choose', write: 'write', speak: 'roleplay', practice: 'transfer', address: 'address', case: 'case' };
     const i = LOCAL.findIndex((x) => x.lessonId === L.lessonId), next = i < 0 ? null : LOCAL[i + 1];
     box.innerHTML = `${errs.length ? `<h2>${esc(t('l.errors'))}</h2>${errs.map(([id, e]) => `<div class="vz-ex" lang="${esc(U.support())}"><p>${esc(say(itemOf(id).prompt))}</p><small>${esc(say(C.grading.errors[e.code].message))}</small>${e.fixed ? `<span class="vz-tag">✓ ${esc(t('l.fixed'))}</span>` : ''}</div>`).join('')}` : `<p>${esc(t('l.no_errors'))}</p>`}
       ${S.completed ? `<p class="vz-prompt" role="status">${esc(t('l.completed'))}</p>` : left.length ? `<p class="vz-note">${esc(t('l.need', { n: left.length, list: left.map((x) => t('l.' + names[x])).join(', ') }))}</p>` : ''}
-      <div class="vz-acts">${S.completed ? (next ? `<button type="button" class="vz-btn pri" data-next="${esc(next.lessonId)}">${esc(t('l.next_lesson'))}</button>` : `<button type="button" class="vz-btn pri" data-list>${esc(t('l.all'))}</button>`) : `<button type="button" class="vz-btn pri" data-complete>${esc(t('l.complete'))}</button>`}
+      <div class="vz-acts">${S.completed ? (next ? `<button type="button" class="vz-btn pri" data-next="${esc(next.lessonId)}">${esc(t('l.next_lesson'))}</button>` : `<button type="button" class="vz-btn pri" data-list>${esc(t(isWork() ? 'k.all' : 'l.all'))}</button>`) : `<button type="button" class="vz-btn pri" data-complete>${esc(t('l.complete'))}</button>`}
       ${L.topics.length ? `<button type="button" class="vz-btn" data-grammar="${esc(L.topics[0])}">${esc(t('l.grammar_link'))}</button>` : ''}</div>`;
   }
   function complete() {
@@ -143,7 +167,8 @@
     if (left.length) { LV.open(left[0]); return; }
     if (!S.completed) {
       S.completed = Date.now(); save();
-      window.LearningEvents.record({ event_id: `lesson:${L.lessonId}:r${L.revision}:complete`, source_module: 'lesson', source_ref: `${L.lessonId}:r${L.revision}`, activity_type: 'lesson_complete', skill: 'general', target_type: 'lesson', target_key: L.lessonId, outcome: 'completed', level: L.level, occurred_at: Date.now(), metadata: { locale: U.locale(), support: U.support() } });
+      window.LearningEvents.record({ event_id: `lesson:${L.lessonId}:r${L.revision}:complete`, source_module: isWork() ? 'career' : 'lesson', source_ref: `${L.lessonId}:r${L.revision}`, activity_type: 'lesson_complete', skill: 'general', target_type: 'lesson', target_key: L.lessonId, outcome: 'completed', level: L.level, occurred_at: Date.now(), metadata: { locale: U.locale(), support: U.support() } });
+      if (isWork()) Work.complete(L.lessonId).catch(() => U.toast(t('k.not_saved')));
       settle();
     }
     wrap();
@@ -157,7 +182,8 @@
   }
   function flip(b, target) { const on = target.hidden; target.hidden = !on; b.setAttribute('aria-expanded', String(on)); }
   async function open(id) {
-    const r = await resolve(id);
+    const r = await resolve(id).catch(() => null);
+    if (!r) { if (!gone) location.replace(new URL('trabajo.html', location.href).href); return; }
     if (!r.lesson) {
       view.className = 'vz-page'; app.setTitle(t('l.title'));
       view.innerHTML = `<div class="vz-end"><div class="ico" aria-hidden="true">📭</div><h1>${esc(t('l.not_found'))}</h1><p class="vz-muted">${esc(t('l.needs_create'))}</p><div class="vz-acts"><button type="button" class="vz-btn pri" id="all">${esc(t('l.all'))}</button></div></div>`;
@@ -168,8 +194,8 @@
     app.setTitle(ui(L.title)); view.className = 'vz-lesson';
     LV.render(view, { title: ui(L.title), level: L.level }, { key: L.lessonId, compact: true, sections: sections(), onPage, onFinish: complete });
     view.querySelector('#audioBox').innerHTML = audioHtml(); view.querySelector('#playerBox').innerHTML = playerHtml();
-    L.activities.forEach(mountActivity); roleplay(); wrap(); settle(); wrap();
-    page = LV.current();
+    L.activities.forEach(mountActivity); if (isWork()) mountActivity({ id: 'case', item: 'case' }); roleplay(); wrap(); settle(); wrap();
+    page = LV.current(); syncShared();
   }
 
   view.addEventListener('click', (e) => {
@@ -185,12 +211,15 @@
     const o = x('[data-open]'); if (o) { LV.open(o.dataset.open); return; }
     if (x('[data-complete]')) { complete(); return; }
     const n = x('[data-next]'); if (n) { open(n.dataset.next); return; }
-    if (x('[data-list]')) { list(); return; }
+    if (x('[data-list]')) { if (isWork()) location.href = 'trabajo.html'; else list(); return; }
+    const sh = x('[data-share]'); if (sh) { toggleShare(sh); return; }
+    if (x('[data-community]')) { location.href = 'comunidad.html'; return; }
     if (x('[data-create]')) { location.href = 'crear.html'; return; }
     if (x('[data-localize]')) { location.href = 'crear.html?localize=' + encodeURIComponent(L.lessonId); return; }
     const g = x('[data-grammar]'); if (g) location.href = 'grammar.html?topic=' + encodeURIComponent(g.dataset.grammar);
   });
   U.back(() => { quiet(); return false; });
+  app.pro.onChange(() => { if (L && isWork() && app.pro.locked('career')) location.replace(new URL('trabajo.html', location.href).href); });
   const id = new URLSearchParams(location.search).get('id');
   if (id) open(id); else list();
 })();

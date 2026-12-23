@@ -4,17 +4,18 @@
   let serial = 0;
 
   function product() { try { return root.parent.AppProduct || root.AppProduct || {}; } catch (_) { return {}; } }
+  const FREE_KEY = { teacher: 'freeTeacherMin', voice: 'freeSessionMin', interp: 'freeInterpMin' };
   function unlimited() { try { return !!(root.parent.AppPro && root.parent.AppPro.isPro()); } catch (_) { return false; } }
-  const minutes = () => (unlimited() ? 0 : Number((product().live || {}).freeMinutes) || 4);
-  const gate = (kind) => { const S = root.AppWebView && root.AppWebView.session; return S && S.ensure ? S.ensure(kind) : Promise.resolve(true); };
+  const minutes = (kind) => (unlimited() ? 0 : Number((product().free || {})[FREE_KEY[kind]]) || 4);
+  const session = () => root.AppWebView.session;
 
   class LiveCall {
     constructor(kind) {
-      Object.assign(this, { id: ++serial, kind, minutes: minutes(), usedMs: 0, since: 0, admitted: false, closed: false, touched: Date.now(), timer: 0, onTick: null, onUp: null });
+      Object.assign(this, { id: ++serial, kind, minutes: minutes(kind), usedMs: 0, since: 0, admitted: false, ticket: '', closed: false, touched: Date.now(), timer: 0, onTick: null, onUp: null });
       this.limitMs = this.minutes * 60000;
     }
     async admit() {
-      if (!this.admitted) this.admitted = !!(await gate(this.kind));
+      if (!this.admitted) { const pass = await session().admit(this.kind); if (pass) { this.admitted = true; this.ticket = pass.ticket; } }
       if (!this.admitted) this.close();
       return this.admitted;
     }
@@ -23,6 +24,7 @@
     run(on) {
       if (this.closed || on === !!this.since) return;
       if (!on) this.usedMs = this.used();
+      if (on && this.ticket) { session().commit(this.ticket); this.ticket = ''; }
       this.since = on ? Date.now() : 0; this.touched = Date.now();
       clearInterval(this.timer);
       if (on) this.timer = setInterval(() => this.tick(), 250);
@@ -33,7 +35,7 @@
       if (this.onUp && this.limitMs) this.onUp(left);
     }
     canResume() { return !this.closed && this.admitted && this.left() > MIN_LEFT_MS && Date.now() - this.touched < KEEP_MS; }
-    close() { this.run(false); this.closed = true; if (open.get(this.kind) === this) open.delete(this.kind); }
+    close() { this.run(false); this.closed = true; if (this.ticket) { session().release(this.ticket); this.ticket = ''; } if (open.get(this.kind) === this) open.delete(this.kind); }
   }
 
   root.LiveCall = {

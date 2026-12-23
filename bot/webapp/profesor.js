@@ -19,7 +19,7 @@
 
   function home() {
     if (active()) { call(); return; }
-    const T = teacher(), f = store.get(FILTER, { kind: '', all: false }), list = topics().filter((x) => (!f.kind || x.tag === f.kind) && (f.all || fits(x))), mins = Calls.minutes();
+    const T = teacher(), f = store.get(FILTER, { kind: '', all: false }), list = topics().filter((x) => (!f.kind || x.tag === f.kind) && (f.all || fits(x))), mins = Calls.minutes('teacher');
     app.setTitle(t('title'));
     paint('home', `<button type="button" class="vz-teacher" data-a="who">${face(T.img.still)}<span class="tx"><b>${esc(T.title)}</b><small>${esc(t('voice', { voice: T.voice, note: T.voiceVi }))}</small></span><span class="go">${esc(t('change'))}</span></button>
       ${levels()}

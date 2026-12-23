@@ -174,6 +174,7 @@
       if (foldAll(text) === foldAll(target)) return err(markCode(text, target));
       return err('verb_unknown');
     }
+    const swaps = (words) => words.map((w) => w + ' → ' + D.tuteo[w]).join(', ');
     function gradeOpen(item, raw, opts) {
       const text = normalize(raw), speech = opts.channel === 'speech';
       const finish = (hit, body, errors) => {
@@ -185,6 +186,13 @@
       const direct = accepts(item, text), rule = ruleFor(item, text);
       if (direct && !(item.errorsFirst && rule)) return finish(direct, text, []);
       if (rule) return withErrors([{ code: rule.code, found: text, fix: rule.fix }], rule.intent || 'done', { region: regionNote(text, opts.locale) });
+      if (item.register === 'usted') {
+        const words = text.split(' '), formal = words.map((w) => D.tuteo[w] || w), found = words.filter((w) => D.tuteo[w]);
+        if (found.length) {
+          const hit = accepts(item, formal.join(' '));
+          return withErrors([{ code: 'formality', found: found.join(', '), fix: hit ? swaps(found) : item.model }], hit ? 'done' : 'missed');
+        }
+      }
       const fixed = agreement(text);
       if (fixed.errs.length) {
         const hit = accepts(item, fixed.text);
@@ -195,6 +203,14 @@
         if (v) return finish(v.hit, body, errs.concat([v.err]));
       }
       return result('unsure');
+    }
+    const SORRY = ['lo siento', 'siento mucho', 'disculp', 'perdon', 'lament'], FORMAL = ['usted', 'ustedes', 'su', 'sus', 'le', 'les', 'puede', 'pueden', 'quiere', 'quieren', 'prefiere', 'prefieren', 'desea', 'desean', 'tiene', 'tienen', 'disculpe', 'disculpen', 'perdone', 'perdonen', 'senor', 'senora'];
+    function gradeReply(item, raw) {
+      const words = normalize(raw).split(' ').filter(Boolean), text = ' ' + foldAll(words.join(' ')) + ' ', has = (list) => list.some((x) => text.includes(' ' + foldAll(x)));
+      const familiar = words.filter((w) => D.tuteo[w]);
+      const marks = { sorry: has(SORRY), address: !familiar.length && words.some((w) => FORMAL.includes(foldAll(w))), confirm: has(item.need.confirm), offer: has(item.need.offer) };
+      if (familiar.length) return withErrors([{ code: 'formality', found: familiar.join(', '), fix: swaps(familiar) }], 'missed', { marks });
+      return result(words.length >= 8 && Object.values(marks).every(Boolean) ? 'accept' : 'unsure', { marks });
     }
 
     function grade(itemOrId, answer, opts) {
@@ -207,6 +223,7 @@
       if (item.mode === 'phoneme') return result('insufficient_audio');
       if (!normalize(answer)) return result('empty');
       if (opts.channel === 'speech' && opts.confidence != null && opts.confidence < D.minConfidence) return result('low_confidence');
+      if (item.mode === 'reply') return gradeReply(item, answer);
       if (item.mode === 'sense') return item.senses.some((s) => foldAll(s) === foldAll(normalize(answer))) ? result('need_context') : result('unsure');
       if (item.mode === 'spelling') return gradeSpelling(item, answer);
       if (item.mode === 'conjugation') return gradeConjugation(item, answer);

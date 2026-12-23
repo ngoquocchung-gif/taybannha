@@ -24,7 +24,7 @@
 
   function home() {
     if (active()) { call(); return; }
-    const a = partner(), mins = Calls.minutes();
+    const a = partner(), mins = Calls.minutes('interp');
     const list = Engine.LANGUAGES.filter((l) => l.code !== 'es').map((l) => ({ code: l.code, label: name(l.code), native: l.native })).sort((x, y) => x.label.localeCompare(y.label, I.ui()));
     app.setTitle(t('title'));
     paint('home', `<div class="ip-pair"><label class="ip-side"><span class="vz-label">${esc(t(U.support() === 'es' ? 'other' : 'yours'))}</span><select id="lang">${a ? '' : `<option value="">${esc(t('pick'))}</option>`}${list.map((l) => `<option value="${l.code}"${l.code === a ? ' selected' : ''}>${esc(l.label.toLowerCase() === l.native.toLowerCase() ? l.label : l.label + ' · ' + l.native)}</option>`).join('')}</select></label>

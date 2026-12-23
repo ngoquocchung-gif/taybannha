@@ -72,16 +72,22 @@
     input.focus(); input.setSelectionRange(a + ch.length, a + ch.length);
   }
 
+  function replyLines(marks, value) {
+    const lines = Object.keys(marks).map((k) => `${marks[k] ? '✓' : '○'} ${esc(t('k.m_' + k))}`);
+    if (value.trim().split(/\s+/).length < 8) lines.push(esc(t('k.longer')));
+    return lines;
+  }
+
   function card(host, itemId, opts) {
     const item = typeof itemId === 'string' ? G.items[itemId] : itemId, uid = 'c' + (++serial);
     const state = { hinted: false, failed: false, busy: false, done: false, tries: 0 };
-    const choice = item.mode === 'choice', mic = !!opts.mic && !choice;
+    const choice = item.mode === 'choice', mic = !!opts.mic && !choice, log = (value, ok, res) => { const e = (res.errors || [])[0] || {}; if (opts.onAttempt) opts.onAttempt({ item, value, ok, code: e.code || '', fix: e.fix || '', marks: res.marks || null }); };
     host.innerHTML = `<div class="vz-card" data-item="${esc(item.id)}">
       ${opts.why ? `<p class="vz-why">${esc(opts.why)}</p>` : ''}
       <p class="vz-prompt" id="${uid}p" lang="${esc(support())}">${esc(say(item.prompt))}</p>
       ${choice ? `<div class="vz-opts" role="group" aria-labelledby="${uid}p">${item.choices.map((x, i) => `<button type="button" class="vz-opt" data-i="${i}" lang="es">${esc(x)}</button>`).join('')}</div>`
         : `<label class="vz-label" for="${uid}i">${esc(t('p.answer'))}</label>
-        <textarea class="vz-input" id="${uid}i" rows="2" lang="es" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(t('p.placeholder'))}"></textarea>
+        <textarea class="vz-input" id="${uid}i" rows="${item.mode === 'reply' ? 4 : 2}" lang="es" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(t('p.placeholder'))}"></textarea>
         <div class="vz-chars" role="group" aria-label="${esc(t('p.chars'))}">${CHARS.map((c) => `<button type="button" data-ch="${c}" lang="es">${c}</button>`).join('')}</div>`}
       <div class="vz-fb" role="status" aria-live="polite"></div>
       <div class="vz-acts">
@@ -109,6 +115,8 @@
       const res = G.grade(item, value, { locale: locale(), channel, confidence });
       const lines = G.feedback(res, support(), regionName()).map(esc);
       const ok = res.verdict === 'accept' || res.verdict === 'accept_with_region_note';
+      if (res.marks) lines.splice(ok || res.record ? lines.length : 0, ok || res.record ? 0 : lines.length, ...replyLines(res.marks, value));
+      if (ok || res.record || res.marks) log(value, ok, res);
       record(opts.module, item, res, { hinted: state.hinted || state.failed, channel });
       if (ok) {
         if (state.hinted && !state.failed) lines[0] = esc(t('p.hinted'));
@@ -168,7 +176,7 @@
       else if (k === 'check') answer(input.value, 'text');
       else if (k === 'hint') { state.hinted = true; show('info', [esc(say(item.cue))]); if (input) input.focus({ preventScroll: true }); }
       else if (k === 'model') { state.hinted = true; show('info', [esc(t('p.model_is'))]); fb.insertAdjacentHTML('beforeend', `<p class="vz-line"><span lang="es">${esc(model())}</span>${sayBtn(model())}</p>`); if (item.selfCheck && !btn('same')) acts.insertAdjacentHTML('beforeend', `<button type="button" class="vz-btn" data-a="same">${esc(t('p.same'))}</button>`); }
-      else if (k === 'same') { if (input.value.trim()) { show('info', [esc(t('p.same_done'))]); finish({ tag: '' }); } else input.focus(); }
+      else if (k === 'same') { if (input.value.trim()) { log(input.value, true, {}); show('info', [esc(t('p.same_done'))]); finish({ tag: '' }); } else input.focus(); }
       else if (k === 'mic') { if (state.rec) state.rec.stop(); else listen(); }
     });
     if (input) input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); answer(input.value, 'text'); } });
@@ -184,5 +192,7 @@
   function markSeen(id) { const s = store.get(SEEN, {}); s[id] = Date.now(); store.set(SEEN, s); }
   const back = (fn) => app && app.onBack && app.onBack(fn);
 
-  window.EsUI = { t, esc, say, regional, gloss, support, locale, regionName, store, toast, voice, Recognizer, sayBtn, card, grader: G, usable, pick, back, sid };
+  const ttsNote = (e) => (e.kind === 'tts_budget' ? t('w.pack_budget', { n: e.limit }) : t('w.pack_paused', { time: new Date(e.until || Date.now()).toLocaleTimeString(window.AppI18n.ui(), { hour: '2-digit', minute: '2-digit' }) }));
+
+  window.EsUI = { ttsNote, t, esc, say, regional, gloss, support, locale, regionName, store, toast, voice, Recognizer, sayBtn, card, grader: G, usable, pick, back, sid };
 })();

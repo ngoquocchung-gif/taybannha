@@ -45,50 +45,14 @@
     EX.$('go').onclick = () => start();
   }
 
-  const community = () => (window.AppWebView && window.AppWebView.community) || null;
-  function cloudOn() { const c = community(); try { return !!(c && c.state().enabled); } catch (_) { return false; } }
-  function blobB64(blob) {
-    return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result || '').split(',')[1] || ''); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
-  }
-
-  async function fromCommunity(level) {
-    if (!cloudOn()) return null;
-    const c = community();
-    const b = PX.busy(Lx('cl.loading'), [Lx('cl.src_community'), Lx('ls.step_audio')], Lx('ls.open_note'));
-    try {
-      const seen = await PX.api('GET', '/api/practice/listening/cloud?level=' + encodeURIComponent(level));
-      const r = await c.call('random', seen.locale, 'listening', seen.level || level, seen.exclude || []);
-      const item = r && r.ok && r.item;
-      if (!item || !item.master || !item.content) return null;
-      const a = ((item.manifest && item.manifest.audio) || []).find((x) => /^audio\/(mpeg|wav|x-wav|wave)/.test(x.mime_type || '')) || null;
-      let audio = null;
-      if (a) {
-        try {
-          const blob = await c.call('blob', a.url);
-          if (blob && blob.size > 1000) audio = { data: await blobB64(blob), mime: a.mime_type, audio_id: a.audio_id, duration_ms: a.duration_ms || 0, voice: (a.voice_profile && a.voice_profile.voice) || '' };
-        } catch (_) { audio = null; }
-      }
-      const data = await PX.api('POST', '/api/practice/listening/import', { level: seen.level || level, master: { master_lesson_id: item.master.master_lesson_id, cefr: item.master.cefr, title: item.master.title }, content: item.content, audio });
-      Promise.resolve(c.call('countDownload', item.master.master_lesson_id)).catch(() => {});
-      return data;
-    } catch (_) { return null; } finally { b.stop(); }
-  }
-
   async function start() {
     PX.screen('run', Lx('ls.title'), Lx('ls.creating'));
     PX.onBack(leave);
-    const got = await fromCommunity(pick).catch(() => null);
-    if (got) {
-      begin(got); EX.toast(Lx('cl.downloaded_tag'));
-      const c = community(); if (c && cloudOn()) Promise.resolve(c.sync()).catch(() => {});
-      return;
-    }
     const b = PX.busy(Lx('ls.creating_t', { level: pick }), [Lx('ls.step_write'), Lx('ls.step_voice'), Lx('ls.step_q')], Lx('ls.create_note'));
     try {
       const data = await PX.api('POST', '/api/practice/listening/new', { level: pick });
       b.stop();
       begin(data);
-      const c = community(); if (c && cloudOn()) Promise.resolve(c.sync()).catch(() => {});
     } catch (e) { b.stop(); PX.fail(e, start, Lx('ls.home_btn'), home); }
   }
 

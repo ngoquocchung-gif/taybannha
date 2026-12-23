@@ -325,8 +325,6 @@ def init_db():
         teacher_memory.ensure_schema(c)
         from system import learning_hub
         learning_hub.ensure_schema(c)
-        from system import community_library
-        community_library.ensure_schema(c)
         c.commit(); c.close()
 
     cleanup_shared_lesson_integrity()
@@ -1642,16 +1640,13 @@ def update_listening_lesson_audio(lesson_id,audio_path,audio_voice='',audio_dura
         c=db(); c.execute('UPDATE listening_lessons SET audio_path=?,audio_voice=?,audio_duration=? WHERE id=?',(audio_path,audio_voice,audio_duration,int(lesson_id))); c.commit(); c.close()
 
 
-def create_listening_lesson(level,title,topic,situation,transcript,questions,vocabulary,audio_path='',audio_voice='',audio_duration=None,support_lang='',cloud_master_id=None):
+def create_listening_lesson(level,title,topic,situation,transcript,questions,vocabulary,audio_path='',audio_voice='',audio_duration=None,support_lang=''):
     now=time.time(); content_hash=_listening_content_hash(level,title,topic,situation,transcript,questions,vocabulary); semantic_hash=_listening_semantic_hash(title,topic,situation,transcript)
     with LOCK:
         c=db(); existing=c.execute('SELECT * FROM listening_lessons WHERE content_hash=?',(content_hash,)).fetchone()
         if existing:
-            if cloud_master_id and not existing['cloud_master_id']:
-                c.execute('UPDATE listening_lessons SET cloud_master_id=? WHERE id=?',(cloud_master_id,int(existing['id']))); c.commit()
-                existing=c.execute('SELECT * FROM listening_lessons WHERE id=?',(int(existing['id']),)).fetchone()
             c.close(); return dict(existing),False
-        cur=c.execute('INSERT INTO listening_lessons(level,title,topic,situation,transcript,questions_json,vocabulary_json,content_hash,semantic_hash,audio_path,audio_voice,audio_duration,status,created_at,usage_count,last_used_at,support_lang,cloud_master_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(level,title,topic,situation,transcript,json.dumps(questions,ensure_ascii=False),json.dumps(vocabulary,ensure_ascii=False),content_hash,semantic_hash,audio_path,audio_voice,audio_duration,'published',now,0,None,support_lang or '',cloud_master_id))
+        cur=c.execute('INSERT INTO listening_lessons(level,title,topic,situation,transcript,questions_json,vocabulary_json,content_hash,semantic_hash,audio_path,audio_voice,audio_duration,status,created_at,usage_count,last_used_at,support_lang) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(level,title,topic,situation,transcript,json.dumps(questions,ensure_ascii=False),json.dumps(vocabulary,ensure_ascii=False),content_hash,semantic_hash,audio_path,audio_voice,audio_duration,'published',now,0,None,support_lang or ''))
         lesson_id=int(cur.lastrowid); row=c.execute('SELECT * FROM listening_lessons WHERE id=?',(lesson_id,)).fetchone(); c.commit(); c.close()
     return dict(row),True
 
@@ -1680,35 +1675,6 @@ def assign_listening_support(support_lang):
     with LOCK:
         c=db(); n=c.execute("UPDATE listening_lessons SET support_lang=? WHERE support_lang IS NULL OR support_lang=''",(support_lang,)).rowcount; c.commit(); c.close()
     return n
-
-
-def link_listening_cloud(lesson_id,cloud_master_id):
-    with LOCK:
-        c=db(); c.execute("UPDATE listening_lessons SET cloud_master_id=? WHERE id=? AND (cloud_master_id IS NULL OR cloud_master_id='')",(str(cloud_master_id),int(lesson_id))); c.commit(); c.close()
-
-
-def listening_cloud_ids(support_lang,limit=5000):
-    with LOCK:
-        c=db(); rows=c.execute("SELECT cloud_master_id, MAX(id) AS mx FROM listening_lessons WHERE support_lang=? AND cloud_master_id IS NOT NULL AND cloud_master_id<>'' GROUP BY cloud_master_id ORDER BY mx DESC LIMIT ?",(support_lang,int(limit))).fetchall(); c.close()
-    return [r['cloud_master_id'] for r in rows]
-
-
-def listening_lessons_without_cloud(limit=200):
-    with LOCK:
-        c=db(); rows=c.execute("SELECT * FROM listening_lessons WHERE status='published' AND (cloud_master_id IS NULL OR cloud_master_id='') ORDER BY id DESC LIMIT ?",(int(limit),)).fetchall(); c.close()
-    out=[]
-    for r in rows:
-        d=dict(r)
-        try:
-            d['questions']=json.loads(d.get('questions_json') or '[]')
-        except Exception:
-            d['questions']=[]
-        try:
-            d['vocabulary']=json.loads(d.get('vocabulary_json') or '[]')
-        except Exception:
-            d['vocabulary']=[]
-        out.append(d)
-    return out
 
 
 def create_listening_attempt(chat_id,lesson_id,level,title,topic,situation,transcript,questions,vocabulary,voice=''):

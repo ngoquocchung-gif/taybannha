@@ -97,8 +97,8 @@ CREATE TABLE IF NOT EXISTS learning_plan_settings (
 );
 '''
 
-SOURCE_MODULES = ('grammar', 'practice', 'vocab6000', 'vocabulary', 'listening', 'speaking', 'writing',
-                  'quiz', 'teacher_live', 'ai_lesson', 'lesson', 'review', 'career_english')
+SOURCE_MODULES = ('grammar', 'practice', 'words', 'vocabulary', 'listening', 'speaking', 'writing',
+                  'quiz', 'teacher_live', 'ai_lesson', 'lesson', 'review', 'career')
 ACTIVITY_TYPES = ('item_answer', 'lesson_complete', 'topic_practice_complete', 'grammar_review_complete', 'placement_complete',
                   'quiz_submit', 'review', 'review_session_complete',
                   'drill_complete', 'writing_submit', 'speaking_session_complete', 'listening_complete', 'session_complete')
@@ -144,7 +144,7 @@ _CONFIDENCE_LABELS = {
 _SOURCE_VI = {
     'live': ltr('bot.learning_hub.learning_hub.giao_vien_live'), 'teacher_live': ltr('bot.learning_hub.learning_hub.giao_vien_live'), 'tutor': ltr('bot.learning_hub.learning_hub.gia_su_ai'), 'text_teacher': ltr('bot.learning_hub.learning_hub.gia_su_ai'),
     'grammar_page': ltr('bot.learning_hub.learning_hub.trang_ngu_phap'), 'telegram_voice': ltr('bot.learning_hub.learning_hub.luyen_noi'), 'telegram_review': ltr('bot.learning_hub.learning_hub.on_tap'), 'transcript': ltr('bot.learning_hub.learning_hub.phan_tich_buoi_noi'),
-    'grammar': ltr('bot.learning_hub.learning_hub.trang_ngu_phap'), 'vocab6000': ltr('bot.learning_hub.learning_hub.6000_tu'),
+    'grammar': ltr('bot.learning_hub.learning_hub.trang_ngu_phap'), 'words': ltr('bot.learning_hub.words.name'),
 }
 _SPEAK_PRACTICE = ('practice', '/webapp/practica?mode=speak', ltr('bot.learning_hub.vz.speak_title'), ltr('bot.learning_hub.vz.speak_desc'), 3, 5, 8)
 SKILL_ACTIVITY = {
@@ -489,32 +489,9 @@ def _safe(errors, name, fn, default):
         return default
 
 
-def _v6_state(chat_id, now, with_quota=False):
-    from system import vocab6000 as v6
-    v6.init_db()
-    with learner.LOCK:
-        c = learner.db()
-        try:
-            r = c.execute('SELECT COUNT(*) n, MIN(next_review) m FROM v6_progress WHERE chat_id=? AND reviews>0 '
-                          'AND next_review IS NOT NULL AND next_review<=?', (int(chat_id), now)).fetchone()
-            day = v6.today(now)
-            d = c.execute('SELECT new_count, review_count, seconds FROM v6_daily WHERE chat_id=? AND day=?', (int(chat_id), day)).fetchone()
-            started = c.execute('SELECT COUNT(*) n FROM v6_progress WHERE chat_id=? AND reviews>0', (int(chat_id),)).fetchone()['n']
-        finally:
-            c.close()
-    out = {'due': int(r['n'] or 0), 'oldest_due': r['m'], 'learned_today': int(d['new_count']) if d else 0,
-           'reviewed_today': int(d['review_count']) if d else 0, 'started': int(started or 0)}
-    try:
-        goal = int(v6.get_settings(chat_id)['daily_goal'])
-    except Exception:
-        goal = 20
-    out['goal'] = out['quota'] = goal
-    if with_quota:
-        try:
-            out['quota'] = int(v6.today_session(chat_id, now)['new_quota'])
-        except Exception:
-            out['quota'] = goal
-    return out
+def _words_state(chat_id, now):
+    from system import words
+    return words.hub(int(chat_id), now)
 
 
 def _grammar_items(chat_id):
@@ -597,10 +574,10 @@ def _activity_rows(chat_id, since, until):
                            "AND learner_turns>=1 AND ended_at>=? AND ended_at<?", (uid, since, until)):
                 rows.append((r['t'], None, 'teacher_live', 'speaking', 1, r['d']))
             d0, d1 = local_date(since), local_date(until - 1)
-            for r in _q(c, 'SELECT day, new_count, review_count, seconds FROM v6_daily WHERE chat_id=? AND day>=? AND day<=?', (uid, d0, d1)):
+            for r in _q(c, 'SELECT day, new_count, review_count FROM words_daily WHERE chat_id=? AND day>=? AND day<=?', (uid, d0, d1)):
                 n = int(r['new_count'] or 0) + int(r['review_count'] or 0)
                 if n:
-                    rows.append((None, r['day'], 'vocab6000', 'vocabulary', n, float(r['seconds'] or 0) or None))
+                    rows.append((None, r['day'], 'words', 'vocabulary', n, None))
         finally:
             c.close()
     return rows
@@ -691,14 +668,14 @@ def _rv_review_coach(chat_id, now):
     return out
 
 
-def _rv_vocab6000(chat_id, now):
-    s = _v6_state(chat_id, now)
+def _rv_words(chat_id, now):
+    s = _words_state(chat_id, now)
     if not s['due']:
         return []
     n = s['due']
-    return [_item('vocab6000:due', 'vocab6000', 'vocabulary', 'vocabulary', tr('bot.learning_hub.rv_vocab6000.on_tu_6000_den_han', n=n), 'due',
-                  PRIORITY_DUE + min(10, n / 10) + min(5, _overdue_days(s['oldest_due'], now)), '/webapp/tu6000/#/review',
-                  subtitle=tr('bot.learning_hub.rv_vocab6000.lo_trinh_6000_tu_lich_on'), count=n, due_at=s['oldest_due'],
+    return [_item('words:due', 'words', 'vocabulary', 'vocabulary', tr('bot.learning_hub.words.due', n=n), 'due',
+                  PRIORITY_DUE + min(10, n / 10) + min(5, _overdue_days(s['oldest_due'], now)), '/webapp/palabras?go=review',
+                  subtitle=tr('bot.learning_hub.words.due_sub'), count=n, due_at=s['oldest_due'],
                   minutes=max(3, min(15, math.ceil(n / 4))))]
 
 
@@ -805,7 +782,7 @@ def _rv_skills(chat_id, now):
     return out
 
 
-_ALL_SOURCES = (('errors', _rv_errors, 'practice'), ('review_coach', _rv_review_coach, 'chat'), ('vocab6000', _rv_vocab6000, 'vocab'),
+_ALL_SOURCES = (('errors', _rv_errors, 'practice'), ('review_coach', _rv_review_coach, 'chat'), ('words', _rv_words, 'vocab'),
                 ('grammar', _rv_grammar, 'grammar'), ('teacher_live', _rv_teacher, 'teacher'), ('lesson', _rv_lesson_errors, 'chat'),
                 ('skills', _rv_skills, 'teacher'))
 REVIEW_SOURCES = tuple((name, fn) for name, fn, feature in _ALL_SOURCES if enabled(feature))
@@ -954,12 +931,12 @@ def _plan_candidates(chat_id, settings, now):
                                errs[0]['title'] + ' · ' + errs[0]['subtitle'], 2, min(8, max(2, n * 2)), 10, errs[0]['priority'],
                                '/webapp/practica?mode=review', {'count': n, 'goals': [i['target']['goal'] for i in errs[:6]]},
                                ltr('bot.learning_hub.vz.review_why')))
-        v6 = next((i for i in items if i['item_id'] == 'vocab6000:due'), None)
-        if v6:
-            n = int(v6['count'] or 0)
-            cands.append(_cand('review:vocab6000', 'review', 'vocab6000', 'review', 'vocabulary', ltr('bot.learning_hub.rv_vocab6000.on_tu_6000_den_han', n=n),
-                               ltr('bot.learning_hub.plan_candidates.on_dung_luc_sap_quen_giup'), 3, max(3, min(12, math.ceil(n / 4))), 15, v6['priority'],
-                               '/webapp/tu6000/#/review', {'count': n}, ltr('bot.learning_hub.plan_candidates.den_han_on')))
+        due_words = next((i for i in items if i['item_id'] == 'words:due'), None)
+        if due_words:
+            n = int(due_words['count'] or 0)
+            cands.append(_cand('review:words', 'review', 'words', 'review', 'vocabulary', ltr('bot.learning_hub.words.due', n=n),
+                               ltr('bot.learning_hub.plan_candidates.on_dung_luc_sap_quen_giup'), 3, max(3, min(12, math.ceil(n / 4))), 15, due_words['priority'],
+                               '/webapp/palabras?go=review', {'count': n}, ltr('bot.learning_hub.plan_candidates.den_han_on')))
         gd = [i for i in items if i['source_module'] == 'grammar' and i['reason'] == 'due']
         if gd:
             n = len(gd)
@@ -1002,13 +979,13 @@ def _plan_candidates(chat_id, settings, now):
         cands.append(_cand('goal:' + gs, 'goal', module, 'practice', gs, title, desc, mn, pref, mx, 20 + bonus * 5, link,
                            {'skill': gs, 'goal': goal}, ltr('bot.learning_hub.plan_candidates.theo_muc_tieu', goal=ltr(f'bot.enum.goal.{i18n.enum_key("goal", goal)}') if i18n.enum_key('goal', goal) else goal) if goal else ltr('bot.learning_hub.plan_candidates.ky_nang_ban_chon_tap_trung')))
     if settings['include_new_learning']:
-        v6s = _safe(errors, 'vocab6000', lambda: _v6_state(chat_id, now, with_quota=True), None) if enabled('vocab') else None
-        if v6s:
-            rem = max(0, int(v6s['quota']) - int(v6s['learned_today']))
+        wst = _safe(errors, 'words', lambda: _words_state(chat_id, now), None) if enabled('vocab') else None
+        if wst:
+            rem = max(0, int(wst['quota']) - int(wst['learned_today']))
             if rem:
-                cands.append(_cand('new:vocab6000', 'new', 'vocab6000', 'lesson_complete', 'vocabulary', ltr('bot.learning_hub.plan_candidates.hoc_tu_moi_6000_tu', rem=rem),
-                                   ltr('bot.learning_hub.plan_candidates.tu_moi_theo_chu_de_co'), 4, max(4, min(10, math.ceil(rem / 2.5))), 12, 10,
-                                   '/webapp/tu6000/#/learn', {'count': rem, 'learned_at_plan': v6s['learned_today']}, ltr('bot.learning_hub.plan_candidates.hoc_moi_moi_ngay')))
+                cands.append(_cand('new:words', 'new', 'words', 'lesson_complete', 'vocabulary', ltr('bot.learning_hub.words.new', rem=rem),
+                                   ltr('bot.learning_hub.words.new_sub'), 4, max(4, min(10, math.ceil(rem / 2.5))), 12, 10,
+                                   '/webapp/palabras?go=learn', {'count': rem, 'learned_at_plan': wst['learned_today']}, ltr('bot.learning_hub.plan_candidates.hoc_moi_moi_ngay')))
         gst = _grammar_items(chat_id)
         done = sum(1 for it in (gst or {}).get('items', []) if int(it.get('m') or 0) >= 80)
         total = (gst or {}).get('total_topics') or len(es_content.topics())
@@ -1308,7 +1285,7 @@ def _task_matches(task, ev):
         return m == 'lesson' and a == 'lesson_complete' and t.get('lesson_id') == ev['target_key']
     if task['source_module'] == 'practice':
         return m == 'practice' and a in ('drill_complete', 'speaking_session_complete') and ev['skill'] == task['skill']
-    return task['source_module'] == m and m not in ('review', 'vocab6000', 'lesson', 'speaking', 'listening', 'writing', 'vocabulary')
+    return task['source_module'] == m and m not in ('review', 'words', 'lesson', 'speaking', 'listening', 'writing', 'vocabulary')
 
 
 def _link_event_to_task(c, chat_id, ev, now):
@@ -1330,15 +1307,15 @@ def _link_event_to_task(c, chat_id, ev, now):
 def _adapter_done(chat_id, task, now):
     key, since, t = task['task_key'], float(task['created_at']), task['target']
     uid = int(chat_id)
-    if key == 'review:vocab6000':
-        s = _v6_state(uid, now)
+    if key == 'review:words':
+        s = _words_state(uid, now)
         if s['reviewed_today'] and (s['due'] == 0 or s['reviewed_today'] >= int(t.get('count') or 0)):
-            return 'adapter:vocab6000:review'
+            return 'adapter:words:review'
         return None
-    if key == 'new:vocab6000':
-        s = _v6_state(uid, now)
+    if key == 'new:words':
+        s = _words_state(uid, now)
         need = int(t.get('count') or 0) + int(t.get('learned_at_plan') or 0)
-        return 'adapter:vocab6000:learn' if need and s['learned_today'] >= need else None
+        return 'adapter:words:learn' if need and s['learned_today'] >= need else None
     with learner.LOCK:
         c = learner.db()
         try:
@@ -1513,7 +1490,7 @@ def get_report(chat_id, days=7, now=None) -> dict:
         try:
             r = _q(c, 'SELECT COUNT(*) n FROM learning_events WHERE chat_id=? AND source=? AND created_at>=?', (int(chat_id), _REVIEW_SOURCE, since))
             reviews_done += int(r[0]['n']) if r else 0
-            r = _q(c, 'SELECT COALESCE(SUM(review_count),0) n FROM v6_daily WHERE chat_id=? AND day>=?', (int(chat_id), local_date(since)))
+            r = _q(c, 'SELECT COALESCE(SUM(review_count),0) n FROM words_daily WHERE chat_id=? AND day>=?', (int(chat_id), local_date(since)))
             reviews_done += int(r[0]['n']) if r else 0
             plans = _q(c, "SELECT COUNT(DISTINCT p.id) plans, SUM(CASE WHEN t.status='completed' THEN 1 ELSE 0 END) done, "
                           "SUM(CASE WHEN t.status='skipped' THEN 1 ELSE 0 END) skipped, COUNT(t.id) total FROM learning_plans p "
