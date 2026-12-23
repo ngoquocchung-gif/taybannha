@@ -9,8 +9,14 @@
 | Tên, ID, biểu tượng, cờ tính năng | `bot/product.json`, `bot/system/product.py`, `tools/build.py`, `tools/make_icons.py`, `android/app/build.gradle`, `capacitor.config.json` | `test_identity.py`, `test_commercial_config.py` |
 | Màn đầu, Hôm nay, Học tập, Tiến độ, Cá nhân | `src/index.html`, `src/app.js`, `src/app.css`, `src/tokens.css` | `test_ux.mjs`, `e2e_vozneli.py` |
 | Ngôn ngữ giao diện, giải thích, vùng | `bot/i18n/registry.json`, `src/i18n.js`, `bot/system/language.py`, `bot/system/i18n.py`, `src/inpage.js` | `test_language_context.py`, `test_i18n.py`, `test_i18n.mjs` |
-| Ngữ pháp và bảng động từ | `bot/content/es/grammar.json`, `bot/content/es/verbs.json`, `bot/webapp/grammar.html`, `bot/webapp/grammar.js`; phòng giáo viên đọc cùng dữ liệu qua `bot/webapp/teacher_grammar.js` | `test_es_content.py` |
+| Ngữ pháp và bảng động từ | `bot/content/es/grammar.json`, `bot/content/es/verbs.json`, `bot/webapp/grammar.html`, `bot/webapp/grammar.js`; trang gọi giáo viên đọc cùng dữ liệu | `test_es_content.py` |
 | Bài học ngoại tuyến | `bot/content/es/lessons/`, `bot/webapp/leccion.html`, `bot/webapp/leccion.js`, `bot/webapp/lesson_view.js` | `test_es_content.py`, `test_lesson_progress.js` |
+| Tạo bài bằng AI, đổi lời giảng | `bot/webapp/crear.js`, `bot/webapp/vip_lesson_core.js` (`createLesson`, `localizeLesson`, `createGemini`), `bot/webapp/lesson_files.js`, `bot/system/lesson_factory.py`, `bot/system/vip_lesson.py`, `bot/system/live_webapp.py` (`vip_lesson_*`), `bot/content/es/ideas.json` | `test_lesson_contract.py`, `test_lesson_create.mjs`, `e2e_ai_lesson.py` |
+| Giọng đọc của bài | `bot/webapp/lesson_voice.js`, `bot/webapp/lesson_player.js`, `bot/webapp/lesson_files.js`, `bot/system/tts.py` | `test_lesson_voice.mjs`, `test_lesson_audio.py`, `e2e_ai_lesson.py` |
+| Nghe, nói, đọc ngoại tuyến | `bot/content/es/sounds.json`, `bot/webapp/sonidos.html`, `bot/webapp/sonidos.js` | `e2e_skills.py` |
+| Luyện nói, nghe, viết, trắc nghiệm với AI | `bot/webapp/{speaking,listening,writing,quiz}.js`, `bot/webapp/practice_core.js`, `bot/system/practice_web.py` | `test_practice_web.py`, `e2e_skills.py` |
+| Gọi giáo viên | Mục 5.2 | `test_live_teacher.py`, `test_live_call.mjs`, `e2e_live.py` |
+| Phiên dịch | Mục 5.3 | `test_live_interpreter.mjs`, `test_interpreter_calls.mjs`, `test_interpreter_history.py`, `e2e_live.py` |
 | Ô bài tập dùng chung | `bot/webapp/es_ui.js`, `bot/webapp/es_ui.css` | `e2e_vozneli.py` |
 | Chấm câu | `bot/content/es/grading.json`, `bot/content/es/bank.json`, `bot/webapp/es_grader.js`, `bot/system/es_grader.py`, `tools/es_grade_cli.cjs` | `test_es_grader.py`, `test_error_taxonomy.py` |
 | Ôn lỗi, thử thách nói, luyện nhanh | `bot/webapp/practica.html`, `bot/webapp/practice_es.js`, `bot/system/error_review.py`, `bot/system/clock.py` | `test_error_review.py` |
@@ -20,7 +26,7 @@
 | Hướng dẫn, quyền riêng tư, điều khoản | `src/guide.js`, `src/privacy.html`, `src/terms.html` | `test_i18n.py` |
 | Build APK debug | `.github/workflows/android.yml`, `tools/build.py`, `android/` | `test_packaging.py` |
 
-Route đang mở: `/webapp/leccion?id=…`, `/webapp/grammar`, `/webapp/practica?mode=review|speak|quick` (thêm `&goal=`, `&skill=`).
+Route đang mở: `/webapp/profesor` (thêm `?topic=`), `/webapp/interprete`, `/webapp/sonidos`, `/webapp/speaking`, `/webapp/listening`, `/webapp/writing`, `/webapp/quiz`, `/webapp/leccion?id=…`, `/webapp/crear` (thêm `?localize=<id bài>`), `/webapp/grammar`, `/webapp/practica?mode=review|speak|quick` (thêm `&goal=`, `&skill=`).
 
 ### Kiểm thử
 
@@ -29,6 +35,9 @@ npm ci
 STRICT_PATCHES=1 python3 tools/build.py bot
 bash tools/test_all.sh
 python3 tools/e2e_vozneli.py
+python3 tools/e2e_ai_lesson.py
+python3 tools/e2e_skills.py
+python3 tools/e2e_live.py
 ```
 
 `test_all.sh` không cần trình duyệt, mạng hay key. `e2e_vozneli.py` cần Playwright và Chromium, chặn mọi địa chỉ ngoài máy. Test của tính năng đang tắt nằm ở `tools/pending/`, không chạy trong CI; bảng bước mở lại ở `tools/pending/README.md`.
@@ -178,7 +187,6 @@ src/app.js WebApp.open(url)
 |---|---|---|
 | SQLite `/app/bot/data/` (IDBFS) | Hồ sơ học, tiến độ, từ vựng, bài học, session, lịch sử, 6000 từ, job tạo bài và các bảng service | `src/worker.js`, `pyshims/app_runtime.py`, `bot/system/learner.py` và module sở hữu bảng cụ thể |
 | IndexedDB `vozneli_chat` (v1, store `msgs`) | Lưu kho bài/chat UI phía app | `src/app.js` (`Store`) |
-| IndexedDB `vozneli_lessons` (v3, store `audio`/`lessons`, keyPath `jobId`) | Bài học AI của WebApp (nội dung + ảnh) và audio bài (`audioBlob` một file + `audioTimeline`; bài cũ `viBlob/enBlob`) | `hoc_homnay.html`, `taobai.html` (`store`), `src/backup_pack.js` (sao lưu, đo, dọn audio cũ) |
 | IndexedDB `vozneli_vocab` (v1, store `kv`) | Dữ liệu 6000 từ phía WebApp | `bot/webapp/vocab6000/*`, `src/backup_pack.js` |
 | SQLite bảng `learning_*` | Learning Hub: `learning_activity_events` (event học chung, chống trùng), `learning_module_state` (ảnh chụp tiến độ Ngữ pháp WebApp), `learning_plans`/`learning_plan_tasks`/`learning_plan_settings` (Kế hoạch hôm nay) | `bot/system/learning_hub.py` (schema tạo trong `learner.init_db()`) |
 | `localStorage` | Gemini keys, Cloudflare settings, tên, trạng thái màn hình/onboarding và một số tuỳ chọn app; `vz_models_snapshot` (bản sao bộ chọn model, không chứa key), `vz_ai_usage_js` (đếm lượt gọi AI từ WebApp, 14 ngày); `vz_learning_events_pending_v1` (hàng chờ gửi lại event học của WebApp) | `src/app.js` (khối `LS`, `appKeys`, `renderSettings`, `onboarding`, `Models`, `AIUsageJS`) |
@@ -264,7 +272,7 @@ src/app.js WebApp.open(url)
 
 - Một hệ thống điều hướng trong `src/app.js`: `UI.show(view, dir, onExit)`, `UI.lesson(page, onExit, up)`, `UI.tab(view)`, `UI.back()`, lịch sử `UI.trail`. Back về đúng nơi vừa đứng (bảng trượt đã mở bài, màn bài trước, Kho bài đang tìm, mục Hướng dẫn đang đọc, tab Cá nhân, tab đã xem trước đó). Quy tắc đầy đủ: AI_CONTEXT_CORE 4.3b. Test: `tools/pending/e2e_back_steps.py`.
 - `window.AppNav = {show, back, view}` để WebApp/test gọi.
-- **Back trong WebApp:** `hardwareBack()` → `WebApp.back()` hỏi `frame.AppBack.handle()` trước (trang đăng ký `AppWebView.onBack(fn)`, `fn` trả `true` nếu đã tự lùi); chỉ khi trang trả `false` mới lùi `WebApp.hist` hoặc đóng WebApp. Các trang kỹ năng (`speaking|listening|writing|quiz`) đăng ký qua `PX.onBack` và gọi `leave()` lùi từng bước. Test: `window.__appHardwareBack()` (`tools/pending/e2e_practice.py`, `tools/pending/e2e_back_button.py`).
+- **Back trong WebApp:** `hardwareBack()` → `WebApp.back()` hỏi `frame.AppBack.handle()` trước (trang đăng ký `AppWebView.onBack(fn)`, `fn` trả `true` nếu đã tự lùi); chỉ khi trang trả `false` mới lùi `WebApp.hist` hoặc đóng WebApp. Các trang kỹ năng (`speaking|listening|writing|quiz`) đăng ký qua `PX.onBack` và gọi `leave()` lùi từng bước. Test: `window.__appHardwareBack()` ().
 - **`SKILL_PAGES` (`src/app.js`):** bảng `callback_data → [url, tiêu đề]`; thêm kỹ năng mới dạng trang riêng = thêm 1 dòng ở đây + `ROUTES` + `ROUTE_MAP` trong `tools/build.py`.
 - Tab sáng khi ở màn con = tab gốc gần nhất trong `UI.trail`; không có thì `SUB_OF` (`lesson`/`library` → `learn`, `guide` → `settings`).
 - Event delegation trên `#views` dựa trên `data-tile`, `data-cmd`, `data-webapp`, `data-guide`, `data-view`, `data-vhub` (bảng Từ vựng) và `data-pro` (trang PRO; phần tử con có `data-pro` nằm trong nút khác được ưu tiên vì `closest()`, nên huy hiệu `[data-pro-badge]` trong thẻ tính năng **không** được gắn `data-pro`: chạm bất kỳ đâu trên thẻ là vào tính năng; chỉ dải `[data-pro-strip]`, thẻ PRO ở Cá nhân và nút tắt quảng cáo dẫn tới trang PRO). Huy hiệu khi không giới hạn số cuộc gọi dùng lớp `.pro-badge.free` (dòng chữ thông tin, không phải dạng nút).
@@ -297,7 +305,7 @@ src/app.js WebApp.open(url)
 |---|---|---|
 | `bot/commands/home.py` | Start/home/menu; mở progress, Live, webapp; điểm vào các lệnh chính | `bot/commands/common.py`, `bot/system/menu.py`, `bot/system/billing.py`, `src/app.js` |
 | `bot/commands/common.py` | Helper chung cho commands, VIP text/markup, safe edit, require_vip | Bất kỳ command nào dùng helper chung |
-| `bot/commands/lesson.py` | Tạo/gửi bài học theo level, xử lý lựa chọn và hoàn thành bài | `lesson_engine.py`, `teacher.py`, `lesson_factory.py`, `learner.py`, `language.py`, `lesson_audio.py` |
+| `bot/commands/lesson.py` | Tạo/gửi bài học theo level, xử lý lựa chọn và hoàn thành bài | `lesson_factory.py`, `teacher.py`, `lesson_factory.py`, `learner.py`, `language.py`, `lesson_audio.py` |
 | `bot/commands/vocab.py` | Học từ vựng thường, tạo thẻ, audio/TTS và đánh dấu kết quả | `learner.py`, `ai.py`, `tts.py`, `language.py`, `review_coach.py` |
 | `bot/commands/grammar.py` | Bài ngữ pháp, tạo câu hỏi, feedback, audio | `learner.py`, `ai.py`, `tts.py`, `teacher.py` |
 | `bot/commands/listening.py` | Tạo bài nghe, TTS, phát audio, câu hỏi và chấm nghe | `learner.py`, `ai.py`, `tts.py`, `lesson_audio.py`, `config.py` |
@@ -332,8 +340,6 @@ src/app.js WebApp.open(url)
 | `learning_hub.py` | Learning Hub: schema `learning_*`, `record_activity` (event chung, chống trùng), adapter đọc các module, `get_review_queue` (Ôn tập tổng hợp), `build_daily_plan`/`get_daily_plan`/`update_task_status`/`sync_plan_progress` (Kế hoạch hôm nay), `get_overview`, `get_report`, `dashboard_summary` | Kế hoạch, ôn tập tổng hợp, hồ sơ năng lực, báo cáo tuần/tháng |
 | `learning_hub_web.py` | Route `/api/learning/*` (không VIP), lời giải thích AI tùy chọn có fallback | API Learning Hub cho vỏ app + WebApp |
 | `srs.py` | Hàm tính interval/next review | Đổi thuật toán ôn tập; đọc thêm nơi gọi/ghi lịch |
-| `lesson_engine.py` | Chọn bài học daily/alternative và shared lesson (đã bỏ `LESSON_CATALOG` không ai dùng) | Chọn bài hôm nay, nội dung lesson |
-| `lesson_factory.py` | Sinh bài định kỳ/cá nhân, scheduler, chống trùng, prompt bài (`_prompt`: `characters[]` + metadata từng lượt), validate lesson (`_validate`: registry nhân vật, gender/emotion/delivery bắt buộc, dựng lại `dialogue[]`), ghi audio/image assets (`_write_audio_assets`: luôn một file `lesson_main.wav` + timeline chờ căn; đã bỏ chế độ hai file `LESSON_AUDIO_MODE=legacy` cho bài mới, bài cũ hai file vẫn đọc được) | Tạo bài tự động, lịch nhắc, chất lượng bài, assets |
 | `lesson_audio.py` | Script audio bài: v2 (hai file vi/en, giữ cho bài cũ) và v3 một file (`build_main_script(data, teacher)`, `prepare_main_script`, `fit_script`, `estimate_tokens`, `preflight_main_script`, `pending_timeline`; khớp `buildLessonAudioScript`/`fitScript`/`preflightSingleTts` của JS). Nhân vật + giọng: `character_registry`, `apply_character_registry`, `declared_characters`, `resolve_teacher`, `turn_style`, `voice_plan`, `voice_label`, `CHANNEL_OF` (nam S1, nữ S2), `clean_line`; biểu cảm `cue_text`, `line_cue`; `guess_gender` chỉ để cảnh báo. Khớp `characterRegistry`/`voicePlan`/`turnStyle`/`resolveTeacher` của JS | Audio trong bài học, nhân vật, giọng nam/nữ, biểu cảm |
 | `tts.py` | Gemini TTS discovery/order/synthesize/convert WAV/voice; audio bài kho: `synthesize_lesson(plan)` – mỗi giọng 1 request Interactions có `speech_metadata` {style} rồi cắt theo khoảng lặng, ghép đúng thứ tự (`_lesson_steps`, `_split_by_pause`, `lesson_request`, `_check_plan`, chỉ model ≥ 3.8), không tách được thì 1 request 2 người nói; không retry/xoay/đổi dạng; `TTSOnceError.status` failed/unknown, `TTS_STATS['lesson_synthesis_requests']` | Phát âm, giọng đọc, TTS model, audio output |
 | `voice_catalog.py` | Danh mục giọng Gemini: `refresh` (ListVoices `type=prebuilt`, phân trang, cache `data/voice_catalog.json` 7 ngày), `current`, `eligible` (giọng multi-speaker + gender metadata khớp), `select_pair` (ngẫu nhiên SystemRandom, tránh cặp gần đây), `validate_profile`, `public_catalog` (cho WebApp), `MULTI_SPEAKER_VOICES` (16 nam/14 nữ, registry dự phòng) | Chọn giọng nam/nữ cho audio bài học |
@@ -384,12 +390,9 @@ Không tự suy luận toàn bộ schema từ tên hàm; đọc câu lệnh SQL 
 
 | URL trong app | HTML source | JS/CSS liên quan | Backend/API chính |
 |---|---|---|---|
-| `/webapp/api-key` | `bot/webapp/api-key.html` | **Dự phòng** – vỏ app và các trang trong app dùng bảng trượt `KeySheet` (`AppHost.openKeys`); cả bảng lẫn trang này không có nút video; trang này chỉ còn mở khi chạy ngoài app hoặc gõ thẳng đường dẫn. Trang nhập/quản lý key; phụ thuộc `src/inpage.js` sau build. `?back=` nhận khóa cũ (`taobai`, `hoc-homnay`, `vip`) hoặc đường dẫn `/webapp/…` (không có `..`/`api-key`) + `from=<tên trang>` → nút cuối "◀️ Quay lại <tên trang>" | `pyshims/app_runtime.py` (set_keys) và localStorage/Worker key flow |
-| `/webapp/voice` | `bot/webapp/voice.html` | `bot/webapp/live_teacher.js`, `bot/webapp/live_translator.js`; `bot/webapp/app-theme-live.css` (build chèn). Mở trang không quảng cáo; video thưởng ở Start/Ôn tập: `unlockAndStart()` → `AppWebView.session.ensure('voice')` → `SessionGate` (`src/app.js`) | `bot/system/live_webapp.py`, `live_teacher.py`, `teacher_memory.py`, `live_audio.py`, `transcript_analysis.py` |
-| `/webapp/translator` | `bot/webapp/translator.html` | `bot/webapp/live_interpreter.js`; `bot/webapp/app-theme-live.css` (build chèn) | `live_webapp.py`, `translator_history.py` |
-| `/webapp/vip` hoặc `/webapp/vip-content` | `bot/webapp/vip.html` | `live_teacher.js`, `teacher_topics.js`, `teacher_grammar.js`, `teacher_content.js`, `teacher_room.js`, `teacher_room.css` (cuộc gọi Gặp giáo viên không có phụ đề dịch; lời hai bên hiện ở `#trTranscript`) | `live_webapp.py`, `live_teacher.py`, `teacher_memory.py`, `teacher.py`, `transcript_analysis.py` |
-| `/webapp/hoc-homnay` | `bot/webapp/hoc_homnay.html` | `vip_lesson_core.js`, `lesson_view.js`, `lesson_view.css` | `live_webapp.py`, `vip_lesson.py`, `lesson_factory.py`, `image.py`, `ai.py` |
-| `/webapp/taobai` | `bot/webapp/taobai.html` | `vip_lesson_core.js`, `lesson_view.js`, `lesson_view.css` | `live_webapp.py`, `vip_lesson.py`, `image.py`, `ai.py` |
+| `/webapp/profesor` | `bot/webapp/profesor.html` | `profesor.js`, `live_teacher.js`, `live_call.js`, `live.css` | `live_webapp.py`, `live_teacher.py`: `/api/vip/teacher/live/*` |
+| `/webapp/interprete` | `bot/webapp/interprete.html` | `interprete.js`, `live_interpreter.js`, `interpreter_facts.js`, `live_call.js`, `live.css`, `interprete.css` | `live_webapp.py`, `translator_history.py`: `/api/vip/translator/{start,end,history}` |
+| `/webapp/sonidos` | `bot/webapp/sonidos.html` | `sonidos.js`, `es_ui.js`; dữ liệu `bot/content/es/sounds.json` | không gọi mạng |
 | `/webapp/grammar` | `bot/webapp/grammar.html` | `es_content.js` (sinh khi build), `es_grader.js`, `es_ui.js`, `es_ui.css`, `grammar.js` |
 | `/webapp/leccion` | `bot/webapp/leccion.html` | `es_content.js`, `es_grader.js`, `es_ui.js`, `lesson_view.js`, `leccion.js` |
 | `/webapp/practica` | `bot/webapp/practica.html` | `es_content.js`, `es_grader.js`, `es_ui.js`, `practice_es.js` |
@@ -404,52 +407,13 @@ Không tự suy luận toàn bộ schema từ tên hàm; đọc câu lệnh SQL 
 
 
 
-### 5.2. Trang Gặp giáo viên / Live / Luyện thi
+### 5.2. Trang gọi giáo viên
 
-- `bot/webapp/vip.html`: trang nhiều chế độ; kiểm tra query `teacher=1` hoặc `mode=teacher` để phân biệt tiêu đề/luồng. Có script giáo viên và các module phòng học/chủ đề.
-- `bot/webapp/voice.html`: phòng hội thoại Live, dùng `live_teacher.js` và `live_translator.js`.
-- `bot/webapp/live_teacher.js`: logic phía trình duyệt liên quan giáo viên Live, realtime/session UI.
-- `bot/webapp/teacher_room.js` + `teacher_room.css`: giao diện phòng/room. Avatar cô Lily: `avatarSvg(kind)`/`paintAvatars()` gắn ảnh vào mọi `[data-ava]`: `.tr-hero`, `.tr-bar`, `.tr-say-ava`, `.tr-mini-ava` → `lily_idle.webp` (chỉ chớp mắt); `#trHalo` (`data-ava="live"`, màn cuộc gọi) → `lily_idle.webp` khi giáo viên nghe, `lily_talk.webp` (chớp mắt + mấp máy) chồng lên khi giáo viên đang nói (`.tr-halo.speaking`); bật giảm chuyển động → `lily_avatar.webp`. Ảnh sinh bằng `tools/make_icons.py`.
-- `bot/webapp/teacher_topics.js`: danh sách/chủ đề/flow chọn bài/chủ đề giáo viên (khóa `td.*`; `vi/d/g/p` của nhóm, mục đặc biệt, mức và chủ đề là getter đọc `AppI18n` lúc truy cập, thiếu khóa thì giữ chuỗi tiếng Việt gốc; `r` gửi AI giữ tiếng Anh).
-- Đa ngôn ngữ Hội thoại AI Live: `voice.html` gắn `data-i18n` và gọi `Lx('vl.*')`; `applyLang()` chạy lúc nạp và khi nhận `app-lang` lúc không có cuộc gọi.
-- Đa ngôn ngữ Phiên dịch Live: `bot/webapp/translator.html`, `bot/webapp/live_interpreter.js` (khóa `tl.*` trong `bot/i18n/*/app.json`); test `tools/test_live_interpreter.mjs` giả lập `AppI18n` bằng `tools/i18n_stub.mjs`.
-- Đa ngôn ngữ phụ đề Live và API: `bot/webapp/live_translator.js` (`lc.*`), `bot/system/live_webapp.py` (`bot.live_web.*` trong `bot/i18n/*/bot.json`).
-- Đa ngôn ngữ màn Gặp giáo viên: chuỗi tĩnh của `vip.html` gắn `data-i18n` (`tc.*`, `rm.*`), chuỗi động gọi `Lx()`; `applyLang()` chạy khi nhận `app-lang`. `teacher_room.js` gọi `Lx('rm.*')`, tên giáo viên truyền qua `{t}`. `live_teacher.js` (`lt.*`) cần `window.AppI18n.t`; câu hiển thị của `bot/system/teacher.py` nằm ở `bot/i18n/<mã>/bot.json` (`bot.teacher.*`).
-- `bot/webapp/teacher_grammar.js`: `window.TEACHER_GRAMMAR = { levels, topics }` – 64 chủ điểm ngữ pháp A1 → C2 (id `g-<lv>-…`, trường `lv/i/vi/en/d/f/g/p/m`: trình độ, biểu tượng, tên Việt/Anh, mô tả, cấu trúc, mục tiêu, câu ví dụ [Anh, Việt], lỗi hay gặp [sai, đúng]). Nạp trước `teacher_room.js`.
-- `bot/webapp/teacher_content.js`: `window.TEACHER_CONTENT = { topics, grammar }` – nội dung tiếng Anh mở rộng cho 116 chủ đề (`p` mẫu câu, `d` hội thoại 8 câu, `q` câu hỏi, `s` tình huống) và 64 chủ điểm (`x` ví dụ, `e` bài luyện [đề, đáp án], `d`, `q`, `s`), khóa = id chủ đề. Câu lẻ trong `d` là phần giáo viên. Thêm chủ đề mới thì phải thêm nội dung ở đây (`tools/pending/test_live_lesson_plan.py` kiểm tra).
-- `bot/system/live_lesson_plan.py`: giáo án 15–20 phút theo bước của kênh `teacher_live` (xem AI_CONTEXT_CORE 4.6e); đồng hồ và giữ nhịp ở `LessonPacer` trong `live_teacher.js`.
-- `bot/webapp/live_translator.js`: client xử lý Live translator/voice feature được nạp trong một số trang Live.
-
-**Chọn trình độ khi nói chuyện:** cả "Hội thoại Live" và "Gặp giáo viên" có hàng nút `A1 · A2 · B1 · B2 · C1 · C2`; tiếng Việt trong lời giáo viên giảm dần theo cấp. Không có chế độ "Tự động": mặc định luôn đang chọn trình độ hiện tại của người dùng (hồ sơ trên máy); chỉ khi người dùng chọn mức khác mới theo lựa chọn đó.
-
-- Thang ngôn ngữ (≈ % lời giáo viên bằng **ngôn ngữ giải thích**, mặc định tiếng Việt): A1 85 · A2 65 · B1 40 · B2 20 · C1 5 · C2 0. Hai nơi giữ số liệu và **phải khớp nhau**: `language.SUPPORT_SHARE` (`bot/system/language.py`; `LIVE_VI_SHARE` trong `live_teacher.py` là tên cũ trỏ cùng dict) và trường `vi` (tên khóa cũ) của `LiveLevel.LEVELS` (`bot/webapp/live_teacher.js`). Thanh tỉ lệ `levelMix` hiện cờ 🇻🇳 khi giải thích bằng tiếng Việt, `🗣️ x% <tên bản ngữ>` cho ngôn ngữ khác, `🇬🇧 100% English` khi giải thích bằng English.
-- Dữ liệu dùng chung: `window.LiveLevel` (cuối `bot/webapp/live_teacher.js`) – `get/set/user/setUser/chosen/source/hint/info/mix/LEVELS` (6 mức A1–C2, mỗi mức có `code,label,vi,name,short,hint`). Hai khóa localStorage: `vz_user_level` (`USER_KEY`, bản sao trình độ hồ sơ – ghi bởi `LiveLevel.setUser()` trong `vip.html` `access()`/tool `set_learning_level`, `voice.html` khi mở trang (đọc `/api/vip/access`) và `Prof.mirror()` trong `src/app.js`) và `vz_live_level` (`KEY`, lựa chọn riêng; chọn đúng trình độ của mình → xóa khóa này). `get()` = lựa chọn riêng ‖ trình độ người dùng ‖ `A1`, không bao giờ rỗng. Chỉ lưu trên máy, **không** đổi `students.level` trong SQLite.
-- Giao diện: `voice.html` (`#lvlBox/#lvlSeg/#lvlBar/#lvlMix`, hàm `renderLevel()`; hàng chọn giáo viên `.tch`); phòng giáo viên vẽ vào mọi `.tr-lvl` bằng `renderLevels()` + `mixHtml()` trong `teacher_room.js` (trang chính trong `#trLvlFold`, giá trị `#trLvlCur`; thẻ chủ đề `#trDetailIn`; sheet chủ đề tự nhập `#trCustom`); CSS `.tr-lvl*` (`.tr-lvl-seg` 6 cột đều, `.tr-lvl-bar`, `.tr-lvl-mix`, `.tr-lvl-src` – dòng "Theo trình độ hiện tại của bạn" / "Bạn đang chọn …") cuối `teacher_room.css`; `TeacherRoom.renderLevels()` công khai để `vip.html` vẽ lại sau khi đọc hồ sơ. Nút bị khóa khi đang gọi (đổi áp dụng từ buổi sau).
-- Gửi đi: `LiveTeacherClient` nhận tùy chọn `liveLevel` (hàm/chuỗi) và gộp `live_level` vào `client_context` của `POST /api/vip/teacher/live/setup`. `voice.html` và `teacherStartLive()` trong `vip.html` đều truyền `liveLevel:()=>LiveLevel.get()`.
-- Máy chủ: `live_teacher.chosen_live_level()` (nhận `LIVE_LEVELS` A1–C2) + `level_rule()` (`_LEVEL_LANGUAGE_RULES`, mỗi mức có tỉ lệ, việc gì nói tiếng Việt / tiếng Anh, độ dài câu và một lượt nói mẫu) tạo khối "LEVEL AND LANGUAGE" đặt **ở cuối** system instruction, chỉ cho kênh Live (`teacher_live`, `voice_live`). `build_live_setup()` trả `opening_text = opening_text(level)` – câu "[APP] SESSION START" kèm lời nhắc tỉ lệ (`LEVEL_OPENING`). Mức chọn cũng quyết định `vad_config()` (A1/A2 chờ im lặng 1200 ms). Không nhận được `live_level` (bản app cũ…): `build_live_setup()` điền `profile_live_level(snap)` = trình độ hồ sơ (mặc định A1) nên luôn có khối LEVEL AND LANGUAGE. `APP_LEVELS` (A1–C1, tool `set_learning_level`) không đổi. Kênh chữ `teacher_text` không dùng khối này.
-
-**Học ngữ pháp với giáo viên:** nút `#trOpenGrammar` (dưới hàng trình độ trên trang chính `vip.html?teacher=1`).
-
-- `teacher_room.js`: `ensureGrammar()` tạo sheet `#trGrammar` (chèn trước `#trDetail` để thẻ chi tiết nổi trên), tab trình độ `#trGLv [data-glv]` (A1…C2 + "Gần đây"), tìm kiếm `#trGQ` (ưu tiên khớp nguyên cụm không dấu), lưới `#trGList [data-gid]`; `openGrammarDetail(id)` dùng chung `#trDetailIn` (cấu trúc `.tr-g-form`, lỗi hay gặp `.tr-g-mis`, câu ví dụ chạm để nghe, `.tr-lvl`) → `startCall(t)`. "Chủ đề khác" sau buổi ngữ pháp quay lại danh sách ngữ pháp. Mở thẳng: `?grammar=<id>` hoặc `?grammar=B1`. API: `TeacherRoom.openGrammar(lv)`, `TeacherRoom.openGrammarTopic(id)`.
-- localStorage mới (chỉ thêm): `tr_gram_recent_v1` (8 chủ điểm gần đây), `tr_gram_lv_v1` (tab trình độ đang chọn).
-- `payload(t)` với chủ điểm ngữ pháp gửi `conversation_topic = {id, title, title_vi, kind:'grammar', structure ("dòng 1 | dòng 2"), goals≤4, phrases≤6 (câu ví dụ), mistakes≤4 ("sai → đúng"), level A1…C2, category:'Grammar', custom:false}`; chủ đề trò chuyện giữ nguyên dạng cũ.
-- Máy chủ: `live_teacher.topic_rule()` nhánh `kind == 'grammar'` → khối "GRAMMAR LESSON" 7 bước (khởi động → cách dùng + câu hỏi kiểm tra → cấu trúc khẳng định/phủ định/câu hỏi, phát âm, dấu hiệu → so sánh + lỗi điển hình của người nói ngôn ngữ giải thích kèm lý do (`language.cause`, L1 chưa biết → lỗi phổ biến) → luyện có kiểm soát 6–10 câu từng câu → luyện tự do → tóm tắt), ngôn ngữ giảng theo khối LEVEL AND LANGUAGE nếu có, không thì theo trình độ chủ điểm. `GRAMMAR_LEVELS = APP_LEVELS + ('C2',)` chỉ dùng cho nhãn chủ điểm; `APP_LEVELS` không đổi. Mọi giá trị từ app vẫn cắt ngắn + trong ngoặc kép (`TOPIC_MAX_STRUCTURE = 360`, `TOPIC_MAX_MISTAKES = 4`).
-
-**Thiết kế lại phòng giáo viên + Buổi học 1–1:**
-
-- Trang chính `#trHome` (markup trong `vip.html`): thẻ `.tr-hero` (giữ `#trHello #teacherPhase #trStLevel #trStDue #trStMastered #trStCalls`) → `#trResume` (`.tr-resume`, chỉ hiện khi `teacherState.lesson` có) → **① Chọn cách học** `.tr-modes`: hàng `.tr-mode-row` gồm `#trOpenTopics` (**"Trò chuyện với giáo viên theo chủ đề"**; `#trCtaSub` = "Gọi bằng giọng nói · N chủ đề · M tình huống đóng vai") + `#trOpenGrammar`, **bên dưới** là `#teacherStart` (thẻ chính `.tr-mode.main`, Buổi học 1–1) → **② Củng cố & đánh giá** `.tr-list .tr-row`: `#teacherReview` (+ `#trDueBadge` số mục cần ôn), `#teacherReset`, `#trOpenLevel` → **③ Chủ đề gợi ý** `#trSuggest` (`#trSeeAll`) → **④ Tiến độ & cài đặt**: `details.t-fold` (`#teacherRoadmap #teacherPlan`) + `#trLvlFold` (hàng `.tr-lvl`, giá trị đang chọn `#trLvlCur`).
-- "Chọn mức học": bảng trượt `#trLevelSheet` (trong `vip.html`, `teacher_room.js` chuyển ra `body` khi bind), bên trong `#teacherUpgradeBox` giữ nguyên `[data-teacher-level]` A2…C1 và `#teacherUpgrade` (logic `teacherUpgrade()` của `vip.html` không đổi). Esc / chạm nền để đóng.
-- Màn Buổi học `#trLesson`: thanh `.tr-bar` dính trên cùng (`#trLsSub` chủ đề · kỹ năng, `#trLsStep` "Bước N"), `#trLsStats` (đúng x/y, điểm TB, số bài – chỉ trong phiên trang, không lưu). Trong `.t-stage`: `#teacherFeedback` (① nhận xét bài vừa làm: `.tr-fb` điểm `.tr-score`, `.tr-fb-you`, sai → đúng `.tr-fix`) → `#teacherLesson` (lời giáo viên `.tr-say`, khối Bài học `.tr-blk` với `.tr-focus` + ví dụ `.tr-phrase[data-lsay]` chạm để nghe bằng speechSynthesis) → `#trTaskBox` (`#trTask` nhiệm vụ + gợi ý theo `task_type`, `#teacherChoices`, `#teacherAnswer`, `.teacher-actions`) → `#teacherProgress`. Bài `task_type=choice` ẩn ô viết/nút gửi; `#teacherContinue` là nút phụ "Bỏ qua" khi chưa `finished`. Khi ở màn này `body.tr-in-lesson` ẩn tiêu đề trang + `#teacherNav`.
-- **Thiết kế lại màn Buổi học 1–1** – sửa lỗi ảnh giáo viên phình 440 px đè lên bài học + làm lại toàn bộ giao diện. Gốc lỗi: `paintAvatars()` chèn `<img>` vào mọi `[data-ava]`, nhưng luật cỡ ảnh cũ chỉ áp cho con của `.tr-ava` nên `.tr-say-ava` / `.tr-mini-ava` (span trần) hiện ảnh nguyên cỡ. Nay `teacher_room.css` có luật chung `[data-ava]{overflow:hidden;border-radius:50%}` + `[data-ava] img{width:100%;height:100%;object-fit:cover}` và mọi chỗ vẽ ảnh dùng `<span class="… tr-ava" data-ava>` có kích thước cố định (bong bóng 40 px, hàng đang soạn 40 px, màn giới thiệu 56 px). **Không thêm `[data-ava]` mới mà không đặt width/height cho khung.**
-  - Markup `vip.html`: `.tr-bar` chỉ còn ‹ · tiêu đề (`#trLsSub`) · `#trLsStep` (bỏ ảnh thứ hai vì vỏ app đã có ảnh ở tiêu đề); màn giới thiệu `.tr-intro` có ảnh `.tr-intro-ava`, chu trình dạng đường thời gian `.tr-cycle` và nút `#trIntroGo` "Bắt đầu buổi học" (click → `#teacherStart.click()`, xử lý trong `teacher_room.js` cạnh `lessonSay`); đáp án `renderTeacherChoices()` vẽ `<span class="tr-opt-k">A</span><span>nội dung</span>`; `teacherRenderNotes/teacherShowSummary` bọc trong `.tr-note`, thông báo lỗi/thiếu key trong `.tr-note.bad`, dòng phân tích `#teacherAnalysisLine.tr-analysis` (hết style nội tuyến).
-  - `teacher_room.js`: `renderSessStats()` → 3 ô `.tr-lst` (Đúng x/y · Điểm TB · Đã làm; chỉ hiện sau bài đầu); `feedbackHtml()` → `.tr-fb` có đầu thẻ tô màu theo kết quả, vòng điểm `.tr-score[data-p]` (`paintRings()` đặt `--p` bằng CSSOM), câu trả lời của bạn, sai → đúng; `lessonHtml()` → bong bóng `.tr-say .tr-bubble` + thẻ `.tr-blk` (giải thích, `.tr-focus` trọng tâm, ví dụ `.tr-phrase` có nút loa `.tr-spk`); `taskHtml()` → thẻ nhiệm vụ có chip kiểu bài + gợi ý `.tr-task-hint`; số mục là `<i class="tr-n">1|2|3</i>` (1 nhận xét → 2 bài học → 3 nhiệm vụ, hoặc 1 bài học → 2 nhiệm vụ); `typingHtml()` (đang soạn có khung chờ `.tr-skel`, đang chấm không có); thẻ lỗi `.tr-err` có `.tr-err-ico` + `#trLsRetry`; `tidyProgress()` tách `#teacherProgress` thành từng dòng `.tr-pg`.
-  - CSS (`teacher_room.css`, khối "Buổi học 1–1"): thẻ dùng `--tr-card/--tr-line/--sh-1` và `color-mix` theo token `--c-*` nên đúng cả chế độ Sáng/Tối, Lily/Leo; hàng nút trong `.tr-taskbox` là flex-wrap (Gửi 100 %, 🎙️ + Bỏ qua chia hàng; `#teacherContinue.primary` khi `finished`); `#trLesson{overflow-wrap:anywhere}` chống tràn ngang.
-  - Giữ nguyên hợp đồng DOM/ID mà `vip.html` và test dùng (`#trLesson .tr-bar #trLsSub #trLsStep #trLsStats .t-stage #teacherFeedback #teacherLesson #trTaskBox #trTask #teacherChoices #teacherAnswer(Label) #teacherSubmit #teacherRecord #teacherStopRecord #teacherAudio #teacherContinue #teacherProgress #trLsRetry [data-lsay]`). Không đổi API, payload, localStorage hay SQLite.
-  - Test: `tools/pending/e2e_teacher_tools.py` (15: trắc nghiệm của giáo viên, tab Nói, dòng phân tích sau cuộc gọi, thông báo khi mất mạng), `tools/pending/e2e_page_races.py` (9: mở micro, Kiểm tra, danh sách bài học và cộng đồng khi lỗi mạng).
-  - Test: `tools/pending/e2e_teacher_lesson.py` (32 kiểm tra; thêm: ảnh ≤ 64 px / khung 40 px, không đè bong bóng, không tràn ngang, nút bắt đầu ở màn giới thiệu, ô số liệu, vòng điểm, chữ A/B, đánh số mục, trạng thái đang soạn/đang chấm/lỗi). Lỗi 404 `/favicon.ico` của máy chủ thử là do môi trường test, không phải lỗi app.
-- Hợp đồng vip.html ↔ teacher_room.js: `teacherRun()` vẫn gọi AI, lưu `teacherState` và đặt hiển thị nút như cũ, cuối khối `try` gọi `TeacherRoom.onLessonData(d, kind, evaluationInput)` (vẽ lại theo bố cục mới), trong `catch` gọi `TeacherRoom.onLessonError(kind, e)` (thẻ lỗi + nút Thử lại). `onLessonStep(kind)` hiện trạng thái "đang soạn bước" / "đang chấm bài" và xóa `#teacherProgress` đầu mỗi bước. `show()` đặt `#teacherFeedback` **trước** `#teacherLesson`. Không đổi API, payload, localStorage hay SQLite.
-
-**Khi lỗi chỉ xuất hiện trong phòng giáo viên:** không chỉ đọc Python backend. Đọc HTML + script được include + API handler tương ứng + theme `bot/webapp/app-theme-*.css` + bridge nếu gọi API.
+- `bot/webapp/profesor.js`: chọn giáo viên, trình độ, chủ đề, hỏi lưu, màn gọi, tổng kết. Chuỗi `vz.t.*`.
+- `bot/webapp/live_teacher.js`: kết nối Gemini Live, đồng hồ, nối lại, gợi ý, hết giờ, công cụ ghi nhớ; cuối tệp là `window.LiveLevel` (A1 đến C2).
+- `bot/webapp/live_call.js`: cổng và đồng hồ chung của mọi cuộc gọi.
+- `bot/system/live_teacher.py` + `bot/system/prompts/live_teacher_master.txt`: lời dặn; `live_lesson_plan.py`: các bước theo thời lượng; `teacher_memory.py`: ghi nhớ; `transcript_analysis.py`: tóm tắt sau cuộc gọi.
+- Test: `test_live_teacher.py`, `test_live_call.mjs`, `test_teacher_persona.py`, `e2e_live.py`.
 
 ### 5.6. Bốn trang kỹ năng: Luyện nói / nghe / viết / Kiểm tra
 
@@ -463,7 +427,7 @@ Không tự suy luận toàn bộ schema từ tên hàm; đọc câu lệnh SQL 
   - `POST /api/practice/open {skill,id,mode}`: `resume` (đang dở) hoặc `redo`; trả `resumed` (true = tiếp tục đúng chỗ). Nghe: tiếp tục **không** gọi `start_listening_attempt` trên lượt `active` (hàm này đặt `current_index` về 0); làm lại tạo lượt mới từ bài đã có (`_attempt_from_lesson`). Viết: tiếp tục lượt `started`; làm lại = `start_writing_attempt` cùng đề. Quiz: tiếp tục bộ `picks` đang dở; làm lại = `_qs_create` bộ mới cùng `base` + cùng câu hỏi.
   - `GET /api/practice/review`: nói (các lượt + bản sửa), nghe (từng câu + transcript + từ vựng), viết (bài + chỗ sửa + bài mẫu), quiz (câu chọn/đáp án/giải thích) — đều đọc từ DB/JSON, KHÔNG gọi AI. `POST /api/practice/quiz/progress` lưu đáp án đang chọn sau mỗi câu.
   - **Frontend**: `practice_core.js` thêm `PX.libLoad/libOpen/libReview/libMeta/libResume/libList/libBind` (thẻ "Tiếp tục bài đang làm" + danh sách + bảng chọn Tiếp tục/Làm lại/Xem lại); CSS `.px-lib/.px-lr/.px-resume/.px-lib-acts/.px-turn` trong `practice.css`. Mỗi trang có `openItem(it, mode)` + `review(it)` và màn xem lại riêng (không hỏi xác nhận khi Back: tự lưu + toast). Luyện viết: bản nháp theo từng đề trong `localStorage` (`px_writing_draft_v2`, khóa `draft_key`).
-  - Test: `tools/test_practice_web.py` (165, có 4 mục "Kho bài"), `tools/pending/e2e_practice.py` (74).
+  - Test: `tools/test_practice_web.py` (165, có 4 mục "Kho bài").
 
 ### 5.7. Trang Career English (Tiếng Anh chuyên ngành, chỉ PRO)
 
@@ -473,11 +437,11 @@ Không tự suy luận toàn bộ schema từ tên hàm; đọc câu lệnh SQL 
 
 ### 5.3. Phiên dịch
 
-- Trang: `bot/webapp/translator.html`. Chiều dịch và thiết bị nghe nằm trong `#setupMore`, mặc định thu gọn thành nút `#setupTg` hiện lựa chọn đang dùng (`#setupSum`, ghép từ nhãn các nút `aria-pressed`); nhớ bằng `localStorage vz_tl_setup_open`. Đang dịch (`body.running`) thì ẩn nút này và giữ hàng chọn loa gọn như cũ. `header.wrap` tự cuộn khi màn hình thấp để thanh micro không bị đẩy ra ngoài.
-- Script: `bot/webapp/live_interpreter.js`.
-- Backend: `bot/system/live_webapp.py` (translator config/history/page/script endpoints), `bot/system/translator_history.py`.
-- Bridge: `src/inpage.js` và `src/worker.js` nếu request bị fail hoặc response/audio không về.
-- Nếu chức năng dùng Live model, kiểm tra model setup và service/model registry liên quan; đừng nhầm `live_interpreter.js` với `live_translator.js`.
+- `bot/webapp/interprete.js`: giao diện, lịch sử, nghe lại, đồng hồ. Chuỗi `vz.ip.*`; lỗi kết nối `tl.*`.
+- `bot/webapp/live_interpreter.js`: hai phiên dịch song song, chống vọng, xếp lượt đọc, đổi chiều, nối lại, giữ âm thanh để nghe lại.
+- `bot/webapp/interpreter_facts.js`: đối chiếu giờ và con số.
+- `bot/system/translator_history.py`, `bot/system/live_webapp.py` (`translator_*`).
+- Test: `test_live_interpreter.mjs`, `test_interpreter_calls.mjs`, `test_interpreter_history.py`, `e2e_live.py`.
 
 ### 5.4. Bài học AI / Xưởng tạo bài
 
@@ -485,14 +449,11 @@ Hai giao diện tạo bài khác nhau nhưng dùng chung một số thành phầ
 
 | Luồng | Frontend | Dịch vụ chính |
 |---|---|---|
-| Bài học AI (Bài học của tôi / Tạo bài học mới / Cộng đồng) | `hoc_homnay.html` | `vip_lesson_core.js`, `lesson_view.js/css` |
-| Xưởng tạo bài từng bước | `taobai.html` | `vip_lesson_core.js`, `lesson_view.js/css` |
 | Job, trạng thái, thư viện, ảnh, lưu bài | — | `bot/system/vip_lesson.py` |
 | API endpoints và HTML serving | — | `bot/system/live_webapp.py` |
 | Sinh prompt/lesson, lịch tạo lesson | — | `lesson_factory.py`, `ai.py`, `teacher.py`, có thể `image.py` |
 | Tạo ảnh | Frontend gọi API | `image.py` + Cloudflare/native HTTP integration ở `app_runtime.py` |
 
-**`hoc_homnay.html` từ 15/12/2026 chỉ còn 3 tab: "📦 Bài học của tôi" (mặc định, có `#resume`), "✨ Tạo bài học mới", "🌍 Cộng đồng". Từ 16/12/2026 ba tab là 3 trang vuốt NGANG trong `#hhPager.hpager` (CSS scroll-snap riêng của trang, không dùng `app.css`): `#view-mine`, `#view-create`, `#view-community` (đúng thứ tự tab, mỗi `section.view.hpage` rộng 100% và tự cuộn DỌC riêng; `main` cao 100% khung, `.page-head` và `.tabs` đứng yên ở trên; chế độ đọc bài `body.reading` trả `main` về chiều cao tự nhiên). `setView(v, smooth)` chỉ còn tô tab (`paintTabs`), cuộn pager tới trang (`movePager`, đảo dấu khi `direction:rtl`), rồi chạy `renderMine()/renderResume()` hoặc `Comm.show()`; bấm tab gọi `setView(v, true)` (cuộn mượt, `tabLock` giữ tab không nhấp nháy). Vuốt tay: listener `scroll` của `#hhPager` tô tab theo trang gần nhất và, sau 120 ms đứng yên, gọi `setView` nếu trang đã đổi (nên vuốt cũng vào `viewStack` cho nút Back như bấm tab). Mở trình đọc bài ẩn `#shell` làm pager mất vị trí; `setView(currentView)` của `#readerBack` đưa pager về đúng trang. Trang không còn dùng class `hide` để ẩn/hiện; test kiểm tab đang mở bằng `.tab.active`.** Danh sách ở "Bài học của tôi" và "Cộng đồng" là lưới thẻ (`.grid` 2 cột, `.tile.lc`): khung ảnh 4:3 `.lc-media` (ảnh bìa/ảnh bài trong `.ico`, không có ảnh thì emoji `iconFor` trên nền gradient `gradFor()` g0–g5), nhãn trình độ/trạng thái nổi trên ảnh (`.lc-tags`), thân thẻ `.lc-body` (tiêu đề, ngày, tiến độ, nút). Thẻ cộng đồng dựng trong `community_lib.js` (`render()`, giữ `.cl-tile`, `[data-cl]`, `.ico[data-cover]`, `data-act`), nhận thêm `gradFor` từ `mount()`. Dấu hiệu tài nguyên chỉ là biểu tượng không chữ xếp một hàng (`pills(r)`, `.cl-pills`/`.cl-pill`, `aria-label` lấy từ `cl.img_ok`/`cl.audio_ok`): 🖼️ khi có ảnh (`image_count > 0`), 🔊 khi audio đủ (`audio_status === 'complete'`); thiếu cái nào ẩn cái đó, thiếu cả hai thì không có hàng nào. Tab tạo bài: khung đầu `.mk-hero`, ô chủ đề, gợi ý chủ đề `IDEAS` (tiếng Anh, bấm để điền), nút lớn `#start`; thanh tiến độ `#progressBox` chỉ hiện khi bắt đầu tạo. Đã bỏ tab "Thư viện bài" (`#view-today`, `loadWarehouse`/`loadOwn`/`renderWarehouse`, `libTile`/`ownTile`) và nút sang Xưởng tạo bài; `?tab=today` rơi về `mine`. Bài người học tạo vẫn lưu ở IndexedDB `vozneli_lessons` store `lessons` và mở bằng `openMine()`; bài tạo ở Xưởng tạo bài (cùng store) cũng hiện ở "Bài học của tôi". Tạo xong: nút "📦 Xem trong Bài học của tôi". Trang `taobai.html` và route của nó vẫn còn nhưng không có lối vào từ giao diện. `/api/vip/lesson/library` còn ở server nhưng WebApp này không gọi nữa.
 
 **Không gộp hai kho bài hoặc hai luồng lưu chỉ vì nhãn giao diện tương tự.** Khi sửa, truy vết endpoint và hàm save/load thực tế để biết bài đang lưu ở đâu.
 
@@ -502,7 +463,7 @@ API routes được đăng ký bởi `live_webapp.add_routes(app)`, sau đó `ap
 
 **VIP / giáo viên / lesson / translator (`bot/system/live_webapp.py`):**
 
-- Translator: `/api/vip/translator/config`, `/api/vip/translator/history` (GET/POST).
+- Phiên dịch: `/api/vip/translator/start`, `/end`, `/history` (GET; POST để lưu hoặc `delete:true` kèm `session_id` hay `all:true`).
 - VIP access/context: `/api/vip/access`, `/api/vip/learning/context`.
 - Teacher live: `/api/vip/teacher/live`, `/api/vip/teacher/progress`, `/api/vip/teacher/tool`, `/api/vip/teacher/live/setup`, `/api/vip/teacher/live/end`, `/api/vip/teacher/session/analysis`, `/api/vip/teacher/instruction`.
 - Lesson library: `/api/vip/lesson/library`, `/api/vip/lesson/library/{lesson_id}`, `/api/vip/lesson/library/{lesson_id}/asset/{asset}`; `POST /api/lesson/{lesson_id}/timeline` (WebApp lưu timeline đã căn cho bài kho một file, chỉ khi bài có `audio_main_path`).
@@ -538,7 +499,6 @@ Trang 6000 từ chỉ có **một lớp source**: `bot/webapp/vocab6000/`:
 - `bot/webapp/vocab6000/modules/app.js` — vỏ app (thay bản gốc cũ không còn được dùng).
 - `bot/webapp/vocab6000/modules/home.js`, `modules/learn.js` — Trang Hôm nay và luồng học từng từ.
 - `bot/webapp/vocab6000/assets/css/skin.css` — lớp giao diện phủ trên `app.css`, dùng token của `src/tokens.css`.
-- `bot/webapp/app-theme-live.css` (vip, voice, translator – theo chế độ Sáng/Tối của app), `bot/webapp/app-theme-light.css` (taobai, hoc_homnay, api-key; dùng biến tokens nên cũng theo chế độ tối) — build chèn link vào trang THEMED. `bot/webapp/app-ui.css` — lớp giao diện chung build chèn vào MỌI trang (phông chữ, bỏ tiêu đề trùng, hộp thoại = bảng trượt).
 
 `tools/build.py` copy `bot/webapp/` → `www/webapp/`, patch URL/inpage.js, chèn token/theme; **không còn bước chép đè**. Sửa file trong `bot/webapp/` là thay đổi đi thẳng vào APK sau khi build lại.
 
@@ -569,7 +529,7 @@ File chính:
 - `bot/webapp/vocab6000/modules/*`: module chức năng.
 - `bot/webapp/vocab6000/assets/css/app.css`: style gốc.
 - `bot/webapp/vocab6000/assets/css/skin.css`: lớp giao diện mới.
-- `bot/webapp/app-theme-light.css`, `app-theme-live.css`, `app-ui.css`: style phủ cho nhóm WebApp khác của app (theo chế độ Sáng/Tối của app).
+- `bot/webapp/app-theme-light.css`, `app-ui.css`: style phủ cho nhóm WebApp khác của app (theo chế độ Sáng/Tối của app).
 
 ### 6.3. Bản đồ module 6000 từ
 
@@ -691,7 +651,7 @@ Chọn đúng nhóm theo yêu cầu:
 
 | Feature | Bắt buộc | Mở rộng khi cần |
 |---|---|---|
-| Bài học theo trình độ / Bài hôm nay | `bot/commands/lesson.py`, `bot/system/lesson_engine.py`, `bot/system/learner.py` | `teacher.py`, `language.py`, `lesson_factory.py`, `src/pretty.js`, `src/app.js` |
+| Bài học theo trình độ / Bài hôm nay | `bot/commands/lesson.py`, `bot/system/learner.py` | `teacher.py`, `language.py`, `lesson_factory.py`, `src/pretty.js`, `src/app.js` |
 | Từ vựng thường | `bot/commands/vocab.py`, `bot/system/learner.py` | `ai.py`, `tts.py`, `review_coach.py`, `src/pretty.js` |
 | Ngữ pháp | `bot/commands/grammar.py`, `bot/system/learner.py` | `ai.py`, `teacher.py`, `tts.py` |
 | Luyện nghe (**trang riêng**) | `bot/webapp/listening.js`, `bot/system/practice_web.py`, `bot/webapp/practice_core.js` | `bot/commands/listening.py` (`_generate`, `import_cloud`), `learner.py`, `tts.py`, `community_library.py` (hàng chờ audio), `src/community.js` (`random`), `src/app.js` (`SKILL_PAGES`) |
@@ -748,49 +708,17 @@ Chọn đúng nhóm theo yêu cầu:
 
 **Mở rộng:** `bot/system/voice_coach.py`, `bot/system/ai.py`, Android permission manifest và plugin config khi lỗi quyền/native.
 
-### 7.10. Giáo viên AI Live / cô Lily / công cụ trong buổi học / memory
+### 7.10. Giáo viên AI Live, công cụ trong cuộc gọi, ghi nhớ
 
-**Bắt buộc:**
-- `bot/webapp/vip.html` hoặc `bot/webapp/voice.html` (đúng trang)
-- `bot/webapp/live_teacher.js`
-- `bot/system/live_webapp.py`
-- `bot/system/live_teacher.py`
-- `bot/system/teacher_memory.py`
-
-**Mở rộng:** `bot/webapp/teacher_room.js`, `teacher_room.css`, `teacher_topics.js`, `teacher_grammar.js`, `bot/system/teacher.py`, `transcript_analysis.py`, `live_model_registry.py`, `src/inpage.js`, `pyshims/app_runtime.py`.
-
-**Nếu yêu cầu liên quan trình độ / tỉ lệ ngôn ngữ giải thích–tiếng Anh của giáo viên Live:** `bot/system/language.py` (`SUPPORT_SHARE`, `language_context`, `prompt_block`, hồ sơ L1 `bot/i18n/l1/*.json`), `bot/system/live_teacher.py` (`LIVE_LEVELS`, `LIVE_VI_SHARE`, `_LEVEL_ENGLISH_RULES`, `LEVEL_OPENING_EN`, `_LEVEL_LANGUAGE_RULES`, `LEVEL_OPENING`, `opening_text`, `level_rule`, `build_system_instruction`, `build_live_setup`), `bot/webapp/live_teacher.js` (`LiveLevel`, tùy chọn `liveLevel`), `bot/webapp/teacher_room.js` (`renderLevels`, `mixHtml`), `bot/webapp/voice.html`, `bot/system/prompts/live_teacher_master.txt` (mục 4 "Language selection").
-
-**Nếu yêu cầu liên quan thời lượng / nội dung / các bước của buổi học Live:** `bot/system/live_lesson_plan.py`, `bot/webapp/teacher_content.js`, `bot/webapp/live_teacher.js` (`LessonPacer`, `lessonTool`, `keepGoing`, `lessonResume`), `bot/webapp/teacher_room.js` (`lessonPayload`, `moreHtml`, `onLesson`), `bot/system/live_teacher.py` (`_with_lesson_plan`, `build_live_setup`); test `tools/pending/test_live_lesson_plan.py`, `tools/test_live_lesson_pace.mjs`.
-
-**Nếu yêu cầu liên quan giao diện phòng giáo viên / Buổi học 1–1 (chữ):** `bot/webapp/vip.html` (markup `#panel-teacher`, `teacherRun`, `teacherStart`, `teacherUpgrade`, `renderTeacherChoices`), `bot/webapp/teacher_room.js` (`renderHome`, `onContext`, `onLessonStep`, `onLessonData`, `renderLesson`, `onLessonError`, `resumeLesson`), `bot/webapp/teacher_room.css` (`.tr-mode*`, `.tr-row`, `.tr-fb`, `.tr-blk`, `.tr-taskbox`); test `tools/pending/e2e_teacher_lesson.py`.
-
-**Nếu yêu cầu liên quan "Học ngữ pháp với giáo viên" (A1–C2):** `bot/webapp/teacher_grammar.js` (dữ liệu chủ điểm), `bot/webapp/teacher_room.js` (`ensureGrammar`, `renderGrammar`, `openGrammarDetail`, `payload`), `bot/webapp/teacher_room.css` (`.tr-mode.gram`, `.tr-g-*`), `bot/webapp/vip.html` (`#trOpenGrammar`, thẻ script), `bot/system/live_teacher.py` (`topic_rule`, `GRAMMAR_LEVELS`); test `tools/test_es_content.py`, `tools/pending/e2e_teacher_grammar.py`, mục cuối `tools/test_pyodide.mjs`.
-
-### 7.11. Hội thoại Live / voice room / xử lý âm thanh realtime
-
-**Bắt buộc:**
-- `bot/webapp/voice.html`
-- `bot/webapp/live_teacher.js`
-- `bot/system/live_webapp.py`
-- `bot/system/live_teacher.py`
-
-**Mở rộng:** `live_audio.py`, `live_model_registry.py`, `teacher_memory.py`, `transcript_analysis.py`, `src/inpage.js`, `src/worker.js`. Chọn trình độ: xem ghi chú cuối Mục 7.10.
+Xem Mục 5.2. Bắt buộc: `bot/webapp/profesor.js`, `bot/webapp/live_teacher.js`, `bot/system/live_teacher.py`. Chỉ khi cần: `bot/system/teacher_memory.py`, `bot/system/transcript_analysis.py`, `bot/content/es/topics.json`.
 
 ### 7.12. Phiên dịch Live
 
-**Bắt buộc:**
-- `bot/webapp/translator.html`
-- `bot/webapp/live_interpreter.js`
-- `bot/system/live_webapp.py`
-- `bot/system/translator_history.py`
-
-**Mở rộng:** `src/inpage.js`, `src/worker.js`, `pyshims/app_runtime.py`, `live_model_registry.py` nếu có liên quan model.
+Xem Mục 5.3. Bắt buộc: `bot/webapp/interprete.js`, `bot/webapp/live_interpreter.js`. Chỉ khi cần: `bot/system/translator_history.py`, `bot/system/live_webapp.py`.
 
 ### 7.13. Bài học AI / Học hôm nay / tạo bài / thư viện bài AI
 
 **Bắt buộc:**
-- `bot/webapp/hoc_homnay.html`
 - `bot/webapp/vip_lesson_core.js`
 - `bot/webapp/lesson_view.js`
 - `bot/webapp/lesson_view.css`
@@ -799,18 +727,13 @@ Chọn đúng nhóm theo yêu cầu:
 
 **Mở rộng:** `bot/system/lesson_factory.py`, `bot/system/ai.py`, `bot/system/image.py`, `pyshims/app_runtime.py` (Cloudflare/native HTTP), `tools/build.py`.
 
-**Giao diện đọc bài – trang ngang (Horizontal Lesson Pager, `lesson_view.js/css`), thiết kế 15/12/2026:** `LessonView.render(container, lesson, opts)` dựng `.lv.lv-pg` cao cố định `--lv-h` (do `fit()` tính theo khung nhìn, sát mép trên khi khung ở đầu trang; `ResizeObserver` căn lại khi đổi chiều rộng) gồm theo thứ tự: **(1) ảnh minh họa trên cùng** `figure.lv-media#lvMedia` (con đầu tiên của `.lv-pg`, kích thước cố định theo chiều rộng `clamp(150px,56vw,300px)` – không phụ thuộc chiều cao nên không đổi khi cuộn/chuyển phần; `#lvHeroBlur` nền mờ, `#lvHeroImg` `object-fit:contain` không cắt ảnh; chưa có ảnh: `#lvHeroEmpty` với `#lvMediaArt` = biểu tượng phần đang học, `#lvHeroNote`, `#lvRetryImage`). Nổi trên ảnh: `.lv-ov` (nút quay lại `#lvBack` khi có `opts.back/onBack`, nhãn trình độ + số phút, nút ⤢ `#lvZoom`) và `figcaption.lv-status#lvStatus` (thông báo đang tạo bài, `LessonView.setStatus(text)`, nhớ qua các lần `render`) – chỉ là lớp nổi, không đẩy khung bài học; (2) `.lv-main`: `header.lv-top` (`.lv-title` 1 dòng, `.lv-sit` tình huống 1 dòng, thanh mục `nav.lv-nav[role=tablist]` nút `[data-go=<id>]`) → `#lvPager` (CSS Scroll Snap `x mandatory`, mỗi mục một `section.lv-step.lv-slide#lv-s-<id>` rộng 100 %, nội dung cuộn dọc trong `.lv-slide-in`) → `.lv-foot` (`#lvPrev`, `#lvPos` + `#lvPosName`, `#lvNext` – trang cuối là Hoàn thành). **Đã bỏ:** trang Lộ trình (`guide`, kể cả giới thiệu/mục tiêu/kế hoạch cá nhân/lời dẫn coach) – bài bắt đầu ở **Hội thoại**, 9 phần: dialogue, vocab, grammar, pron, practice, speak, write, quiz, review; khối Tiến độ (`.lv-progress/#lvPct/#lvBar`) – số phần xong vẫn tính ở `updateProgress()` (localStorage `lv_prog_<key>`, `.lv-pg[data-progress="xong/tổng/%"]`, dấu ✓ trên thanh mục); chế độ thu gọn khi cuộn (`.lv-compact`); chạm ảnh để phóng to (chỉ còn nút ⤢); hiệu ứng `transform:scale` khi phát. **Không dùng thuộc tính `data-done` trên phần tử bao** (trùng bộ chọn nút “Xong phần này”). Player audio chung `#lvPlayer` (+ hai ô audio cũ `.lv-legacy` `#lvAudioBox-en/-vi`) nằm đầu trang Hội thoại. File audio chung vẫn có lời dẫn Lộ trình ở đầu (do `buildLessonAudioScript` JS/Python sinh): `skipIntro()` tua tới đoạn đầu tiên không phải `guide-*` khi bấm “Phát toàn bài” hoặc nút play của trình phát (cần timeline). Vị trí học lưu dạng `lv_pos_<key>` = `id:<mục>`; giá trị số cũ (bản có Lộ trình) được trừ 1. Bàn phím mở khi gõ trong bài (`editing()` + chiều cao khung nhìn giảm > 120 px) thêm `.lv-typing` để tạm ẩn ảnh, đóng bàn phím ảnh trở lại. Màn hình ngang thấp (`orientation:landscape` và cao ≤ 560 px): ảnh cột trái 40 %, nội dung bên phải. `hoc_homnay.html`: khi đọc bài `body.reading` (bỏ lề `main`, ẩn `.reader-bar/.reader-status` cũ, ảnh sát mép trên bo góc dưới); `readerOpts()` truyền `back/onBack` (gọi `#readerBack` – nút Back Android vẫn dùng nó); `readerStatus()` chuyển chữ sang `View.setStatus`. `taobai.html` không truyền `back` (ảnh bo 4 góc trong thẻ). Trạng thái: `state.cur`, `state.done` (`lv_done_<key>`); đồng bộ khi vuốt (sự kiện `scroll` của `#lvPager`, `indexFromScroll`, hỗ trợ RTL) và khi bấm (`goTo`, `setCurrent`, `syncPager`, `markNav`); chỉ trang hiện tại không `inert`; phím ←/→. `bindStage()` cho vuốt ngang (pointer events, `touch-action:pan-y`) hoặc cuộn ngang trên ảnh để sang phần trước/sau (`stepBy`, hỗ trợ RTL; `state.swipedAt` tránh bấm nhầm ⤢ sau khi vuốt). Mỗi phần có màu nhận diện `--lv-acc` (gắn qua `.lv-pg[data-sec]`, `#lv-s-<id>`, `.lv-nav [data-go]`) dùng cho số thứ tự, viền trên trang, mục đang chọn. Nhãn dùng khóa có sẵn (`lv.img_alt`, `v6.mindmap.phong_to`, `app.dialog.dong`, `hh.back_list`), không thêm khóa i18n. Chú thích tình huống `.lv-sit` dùng `situationText(L)`: bài dùng danh mục → dịch theo ngôn ngữ giao diện hiện tại qua khóa `bot.situations.<nhóm>.<NN>` suy từ `situation_id` (cả bài cũ); bài AI tự chọn → `situation_label` khi trùng ngôn ngữ giao diện với `support_lang`, ngược lại `situation` (tiếng Anh). Không hiển thị thẳng `lesson.situation` của danh mục (chữ tiếng Việt gốc). Nút `[data-done]` → `markDone` (đánh dấu, sang trang kế); `finishLesson` ở trang cuối. Pager không dùng xử lý touch tùy chỉnh (chỉ khung ảnh có `bindStage`). Hợp đồng: `render`, `setImage`, `setStatus` (mới), `setAudio`, `setLessonAudio`, `playSegment`, `stopAudio`, `playAll`, `audioState`, `progress`, các ID audio (`#lvAudioLesson`, `#lvPlayer`, `#lvAudio-*`), `#lv-s-dialogue`/`#lv-s-vocab` cho công tắc che lời/nghĩa. Test: `node tools/pending/browser_test_lesson_pager.js` (49 kiểm tra: ảnh trên cùng, không còn Lộ trình/Tiến độ, ảnh và khung bài học cùng vị trí – cùng kích thước ở mọi phần và khi cuộn, thông báo nổi không đẩy khung, bàn phím, vị trí cũ, màn hình ngang, RTL, tiếng Pháp), `node tools/pending/browser_test_single_audio.js` (có kiểm tra player ở Hội thoại và “Phát toàn bài” bỏ qua lời dẫn).
 
-**Nhân vật, giọng nam/nữ, biểu cảm (hai pipeline, cùng nguyên tắc – xem AI_CONTEXT_CORE 4.10 "Audio bài học – nhân vật và giọng đọc"):** prompt `lesson_factory._prompt` (`characters[]`; mỗi lượt `character_id, speaker, gender, emotion, delivery, text`), `vip_lesson.build_prompt` (bản VIP: `dialogue: []`, bắt buộc `characters`), kiểm tra `lesson_factory._validate` / `vip_lesson.repair_and_validate` (lý do `bad_characters`), registry + kênh + style `lesson_audio.py` ⇄ `vip_lesson_core.js` (`characterRegistry`, `buildLessonAudioScript(lesson, teacher)`, `fitScript`, `voicePlan`), danh mục/ chọn giọng `voice_catalog.py` ⇄ JS `catalogPools`/`selectVoicePair`/`validVoiceProfile` (`tts_voice_catalog` từ `live_webapp._vip_context_payload`/`vip_lesson_config`, truyền qua `createGemini({ttsVoiceCatalog})` ở `hoc_homnay.html`/`taobai.html`), request `tts.synthesize_lesson` (Kho bài, Interactions) ⇄ `createGemini().synthesizeOnce(plan)`/`ttsLessonBody` (WebApp, generateContent), lưu/thử lại `makeLessonAudio` (`pendingVoiceProfile`, `voiceProfile`, `lastTtsStatus`), hiển thị `lesson_view.js` (`.lv-cue`). Test: `tools/test_lesson_single_audio.py` (Test 1–15, 17, 18 phía Python), `tools/test_single_audio.js` (phía JS + Test 16 so Python = JS), `tools/test_audio_l10n.mjs`, `tools/pending/e2e_lesson.py`, `tools/pending/e2e_warehouse_audio.py`.
 
-Kiểm tra lẫn giọng bài đã lưu: `vip_lesson_core.js` `checkLessonVoices` (`voiceFrames` MFCC + `fftInPlace`, `voiceModel`/`voiceScore`, `linePitch`, `wrongVoiceLines`; ngưỡng `VOICE_*`) ⇄ `lesson_view.js` `flagMixedVoices` (gọi từ `setLessonAudio` khi trang truyền `opts.audioRecord`; `hoc_homnay.html`, `taobai.html`). `LessonView.audioNote` báo lỗi thiếu key khi tạo lại mà không làm mất audio đang có. Test: `tools/test_single_audio.js`.
 
-**Audio bài kho một file:** `bot/system/lesson_audio.py` (script v3), `bot/system/voice_catalog.py`, `bot/system/tts.py` (`synthesize_lesson`), `bot/system/lesson_factory.py` (`_write_audio_assets`), `bot/system/learner.py` (cột `audio_main_path`/`audio_timeline_json`/`audio_format`, `staged_asset_kind`, `save_shared_lesson_timeline`), `bot/system/live_webapp.py` (`_shared_main_audio`, `POST /api/lesson/{id}/timeline`), `bot/webapp/hoc_homnay.html` (`syncWarehouseAudio`), `bot/commands/lesson.py` (gửi `audio_main_path`). Test: `tools/test_lesson_single_audio.py`, `tools/pending/e2e_warehouse_audio.py`, `tools/test_single_audio.js`.
 
 ### 7.14. Xưởng tạo bài từng bước
 
 **Bắt buộc:**
-- `bot/webapp/taobai.html`
 - `bot/webapp/vip_lesson_core.js`
 - `bot/webapp/lesson_view.js`
 - `bot/webapp/lesson_view.css`
@@ -908,8 +831,8 @@ Kiểm tra lẫn giọng bài đã lưu: `vip_lesson_core.js` `checkLessonVoices
 ### 7.22. Giao diện/theme/màu sắc của WebApp
 
 **Bắt buộc:**
-- Trang HTML đang sửa (ví dụ `bot/webapp/vip.html`)
-- `bot/webapp/app-theme-live.css` hoặc `bot/webapp/app-theme-light.css` đúng loại trang, và `bot/webapp/app-ui.css` (chung mọi trang)
+- Trang HTML đang sửa (ví dụ `bot/webapp/profesor.html`)
+- `bot/webapp/app-theme-light.css` đúng loại trang, và `bot/webapp/app-ui.css` (chung mọi trang)
 - `src/tokens.css`
 - `tools/build.py` (chèn CSS/token)
 
@@ -918,7 +841,6 @@ Kiểm tra lẫn giọng bài đã lưu: `vip_lesson_core.js` `checkLessonVoices
 ### 7.25. Ngôn ngữ giao diện / bản dịch / RTL
 
 
-**Giọng đọc theo ngôn ngữ giải thích:** `bot/system/{tts,lesson_audio,voice_coach}.py`, `bot/webapp/vip_lesson_core.js` (`narration`, `transcribeHints`), `src/inpage.js` (giọng máy), `bot/webapp/live_translator.js`, `config.live_interpreter_pair`; test `tools/test_audio_l10n.mjs`.
 
 **Bắt buộc:**
 - `bot/i18n/registry.json`, `bot/i18n/vi/{app,bot}.json` (bản gốc) và catalog của ngôn ngữ đang sửa
@@ -953,13 +875,11 @@ Kiểm tra lẫn giọng bài đã lưu: `vip_lesson_core.js` `checkLessonVoices
 
 **Luyện nghe ↔ thư viện:** `bot/webapp/listening.js` `start()` → `fromCommunity()`: `GET /api/practice/listening/cloud` (ngôn ngữ + id cộng đồng đã có trên máy) → `AppWebView.community.call('random', locale, 'listening', level, exclude)` → tải audio mp3 qua `call('blob')` → `POST /api/practice/listening/import` (`practice_web.listening_import_api` → `commands.listening.import_cloud`: lưu `listening_lessons` với `cloud_master_id` + `support_lang`, ghi mp3 + file `.profile`, tạo lượt) → học ngay. Không còn bài/lỗi mạng/bài hỏng → `POST /api/practice/listening/new` (AI) rồi `community.sync()` (bài + audio lên thư viện). `learner.py`: cột `listening_lessons.support_lang`, `cloud_master_id`; `assign_listening_support`, `link_listening_cloud`, `listening_cloud_ids`, `listening_lessons_without_cloud`; `claim_unseen_listening_lesson`/`find_similar_listening_lesson` lọc theo ngôn ngữ.
 
-**Mở rộng:** `src/app.js` (`AppHost.community` {state, call, sync}; dòng thông tin "Chia sẻ nội dung học AI với cộng đồng" ở Cá nhân → Dữ liệu & quyền riêng tư (không còn công tắc / `CommunitySheet`), `AppCommunity.attach` trong `onReady`), `src/inpage.js` (`AppWebView.community` không còn `askConsent`), `src/index.html` (nạp `community.js` trước `premium.js`), `bot/webapp/hoc_homnay.html` (tab `data-view="community"`, `#view-community`, bộ lọc chỉ còn có audio/có ảnh/thiếu tài nguyên, huy hiệu trạng thái ở Bài học của tôi, móc `afterAudio`/`afterImage`/`offerLesson`/`offerMissing`), `bot/webapp/taobai.html` (`offerLesson`), `bot/system/lesson_factory.py` (ảnh tùy chọn, `offer_shared_lesson`), `bot/system/learner.py` (cột `cloud_*` của `shared_lessons`, `main_noimage`, cột luyện nghe ở trên), `bot/system/practice_web.py` (`offer_practice`, `listening_cloud_api`, `listening_import_api`), `bot/commands/listening.py` (`_support`, `import_cloud`, `_cloud_lesson`), `bot/system/vocab6000_l10n.py` (`offer_vocab`, `import_entries`), `src/backup_pack.js` (`app_cl_*` không sao lưu), `tools/build.py` (`community.url`, CSP, `render_privacy` (câu "luôn chia sẻ, theo ngôn ngữ"), `PY_APP_PREFIXES` có `cl.`), `.github/workflows/android.yml` (`COMMUNITY_LIBRARY_URL`), catalog `cl.*` 17 ngôn ngữ (các khóa `cl.consent_*`, `cl.banner_*`, `cl.localiz*`, `cl.not_localized`, `cl.stale`, `cl.f_mine_lang` không còn dùng).
 
 **Quy tắc:** mỗi bài thuộc đúng một thư viện = `source_support_lang` lúc tạo; không dịch bài sang ngôn ngữ khác; mỗi ngôn ngữ một ngăn dung lượng (vi 1 GB, 16 ngôn ngữ đầy đủ 350 MB, 23 ngôn ngữ một phần 50 MB, tổng ≤ ngân sách 8 GB); nội dung AI luôn được gửi (không hỏi), dữ liệu cá nhân không bao giờ gửi (xem AI_CONTEXT_CORE 4.21); thuật toán simhash/canonical JSON phải giống nhau giữa `util.js` và `community_library.py`; đổi `bot/i18n/registry.json` thì chạy `gen_locales.mjs`; không đưa secret Cloudflare vào app; Worker đang chạy phải chạy migration D1 trước khi deploy mã mới.
 
 **Audio 200 từ theo chủ đề của 6000 từ (kho chung, không theo ngôn ngữ):** `src/word_audio.js`, `bot/system/vocab6000_audio.py`, `vocab6000_audio_web.py`, `src/community.js` (`wordAudioIndex`, `pullWordAudio`, `publishWordAudio`; cuối `syncOnce` gọi `AppWordAudio.upload`), Worker `src/worker.js` (`topicAudioIndex`/`reserveWordAudio`/`publishWordAudio`/`wordAudioDetail`, blob `wordaudio`), `src/db.js` (`WORD_AUDIO_KEY`), `src/config.js` (`WORD_AUDIO_BUDGET_BYTES`, `MAX_WORD_AUDIO_BYTES`, `MAX_TOPIC_AUDIO_BYTES`), `src/reconcile.js` (loại `wordaudio`), `migrations/0003_word_audio.sql`. Chi tiết AI_CONTEXT_CORE 4.21b.
 
-**Test:** `tools/test_community_worker.mjs` (thư viện theo ngôn ngữ, ngăn dung lượng, random, migration 0002, audio 20 từ dùng chung), `tools/test_community_client.mjs`, `tools/test_community_library.py`, `tools/test_practice_web.py` (mục "Luyện nghe: lấy bài từ thư viện cộng đồng"), ca thiếu ảnh trong `tools/test_lesson_single_audio.py` (đều trong `npm test`); trình duyệt: `python3 tools/pending/e2e_community.py` (tab Cộng đồng trên `hoc_homnay.html` + Worker cục bộ `dev_server.mjs`), `node tools/pending/browser_test_listening_cloud.js` (Luyện nghe lấy bài cộng đồng / AI dự phòng), cần Playwright.
 
 ### 7.27. Career English / Tiếng Anh chuyên ngành (chỉ PRO)
 
@@ -1006,13 +926,8 @@ Khi thêm một WebApp route mới, phải xác minh đồng bộ tối thiểu:
 `ROUTE_MAP` trong snapshot:
 
 - `api-key` → `api-key.html`
-- `voice` → `voice.html`
-- `translator` → `translator.html`
-- `taobai` → `taobai.html`
-- `hoc-homnay` → `hoc_homnay.html`
-- `vip-content` và `vip` → `vip.html`
+- `interprete` → `interprete.html`
 - `tu6000/` và `tu6000` → `vocab6000/index.html`
-- `live-translator.js` → `live_translator.js`
 - `live-interpreter.js` → `live_interpreter.js`
 - `live-teacher.js` → `live_teacher.js`
 - `vip-lesson-core.js` → `vip_lesson_core.js`

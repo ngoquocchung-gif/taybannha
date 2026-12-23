@@ -61,8 +61,6 @@ _APP_ENV = {
     'VOCAB6000_ACCESS': 'all',
     'VOCAB6000_SMART_AI': 'true',
     'DB_BACKUP_KEEP': '3',
-    'LESSON_FACTORY_PREGENERATE_AUDIO': 'false',
-    'LESSON_FACTORY_PREGENERATE_IMAGE': 'false',
     'LOG_LEVEL': 'INFO',
 }
 
@@ -642,7 +640,7 @@ def _install_async_ai(ai, tts):
     def synth(name):
         async def run(*a, **k):
             args = tts.SYNTH_ARGS[name](*a, **k)
-            text, style = args[0], args[2]
+            text, style = args[0], tts.spoken_style(args[1], args[2])
 
             async def one(model, key, voice):
                 return await wav_from_api(text, key, model, voice, style=style)
@@ -1044,7 +1042,7 @@ def _app_router():
         except Exception:
             await c.message.answer(text(), reply_markup=markup(), parse_mode='HTML')
 
-    for data in ('menu:vip', 'vip:plans', 'vip:status', 'vip:last', 'vip:quota', 'vip:taobai'):
+    for data in ('menu:vip', 'vip:plans', 'vip:status', 'vip:last', 'vip:quota'):
         r.callback_query(F.data == data)(_show)
     r.callback_query(F.data.startswith('vip:plan:'))(_show)
     r.callback_query(F.data.startswith('vip:check:'))(_show)
@@ -1052,11 +1050,6 @@ def _app_router():
     @r.message(Command('vip'))
     async def cmd_vip(m):
         await m.answer(text(), reply_markup=markup(), parse_mode='HTML')
-
-    @r.message(Command('taobai'))
-    async def cmd_taobai(m):
-        await m.answer(tr('bot.app_runtime.cmd_taobai.tao_bai_hinh_anh'), parse_mode='HTML', reply_markup=InlineKeyboardMarkup(inline_keyboard=[
-            [InlineKeyboardButton(text=tr('bot.app_runtime.cmd_taobai.mo_tao_bai_hinh_anh'), web_app=WebAppInfo(url=f'{base}/webapp/taobai'))]]))
 
     def _unknown_command(m):
         t = (getattr(m, 'text', None) or '').strip()
@@ -1116,7 +1109,7 @@ def _build_dispatcher():
 
 ROUTE_FEATURES = (
     ('/api/v6/', 'vocab'), ('/api/career', 'career'), ('/api/vip/career', 'career'), ('/api/community/', 'community'), ('/api/practice/', 'speaking'),
-    ('/api/vip/translator/', 'interpreter'), ('/api/vip/lesson/', 'ai_lessons'), ('/api/lesson/', 'ai_lessons'), ('/api/vip/', 'teacher'),
+    ('/api/vip/translator/', 'interpreter'), ('/api/vip/lesson/', 'ai_lessons'), ('/api/vip/', 'teacher'),
 )
 
 

@@ -10,6 +10,7 @@
     if (!enabled(el.dataset.feature)) el.remove();
     else if (el.tagName === 'TEMPLATE') el.replaceWith(el.content.cloneNode(true));
   });
+  if (window.AppI18n) window.AppI18n.ready.then(() => window.AppI18n.apply(document));
   const $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const fold = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
@@ -454,10 +455,10 @@
   }
   const openWordAudio = () => { if (window.AppWordAudio) waitReady().then(() => window.AppWordAudio.open()); };
 
-  const LESSON_URL = '/webapp/hoc-homnay?tab=mine';
+  const LESSON_URL = '/webapp/leccion';
   const SKILL_PAGES = Lx.map({ 'menu:speaking': ['/webapp/speaking', '@@app.skill_pages.luyen_noi'], 'menu:listening': ['/webapp/listening', '@@app.skill_pages.luyen_nghe'],
     'menu:writing': ['/webapp/writing', '@@app.skill_pages.luyen_viet'], 'menu:quiz': ['/webapp/quiz', '@@app.skill_pages.kiem_tra'],
-    'menu:chat': ['/webapp/vip?teacher=1&tab=chat', '@@app.skill_pages.gap_giao_vien'], 'menu:roleplay': ['/webapp/vip?teacher=1&tab=roleplay', '@@app.skill_pages.gap_giao_vien'] });
+    'menu:chat': ['/webapp/profesor', '@@app.skill_pages.gap_giao_vien'], 'menu:roleplay': ['/webapp/profesor', '@@app.skill_pages.gap_giao_vien'] });
   const IN_ACTIVITY = /^(quizanswer:|listening:(ans|question|replay|transcript):|rv:(show|ok|hint|no):|vocab:(answer|audio):|grammar:(answer|audio):|v6:(g|show|audio|listaudio|pt|pc)\b|speak:(retry|voicehelp)|chat:tts)/;
   const ads = () => window.Ads;
 
@@ -727,7 +728,7 @@
         <p>${speak && !err.voice ? Lx('app.lesson.bai_noi_duoc_cham_bang_giong') : Lx('app.lesson.hay_chon_mot_nut_trong_bai')}</p>
         <div class="pe-act"><button class="pbtn primary pe-chat"><span class="bi">💬</span><span>${Lx('app.lesson.gap_giao_vien')}</span></button><button class="pbtn pe-live"><span class="bi">🎙️</span><span class="bl">${Lx('app.lesson.hoi_thoai_live')}</span></button></div>`;
       d.querySelector('.pe-chat').onclick = () => { Chat.page.error = null; WebApp.open(SKILL_PAGES['menu:chat'][0], SKILL_PAGES['menu:chat'][1]); };
-      d.querySelector('.pe-live').onclick = () => { Chat.page.error = null; WebApp.open('/webapp/voice', Lx('app.lesson.hoi_thoai_live')); };
+      d.querySelector('.pe-live').onclick = () => { Chat.page.error = null; WebApp.open('/webapp/profesor', Lx('app.lesson.hoi_thoai_live')); };
       return d;
     },
     errorCard(err) {
@@ -1533,19 +1534,18 @@
 
   const ROUTES = Lx.map([
     [/^\/webapp\/leccion(\.html)?\/?$/, '/webapp/leccion.html', '@@vz.routes.lesson', 'lessons'],
+    [/^\/webapp\/sonidos(\.html)?\/?$/, '/webapp/sonidos.html', '@@vz.routes.sounds', 'practice'],
     [/^\/webapp\/practica(\.html)?\/?$/, '/webapp/practica.html', '@@vz.routes.practice', 'practice'],
     [/^\/webapp\/grammar(\.html)?\/?$/, '/webapp/grammar.html', '@@vz.routes.grammar', 'grammar'],
     [/^\/webapp\/api-key(\.html)?\/?$/, '/webapp/api-key.html', '🔑 API Key', 'chat'],
-    [/^\/webapp\/voice(\.html)?\/?$/, '/webapp/voice.html', '@@app.routes.hoi_thoai_ai_live', 'voice'],
-    [/^\/webapp\/translator(\.html)?\/?$/, '/webapp/translator.html', '@@app.routes.phien_dich_giong_noi_live', 'interpreter'],
-    [/^\/webapp\/taobai(\.html)?\/?$/, '/webapp/taobai.html', '@@app.routes.xuong_tao_bai_tung_buoc', 'ai_lessons'],
-    [/^\/webapp\/hoc[-_]homnay(\.html)?\/?$/, '/webapp/hoc_homnay.html', '@@app.routes.bai_hoc_ai', 'ai_lessons'],
+    [/^\/webapp\/interprete(\.html)?\/?$/, '/webapp/interprete.html', '@@app.routes.phien_dich_giong_noi_live', 'interpreter'],
+    [/^\/webapp\/crear(\.html)?\/?$/, '/webapp/crear.html', '@@vz.c.title', 'ai_lessons'],
     [/^\/webapp\/career[-_]english(\.html)?\/?$/i, '/webapp/career_english.html', '@@app.routes.career_english', 'career'],
     [/^\/webapp\/speaking(\.html)?\/?$/, '/webapp/speaking.html', '@@app.routes.luyen_noi', 'speaking'],
     [/^\/webapp\/listening(\.html)?\/?$/, '/webapp/listening.html', '@@app.routes.luyen_nghe', 'listening'],
     [/^\/webapp\/writing(\.html)?\/?$/, '/webapp/writing.html', '@@app.routes.luyen_viet', 'writing'],
     [/^\/webapp\/quiz(\.html)?\/?$/, '/webapp/quiz.html', '@@app.routes.kiem_tra', 'quiz'],
-    [/^\/webapp\/vip(-content)?(\.html)?\/?$/, '/webapp/vip.html', '@@app.routes.gap_giao_vien', 'teacher'],
+    [/^\/webapp\/profesor(\.html)?\/?$/, '/webapp/profesor.html', '@@app.routes.gap_giao_vien', 'teacher'],
     [/^\/webapp\/(tu6000|vocab6000)\/?(index\.html)?$/, '/webapp/vocab6000/index.html', '@@app.routes.hoc_6000_tu', 'vocab'],
     [/^\/(privacy|terms)\.html$/, '', 'WebApp', 'guide'],
   ]);
@@ -1808,7 +1808,7 @@
       Server.send({ type: 'bridge_res', id: m.id, meta, bytes });
     },
   };
-  const NATIVE_HTTP_HOSTS = [];
+  const NATIVE_HTTP_HOSTS = enabled('ai_lessons') ? ['api.cloudflare.com'] : [];
   function nativeHttpAllowed(url) {
     try { const u = new URL(String(url || '')); return u.protocol === 'https:' && NATIVE_HTTP_HOSTS.includes(u.hostname); } catch (_) { return false; }
   }
@@ -2635,6 +2635,7 @@
   const BACKUP_IDB = [
     { name: 'vozneli_chat', label: 'app.render_storage_box.kho_bai_tro_chuyen' },
     { name: 'vozneli_lessons', audioStore: 'audio', label: 'app.render_storage_box.noi_dung_bai_hoc_ai' },
+    { name: 'vozneli_lesson_files', label: 'vz.c.backup' },
     { name: V6_IDB, label: 'app.render_storage_box.du_lieu_6000_tu_tren_may' },
   ];
   async function saveBackupFile(name, bytes, title) {
@@ -2658,10 +2659,10 @@
   async function renderStorageBox() {
     const box = $('fStorage'); if (!box) return;
     box.textContent = Lx('app.render_storage_box.dang_do');
-    const [est, py, vip, chat, v6, words] = await Promise.all([
+    const [est, py, vip, chat, v6, words, files] = await Promise.all([
       navigator.storage && navigator.storage.estimate ? navigator.storage.estimate().catch(() => null) : null,
       Server.ready ? Server.call('storage_info', null, {}).then((r) => r.result).catch(() => null) : null,
-      EatBackup.idbUsage(VIP_IDB).catch(() => null), EatBackup.idbUsage('vozneli_chat').catch(() => null), EatBackup.idbUsage(V6_IDB).catch(() => null), EatBackup.idbUsage('vozneli_word_audio').catch(() => null)]);
+      EatBackup.idbUsage(VIP_IDB).catch(() => null), EatBackup.idbUsage('vozneli_chat').catch(() => null), EatBackup.idbUsage(V6_IDB).catch(() => null), EatBackup.idbUsage('vozneli_word_audio').catch(() => null), EatBackup.idbUsage('vozneli_lesson_files').catch(() => null)]);
     const st = (u, sn) => (u && u.stores && u.stores[sn]) || { count: 0, bytes: 0 };
     const row = (label, val, sub) => `<div class="weak-item"><b>${esc(label)}</b><span class="tagx">${esc(val)}</span>${sub ? `<small class="muted" style="display:block">${esc(sub)}</small>` : ''}</div>`;
     const rows = [];
@@ -2672,7 +2673,7 @@
       rows.push(row(Lx('app.render_storage_box.ban_sao_luu_tu_dong'), fmtBytes(py.backups), Lx('app.render_storage_box.tep_tu_giu_so_ban_moi', { backup_files: py.backup_files || 0 })));
       if (py.lesson_assets) rows.push(row(Lx('app.render_storage_box.bai_trong_kho_anh_audio'), fmtBytes(py.lesson_assets)));
     } else rows.push(row(Lx('app.render_storage_box.du_lieu_gia_su'), Server.ready ? Lx('app.render_storage_box.khong_doc_duoc') : Lx('app.render_storage_box.dang_khoi_dong')));
-    const au = st(vip, 'audio'), le = st(vip, 'lessons');
+    const au = st(vip, 'audio'), le = st(files, 'lessons');
     rows.push(row(Lx('app.render_storage_box.audio_bai_hoc_ai'), fmtBytes(au.bytes), Lx('app.render_storage_box.bai_co_audio', { count: au.count })));
     rows.push(row(Lx('app.render_storage_box.noi_dung_bai_hoc_ai'), fmtBytes(le.bytes), Lx('app.render_storage_box.bai_kem_anh', { count: le.count })));
     rows.push(row(Lx('app.render_storage_box.kho_bai_tro_chuyen'), fmtBytes(chat ? chat.bytes : 0), Lx('app.render_storage_box.so_tin', { count: st(chat, 'msgs').count })));

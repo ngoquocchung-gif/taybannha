@@ -10,9 +10,28 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 - **Giao diện:** màn đầu ba bước, Hôm nay ưu tiên Ôn lỗi, thử thách nói, Luyện nhanh; bỏ luyện thi; tính năng chưa chuyển đổi bị tắt và không đóng vào app.
 - **Học:** sáu chủ điểm ngữ pháp A1, hai cặp tương phản, ba bài ngoại tuyến có đóng vai rẽ nhánh, bộ chấm chung JS và Python, mã lỗi tiếng Tây Ban Nha, lịch ôn lỗi 1, 3, 7 ngày.
 
+## 23/12/2026 · Tạo bài bằng AI (S10)
+
+- Trang Tạo bài mới: chủ đề hoặc gợi ý, trình độ, một lượt AI mỗi lần bấm, hủy được, tiếp tục được. Bài lưu trên máy, học lại không cần mạng hay key.
+- Bài AI dùng cùng khuôn với bài có sẵn và được kiểm tra ngôn ngữ, vùng, trình độ, nhân vật, câu hỏi trước khi lưu.
+- Viết lại lời giải thích sang ngôn ngữ khác, giữ nguyên hội thoại và tiến độ.
+- Bỏ Xưởng tạo bài, trang Bài học AI cũ và bộ sinh bài tiếng Anh. Cập nhật chính sách quyền riêng tư, điều khoản, hướng dẫn.
+
+## 23/12/2026 · Giọng đọc, bốn kỹ năng, giáo viên, phiên dịch (S11–S15)
+
+- **Giọng đọc của bài (S11, S12):** tạo giọng cho bài AI theo từng nhân vật và vùng, một lần rồi lưu trên máy; phát theo câu, chữ sáng theo giọng, dừng khi rời trang.
+- **Bốn kỹ năng (S13):** trang Nghe, nói, đọc ngoại tuyến; luyện nói, nghe, viết, trắc nghiệm với AI bằng tiếng Tây Ban Nha. Seseo và yeísmo được chấp nhận. Giọng đọc và nhận dạng đi theo vùng, thiếu giọng thì báo.
+- **Giáo viên (S14):** trang gọi mới thay phòng giáo viên và trang Hội thoại cũ; sửa một lỗi mỗi lượt; 4 phút mỗi cuộc, không giới hạn số cuộc; nối lại không mất thời gian; hỏi trước khi lưu, không lưu thì giáo viên không có công cụ ghi nhớ.
+- **Phiên dịch (S15):** trang mới, mặc định ngôn ngữ người học và tiếng Tây Ban Nha; đổi chiều giữa cuộc gọi; tắt là đóng hẳn micro; nghe lại đúng âm thanh đã dịch; đối chiếu giờ và con số; lịch sử tắt sẵn, xóa được.
+- **Sửa lỗi:** nút micro không chạy sau khi bấm Nói lại; các ô ở Học tập trống chữ khi mở app lần hai; cặp ngôn ngữ gần nhau (Bồ Đào Nha, Tây Ban Nha) bị bỏ nhầm câu dịch.
+- **Bỏ:** `vip.html`, `voice.html`, `translator.html`, `teacher_room.*`, `teacher_topics.js`, `teacher_content.js`, `teacher_grammar.js`, `live_translator.js`, bài học viết với giáo viên và kho bài chia sẻ cũ.
+
 ## Chưa xác minh
 
 - Cài và mở APK, cài cạnh Engmio. GitHub đã build được APK debug 0.1.1, 19 MB, nhưng chưa tải về được do hết dung lượng artifact.
 - Máy Android thật: giọng đọc, nhận dạng tiếng nói, quyền micro, TalkBack, xoay máy, thông báo.
 - Khôi phục API key sau khi gỡ và cài lại, có và không có Google Play Services.
+- Gọi Gemini thật cho giọng đọc, luyện nói, giáo viên và phiên dịch: độ trễ, chất lượng giọng, giọng vùng, tỉ lệ dịch đúng. Mới thử với máy chủ giả.
+- Tiếng vọng khi dùng loa ngoài, tai nghe Bluetooth, cuộc gọi điện thoại chen ngang trên máy thật.
+- Bài do Gemini thật viết: tỉ lệ đạt kiểm tra, thời gian chờ, chất lượng. Mới thử với câu trả lời giả lập.
 - Nội dung tiếng Tây Ban Nha chưa được người bản ngữ duyệt.

@@ -131,22 +131,30 @@
       <div class="sec-head"><h3 class="sec" data-i18n="vz.learn.lessons"></h3><span class="sec-note" data-i18n="vz.learn.lessons_note"></span></div>
       <div id="learnLessons" class="ll-list"></div>
     </div>
+    <template data-feature="ai_lessons"><div class="sec-head"><h3 class="sec" data-i18n="vz.learn.ai"></h3></div><div class="ai-grid">
+      <button class="ai-tile" data-webapp="/webapp/leccion" style="--k:var(--k-listen)"><span class="ri"><svg class="ic"><use href="#i-archive"/></svg></span><b data-i18n="vz.l.mine"></b><small data-i18n="vz.learn.mine_sub"></small></button>
+      <button class="ai-tile accent" data-webapp="/webapp/crear" style="--k:var(--k-write)"><span class="ri"><svg class="ic"><use href="#i-sparkle"/></svg></span><b data-i18n="vz.c.title"></b><small data-i18n="vz.learn.create_sub"></small></button>
+    </div></template>
+    <div data-feature="practice">
+      <button class="exam-card" data-webapp="/webapp/sonidos"><span class="ri lg" style="--k:var(--k-listen)"><svg class="ic"><use href="#i-headphones"/></svg></span><span class="rt"><b data-i18n="vz.s.title"></b><small data-i18n="vz.learn.sounds_sub"></small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+    </div>
+    <div class="sec-head"><h3 class="sec" data-i18n="vz.learn.practice_ai"></h3></div><div class="ai-grid">
+      <button class="ai-tile" data-webapp="/webapp/listening" data-feature="listening" style="--k:var(--k-listen)"><span class="ri"><svg class="ic"><use href="#i-headphones"/></svg></span><b data-i18n="ls.title"></b></button>
+      <button class="ai-tile" data-webapp="/webapp/speaking" data-feature="speaking" style="--k:var(--k-speak)"><span class="ri"><svg class="ic"><use href="#i-mic"/></svg></span><b data-i18n="sp.title"></b></button>
+      <button class="ai-tile" data-webapp="/webapp/writing" data-feature="writing" style="--k:var(--k-write)"><span class="ri"><svg class="ic"><use href="#i-pen"/></svg></span><b data-i18n="wr.title"></b></button>
+      <button class="ai-tile" data-webapp="/webapp/quiz" data-feature="quiz" style="--k:var(--k-vocab)"><span class="ri"><svg class="ic"><use href="#i-target"/></svg></span><b data-i18n="qz.title"></b></button>
+    </div>
     <div data-feature="grammar">
       <div class="sec-head"><h3 class="sec" data-i18n="vz.learn.skills"></h3></div>
       <button class="exam-card" data-webapp="/webapp/grammar"><span class="ri lg" style="--k:var(--k-grammar)"><svg class="ic"><use href="#i-grammar"/></svg></span><span class="rt"><b data-i18n="vz.home.t_grammar"></b><small data-i18n="vz.learn.grammar_sub"></small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
       <button class="exam-card" data-webapp="/webapp/grammar#/verbs"><span class="ri lg" style="--k:var(--k-write)"><svg class="ic"><use href="#i-target"/></svg></span><span class="rt"><b data-i18n="vz.home.t_verbs"></b><small data-i18n="vz.learn.verbs_sub"></small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
     </div>
     <div class="note home-soon" id="learnSoon" data-i18n="vz.home.soon" hidden></div>
-    <template data-feature="ai_lessons"><div class="ai-grid">
-      <button class="ai-tile" data-webapp="/webapp/hoc-homnay?tab=mine" style="--k:var(--k-listen)"><span class="ri"><svg class="ic"><use href="#i-archive"/></svg></span><b data-i18n="app.html.lai.bai_hoc_cua_toi"></b><small data-i18n="app.html.lai.mo_lai_bai_ai_da_tao"></small></button>
-      <button class="ai-tile accent" data-webapp="/webapp/hoc-homnay?tab=create" style="--k:var(--k-write)"><span class="ri"><svg class="ic"><use href="#i-sparkle"/></svg></span><b data-i18n="app.html.lai.tao_bai_moi"></b><small data-i18n="app.html.lai.nhap_chu_de_ai_viet_ve"></small></button>
-    </div></template>
   </section>
 
   <section id="vTutor" class="view" hidden aria-label="AI Tutor" data-i18n-attr="aria-label:app.html.tutor.gia_su_ai">
-    <template data-feature="teacher"><button class="btn btn-hero btn-lg btn-block" data-webapp="/webapp/vip?teacher=1"><svg class="ic"><use href="#i-mic"/></svg><span data-i18n="app.html.tutor.gap_giao_vien"></span></button></template>
-    <template data-feature="voice"><button class="bento-tile wide" data-webapp="/webapp/voice" style="--k:var(--k-live)"><span class="ri"><svg class="ic"><use href="#i-wave"/></svg></span><span class="tx"><b data-i18n="app.html.tutor.hoi_thoai_live"></b></span></button></template>
-    <template data-feature="interpreter"><button class="bento-tile wide" data-webapp="/webapp/translator" style="--k:var(--k-listen)"><span class="ri"><svg class="ic"><use href="#i-globe"/></svg></span><span class="tx"><b data-i18n="app.html.tutor.phien_dich_live"></b></span></button></template>
+    <template data-feature="teacher"><button class="btn btn-hero btn-lg btn-block" data-webapp="/webapp/profesor"><svg class="ic"><use href="#i-mic"/></svg><span data-i18n="app.html.tutor.gap_giao_vien"></span></button></template>
+    <template data-feature="interpreter"><button class="bento-tile wide" data-webapp="/webapp/interprete" style="--k:var(--k-listen)"><span class="ri"><svg class="ic"><use href="#i-globe"/></svg></span><span class="tx"><b data-i18n="app.html.tutor.phien_dich_live"></b></span></button></template>
   </section>
 
   <section id="vProgress" class="view" hidden aria-label="Progress" data-i18n-attr="aria-label:app.html.progress.tien_do"><div id="progressBody"></div></section>

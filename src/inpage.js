@@ -275,7 +275,7 @@
     const queue = []; let speaking = false; let current = null;
     const fire = (u, type, extra) => { const ev = Object.assign(new Event(type), { utterance: u, charIndex: 0, elapsedTime: 0 }, extra || {}); try { u['on' + type] && u['on' + type](ev); } catch (_) {} try { u.dispatchEvent && u.dispatchEvent(ev); } catch (_) {} };
     const usable = async (lang) => {
-      const spanish = /^es/i.test(lang) ? ['es-US', 'es-ES', 'es-MX'] : [];
+      const spanish = /^es/i.test(lang) ? (/es-es/i.test(lang) ? ['es-MX', 'es-US'] : ['es-US', 'es-419', 'es-ES']) : [];
       for (const code of [lang, ...spanish, lang.split('-')[0]]) {
         try { if ((await TTS.isLanguageSupported({ lang: code })).supported) return code; } catch (_) { return lang; }
       }
@@ -295,7 +295,7 @@
       try {
         const r = await TTS.getVoices(), preferred = r.preferred || {};
         const list = (r.voices || []).map((v) => {
-          const name = String(v.name || ''), tag = /^(?:es|spa)[-_](mx|us|es|mex|usa|esp)/i.exec(String(v.lang || ''));
+          const name = String(v.name || ''), tag = /^(?:es|spa)[-_](mx|us|es|419|mex|usa|esp)/i.exec(String(v.lang || ''));
           if (!tag) return null;
           const region = { mex: 'mx', usa: 'us', esp: 'es' }[tag[1].toLowerCase()] || tag[1].toLowerCase(), lang = 'es-' + region.toUpperCase();
           return { name, region, lang, preferred: preferred[lang] === name, installed: v.installed !== false, local: !v.network, quality: Number(v.quality) || 0, gender: voiceGender(name) };
@@ -306,13 +306,14 @@
     };
     const pickVoice = async (lang, gender) => {
       const list = (await loadVoices()).filter((v) => !broken.has(v.name));
-      const wanted = /es-es/i.test(lang) ? ['es', 'mx', 'us'] : ['mx', 'us', 'es'];
+      const wanted = /es-es/i.test(lang) ? ['es', 'mx', 'us', '419'] : ['mx', 'us', '419', 'es'];
       const order = (v) => [wanted.indexOf(v.region), v.preferred ? 0 : 1, v.installed ? 0 : 1, v.local ? 0 : 1, -v.quality];
       const ranked = list.slice().sort((a, b) => { const x = order(a), y = order(b); return x.map((n, k) => n - y[k]).find((n) => n) || 0; });
+      const near = ranked.filter((v) => v.region === ranked[0].region);
       const want = gender === 'male' || gender === 'female' ? gender : (unnamed++ % 2 ? 'male' : 'female');
-      const exact = ranked.find((v) => v.gender === want);
+      const exact = near.find((v) => v.gender === want);
       if (exact) return { voice: exact, want, pitch: 1 };
-      const other = ranked.find((v) => v.gender && v.gender !== want), unknown = ranked.filter((v) => !v.gender);
+      const other = near.find((v) => v.gender && v.gender !== want), unknown = near.filter((v) => !v.gender);
       const spare = other ? unknown[0] : unknown[want === 'female' ? 0 : 1];
       return { voice: spare || other || unknown[0] || null, want, pitch: PITCH_OF[want] };
     };
@@ -320,7 +321,6 @@
     const next = async () => {
       if (speaking || !queue.length) return;
       const u = queue.shift(); current = u; speaking = true;
-      fire(u, 'start');
       try {
         const lang = await usable((u.voice && u.voice.lang) || u.lang || 'es-MX');
         if (current !== u) return;
@@ -329,6 +329,7 @@
         if (current !== u) return;
         const pitchOf = (k) => Math.max(0.5, Math.min(2, (u.pitch || 1) * k));
         const opts = { text: u.text || '', lang, rate: Math.max(0.1, Math.min(2, u.rate || 1)), pitch: pitchOf(pick ? pick.pitch : 1), volume: u.volume == null ? 1 : u.volume };
+        fire(u, 'start', { lang: chosen ? chosen.lang : lang });
         if (!chosen) await TTS.speak(opts);
         else await TTS.speak(Object.assign({}, opts, { lang: chosen.lang, voice: chosen.name })).catch(() => {
           if (current !== u) return null;
@@ -352,6 +353,7 @@
     window.SpeechSynthesisUtterance = Utter;
     setTimeout(() => { try { synth.onvoiceschanged && synth.onvoiceschanged(new Event('voiceschanged')); } catch (_) {} }, 50);
   }
+  const sttError = (m) => (/not-allowed|denied|permission/i.test(m) ? 'not-allowed' : /language|not supported|unavailable|not available/i.test(m) ? 'language-not-supported' : 'no-speech');
   if (STT) {
     class Rec extends EventTarget {
       constructor() { super(); this.lang = 'es-MX'; this.interimResults = false; this.maxAlternatives = 1; this.continuous = false; this._on = false; }
@@ -368,7 +370,7 @@
             const results = Object.assign([result], { length: 1, item: () => result });
             this._fire('result', { results, resultIndex: 0 });
           } else this._fire('nomatch');
-        } catch (e) { this._fire('error', { error: /not-allowed|denied/i.test(String(e && e.message || e)) ? 'not-allowed' : 'no-speech', message: String(e && e.message || e) }); }
+        } catch (e) { this._fire('error', { error: sttError(String(e && e.message || e)), message: String(e && e.message || e) }); }
         this._on = false; this._fire('audioend'); this._fire('end');
       }
       stop() { STT.stop().catch(() => {}); }
@@ -388,13 +390,8 @@
     const AISTUDIO = 'https://aistudio.google.com/apikey';
     const path = String(location.pathname || '');
     let cfg = null;
-    if (/\/vip\.html$/.test(path)) {
-      cfg = { name: Lx('inpage.common.gap_giao_vien'), desc: Lx('inpage.common.tro_chuyen_voi_co_lily_theo') };
-    } else if (/\/career_english\.html$/.test(path)) cfg = { name: Lx('inpage.common.career_english'), desc: Lx('inpage.common.career_english_desc') };
-    else if (/\/voice\.html$/.test(path)) cfg = { name: Lx('inpage.common.hoi_thoai_live'), desc: Lx('inpage.common.hoi_thoai_live_can_key_de') };
-    else if (/\/translator\.html$/.test(path)) cfg = { name: Lx('inpage.common.phien_dich_live'), desc: Lx('inpage.common.phien_dich_live_can_key_de') };
-    else if (/\/hoc_homnay\.html$/.test(path)) cfg = { name: Lx('inpage.common.bai_hoc_ai'), desc: Lx('inpage.common.tao_bai_moi_bang_ai_can') };
-    else if (/\/taobai\.html$/.test(path)) cfg = { name: Lx('inpage.common.xuong_tao_bai'), desc: Lx('inpage.common.xuong_tao_bai_dung_ai_de') };
+    if (/\/career_english\.html$/.test(path)) cfg = { name: Lx('inpage.common.career_english'), desc: Lx('inpage.common.career_english_desc') };
+    else if (/\/crear\.html$/.test(path)) cfg = { name: Lx('vz.c.title'), desc: Lx('vz.c.need_key') };
     else if (/\/vocab6000\/(index\.html)?$/.test(path)) cfg = { name: Lx('inpage.common.hoc_6000_tu'), desc: Lx('inpage.common.hoc_tu_on_tap_va_mindmap'), closable: true };
     if (!cfg || typeof document === 'undefined') return;
     const keys = window.AppWebView.keys;

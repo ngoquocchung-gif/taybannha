@@ -6,7 +6,7 @@
   const TARGET = 'es';
   let REG = {
     default: 'en', target: TARGET, defaultTargetLocale: 'es-MX',
-    targetLocales: { 'es-MX': { native: 'Español (México)', english: 'Spanish (Mexico)', voices: ['es-MX', 'es-US', 'es-419'], pluralYou: 'ustedes' }, 'es-ES': { native: 'Español (España)', english: 'Spanish (Spain)', voices: ['es-ES'], pluralYou: 'vosotros' } },
+    targetLocales: { 'es-MX': { native: 'Español (México)', english: 'Spanish (Mexico)', voices: ['es-MX', 'es-US', 'es-419'], pluralYou: 'ustedes', accent: 'Mexican Spanish accent' }, 'es-ES': { native: 'Español (España)', english: 'Spanish (Spain)', voices: ['es-ES'], pluralYou: 'vosotros', accent: 'Castilian Spanish accent from Spain' } },
     modes: ['support', 'balanced', 'immersion'], levels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], uiReleased: ['en'], supportReleased: ['en', 'es'],
     locales: [{ code: 'en', native: 'English', english: 'English', dir: 'ltr', status: 'full', fallback: [], voice: 'en-US' }, { code: 'es', native: 'Español', english: 'Spanish', dir: 'ltr', status: 'full', fallback: ['en'], voice: 'es-MX' }],
   };
@@ -297,6 +297,11 @@
     locales: () => (REG.uiReleased || []).map((c) => BY.get(c)).filter(Boolean),
     supportLocales: () => (REG.supportReleased || []).map((c) => BY.get(c)).filter(Boolean),
     allLocales: () => REG.locales.slice(),
+    otherVoice(used) {
+      const l = (REG.targetLocales || {})[ctx && ctx.targetLocale], tag = String(used || '').replace('_', '-');
+      if (!l || !tag || l.voices.includes(tag) || !/^es-/i.test(tag)) return '';
+      return t('vz.p.other_voice', { wanted: t('vz.region.' + ctx.targetLocale), used: t('vz.region.' + (tag === 'es-ES' ? tag : tag === 'es-MX' ? tag : 'latam')) });
+    },
     targetLocales: () => Object.entries(REG.targetLocales || {}).map(([code, l]) => Object.assign({ code }, l)),
     lang: () => cur,
     ui: () => cur,

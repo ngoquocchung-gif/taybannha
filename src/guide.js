@@ -11,6 +11,10 @@
   const SECTIONS = Lx.map([
     { id: 'start', ic: '🚀', c: '#9d2449', t: K('start'), s: K('start_s'), blocks: [{ steps: steps('start', 4) }, { acts: [['@@vz.home.t_lessons', 'webapp:/webapp/leccion']] }] },
     { id: 'lesson', ic: '📖', c: '#2563eb', t: K('lesson'), s: K('lesson_s'), blocks: [{ list: list('lesson', 1, 4) }] },
+    { id: 'ai', ic: '✨', c: '#be185d', t: K('ai'), s: K('ai_s'), blocks: [{ list: list('ai', 1, 3) }, { acts: [['@@vz.c.title', 'webapp:/webapp/crear']] }] },
+    { id: 'skills', ic: '🎧', c: '#0f766e', t: K('skills'), s: K('skills_s'), blocks: [{ list: list('skills', 1, 3) }, { acts: [['@@vz.s.title', 'webapp:/webapp/sonidos']] }] },
+    { id: 'teacher', ic: '📞', c: '#c2410c', t: K('teacher'), s: K('teacher_s'), blocks: [{ list: list('teacher', 1, 3) }, { acts: [['@@app.html.tutor.gap_giao_vien', 'webapp:/webapp/profesor']] }] },
+    { id: 'interp', ic: '🌐', c: '#1d4ed8', t: K('interp'), s: K('interp_s'), blocks: [{ list: list('interp', 1, 3) }, { acts: [['@@vz.ip.title', 'webapp:/webapp/interprete']] }] },
     { id: 'grammar', ic: '🧩', c: '#7c3aed', t: K('grammar'), s: K('grammar_s'), blocks: [{ list: list('grammar', 1, 2) }, { acts: [['@@vz.home.t_grammar', 'webapp:/webapp/grammar'], ['@@vz.home.t_verbs', 'webapp:/webapp/grammar#/verbs']] }] },
     { id: 'review', ic: '🔁', c: '#b45309', t: K('review'), s: K('review_s'), blocks: [{ list: list('review', 1, 3) }, { acts: [['@@vz.home.review_title', 'webapp:/webapp/practica?mode=review']] }] },
     { id: 'lang', ic: '🌎', c: '#0e7490', t: K('lang'), s: K('lang_s'), blocks: [{ list: list('lang', 1, 3) }] },

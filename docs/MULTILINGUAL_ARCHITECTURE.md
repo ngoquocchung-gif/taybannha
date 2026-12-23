@@ -41,7 +41,7 @@ src/i18n.js ── chọn ngôn ngữ ── Lang.sync() ── Server.call('set
 - Hồ sơ người học theo tiếng mẹ đẻ `bot/i18n/l1/<code>.json` (lỗi giao thoa, âm khó, xưng hô). Ngôn ngữ nhóm 2 dùng hồ sơ chung, không mượn hồ sơ `vi`.
 - Tên field JSON `*_vi` (`meaning_vi`, `explanation_vi`…) là **tên lịch sử**: giữ nguyên để bài cũ và bản sao lưu vẫn mở được; nội dung viết bằng ngôn ngữ giải thích. Bài mới có thêm `support_lang`; bài cũ không có trường này được hiểu là `vi`.
 - Giọng đọc của máy: câu học dùng `es-MX` hoặc `es-ES`, thiếu thì lùi sang `es-US`, giọng `es` khác, không dùng giọng tiếng Anh; lời giải thích đọc theo `support`.
-- Phiên dịch Live mặc định `{support}` ⇄ English.
+- Phiên dịch mặc định `{support}` ↔ tiếng Tây Ban Nha theo vùng; nếu `support` là `es`, người học chọn ngôn ngữ còn lại trước khi gọi.
 
 ## 5. 6000 từ
 
@@ -87,7 +87,7 @@ Thêm một ngôn ngữ đầy đủ: thêm vào `registry.json` (`status: full`
 | `python3 tools/test_language_context.py` | Prompt AI theo ngôn ngữ giải thích |
 | `python3 tools/pending/test_v6_l10n.py` | Nghĩa 6000 từ theo ngôn ngữ, cache, offline |
 | `python3 tools/pending/test_career_english.py` | Career English: khóa `ce.*` đủ 17 ngôn ngữ, họ khóa động, thông báo lỗi theo ngôn ngữ giao diện, không chữ Việt cứng |
-| `node tools/test_audio_l10n.mjs`, `python3 tools/test_rtl.py` | Giọng đọc theo ngôn ngữ; CSS logical cho RTL |
+| `python3 tools/test_rtl.py` | Giọng đọc theo ngôn ngữ; CSS logical cho RTL |
 | `python3 tools/test_community_library.py`, `node --no-warnings tools/test_community_worker.mjs` | Thư viện cộng đồng: overlay theo `support_lang`, kiểm tra hệ chữ/lẫn tiếng Việt, phân vùng locale |
 
 Tải catalog: mỗi `app.json` 380–680 KB, parse 3–5 ms, fetch cục bộ ≤ 17 ms (đo trên Chromium headless, chưa đo trên Android thật).

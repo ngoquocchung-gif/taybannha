@@ -9,9 +9,13 @@ Mã nguồn tách từ app Engmio của cùng chủ dự án. Hai app có ID, v�
 - Ba bài ngoại tuyến A1: gọi đồ uống, giới thiệu, hỏi đường. Mỗi bài có hội thoại, giải nghĩa, chọn đáp án, tự viết, đóng vai và xem lại lỗi.
 - Ngữ pháp A1: sáu chủ điểm, bảng chia tám động từ, tra ngược dạng động từ, hai cặp tương phản.
 - Ôn lỗi theo lịch 1, 3, 7 ngày, thử thách nói, luyện nhanh.
+- Tạo bài theo chủ đề bằng AI với API key của người học. Bài và giọng đọc lưu trên máy, học lại không cần mạng.
+- Nghe, nói, đọc ngoại tuyến: tám bài luyện âm, nhại lại, bài đọc. Luyện nói, nghe, viết, trắc nghiệm với AI theo vùng Mexico hoặc Tây Ban Nha.
+- Gọi giáo viên trực tiếp (Lily, Leo), 25 chủ đề A1 đến C1, tối đa 4 phút mỗi cuộc, không giới hạn số cuộc.
+- Phiên dịch hai chiều giữa ngôn ngữ người học và tiếng Tây Ban Nha, nhắc hỏi lại khi giờ hoặc con số không khớp. Lịch sử mặc định tắt, xóa được.
 - Tiến độ theo ngữ pháp, nghe, phản xạ, chính tả. Sao lưu và khôi phục.
 
-Các tính năng cần AI, từ vựng, giáo viên, phiên dịch, cộng đồng, PRO và quảng cáo đang tắt trong `bot/product.json`.
+Từ vựng, nghề nghiệp, cộng đồng, PRO và quảng cáo đang tắt trong `bot/product.json`. Gọi giáo viên và phiên dịch chỉ mở ở bản thử nội bộ (`stage: internal`); bản phát hành phải nối video thưởng trước mỗi cuộc gọi (S19), nếu không `tools/build.py` dừng.
 
 ## Kiến trúc
 
@@ -56,9 +60,10 @@ cd android && bash gradlew assembleDebug
 ```bash
 bash tools/test_all.sh
 python3 tools/e2e_vozneli.py
+python3 tools/e2e_ai_lesson.py
 ```
 
-Lệnh đầu cần `requests` và `pillow`. Lệnh sau cần Playwright, Chromium và `www/` đã build.
+Lệnh đầu cần `requests` và `pillow`. Hai lệnh sau cần Playwright, Chromium và `www/` đã build.
 
 ## Tài liệu
 

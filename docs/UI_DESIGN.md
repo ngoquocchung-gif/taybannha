@@ -22,14 +22,13 @@ Màn con (không có tab, nút ← và Back Android quay về tab đã mở nó)
 
 ## 2. Nút Back Android (`hardwareBack` trong `src/app.js`)
 
-Thứ tự đóng: trang PRO → bảng trượt `#sheet` → ghi âm → ô trả lời → ảnh phóng to → WebApp (hỏi trang trước qua `window.AppBack.handle()` do trang đăng ký bằng `AppWebView.onBack(fn)`, rồi lùi trong khung `WebApp.hist`, cuối cùng mới đóng và mở lại nơi đã mở trang) → màn trước đó trong `UI.trail` (màn bài trước, bảng trượt, tab đã xem) → Trang chủ → thu nhỏ app. Nút ‹ trên thanh tiêu đề và nút ‹ của khung trang đi cùng đường này. Test: `window.__appHardwareBack()` (`tools/pending/e2e_practice.py`, `tools/pending/e2e_back_button.py`, `tools/pending/e2e_back_steps.py`).
+Thứ tự đóng: trang PRO → bảng trượt `#sheet` → ghi âm → ô trả lời → ảnh phóng to → WebApp (hỏi trang trước qua `window.AppBack.handle()` do trang đăng ký bằng `AppWebView.onBack(fn)`, rồi lùi trong khung `WebApp.hist`, cuối cùng mới đóng và mở lại nơi đã mở trang) → màn trước đó trong `UI.trail` (màn bài trước, bảng trượt, tab đã xem) → Trang chủ → thu nhỏ app. Nút ‹ trên thanh tiêu đề và nút ‹ của khung trang đi cùng đường này. Test: `window.__appHardwareBack()` (, `tools/pending/e2e_back_steps.py`).
 
 ## 3. Design System
 
 - `src/tokens.css`: chỉ biến CSS, nạp vào app chính, mọi trang WebApp (build chèn) và 6000 từ. Màu thương hiệu indigo `#4f46e5` / violet, nền `#f5f6fb`, bề mặt trắng; tối có bộ màu thiết kế riêng; bo góc 10/14/18/22/26 px; gradient `--g-hero`, `--g-night`; `color-scheme: light dark`.
 - **Không đổi giá trị token cũ** (6000 từ và WebApp dùng chung); muốn đổi giao diện app chính thì thêm biến mới và dùng trong `src/app.css`.
 - `src/theme.js` (nạp trong `<head>` trước CSS): `window.AppTheme` với `mode()` auto|light|dark, `resolved()`, `set(m)`, `onChange(fn)`; lưu `localStorage['vz_theme']`, mặc định `auto`.
-- Màu của app phủ lên WebApp: `bot/webapp/app-theme-live.css` (vip, voice, translator, theo Sáng/Tối), `bot/webapp/app-theme-light.css` (taobai, hoc_homnay, api-key); 6000 từ dùng `assets/css/skin.css`.
 - Nút tối thiểu 48 px; icon SVG nội tuyến nét 1.8 (`<symbol id="i-…">` trong `src/index.html`, không CDN).
 - Kiểm tra tương phản và kích thước nút: `python3 tools/pending/e2e_contrast.py` (sáng/tối).
 
@@ -40,7 +39,7 @@ Thứ tự đóng: trang PRO → bảng trượt `#sheet` → ghi âm → ô tr�
 - Gọi worker: `Server.call('dashboard' | 'insights' | 'notification_plan' | 'export_db' | 'import_db' | 'flush' | 'test_image' | 'models' | …)`.
 - Quảng cáo: `Ads.block(reason)`, `onView(view)` (native chỉ hiện ở `home`), `onWebApp`, `beforeAction('nav'|'answer')`; không quảng cáo khi ghi âm, gõ, trong WebApp hay bảng trượt.
 - Lưu trữ phía vỏ app: SQLite (IDBFS) của bot, IndexedDB `vozneli_chat`, localStorage `vz_gemini_keys`, `vz_name`, `vz_cloudflare`, `vz_screen`, `vz_unseen`, `vz_onboarded`, `vz_reports`, `vz_theme`, `vz_models_snapshot`.
-- Màn Live (giáo viên, Hội thoại Live, Phiên dịch) theo chế độ Sáng/Tối của app qua `app-theme-live.css`.
+- Màn gọi giáo viên và phiên dịch dùng chung `bot/webapp/live.css`, theo chế độ Sáng/Tối qua `src/tokens.css`.
 
 ## 5. Hạn chế đã biết
 
