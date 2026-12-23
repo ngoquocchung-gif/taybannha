@@ -19,7 +19,7 @@ SLOW_CPU = 4
 SEARCH = """
 const fs = require('fs'), vm = require('vm'), dir = process.argv[1], root = {}; root.window = root; vm.createContext(root);
 for (const f of ['palabras_core.js', 'palabras_data.js']) vm.runInContext(fs.readFileSync(dir + '/' + f, 'utf8'), root);
-const items = root.VOCAB.items, asks = ['caf', 'nhà', 'el agua', 'tren', 'xyz', 'comer'], time = (list) => { const t = process.hrtime.bigint(); for (let i = 0; i < 20; i++) asks.forEach((q) => root.WordCore.search(list, q, 'vi')); return Number(process.hrtime.bigint() - t) / 1e6 / (20 * asks.length); };
+const items = root.VOCAB.topics.flatMap((t) => JSON.parse(fs.readFileSync(dir + '/palabras_' + t.id + '.json', 'utf8'))), asks = ['caf', 'nhà', 'el agua', 'tren', 'xyz', 'comer'], time = (list) => { const t = process.hrtime.bigint(); for (let i = 0; i < 20; i++) asks.forEach((q) => root.WordCore.search(list, q, 'vi')); return Number(process.hrtime.bigint() - t) / 1e6 / (20 * asks.length); };
 const big = Array.from({ length: 6000 }, (_, i) => items[i % items.length]); time(items);
 console.log(JSON.stringify({ items: items.length, ms: +time(items).toFixed(2), ms_at_6000: +time(big).toFixed(2) }));
 """

@@ -225,8 +225,10 @@ def build_content():
         data['ideas'] = es_content.load('ideas')['ideas']
     data['lessons'] = es_content.lessons()
     if FEATURES.get('vocab') is True:
-        words = es_content.load('vocab')
-        (WWW / 'webapp' / 'palabras_data.js').write_text('window.VOCAB=' + json.dumps(words, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+        plan = es_content.load('vocab')
+        (WWW / 'webapp' / 'palabras_data.js').write_text('window.VOCAB=' + json.dumps(plan, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+        for topic in plan['topics']:
+            (WWW / 'webapp' / f"palabras_{topic['id']}.json").write_text(json.dumps(es_content.load(f"vocab/{topic['id']}"), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     if FEATURES.get('course') is True:
         course = es_content.load('course')
         levels = ready_levels(course['levels'], PRODUCT['stage'])

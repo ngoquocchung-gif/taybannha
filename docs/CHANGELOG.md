@@ -79,6 +79,12 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 
 - Thêm chủ đề Thời gian rảnh: 200 mục A2, năm ngôn ngữ. Tổng 1800 mục trong 90 ngày; ID và ngày của 1600 mục cũ giữ nguyên.
 
+## 24/12/2026 · Tách dữ liệu từ vựng theo chủ đề
+
+- `vocab.json` chỉ còn mục lục; nội dung ở `vocab/<chủ đề>.json`. Trang Từ vựng nạp từng chủ đề khi cần, app khởi động chỉ đọc mục lục.
+- Nội dung, ID, ngày học và mã gói âm thanh không đổi, tiến độ và giọng đã tạo giữ nguyên.
+- Mô phỏng 6.000 mục, CPU chậm 6 lần: nạp và dựng danh sách từ khoảng 1.000 ms còn khoảng 45 ms.
+
 ## Chưa xác minh
 
 - Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 1800 mục từ vựng chưa có giáo viên duyệt.

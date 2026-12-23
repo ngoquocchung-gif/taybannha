@@ -39,6 +39,7 @@ def catalog(code, ns):
 
 
 rows = {n: list(walk(es_content.load(n))) for n in NAMES if (es_content.ROOT / f'{n}.json').exists()}
+rows['vocab'] += [x for t in es_content.load('vocab')['topics'] for x in walk(es_content.load(f"vocab/{t['id']}"))]
 rows['lessons'] = list(walk(es_content.lessons()))
 print('Độ phủ từng ngôn ngữ (giao diện | trợ giảng Python | dữ liệu học | giọng của máy)')
 base = {ns: catalog('vi', ns) for ns in ('app', 'bot')}

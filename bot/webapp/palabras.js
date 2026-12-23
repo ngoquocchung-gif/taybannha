@@ -2,11 +2,12 @@
   'use strict';
   const U = window.EsUI, { esc } = U, K = window.WordCore, D = window.VOCAB, I = window.AppI18n, app = window.AppWebView, W = app.wordAudio, Q = new URLSearchParams(location.search);
   const t = (k, v) => U.t('w.' + k, v), view = document.getElementById('view'), API = '/api/words/', QUIZ = 10;
-  const byId = new Map(D.items.map((x) => [x.id, x])), branches = D.topics.flatMap((x) => x.branches);
-  const s = { at: 'home', stack: [], data: null, failed: false, day: 1, run: null, playing: 0, turn: 0, sound: new Audio(), busy: false, note: '' };
+  const byId = new Map(), order = D.days.flat(), topicAt = new Map(), branchAt = new Map(), parts = {};
+  D.topics.forEach((x) => x.branches.forEach((b) => b.items.forEach((i) => { topicAt.set(i, x); branchAt.set(i, b); })));
+  const s = { at: 'home', stack: [], data: null, failed: false, day: 1, run: null, playing: 0, turn: 0, opening: 0, sound: new Audio(), busy: false, note: '' };
   const lang = () => U.support(), loc = () => U.locale(), es = (x) => K.text(x, loc()), noun = (x) => x.noun && K.side(x.noun, loc()), gloss = (x) => x.gloss[lang()] || x.gloss.en;
   const rec = (id) => (s.data ? s.data.map.get(id) : null), status = (id) => (rec(id) || {}).status || 'new';
-  const topicOf = (id) => D.topics.find((x) => x.branches.some((b) => b.items.includes(id))), branchOf = (id) => branches.find((b) => b.items.includes(id)), name = (o) => o[I.ui()] || o.en;
+  const topicOf = (id) => topicAt.get(id), branchOf = (id) => branchAt.get(id), pool = () => order.filter((i) => byId.has(i)).map((i) => byId.get(i)), name = (o) => o[I.ui()] || o.en;
   const h1 = (title, sub) => `<h1 tabindex="-1">${esc(title)}</h1>${sub ? `<p class="vz-muted">${esc(sub)}</p>` : ''}`;
   const btn = (a, text, cls, more) => `<button type="button" class="vz-btn ${cls || ''}" data-a="${a}"${more || ''}>${esc(text)}</button>`;
 
@@ -20,6 +21,22 @@
   async function load() {
     try { take(await api('state')); } catch (e) { s.failed = true; console.warn('[words]', e); }
     if (s.at === 'home') home(); else if (s.at === 'day' && !s.playing) day(s.day);
+  }
+
+  function part(id) {
+    if (!parts[id]) {
+      parts[id] = fetch(`palabras_${id}.json`).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((rows) => rows.forEach((x) => byId.set(x.id, x)));
+      parts[id].catch(() => { delete parts[id]; });
+    }
+    return parts[id];
+  }
+  const fetchWords = (ids) => Promise.all([...new Set(ids.filter((i) => !byId.has(i)).map((i) => topicOf(i).id))].map(part));
+  function need(ids, show) {
+    const turn = ++s.opening;
+    if (ids.every((i) => byId.has(i))) { show(); return; }
+    paint('wait', `<p class="vz-muted" role="status">${esc(U.t('p.loading'))}</p>`);
+    const mine = () => turn === s.opening && s.at === 'wait';
+    fetchWords(ids).then(() => { if (mine()) show(); }, (e) => { console.warn('[words]', e); if (mine()) view.innerHTML = `<p class="vz-note" role="alert">${esc(t('failed'))}</p><div class="vz-acts">${btn('again_open', t('retry'), 'pri')}</div>`; });
   }
 
   function quiet() { s.turn++; s.playing = 0; s.sound.pause(); U.voice.stop(); view.querySelectorAll('.on').forEach((x) => x.classList.remove('on')); }
@@ -73,7 +90,7 @@
     const ids = D.days[n - 1]; if (!ids) { home(); return; }
     if (s.day !== n) { s.note = ''; s.noKey = false; }
     s.day = n; const b = branchOf(ids[0]);
-    paint('day', `${h1(t('day_name', { n, name: name(b.name) }), t('words_n', { n: ids.length }))}<div id="pack">${audioBox(n)}</div>${list(ids.map((i) => byId.get(i)))}`);
+    need(ids, () => paint('day', `${h1(t('day_name', { n, name: name(b.name) }), t('words_n', { n: ids.length }))}<div id="pack">${audioBox(n)}</div>${list(ids.map((i) => byId.get(i)))}`));
   }
   async function listen() {
     const b = document.getElementById('listen'); if (s.playing) { quiet(); b.textContent = '▶ ' + t('listen_all'); return; }
@@ -104,7 +121,8 @@
   const syl = (x) => { const v = x.stress && K.side(x.stress, loc()); return v && v.s.length > 1 ? `<span class="pw-syl" aria-label="${esc(t('stress'))}">${v.s.map((p, i) => (i === v.i ? `<b>${esc(p)}</b>` : esc(p))).join('·')}</span>` : ''; };
   const example = (x) => { const e = K.side(x.ex.t, loc()); return `<p lang="es">${esc(e.es.slice(0, e.at[0]))}<b>${esc(e.es.slice(e.at[0], e.at[1]))}</b>${esc(e.es.slice(e.at[1]))} ${U.sayBtn(e.es)}</p>${x.ex[lang()] ? `<p class="vz-muted">${esc(x.ex[lang()])}</p>` : ''}`; };
   const note = (x) => (x.note && (x.note[lang()] || (lang() === 'es' ? '' : x.note.en))) || '';
-  function detail(x) {
+  const detail = (id) => need([id], () => wordPage(byId.get(id)));
+  function wordPage(x) {
     const n = noun(x), r = rec(x.id), rows = [], other = typeof x.es === 'string' ? '' : x.es[loc() === 'es-MX' ? 'es-ES' : 'es-MX'];
     if (n) rows.push([t('gender'), t('g_' + n.g)], [t('plural'), n.pl ? `${n.plArt} ${n.pl}` : t('no_plural')]);
     if (x.fem) rows.push([t('feminine'), K.side(x.fem.es, loc())]);
@@ -122,7 +140,7 @@
 
   function cards(ids, title) {
     if (!ids.length) { home(); return; }
-    s.run = { ids: ids.slice(), at: 0, flip: false, title, again: 0, done: 0 }; card();
+    need(ids, () => { s.run = { ids: ids.slice(), at: 0, flip: false, title, again: 0, done: 0 }; card(); });
   }
   function card() {
     const r = s.run, x = byId.get(r.ids[r.at]);
@@ -147,10 +165,10 @@
     r.at++; r.flip = false; card();
   }
 
-  function quiz(ids, title) {
-    const items = ids.map((i) => byId.get(i)), env = { locale: loc(), lang: lang(), sound: canSound() }, base = Math.floor(Math.random() * 5);
-    s.run = { title, at: 0, ok: 0, wrong: [], qs: items.map((x, i) => K.question(D.items, x, base + i, env)) }; ask();
-  }
+  const quiz = (ids, title) => need(ids, () => {
+    const items = pool(), env = { locale: loc(), lang: lang(), sound: canSound() }, base = Math.floor(Math.random() * 5);
+    s.run = { title, at: 0, ok: 0, wrong: [], qs: ids.map((id, i) => K.question(items, byId.get(id), base + i, env)) }; ask();
+  });
   const pick = (from) => { const seen = from.filter((i) => (rec(i) || {}).reviews); return K.shuffle(seen.length >= 4 ? seen : from).slice(0, QUIZ); };
   function ask() {
     const r = s.run, q = r.qs[r.at];
@@ -175,20 +193,29 @@
     fb.className = 'vz-fb ' + (ok ? 'good' : 'bad');
     fb.innerHTML = `<p>${esc(t(ok ? (res === 'accent' ? 'r_accent' : res === 'region' ? 'r_region' : 'r_ok') : 'r_wrong'))}</p><p class="vz-line"><span><b lang="es">${esc(full)}</b> · ${esc(gloss(x))}</span>${ear(x)}</p>${(q.kind === 'art' || !ok) && note(x) ? `<p>${esc(note(x))}</p>` : ''}`;
     document.getElementById('acts').innerHTML = btn('next', U.t('p.next'), 'pri'); view.querySelector('[data-a=next]').focus({ preventScroll: true });
-    if (ok) { if (!r.wrong.includes(x.id)) r.ok++; } else { if (!r.wrong.includes(x.id)) r.qs.push(K.question(D.items, x, r.at + 1, { locale: loc(), lang: lang(), sound: canSound() })); r.wrong.push(x.id); }
+    if (ok) { if (!r.wrong.includes(x.id)) r.ok++; } else { if (!r.wrong.includes(x.id)) r.qs.push(K.question(pool(), x, r.at + 1, { locale: loc(), lang: lang(), sound: canSound() })); r.wrong.push(x.id); }
     s.busy = true; await send(x.id, ok ? 'good' : 'again', 'quiz'); s.busy = false;
   }
 
   function find(q) {
     paint('find', `${h1(t('find'))}<div class="vz-find"><input type="search" id="q" value="${esc(q || '')}" placeholder="${esc(t('find_ph'))}" aria-label="${esc(t('find'))}" autocapitalize="off" autocomplete="off" spellcheck="false"></div><div id="hits" aria-live="polite"></div>`);
-    const input = document.getElementById('q'), show = () => { s.query = input.value; const hits = K.search(D.items, input.value, lang()); document.getElementById('hits').innerHTML = !input.value.trim() ? `<p class="vz-muted">${esc(t('find_hint'))}</p>` : hits.length ? list(hits.slice(0, 40)) : `<p class="vz-muted">${esc(t('find_none'))}</p>`; };
-    input.oninput = show; show(); input.focus();
+    const input = document.getElementById('q'), box = document.getElementById('hits');
+    let items = null, lost = false;
+    const show = () => { s.query = input.value; const hits = items ? K.search(items, input.value, lang()) : []; box.innerHTML = !input.value.trim() ? `<p class="vz-muted">${esc(t('find_hint'))}</p>` : lost ? `<p class="vz-note">${esc(t('failed'))}</p><div class="vz-acts">${btn('again_open', t('retry'), 'pri')}</div>` : !items ? `<p class="vz-muted">${esc(U.t('p.loading'))}</p>` : hits.length ? list(hits.slice(0, 40)) : `<p class="vz-muted">${esc(t('find_none'))}</p>`; };
+    const ready = () => { items = pool(); show(); };
+    input.oninput = show; input.focus();
+    if (order.every((i) => byId.has(i))) { ready(); return; }
+    show();
+    fetchWords(order).then(() => { if (box.isConnected) ready(); }, (e) => { console.warn('[words]', e); lost = true; if (box.isConnected) show(); });
   }
   function map() {
     const topic = D.topics.find((x) => x.id === s.topic) || now();
+    need(topic.branches.flatMap((b) => b.items), () => drawMap(topic));
+  }
+  function drawMap(topic) {
     paint('map', `<div class="pw-row"><h1 tabindex="-1">${esc(t('map'))}</h1><div class="vz-acts" style="margin:0"><button type="button" class="vz-btn" data-a="zout" aria-label="${esc(t('zoom_out'))}">−</button><button type="button" class="vz-btn" data-a="zin" aria-label="${esc(t('zoom_in'))}">+</button></div></div><p class="vz-muted">${esc(t('map_hint'))}</p>${D.topics.length > 1 ? `<div class="pw-topics">${D.topics.map((x) => `<button type="button" class="vz-btn${x === topic ? ' pri' : ''}" data-topic="${x.id}" aria-pressed="${x === topic}">${esc(x.icon)} ${esc(name(x.title))}</button>`).join('')}</div>` : ''}<div class="pw-map" id="map"></div>`);
     const tree = { id: 'root', label: name(topic.title), sub: t('words_n', { n: topic.branches.reduce((n, b) => n + b.items.length, 0) }), children: topic.branches.map((b) => ({ id: 'b:' + b.id, label: b.icon + ' ' + name(b.name), sub: t('words_n', { n: b.items.length }), children: b.items.map((i) => { const x = byId.get(i); return { id: i, label: es(x), sub: gloss(x), state: status(i) }; }) })) };
-    s.map = window.WordMap(document.getElementById('map'), tree, { open: s.branch, branch: (id) => { s.branch = id; }, word: (id) => go(() => detail(byId.get(id))) });
+    s.map = window.WordMap(document.getElementById('map'), tree, { open: s.branch, branch: (id) => { s.branch = id; }, word: (id) => go(() => detail(id)) });
   }
   function settings() {
     const cur = (s.data || {}).settings || { daily_goal: 20, remind: true, remind_at: '20:00' }, B = window.parent.AppTts;
@@ -205,14 +232,14 @@
   const act = {
     home: () => { s.stack = []; s.here = home; home(); }, reload: () => { s.failed = false; home(); load(); },
     review: () => go(() => cards(s.data.session.due, t('review'))), learn: () => go(() => cards(s.data.session.new, t('learn'))), cards: () => { const ids = D.days[s.day - 1]; go(() => cards(ids, t('cards'))); },
-    test: () => { const all = D.days.flat(); go(() => quiz(pick(all), t('test'))); }, quizday: () => { const ids = D.days[s.day - 1]; go(() => quiz(K.shuffle(ids).slice(0, QUIZ), t('test'))); }, quizrun: () => { const ids = [...new Set(s.run.ids)]; go(() => quiz(K.shuffle(ids).slice(0, QUIZ), t('test'))); }, quizagain: () => s.here(),
+    test: () => go(() => quiz(pick(order), t('test'))), quizday: () => { const ids = D.days[s.day - 1]; go(() => quiz(K.shuffle(ids).slice(0, QUIZ), t('test'))); }, quizrun: () => { const ids = [...new Set(s.run.ids)]; go(() => quiz(K.shuffle(ids).slice(0, QUIZ), t('test'))); }, quizagain: () => s.here(), again_open: () => s.here(),
     find: () => go(() => find(s.query)), map: () => go(map), settings: () => go(settings), listen, make, keys: () => app.openKeys(t('title')), flip: () => { s.run.flip = true; card(); }, next: () => { s.run.at++; ask(); },
     check: () => answer(document.getElementById('typed').value), zin: () => s.map.zoom(1.25), zout: () => s.map.zoom(0.8),
     fav: async (b) => { const id = b.dataset.id, on = !(rec(id) || {}).favorite; try { const j = await api('favorite', { word_id: id, on }); if (s.data) s.data.map.set(id, j.record); b.textContent = t(on ? 'unfav' : 'fav'); } catch (e) { U.toast(e.message); } },
   };
   view.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
-    if (d.a) act[d.a](b); else if (d.hear) hear(byId.get(d.hear), b); else if (d.word) go(() => detail(byId.get(d.word))); else if (d.topic) { s.topic = d.topic; s.branch = ''; map(); } else if (d.day) go(() => day(Number(d.day))); else if (d.grade) grade(d.grade); else if (d.opt) answer(s.run.qs[s.run.at].options[Number(d.opt)], b);
+    if (d.a) act[d.a](b); else if (d.hear) hear(byId.get(d.hear), b); else if (d.word) go(() => detail(d.word)); else if (d.topic) { s.topic = d.topic; s.branch = ''; map(); } else if (d.day) go(() => day(Number(d.day))); else if (d.grade) grade(d.grade); else if (d.opt) answer(s.run.qs[s.run.at].options[Number(d.opt)], b);
   });
   view.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'typed' && !e.isComposing) { e.preventDefault(); if (s.run.qs[s.run.at].done) act.next(); else act.check(); } });
   U.back(() => { if (s.at === 'home') { quiet(); return false; } return back(); });
@@ -221,5 +248,5 @@
   if (W) { W.onChange(() => { if (s.at === 'day' && !s.playing) { const b = document.getElementById('pack'); if (b) b.innerHTML = audioBox(s.day); } }); W.load().catch((e) => console.warn('[words]', e)); }
 
   s.here = home; home();
-  load().then(() => { const go1 = Q.get('go'), w = byId.get(Q.get('word')); if (w) go(() => detail(w)); else if (go1 === 'review' && s.data && s.data.session.due.length) act.review(); else if (go1 === 'learn' && s.data && s.data.session.new.length) act.learn(); else if (go1 === 'map' || go1 === 'settings') act[go1](); });
+  load().then(() => { const go1 = Q.get('go'), w = Q.get('word'); if (topicAt.has(w)) go(() => detail(w)); else if (go1 === 'review' && s.data && s.data.session.due.length) act.review(); else if (go1 === 'learn' && s.data && s.data.session.new.length) act.learn(); else if (go1 === 'map' || go1 === 'settings') act[go1](); });
 })();

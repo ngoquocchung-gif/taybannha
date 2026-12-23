@@ -61,7 +61,7 @@ def main():
                 run.page.click('#oSkip')
                 run.page.wait_for_timeout(1500)
                 f = run.go('/webapp/palabras', 'palabras.html')
-                run.word = f.evaluate("VOCAB.items.find((x) => x.noun && x.note).id")
+                run.word = f.evaluate("fetch('palabras_' + VOCAB.topics[0].id + '.json').then((r) => r.json()).then((rows) => rows.find((x) => x.noun && x.note).id)")
                 run.close_app()
                 for name, show in SHOTS:
                     show(run)

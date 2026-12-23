@@ -65,7 +65,7 @@ def survey(sources=None):
             done[meta['id']] += active
             batches.append({'id': f"{meta['id']}/{branch['id']}", 'read': raw_count(path, branch['id']), 'same': same, 'rejected': len(broken),
                             'unreviewed': 0 if live['reviewed'] else len(mine), 'untranslated': len(missing), 'active': active})
-    ids = [x['id'] for x in live['items']]
+    ids = [x['id'] for t in live['topics'] for x in json.loads((gen_vocab.PARTS / f"{t['id']}.json").read_text(encoding='utf-8'))]
     if len(set(ids)) != len(ids) or sorted(ids) != sorted(days):
         problems.append('mỗi mục phải thuộc đúng một ngày')
     if len(ids) != sum(b['active'] for b in batches):

@@ -51,7 +51,7 @@ def parse_key(key):
 
 
 def catalog():
-    return {loc: [{'day': n, 'key': key_for(n, loc), 'ids': ids, 'source': source_for(n, loc)} for n, ids in enumerate(words.bank()['days'], 1)] for loc in locales()}
+    return {loc: [{'day': n, 'key': key_for(n, loc), 'ids': ids, 'source': source_for(n, loc)} for n, ids in enumerate(words.plan()['days'], 1)] for loc in locales()}
 
 
 def speech_text(texts):

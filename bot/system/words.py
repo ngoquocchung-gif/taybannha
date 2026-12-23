@@ -53,25 +53,31 @@ def _conn():
     return learner.db()
 
 
-def bank():
+def plan():
     return es_content.load('vocab')
 
 
-@lru_cache(maxsize=1)
-def items():
-    return {x['id']: x for x in bank()['items']}
+def topic_items(topic_id):
+    return es_content.load(f'vocab/{topic_id}')
 
 
 @lru_cache(maxsize=1)
 def order():
-    return [i for day in bank()['days'] for i in day]
+    return [i for day in plan()['days'] for i in day]
+
+
+@lru_cache(maxsize=1)
+def topic_of():
+    return {i: t['id'] for t in plan()['topics'] for b in t['branches'] for i in b['items']}
 
 
 def day_items(day):
-    days = bank()['days']
+    days = plan()['days']
     if not 1 <= int(day) <= len(days):
         raise ValueError('day')
-    return [items()[i] for i in days[int(day) - 1]]
+    ids = days[int(day) - 1]
+    rows = {x['id']: x for t in sorted({topic_of()[i] for i in ids}) for x in topic_items(t)}
+    return [rows[i] for i in ids]
 
 
 def today(now=None):
@@ -127,7 +133,7 @@ def _public(row):
 
 
 def answer(chat_id, word_id, grade, mode='card', now=None):
-    if word_id not in items() or grade not in GRADES:
+    if word_id not in topic_of() or grade not in GRADES:
         raise ValueError('answer')
     now = time.time() if now is None else float(now)
     ok = GRADES[grade] >= 3
@@ -152,7 +158,7 @@ def answer(chat_id, word_id, grade, mode='card', now=None):
 
 
 def favorite(chat_id, word_id, on):
-    if word_id not in items():
+    if word_id not in topic_of():
         raise ValueError('word')
     c = _conn()
     try:
@@ -201,7 +207,7 @@ def update_settings(chat_id, daily_goal=None, remind=None, remind_at=None):
 def rows(chat_id):
     c = _conn()
     try:
-        return [dict(r) for r in c.execute('SELECT * FROM words_progress WHERE chat_id=?', (chat_id,)) if r['word_id'] in items()]
+        return [dict(r) for r in c.execute('SELECT * FROM words_progress WHERE chat_id=?', (chat_id,)) if r['word_id'] in topic_of()]
     finally:
         c.close()
 
@@ -235,7 +241,7 @@ def session(chat_id, now=None):
     limit, reason = quota(goal, len(due), struggling, retention(chat_id, now))
     learned = counts(chat_id, now)['new_count']
     left = [i for i in order() if i not in seen]
-    days = bank()['days']
+    days = plan()['days']
     plan_day = next((n for n, day in enumerate(days, 1) if left and left[0] in day), len(days))
     return {'due': [r['word_id'] for r in due], 'new': left[:max(0, limit - learned)], 'goal': goal, 'quota': min(limit, learned + len(left)), 'reason': reason,
             'learned_today': learned, 'started': len(seen), 'total': len(order()), 'plan_day': plan_day, 'days': len(days), 'finished': not left}
@@ -296,4 +302,4 @@ def digest_source(day, locale):
     for x in day_items(day):
         es = x['es'] if isinstance(x['es'], str) else x['es'][locale]
         texts.append((x['id'], es))
-    return json.dumps([bank()['version'], locale, texts], ensure_ascii=False)
+    return json.dumps([plan()['version'], locale, texts], ensure_ascii=False)

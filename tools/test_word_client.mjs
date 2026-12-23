@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const D = JSON.parse(read('bot/content/es/vocab.json'));
+D.items = D.topics.flatMap((t) => JSON.parse(read(`bot/content/es/vocab/${t.id}.json`)));
 let pass = 0, fails = 0;
 const check = (ok, msg, extra = '') => { if (ok) pass++; else fails++; console.log((ok ? '  ✓ ' : '  ✗ ') + msg, ok ? '' : extra); };
 const store = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };

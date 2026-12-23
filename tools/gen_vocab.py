@@ -9,6 +9,7 @@ APP = Path(__file__).resolve().parent.parent
 SRC = APP / 'tools' / 'vocab_src'
 CATALOG = SRC / 'catalog.json'
 OUT = APP / 'bot' / 'content' / 'es' / 'vocab.json'
+PARTS = OUT.with_name('vocab')
 LOCALES = ('es-MX', 'es-ES')
 POS = ('phrase', 'noun', 'adj', 'adv', 'verb')
 PER_DAY = 20
@@ -238,6 +239,15 @@ def sources():
     return sorted(SRC.glob('*.txt'), key=lambda p: rank[re.search(r'^@.*\bid=(\S+)', p.read_text(encoding='utf-8'), re.M).group(1)])
 
 
+def shelf(data):
+    plan = {k: v for k, v in data.items() if k != 'items'}
+    rows = {x['id']: x for x in data['items']}
+    files = {OUT: plan}
+    for t in data['topics']:
+        files[PARTS / f"{t['id']}.json"] = [rows[i] for b in t['branches'] for i in b['items']]
+    return {p: json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('{"id":"w-', '\n{"id":"w-') + '\n' for p, v in files.items()}
+
+
 def moved(old, new):
     before, after = ([i for day in x['days'] for i in day] for x in (old, new))
     return [a for a, b in zip(before, after + [''] * len(before)) if a != b]
@@ -266,15 +276,21 @@ def build():
 
 
 def main():
-    text = json.dumps(build(), ensure_ascii=False, separators=(',', ':')).replace('{"id":"w-', '\n{"id":"w-') + '\n'
+    data = build()
+    files = shelf(data)
+    extra = set(PARTS.glob('*.json')) - set(files)
     if '--check' in sys.argv:
-        sys.exit(0 if OUT.read_text(encoding='utf-8') == text else 'vocab.json cũ, chạy lại tools/gen_vocab.py')
-    data = json.loads(text)
+        old = [p.name for p, text in files.items() if not p.exists() or p.read_text(encoding='utf-8') != text] + [p.name for p in extra]
+        sys.exit(f"cũ: {', '.join(old)}; chạy lại tools/gen_vocab.py" if old else 0)
     shifted = moved(json.loads(OUT.read_text(encoding='utf-8')), data)
     if shifted:
         sys.exit(f'{len(shifted)} mục đã phát hành đổi ngày hoặc đổi ID, bắt đầu từ {shifted[0]}; chỉ được thêm vào cuối')
-    OUT.write_text(text, encoding='utf-8')
-    print(f"{data['count']} mục, {len(data['days'])} ngày, {len(text) // 1024} KB")
+    PARTS.mkdir(exist_ok=True)
+    for p in extra:
+        p.unlink()
+    for p, text in files.items():
+        p.write_text(text, encoding='utf-8')
+    print(f"{data['count']} mục, {len(data['days'])} ngày, {len(files) - 1} chủ đề, {sum(map(len, files.values())) // 1024} KB")
 
 
 if __name__ == '__main__':

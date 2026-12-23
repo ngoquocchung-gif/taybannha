@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import types
 import unicodedata
 import wave
@@ -28,7 +29,7 @@ config.DATA_DIR = TMP
 learner.DB_PATH = TMP / 'v.db'
 learner._DB_INITIALIZED = False
 learner.init_db()
-from system import tts, words, words_audio as wa
+from system import es_content, tts, words, words_audio as wa
 import gen_vocab
 import vocab_batches
 
@@ -42,13 +43,20 @@ def check(ok, msg, extra=''):
 
 side = lambda v, loc: v.get(loc, v) if isinstance(v, dict) else v
 LOCALES = ('es-MX', 'es-ES')
-D = words.bank()
+PLAN = words.plan()
+D = {**PLAN, 'items': [x for t in PLAN['topics'] for x in words.topic_items(t['id'])]}
 ITEMS = D['items']
 by = {x['id']: x for x in ITEMS}
 TOTAL, LAST = 1800, 90
 
 print('Kho từ')
 check(subprocess.run([sys.executable, str(APP / 'tools' / 'gen_vocab.py'), '--check']).returncode == 0, 'vocab.json khớp bản nguồn')
+es_content.load.cache_clear()
+words.snapshot(900001), words.state(900001), words.hub(900001, time.time())
+opened = es_content.load.cache_info().currsize
+words.day_items(11)
+check('items' not in PLAN and opened == 1 and es_content.load.cache_info().currsize == 2, 'mở app chỉ đọc mục lục từ vựng; hỏi một ngày chỉ đọc đúng chủ đề của ngày đó', (opened, es_content.load.cache_info()))
+check([x['id'] for x in D['items']] == words.order() and all([x['id'] for x in words.topic_items(t['id'])] == [i for b in t['branches'] for i in b['items']] for t in PLAN['topics']), 'tệp từng chủ đề khớp mục lục, đúng thứ tự')
 check(D['count'] == len(ITEMS) == len(by) == TOTAL and [len(d) for d in D['days']] == [20] * LAST, f'{TOTAL} mục duy nhất, {LAST} ngày, mỗi ngày 20 mục')
 check(sorted(i for d in D['days'] for i in d) == sorted(by) and sorted(i for t in D['topics'] for b in t['branches'] for i in b['items']) == sorted(by), 'kế hoạch và nhánh phủ đủ, không trùng')
 check(all(re.fullmatch(r'w-[a-z0-9-]+', i) for i in by), 'ID ổn định theo mục từ')

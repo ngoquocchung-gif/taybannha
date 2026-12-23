@@ -170,6 +170,53 @@ def look(run):
     run.close_app()
 
 
+def parts(run):
+    p = run.page
+    asked, held, mode = [], [], {'at': 'ok'}
+
+    def gate(route):
+        asked.append(re.search(r'palabras_([a-z-]+)\.json', route.request.url).group(1))
+        if mode['at'] == 'broken':
+            return route.abort()
+        if mode['at'] == 'hold':
+            return held.append(route)
+        return run.route(route)
+
+    p.route(re.compile(r'/webapp/palabras_[a-z-]+\.json'), gate)
+    f = run.words()
+    first = list(asked)
+    f.locator('.pw-topic[data-topic=viajes] summary').click()
+    f.locator('[data-day="11"]').click()
+    run.wait(f, "document.querySelectorAll('.pw-list li').length === 20")
+    run.check('Trang chính không nạp chủ đề nào, mở một ngày chỉ nạp chủ đề của ngày đó', first == [] and asked == ['viajes'], (first, asked))
+    run.back()
+    mode['at'] = 'broken'
+    f.locator('.pw-topic[data-topic=comida-cocina] summary').click()
+    f.locator('[data-day="21"]').click()
+    run.wait(f, "!!document.querySelector('[data-a=again_open]')")
+    mode['at'] = 'ok'
+    f.locator('[data-a=again_open]').click()
+    run.wait(f, "document.querySelectorAll('.pw-list li').length === 20")
+    run.check('Nạp chủ đề hỏng thì báo và thử lại được', 'w-fresa' in f.locator('#view').inner_html())
+    run.back()
+    mode['at'] = 'hold'
+    f.locator('.pw-topic[data-topic=casa-hogar] summary').click()
+    f.locator('[data-day="31"]').click()
+    run.wait(f, "document.querySelector('[role=status]')?.textContent.includes('…')")
+    run.back()
+    mode['at'] = 'ok'
+    for route in held:
+        run.route(route)
+    p.wait_for_timeout(600)
+    run.check('Bấm quay lại khi đang nạp: dữ liệu về muộn không kéo người học đi chỗ khác', f.locator('.pw-topic').count() == len(f.evaluate('VOCAB.topics')) and not f.locator('.pw-list').count())
+    f.locator('[data-a=find]').click()
+    f.locator('#q').fill('ajedrez')
+    run.wait(f, "!!document.querySelector('#hits [data-word=w-ajedrez]')")
+    run.check('Tìm từ ở chủ đề chưa mở vẫn thấy, mỗi chủ đề chỉ nạp một lần', sorted(set(asked)) == sorted(f.evaluate('VOCAB.topics.map((x) => x.id)')) and len(asked) == len(set(asked)) + 1, asked)
+    p.unroute(re.compile(r'/webapp/palabras_[a-z-]+\.json'))
+    run.close_app()
+
+
 def sound(run):
     p = run.page
     f = run.words()
@@ -187,6 +234,7 @@ def sound(run):
     run.ready()
     f = run.words()
     f.locator('[data-day="2"]').click()
+    run.wait(f, "!!document.querySelector('[data-a=make]')")
     f.evaluate("const b = document.querySelector('[data-a=make]'); b.click(); b.click();")
     p.wait_for_timeout(200)
     run.shot('w-9-making')
@@ -278,7 +326,7 @@ def main():
         run.page.evaluate("AppI18n.setSupport('vi')")
         run.page.click('#oSkip')
         run.page.wait_for_timeout(1500)
-        for part in (learn, look, sound, languages, layout):
+        for part in (learn, look, parts, sound, languages, layout):
             part(run)
         run.check('Ngoài Google Gemini không gọi máy chủ nào', not run.external, str(run.external[:5]))
         noise = [e for e in run.errors if '503' not in e and '429' not in e]
