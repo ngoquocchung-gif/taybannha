@@ -142,21 +142,22 @@ def _clean_questions(raw):
 
 
 def _prompt(student, recent, scenario=''):
-    level=student['level']; goal=student.get('goal') or 'general English'
+    level=student['level']; goal=student.get('goal') or 'general Spanish'
     if recent:
         avoid='\n'.join(f"- {x.get('title','')} | {x.get('topic','')} | {x.get('situation','')}" for x in recent)
     else:
         avoid='(none)'
     ctx = language.language_context(student)
     S = 'simple Spanish' if language.support_is_target(ctx) else ctx['support_name_en']
-    return f'''Create one high-quality English listening comprehension lesson for {language.learner_phrase(ctx)}.
+    return f'''Create one high-quality Spanish listening comprehension lesson for {language.learner_phrase(ctx)}.
 Level: {level}
 Learning goal: {goal}
+{language.region_line(ctx)}
 Audio length: about 45-90 seconds when spoken at the learner-appropriate pace.
 Target transcript length: {_LEVEL_WORDS.get(level, '90-140')} words.
 For A1/A2, write short natural sentences with comfortable pauses and simple phrasing so the recording is easy to follow without sounding unnaturally slow. For B1+, increase natural connected speech gradually without making the transcript artificially difficult.
 
-The audio must sound natural and useful for real life. Use one clear speaker, natural but level-appropriate English, short connected sentences, and no textbook filler.
+The audio must sound natural and useful for real life. Use one clear speaker, natural but level-appropriate Spanish, short connected sentences, and no textbook filler.
 The listening library already contains these lessons. You MUST create a materially different topic, situation and transcript, not a paraphrase or renamed copy:
 {avoid}
 
@@ -168,7 +169,7 @@ Return exactly one JSON object:
   "title": "short lesson title",
   "topic": "topic",
   "situation": "real-life situation",
-  "transcript": "complete English transcript to be spoken",
+  "transcript": "complete Spanish transcript to be spoken",
   "questions": [
     {{"question":"...","options":["...","...","...","..."],"answer":"A","explanation":"brief explanation in {S}"}},
     {{"question":"...","options":["...","...","...","..."],"answer":"B","explanation":"brief explanation in {S}"}},
@@ -212,7 +213,7 @@ def _slow_or_adjust_audio(wav_bytes, level):
     speed=_level_speed(level)
     if abs(speed-1.0) < 0.01:
         return wav_bytes
-    with tempfile.TemporaryDirectory(prefix='english_listen_speed_') as d:
+    with tempfile.TemporaryDirectory(prefix='vozneli_listen_speed_') as d:
         src=Path(d)/'src.wav'; dst=Path(d)/'dst.wav'
         src.write_bytes(wav_bytes)
         try:
@@ -225,7 +226,7 @@ def _slow_or_adjust_audio(wav_bytes, level):
 
 
 def _to_mp3(wav_bytes):
-    with tempfile.TemporaryDirectory(prefix='english_listen_') as d:
+    with tempfile.TemporaryDirectory(prefix='vozneli_listen_') as d:
         wav = Path(d) / 'audio.wav'
         mp3 = Path(d) / 'audio.mp3'
         wav.write_bytes(wav_bytes)
@@ -301,17 +302,18 @@ def _tts_reason(exc):
 
 async def _speak(transcript, level):
     try:
-        return await asyncio.to_thread(tts.synthesize, transcript, 'en-US', _level_style(level))
+        return await asyncio.to_thread(tts.synthesize, transcript, language.language_context()['target_locale'], _level_style(level))
     except Exception as first:
         config.logger.warning('[Listening] expressive TTS failed (%s); retry plain TTS', str(first)[:200])
         try:
-            return await asyncio.to_thread(tts.synthesize_fast, transcript, 'en-US')
+            return await asyncio.to_thread(tts.synthesize_fast, transcript, language.language_context()['target_locale'])
         except Exception as second:
             raise ListeningError(_tts_reason(second or first)) from second
 
 
 def _support(student=None):
-    return language.language_context(student).get('support') or 'en'
+    ctx = language.language_context(student)
+    return f"{ctx['support']}@{ctx['target_locale']}"
 
 
 async def _generate(chat_id, level_override=None):

@@ -15,89 +15,90 @@
     return out;
   }
   var IN_RATE = 16000;
+  var KEEP_SAMPLES = 24000 * 300;
   var OUT_RATE = 24000;
   var IN_BYTES_PER_MS = IN_RATE * 2 / 1000;
 
   var LANGUAGES = [
-    ['af', 'Afrikaans', 'Afrikaans', 'Tiếng Afrikaans', '🇿🇦'],
-    ['ak', 'Akan', 'Akan', 'Tiếng Akan', '🇬🇭'],
-    ['sq', 'Albanian', 'Shqip', 'Tiếng Albania', '🇦🇱'],
-    ['am', 'Amharic', 'አማርኛ', 'Tiếng Amharic', '🇪🇹'],
-    ['ar', 'Arabic', 'العربية', 'Tiếng Ả Rập', '🇸🇦'],
-    ['hy', 'Armenian', 'Հայերեն', 'Tiếng Armenia', '🇦🇲'],
-    ['az', 'Azerbaijani', 'Azərbaycan dili', 'Tiếng Azerbaijan', '🇦🇿'],
-    ['eu', 'Basque', 'Euskara', 'Tiếng Basque', '🇪🇸'],
-    ['be', 'Belarusian', 'Беларуская', 'Tiếng Belarus', '🇧🇾'],
-    ['bn', 'Bengali', 'বাংলা', 'Tiếng Bengal', '🇧🇩'],
-    ['bg', 'Bulgarian', 'Български', 'Tiếng Bulgaria', '🇧🇬'],
-    ['my', 'Burmese', 'မြန်မာ', 'Tiếng Myanmar', '🇲🇲'],
-    ['ca', 'Catalan', 'Català', 'Tiếng Catalan', '🇦🇩'],
-    ['zh-Hans', 'Chinese (Simplified)', '简体中文', 'Tiếng Trung (Giản thể)', '🇨🇳'],
-    ['zh-Hant', 'Chinese (Traditional)', '繁體中文', 'Tiếng Trung (Phồn thể)', '🇹🇼'],
-    ['hr', 'Croatian', 'Hrvatski', 'Tiếng Croatia', '🇭🇷'],
-    ['cs', 'Czech', 'Čeština', 'Tiếng Séc', '🇨🇿'],
-    ['da', 'Danish', 'Dansk', 'Tiếng Đan Mạch', '🇩🇰'],
-    ['nl', 'Dutch', 'Nederlands', 'Tiếng Hà Lan', '🇳🇱'],
-    ['en', 'English', 'English', 'Tiếng Anh', '🇺🇸'],
-    ['et', 'Estonian', 'Eesti', 'Tiếng Estonia', '🇪🇪'],
-    ['fil', 'Filipino', 'Filipino', 'Tiếng Philippines', '🇵🇭'],
-    ['fi', 'Finnish', 'Suomi', 'Tiếng Phần Lan', '🇫🇮'],
-    ['fr', 'French', 'Français', 'Tiếng Pháp', '🇫🇷'],
-    ['gl', 'Galician', 'Galego', 'Tiếng Galicia', '🇪🇸'],
-    ['ka', 'Georgian', 'ქართული', 'Tiếng Gruzia', '🇬🇪'],
-    ['de', 'German', 'Deutsch', 'Tiếng Đức', '🇩🇪'],
-    ['el', 'Greek', 'Ελληνικά', 'Tiếng Hy Lạp', '🇬🇷'],
-    ['gu', 'Gujarati', 'ગુજરાતી', 'Tiếng Gujarat', '🇮🇳'],
-    ['ha', 'Hausa', 'Hausa', 'Tiếng Hausa', '🇳🇬'],
-    ['he', 'Hebrew', 'עברית', 'Tiếng Do Thái', '🇮🇱'],
-    ['hi', 'Hindi', 'हिन्दी', 'Tiếng Hindi', '🇮🇳'],
-    ['hu', 'Hungarian', 'Magyar', 'Tiếng Hungary', '🇭🇺'],
-    ['is', 'Icelandic', 'Íslenska', 'Tiếng Iceland', '🇮🇸'],
-    ['id', 'Indonesian', 'Bahasa Indonesia', 'Tiếng Indonesia', '🇮🇩'],
-    ['it', 'Italian', 'Italiano', 'Tiếng Ý', '🇮🇹'],
-    ['ja', 'Japanese', '日本語', 'Tiếng Nhật', '🇯🇵'],
-    ['jv', 'Javanese', 'Basa Jawa', 'Tiếng Java', '🇮🇩'],
-    ['kn', 'Kannada', 'ಕನ್ನಡ', 'Tiếng Kannada', '🇮🇳'],
-    ['kk', 'Kazakh', 'Қазақ тілі', 'Tiếng Kazakhstan', '🇰🇿'],
-    ['km', 'Khmer', 'ខ្មែរ', 'Tiếng Khmer', '🇰🇭'],
-    ['rw', 'Kinyarwanda', 'Ikinyarwanda', 'Tiếng Kinyarwanda', '🇷🇼'],
-    ['ko', 'Korean', '한국어', 'Tiếng Hàn', '🇰🇷'],
-    ['lo', 'Lao', 'ລາວ', 'Tiếng Lào', '🇱🇦'],
-    ['lv', 'Latvian', 'Latviešu', 'Tiếng Latvia', '🇱🇻'],
-    ['lt', 'Lithuanian', 'Lietuvių', 'Tiếng Litva', '🇱🇹'],
-    ['mk', 'Macedonian', 'Македонски', 'Tiếng Macedonia', '🇲🇰'],
-    ['ms', 'Malay', 'Bahasa Melayu', 'Tiếng Mã Lai', '🇲🇾'],
-    ['ml', 'Malayalam', 'മലയാളം', 'Tiếng Malayalam', '🇮🇳'],
-    ['mr', 'Marathi', 'मराठी', 'Tiếng Marathi', '🇮🇳'],
-    ['mn', 'Mongolian', 'Монгол', 'Tiếng Mông Cổ', '🇲🇳'],
-    ['ne', 'Nepali', 'नेपाली', 'Tiếng Nepal', '🇳🇵'],
-    ['no', 'Norwegian', 'Norsk', 'Tiếng Na Uy', '🇳🇴'],
-    ['fa', 'Persian', 'فارسی', 'Tiếng Ba Tư', '🇮🇷'],
-    ['pl', 'Polish', 'Polski', 'Tiếng Ba Lan', '🇵🇱'],
-    ['pt-BR', 'Portuguese (Brazil)', 'Português (Brasil)', 'Tiếng Bồ Đào Nha (Brazil)', '🇧🇷'],
-    ['pt-PT', 'Portuguese (Portugal)', 'Português (Portugal)', 'Tiếng Bồ Đào Nha (Bồ Đào Nha)', '🇵🇹'],
-    ['pa', 'Punjabi', 'ਪੰਜਾਬੀ', 'Tiếng Punjab', '🇮🇳'],
-    ['ro', 'Romanian', 'Română', 'Tiếng Romania', '🇷🇴'],
-    ['ru', 'Russian', 'Русский', 'Tiếng Nga', '🇷🇺'],
-    ['sr', 'Serbian', 'Српски', 'Tiếng Serbia', '🇷🇸'],
-    ['sd', 'Sindhi', 'سنڌي', 'Tiếng Sindh', '🇵🇰'],
-    ['si', 'Sinhala', 'සිංහල', 'Tiếng Sinhala', '🇱🇰'],
-    ['sk', 'Slovak', 'Slovenčina', 'Tiếng Slovakia', '🇸🇰'],
-    ['sl', 'Slovenian', 'Slovenščina', 'Tiếng Slovenia', '🇸🇮'],
-    ['es', 'Spanish', 'Español', 'Tiếng Tây Ban Nha', '🇪🇸'],
-    ['su', 'Sundanese', 'Basa Sunda', 'Tiếng Sunda', '🇮🇩'],
-    ['sw', 'Swahili', 'Kiswahili', 'Tiếng Swahili', '🇰🇪'],
-    ['sv', 'Swedish', 'Svenska', 'Tiếng Thụy Điển', '🇸🇪'],
-    ['ta', 'Tamil', 'தமிழ்', 'Tiếng Tamil', '🇮🇳'],
-    ['te', 'Telugu', 'తెలుగు', 'Tiếng Telugu', '🇮🇳'],
-    ['th', 'Thai', 'ไทย', 'Tiếng Thái', '🇹🇭'],
-    ['tr', 'Turkish', 'Türkçe', 'Tiếng Thổ Nhĩ Kỳ', '🇹🇷'],
-    ['uk', 'Ukrainian', 'Українська', 'Tiếng Ukraina', '🇺🇦'],
-    ['ur', 'Urdu', 'اردو', 'Tiếng Urdu', '🇵🇰'],
-    ['uz', 'Uzbek', 'Oʻzbekcha', 'Tiếng Uzbek', '🇺🇿'],
-    ['vi', 'Vietnamese', 'Tiếng Việt', 'Tiếng Việt', '🇻🇳'],
-    ['zu', 'Zulu', 'isiZulu', 'Tiếng Zulu', '🇿🇦']
-  ].map(function (r) { return { code: r[0], english: r[1], native: r[2], vietnamese: r[3], flag: r[4] }; });
+    ['af', 'Afrikaans'],
+    ['ak', 'Akan'],
+    ['sq', 'Shqip'],
+    ['am', 'አማርኛ'],
+    ['ar', 'العربية'],
+    ['hy', 'Հայերեն'],
+    ['az', 'Azərbaycan dili'],
+    ['eu', 'Euskara'],
+    ['be', 'Беларуская'],
+    ['bn', 'বাংলা'],
+    ['bg', 'Български'],
+    ['my', 'မြန်မာ'],
+    ['ca', 'Català'],
+    ['zh-Hans', '简体中文'],
+    ['zh-Hant', '繁體中文'],
+    ['hr', 'Hrvatski'],
+    ['cs', 'Čeština'],
+    ['da', 'Dansk'],
+    ['nl', 'Nederlands'],
+    ['en', 'English'],
+    ['et', 'Eesti'],
+    ['fil', 'Filipino'],
+    ['fi', 'Suomi'],
+    ['fr', 'Français'],
+    ['gl', 'Galego'],
+    ['ka', 'ქართული'],
+    ['de', 'Deutsch'],
+    ['el', 'Ελληνικά'],
+    ['gu', 'ગુજરાતી'],
+    ['ha', 'Hausa'],
+    ['he', 'עברית'],
+    ['hi', 'हिन्दी'],
+    ['hu', 'Magyar'],
+    ['is', 'Íslenska'],
+    ['id', 'Bahasa Indonesia'],
+    ['it', 'Italiano'],
+    ['ja', '日本語'],
+    ['jv', 'Basa Jawa'],
+    ['kn', 'ಕನ್ನಡ'],
+    ['kk', 'Қазақ тілі'],
+    ['km', 'ខ្មែរ'],
+    ['rw', 'Ikinyarwanda'],
+    ['ko', '한국어'],
+    ['lo', 'ລາວ'],
+    ['lv', 'Latviešu'],
+    ['lt', 'Lietuvių'],
+    ['mk', 'Македонски'],
+    ['ms', 'Bahasa Melayu'],
+    ['ml', 'മലയാളം'],
+    ['mr', 'मराठी'],
+    ['mn', 'Монгол'],
+    ['ne', 'नेपाली'],
+    ['no', 'Norsk'],
+    ['fa', 'فارسی'],
+    ['pl', 'Polski'],
+    ['pt-BR', 'Português (Brasil)'],
+    ['pt-PT', 'Português (Portugal)'],
+    ['pa', 'ਪੰਜਾਬੀ'],
+    ['ro', 'Română'],
+    ['ru', 'Русский'],
+    ['sr', 'Српски'],
+    ['sd', 'سنڌي'],
+    ['si', 'සිංහල'],
+    ['sk', 'Slovenčina'],
+    ['sl', 'Slovenščina'],
+    ['es', 'Español'],
+    ['su', 'Basa Sunda'],
+    ['sw', 'Kiswahili'],
+    ['sv', 'Svenska'],
+    ['ta', 'தமிழ்'],
+    ['te', 'తెలుగు'],
+    ['th', 'ไทย'],
+    ['tr', 'Türkçe'],
+    ['uk', 'Українська'],
+    ['ur', 'اردو'],
+    ['uz', 'Oʻzbekcha'],
+    ['vi', 'Tiếng Việt'],
+    ['zu', 'isiZulu']
+  ].map(function (r) { return { code: r[0], native: r[1] }; });
   var LANG_BY_CODE = {};
   LANGUAGES.forEach(function (l) { LANG_BY_CODE[l.code.toLowerCase()] = l; });
   var LANG_ALIASES = { nb: 'no', 'zh': 'zh-Hans', 'zh-cn': 'zh-Hans', 'zh-sg': 'zh-Hans', 'zh-tw': 'zh-Hant', 'zh-hk': 'zh-Hant', pt: 'pt-BR', iw: 'he', tl: 'fil', 'in': 'id' };
@@ -113,11 +114,6 @@
     if (LANG_BY_CODE[primary]) return LANG_BY_CODE[primary].code;
     return '';
   }
-  function langInfo(code) {
-    var n = normLang(code);
-    return n ? LANG_BY_CODE[n.toLowerCase()] : null;
-  }
-  function langLabel(code) { var l = langInfo(code); return l ? l.vietnamese : String(code || '?'); }
   function langTag(code) {
     var n = normLang(code) || String(code || '?');
     return n.split('-')[0].toUpperCase();
@@ -127,6 +123,9 @@
     if (!x || !y) return false;
     return x.split('-')[0].toLowerCase() === y.split('-')[0].toLowerCase();
   }
+
+  var RELATED = { es: 1, pt: 1, gl: 1, ca: 1, it: 1 };
+  function related(a, b) { return !!(RELATED[String(a).split('-')[0]] && RELATED[String(b).split('-')[0]]); }
 
   var DEFAULT_TUNING = {
     sendChunkMs: 100,
@@ -160,7 +159,6 @@
     langEchoMs: 8000,
     langEchoGraceMs: 700,
     overlapNoticeMs: 6000,
-    diagEntries: 400,
     echoGuard: true,
     echoTailMs: 300,
     echoPassMaxMs: 10000,
@@ -168,16 +166,14 @@
     bargeInMs: 150,
     floorIdleMs: 450,
     playLeadMs: 200,
-    playLeadMaxMs: 700,
-    autosaveEvery: 8,
-    autosaveMs: 45000
+    playLeadMaxMs: 700
   };
   var TUNING_LIMITS = {
     sendChunkMs: [40, 200], backlogMs: [0, 20000], backlogMaxAgeMs: [1000, 30000], tailMs: [300, 4000], prerollMs: [0, 1500],
     keepaliveMs: [0, 30000], vadHangMs: [100, 1500], vadOnsetMs: [20, 400], setupTimeoutMs: [5000, 60000], segmentIdleMs: [500, 6000], inputGapMs: [500, 8000],
     maxHoldMs: [0, 20000], maxHoldAgeMs: [1000, 30000], maxAheadMs: [3000, 60000], maxReconnects: [0, 12],
     reconnectBaseMs: [200, 10000], retireGraceMs: [0, 10000], rotateMs: [0, 3600000], pauseDisconnectMs: [5000, 600000],
-    standbyAfterMs: [5000, 600000], echoTailMs: [0, 3000], echoPassMaxMs: [0, 30000], echoReleaseRatio: [1.2, 8], bargeInMs: [60, 1000], floorIdleMs: [100, 4000], playLeadMs: [40, 1000], playLeadMaxMs: [40, 2000], outVoiceRms: [0, 0.1], langEchoMs: [0, 60000], langEchoGraceMs: [0, 5000], overlapNoticeMs: [0, 60000], diagEntries: [0, 3000], idleSleepMs: [0, 3600000], finalGraceMs: [0, 10000], autosaveEvery: [1, 100], autosaveMs: [5000, 600000]
+    standbyAfterMs: [5000, 600000], echoTailMs: [0, 3000], echoPassMaxMs: [0, 30000], echoReleaseRatio: [1.2, 8], bargeInMs: [60, 1000], floorIdleMs: [100, 4000], playLeadMs: [40, 1000], playLeadMaxMs: [40, 2000], outVoiceRms: [0, 0.1], langEchoMs: [0, 60000], langEchoGraceMs: [0, 5000], overlapNoticeMs: [0, 60000], idleSleepMs: [0, 3600000], finalGraceMs: [0, 10000]
   };
   function clampTuning(t) {
     var out = Object.assign({}, DEFAULT_TUNING);
@@ -594,25 +590,27 @@
     this.modelReported = false;
     this.tuning = clampTuning(Object.assign({}, cfg.tuning || {}, opts.tuning || {}));
     var support = global.AppI18n && global.AppI18n.support && global.AppI18n.support();
-    this.langA = normLang(opts.langA || cfg.lang_a || (support !== 'en' && support) || 'vi');
-    this.langB = normLang(opts.langB || cfg.lang_b || 'en');
+    this.langA = normLang(opts.langA || support || 'en');
+    this.langB = normLang(opts.langB || 'es');
+    this.voices = opts.voices || {};
     if (!this.langA || !this.langB) throw new Error(tx('tl.e_unsupported_lang'));
     if (this.langA === this.langB) throw new Error(tx('tl.e_same_lang'));
     this.mode = normMode(opts.mode || cfg.mode);
     this.rootFields = cleanRootFields(opts.rootFields) || this._loadLayout() || ROOT_FIELDS_DEFAULT.slice();
     this.layoutTries = 0;
-    this.saveHistory = cfg.save_history !== false && opts.saveHistory !== false;
+    this.saveHistory = opts.saveHistory === true;
+    this.withMic = false; this.audioKept = 0;
     this.keyPool = new KeyPool(this.clock);
-    this.player = new Player({ AudioContext: opts.AudioContext, maxAheadMs: this.tuning.maxAheadMs, leadMs: this.tuning.playLeadMs, leadMaxMs: this.tuning.playLeadMaxMs });
+    this.player = this._newPlayer();
     this.state = 'idle';
     this.gen = 0; this.socks = {}; this.allSocks = []; this.connecting = null;
     this.closedByUser = false; this.paused = false; this.standby = false;
     this.reconnects = 0; this.reconnectTimer = null; this.rotateTimer = null; this.pauseTimer = null; this.idleTimer = null; this.floorTimer = null;
     this.sendBuf = []; this.sendBufBytes = 0; this.backlog = []; this.backlogBytes = 0; this.backlogLead = 0; this.backlogSpeech = false; this.preroll = []; this.prerollBytes = 0;
     this.vad = { speaking: false, loudMs: 0, silenceMs: 0, noise: 0.003, gated: true, lastSentAt: 0, lastLevelAt: 0, lastSpeechAt: 0, onsetAt: 0, tailLeftMs: 0, speechAvg: 0 };
-    this.segs = []; this.byId = {}; this.nextSeq = 0; this.floor = null; this.held = [];
-    this.sessionId = 'v13-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-    this.savedSeqs = {}; this.savedTotal = 0; this.saveChain = Promise.resolve(); this.autosave = null; this.autosaveBusy = false;
+    this.segs = []; this.byId = {}; this.nextSeq = Number(opts.firstSeq) || 0; this.floor = null; this.held = [];
+    this.sessionId = opts.sessionId || 'tr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    this.savedSeqs = {}; this.savedTotal = 0; this.saveChain = Promise.resolve();
     this.mic = null; this.resampler = null;
     this.startedAt = 0; this.lastError = '';
     this.stats = {
@@ -621,7 +619,7 @@
       byDirection: {}, finals: 0, standbyCount: 0, echoGuardMs: 0, silentOutMs: 0, echoSuppressed: 0, resolvedConflicts: 0,
       echoPassMs: 0, bargeIns: 0, skips: 0, modelFallbacks: 0
     };
-    this.diag = []; this.diagStart = 0; this.lastOverlapAt = -Infinity;
+    this.lastOverlapAt = -Infinity;
     this.echoGuardUntil = 0;
     this.echo = { active: false, pass: false, passStart: 0, quietMs: 0, loudMs: 0, ref: 0, learnUntil: 0, hardUntil: 0, lastPlayAt: 0, ring: [], ringBytes: 0 };
     this.output = { mode: 'auto', effective: 'speaker', detected: '', checked: false };
@@ -651,19 +649,53 @@
   Interpreter.prototype._sessionStatus = function (role, state, extra) {
     this.emit('session', Object.assign({ role: role, target: this._targetFor(role), state: state }, extra || {}));
   };
-  Interpreter.prototype.unlockAudio = function () { return this.player.unlock(); };
-  Interpreter.prototype.setVolume = function (v) { this.player.setVolume(v); };
-  Interpreter.prototype.setMuted = function (m) { this.player.setMuted(m); if (m) { this.player.flush(); this._resetEcho(); } };
-  Interpreter.prototype.setSilenceGate = function (on) {
-    on = !!on;
-    if (this.tuning.silenceGate === on) return;
-    this.tuning.silenceGate = on;
-    var v = this.vad;
-    v.gated = on ? !(v.speaking || v.tailLeftMs > 0) : false;
-    this.preroll = []; this.prerollBytes = 0;
-    this._log('-', 'silence-gate', { on: on });
+  Interpreter.prototype._newPlayer = function () {
+    return new Player({ AudioContext: this.opts.AudioContext, maxAheadMs: this.tuning.maxAheadMs, leadMs: this.tuning.playLeadMs, leadMaxMs: this.tuning.playLeadMaxMs });
   };
-  Interpreter.prototype.setHeadphones = function (on) { this.setOutputMode(on ? 'headphones' : 'speaker'); };
+  Interpreter.prototype._voiceOf = function (lang) { return this.voices[String(lang).split('-')[0]] || lang; };
+  Interpreter.prototype.setMode = function (mode) {
+    var self = this;
+    mode = normMode(mode);
+    if (mode === this.mode) return Promise.resolve();
+    this.mode = mode;
+    if (this.state === 'idle' || this.closedByUser) return Promise.resolve();
+    this._current().forEach(function (s) { self._retire(s, 'direction'); });
+    this.socks = {};
+    if (this.paused || this.standby) { this.standby = true; return Promise.resolve(); }
+    if (this.reconnectTimer) return Promise.resolve();
+    function open() {
+      if (self.closedByUser || self.paused) return null;
+      if (self._matches()) return null;
+      self._current().forEach(function (s) { self._retire(s, 'direction'); });
+      self.socks = {};
+      self._setState('connecting', { reason: 'direction' });
+      return self._connectPair('direction').catch(function (e) { self._handleConnectError(e); });
+    }
+    return this.connecting ? this.connecting.then(open, open) : Promise.resolve(open());
+  };
+  Interpreter.prototype._matches = function () {
+    var self = this, specs = this._specs();
+    return this._current().length === specs.length && specs.every(function (sp) { return !!self.socks[sp.role]; });
+  };
+  Interpreter.prototype._keepAudio = function (seg, floats, rate) {
+    if (!seg.sound && this.audioKept > KEEP_SAMPLES) return;
+    var out = new Int16Array(floats.length);
+    for (var i = 0; i < floats.length; i++) out[i] = Math.max(-32768, Math.min(32767, Math.round(floats[i] * 32767)));
+    seg.sound = seg.sound || []; seg.sound.push(out); seg.soundRate = rate;
+    this.audioKept += out.length;
+  };
+  Interpreter.prototype.canReplay = function (id) { var s = this.byId[id]; return !!(s && s.sound && s.state === 'final'); };
+  Interpreter.prototype.replay = function (id) {
+    var s = this.byId[id];
+    if (!this.canReplay(id)) return false;
+    if (this.player.closed) this.player = this._newPlayer();
+    this.player.unlock();
+    var total = s.sound.reduce(function (n, x) { return n + x.length; }, 0), all = new Float32Array(total), at = 0;
+    s.sound.forEach(function (x) { for (var i = 0; i < x.length; i++) all[at++] = x[i] / 32767; });
+    this.player.flush();
+    return !!this.player.enqueue('replay', all, s.soundRate);
+  };
+  Interpreter.prototype.silence = function () { return this.player.close(); };
   Interpreter.prototype.setOutputMode = function (mode) {
     mode = mode === 'speaker' || mode === 'headphones' ? mode : 'auto';
     this.output.mode = mode;
@@ -676,12 +708,10 @@
   Interpreter.prototype._applyOutput = function () {
     var o = this.output;
     var eff = o.mode === 'auto' ? (o.detected ? 'headphones' : 'speaker') : o.mode;
-    var changed = eff !== o.effective;
     o.effective = eff;
     this.tuning.echoGuard = eff !== 'headphones';
     if (!this.tuning.echoGuard) this._resetEcho();
     this.emit('output', this.outputState());
-    if (changed) this._log('-', 'output', { mode: o.mode, eff: eff, dev: String(o.detected || '').slice(0, 40) });
   };
   Interpreter.prototype._resetEcho = function () {
     var e = this.echo;
@@ -712,7 +742,6 @@
         e.learnUntil = now + (e.ref ? 120 : 250);
         e.pass = !!v.lastSpeechAt && now - v.lastSpeechAt <= t.vadHangMs + 100;
         e.passStart = now;
-        this._log('-', e.pass ? 'echo-pass' : 'echo-gate', { ref: Math.round(e.ref * 10000) / 10000 });
       }
       e.lastPlayAt = now;
       e.hardUntil = now + playing + this.player.outputLatencyMs() + t.echoTailMs;
@@ -720,7 +749,6 @@
     } else if (!e.active) return '';
     else if (now >= e.hardUntil) {
       e.active = false; e.pass = false; e.loudMs = 0; e.ring = []; e.ringBytes = 0;
-      this._log('-', 'echo-open', { ref: Math.round(e.ref * 10000) / 10000 });
       return '';
     }
     if (e.pass) {
@@ -728,7 +756,6 @@
       if (level > passThr) e.quietMs = 0; else e.quietMs += ms;
       if (e.quietMs < t.vadHangMs && now - e.passStart < t.echoPassMaxMs) { this.stats.echoPassMs += ms; return ''; }
       e.pass = false; e.loudMs = 0; e.learnUntil = now + (e.ref ? 120 : 250);
-      this._log('-', 'echo-gate', { after: Math.round(now - e.passStart) });
     }
     var learning = now < e.learnUntil, bar = Math.max(thr, e.ref) * t.echoReleaseRatio;
     if (!learning && level > bar) {
@@ -736,7 +763,6 @@
       if (e.loudMs >= t.bargeInMs) {
         e.pass = true; e.passStart = now; e.quietMs = 0;
         this.stats.bargeIns++;
-        this._log('-', 'barge-in', { lvl: Math.round(level * 10000) / 10000, ref: Math.round(e.ref * 10000) / 10000 });
         return 'barge';
       }
     } else {
@@ -766,9 +792,8 @@
     }
     for (var j = 0; j < ring.length; j++) this._forward(ring[j].b, ring[j].at);
   };
-  Interpreter.prototype.isPlaying = function () { return this.player.msUntilIdle() > 0 || this.held.length > 0; };
   Interpreter.prototype.skipPlayback = function () {
-    var self = this, had = this.isPlaying();
+    var self = this, had = this.player.msUntilIdle() > 0 || this.held.length > 0;
     this.segs.forEach(function (s) {
       if (s.state === 'translating' || s.held || (s.graceQueue && s.graceQueue.length)) s.skipAudio = true;
       s.graceQueue = []; s.graceMs = 0;
@@ -781,7 +806,6 @@
     var now = this.now(), e = this.echo;
     if (e.active) { e.pass = false; e.loudMs = 0; e.hardUntil = now + this.player.outputLatencyMs() + 150; this.echoGuardUntil = e.hardUntil; }
     this.stats.skips++;
-    this._log('-', 'skip', { had: had });
     return had;
   };
   Interpreter.prototype._reportModel = function (ok, status, raw) {
@@ -793,7 +817,6 @@
     if (!next) return false;
     this.model = next; this.modelReported = false;
     this.stats.modelFallbacks++;
-    this._log('-', 'model-fallback', { from: failed, to: next });
     this.emit('model', { model: next, previous: failed, reason: 'unavailable' });
     this.emit('diagnostic', { stage: 'model_fallback', from: failed, to: next });
     return true;
@@ -817,13 +840,13 @@
     if (!this.keyPool.keys.length) throw new Error(tx('tl.no_key'));
     var active = global.__V13_INTERPRETER_ACTIVE__;
     if (active && active !== this && active.state !== 'ended' && active.state !== 'idle') throw new Error(tx('tl.e_other_running'));
-    if (global.__V12_TRANSLATOR_ACTIVE__) throw new Error(tx('tl.e_captions_running'));
   };
 
   Interpreter.prototype.start = async function () {
     this._preflight();
     global.__V13_INTERPRETER_ACTIVE__ = this;
     this.closedByUser = false;
+    this.withMic = true;
     this._setState('starting');
     var unlocked = this.player.unlock();
     try {
@@ -949,7 +972,7 @@
       timer = clock.setTimeout(function () { fail('setupComplete timeout', 'timeout'); }, self.tuning.setupTimeoutMs);
       ws.onopen = function () {
         sock.openedAt = clock.now();
-        try { ws.send(JSON.stringify(buildSetup(model, target, self.rootFields))); self._log(role, 'setup', { target: target, root: self.rootFields.join(',') }); }
+        try { ws.send(JSON.stringify(buildSetup(model, target, self.rootFields))); }
         catch (e) { fail(tx('tl.e_setup', { msg: e && e.message || e }), 'transient'); }
       };
       ws.onmessage = function (ev) {
@@ -962,7 +985,6 @@
             if (settled) return;
             settled = true; clock.clearTimeout(timer);
             sock.ready = true; sock.readyAt = clock.now();
-            self._log(role, 'ready', { ms: sock.readyAt - sock.openedAt });
             resolve(sock);
             return;
           }
@@ -984,7 +1006,6 @@
         var reason = String(ev.reason || '') + (sock.lastError ? ' ' + sock.lastError : '');
         var wasReady = sock.ready;
         sock.closed = true;
-        self._log(role, 'ws-close', { code: ev.code || 0, reason: collapse(reason).slice(0, 200) });
         if (!settled) {
           var code = ev.code === 1008 && /not found|NOT_FOUND|model/i.test(reason) ? 404 : 0;
           fail(tx('tl.e_closed_early', { code: ev.code || '?', reason: reason }), classifyError(code, reason || ('close ' + ev.code)), parseRetryDelayMs(reason));
@@ -1148,31 +1169,8 @@
     });
   };
 
-  Interpreter.prototype._log = function (role, kind, info) {
-    var max = this.tuning.diagEntries;
-    if (!(max > 0)) return;
-    var now = this.now();
-    if (!this.diagStart) this.diagStart = now;
-    var e = { t: now - this.diagStart, r: role || '-', k: kind };
-    if (info) Object.keys(info).forEach(function (k) { e[k] = info[k]; });
-    this.diag.push(e);
-    if (this.diag.length > max) this.diag.splice(0, this.diag.length - max);
-  };
-  Interpreter.prototype.diagnostics = function () {
-    return { engine: 'LiveVoiceInterpreter', model: this.model, mode: this.mode, langA: this.langA, langB: this.langB,
-      rootFields: this.rootFields.slice(), userAgent: global.navigator && navigator.userAgent || '',
-      sessions: this._specs().map(function (sp) { return { role: sp.role, target: sp.target }; }),
-      stats: this.publicStats(), events: this.diag.slice() };
-  };
   Interpreter.prototype._onMessage = function (sock, msg) {
     if (this.closedByUser && this.state === 'ended') return;
-    var scx = msg.serverContent || msg.server_content;
-    if (scx) {
-      var flags = [];
-      ['turnComplete', 'generationComplete', 'interrupted', 'waitingForInput'].forEach(function (k) { if (scx[k]) flags.push(k); });
-      if (flags.length) this._log(sock.role, 'flags', { f: flags.join(',') });
-    }
-    if (msg.goAway || msg.go_away) this._log(sock.role, 'goAway');
     if (msg.goAway || msg.go_away) {
       this.emit('diagnostic', { stage: 'go_away', role: sock.role, timeLeft: (msg.goAway || msg.go_away).timeLeft || '' });
       if (this._isCurrent(sock)) this._rotate('goAway');
@@ -1197,7 +1195,6 @@
   };
   Interpreter.prototype._onInputText = function (sock, text, code) {
     var now = this.now();
-    this._log(sock.role, 'in', { x: String(text).slice(0, 80), l: code || '' });
     if (code) {
       var n = normLang(code) || String(code);
       sock.detected = n; sock.detectedAt = now;
@@ -1235,7 +1232,6 @@
     sock.seg = seg;
     this.segs.push(seg); this.byId[seg.id] = seg;
     if (this.segs.length > 600) { var old = this.segs.shift(); delete this.byId[old.id]; }
-    this._log(sock.role, 'seg', { id: seg.id, langEcho: seg.langEcho, det: seg.detected });
     this.emit('interim', { text: '', role: sock.role });
     if (!seg.langEcho) this.emit('detected', { language: seg.sourceLanguage, transcriptLanguage: seg.detected, target: seg.targetLanguage, role: sock.role, outOfPair: seg.outOfPair });
     this._emitSeg(seg);
@@ -1251,7 +1247,6 @@
     }, this.tuning.segmentIdleMs);
   };
   Interpreter.prototype._onOutputText = function (sock, text) {
-    this._log(sock.role, 'out', { x: String(text).slice(0, 80) });
     var seg = this._ensureSeg(sock);
     seg.translation = mergeText(seg.translation, text);
     this._touchSeg(sock);
@@ -1274,9 +1269,10 @@
     if (!dst) return false;
     var src = this._sourceTexts(seg);
     var ov = overlapRatio(dst, src);
-    if (ov.n >= 3 && ov.ratio >= 0.6) return true;
+    var close = related(this.langA, this.langB);
+    if (ov.n >= 3 && ov.ratio >= (close ? 0.95 : 0.6)) return true;
     var a = echoNorm(seg.source), b = echoNorm(dst);
-    return a.length >= 4 && b.length >= 4 && b.length >= a.length * 0.6 && textSimilarity(a, b) >= 0.85;
+    return a.length >= 4 && b.length >= 4 && b.length >= a.length * 0.6 && textSimilarity(a, b) >= (close ? 0.97 : 0.85);
   };
   Interpreter.prototype._classify = function (seg, strict) {
     if (seg.echo) return 'echo';
@@ -1319,10 +1315,10 @@
   };
   Interpreter.prototype._suppress = function (seg, why) {
     if (seg.echo) return;
+    if (seg.sound) { this.audioKept -= seg.sound.reduce(function (n, x) { return n + x.length; }, 0); seg.sound = null; }
     seg.echo = true; seg.echoReason = why; seg.held = false; seg.holdQueue = []; seg.holdMs = 0; seg.graceQueue = []; seg.graceMs = 0;
     if (seg.graceTimer) { this.clock.clearTimeout(seg.graceTimer); seg.graceTimer = null; }
     this.stats.echoSuppressed++;
-    this._log(seg.role, 'suppress', { id: seg.id, why: why });
     this.player.flush(seg.id);
     var i = this.held.indexOf(seg); if (i >= 0) this.held.splice(i, 1);
     seg.state = 'removed';
@@ -1340,7 +1336,6 @@
     var floats = pcm16ToFloat(bytes), ms = floats.length / info.rate * 1000;
     var rms = floatRms(floats), voiced = rms >= this.tuning.outVoiceRms;
     this.stats.outputAudioMs += ms;
-    this._log(sock.role, 'audio', { ms: Math.round(ms), rms: Math.round(rms * 10000) / 10000 });
     if (!voiced && (!sock.seg || !sock.seg.voicedMs)) { this.stats.silentOutMs += ms; return; }
     var seg = this._ensureSeg(sock);
     seg.audioMs += ms;
@@ -1354,6 +1349,7 @@
     }
     if (voiced) this._touchSeg(sock);
     if (this.closedByUser) return;
+    this._keepAudio(seg, floats, info.rate);
     this._route(seg, floats, info.rate, ms);
   };
   Interpreter.prototype._route = function (seg, floats, rate, ms) {
@@ -1406,11 +1402,10 @@
       if (!owner.closedAt && this._classify(owner) === 'real' && this._classify(seg) === 'real') {
         seg.overlap = true; owner.overlap = true;
         this.stats.conflicts++;
-        this._log(seg.role, 'overlap', { held: seg.id, playing: owner.id });
         var now = this.now();
         if (now - this.lastOverlapAt >= this.tuning.overlapNoticeMs) { this.lastOverlapAt = now; this.emit('overlap', { playing: this.view(owner), held: this.view(seg) }); }
         this._emitSeg(owner);
-      } else this._log(seg.role, 'queued', { held: seg.id, playing: owner.id });
+      }
       this._emitSeg(seg);
     }
     this.stats.heldChunks++;
@@ -1440,7 +1435,6 @@
     seg.graceDone = true;
     var q = seg.graceQueue || [];
     seg.graceQueue = []; seg.graceMs = 0;
-    this._log(seg.role, 'grace-play', { id: seg.id, verdict: v, kind: seg.graceKind || '' });
     for (var i = 0; i < q.length && !seg.echo && !seg.skipAudio; i++) this._route(seg, q[i].floats, q[i].rate, q[i].ms);
   };
   Interpreter.prototype._drainHeld = function (seg) {
@@ -1493,7 +1487,6 @@
     this._current().concat(this.allSocks).forEach(function (o) {
       if (o !== sock && !o.seg && o.inBuf && o.inBufAt && o.inBufAt <= seg.lastOutAt) { o.inBuf = ''; o.inBufAt = 0; }
     });
-    this._log(sock.role, 'close', { id: seg.id, why: why, echo: seg.echo, voicedMs: Math.round(seg.voicedMs) });
     if (seg.echo || (!collapse(seg.translation) && !seg.voicedMs)) { seg.state = 'removed'; this._emitSeg(seg); }
     else {
       seg.state = 'final';
@@ -1501,7 +1494,6 @@
       var dir = langTag(seg.sourceLanguage) + '>' + langTag(seg.targetLanguage);
       this.stats.byDirection[dir] = (this.stats.byDirection[dir] || 0) + 1;
       this._emitSeg(seg);
-      this._afterFinal();
     }
     if (this.floor === seg.id) {
       if (this.held.length) this._armFloorRelease(seg);
@@ -1511,7 +1503,7 @@
   };
   Interpreter.prototype.view = function (s) {
     return { id: s.id, seq: s.seq, role: s.role, source: collapse(s.source), translation: collapse(s.translation), state: s.state,
-      sourceLanguage: s.sourceLanguage, targetLanguage: s.targetLanguage, detected: s.detected, outOfPair: s.outOfPair,
+      sourceLanguage: s.sourceLanguage, targetLanguage: s.targetLanguage, voice: this._voiceOf(s.targetLanguage), detected: s.detected, outOfPair: s.outOfPair,
       latencyMs: s.latencyMs, audioMs: Math.round(s.audioMs), held: s.held, overlap: s.overlap, dropped: s.dropped };
   };
   Interpreter.prototype._emitSeg = function (s) { this.emit('segment', this.view(s)); };
@@ -1668,7 +1660,7 @@
         stream = await nav.mediaDevices.getUserMedia({ audio: audio });
       }
     } catch (e) { this.emit('mic', 'denied'); throw new Error(micErrorMessage(e)); }
-    if (this.closedByUser) { stream.getTracks().forEach(function (t) { t.stop(); }); throw new Error(tx('tl.e_stopped')); }
+    if (this.closedByUser || this.paused) { stream.getTracks().forEach(function (t) { t.stop(); }); throw new Error(tx('tl.e_stopped')); }
     var self = this, mic = { stream: stream, source: ctx.createMediaStreamSource(stream), node: null, mute: ctx.createGain(), url: '' };
     mic.mute.gain.value = 0;
     this.mic = mic;
@@ -1720,6 +1712,7 @@
     this.sendBuf = []; this.sendBufBytes = 0; this.backlog = []; this.backlogBytes = 0; this.backlogLead = 0; this.backlogSpeech = false; this.preroll = []; this.prerollBytes = 0;
     this.vad.speaking = false; this.vad.gated = true; this.vad.tailLeftMs = 0;
     if (this.reconnectTimer) { this.clock.clearTimeout(this.reconnectTimer); this.reconnectTimer = null; this.standby = true; }
+    this._closeMic();
     this._setState('paused');
     this.pauseTimer = this.clock.setTimeout(function () {
       self.pauseTimer = null;
@@ -1733,6 +1726,16 @@
     this.paused = false;
     if (this.pauseTimer) { this.clock.clearTimeout(this.pauseTimer); this.pauseTimer = null; }
     this.player.unlock();
+    if (this.withMic && !this.mic) {
+      try { await this.openMic(); }
+      catch (e) {
+        if (this.closedByUser || this.paused) return;
+        this.paused = true; this.standby = !this._current().length;
+        this._setState('paused'); this.emit('error', e);
+        return;
+      }
+      if (this.closedByUser || this.paused) { await this._closeMic(); return; }
+    }
     this._armIdle();
     if (this.standby || !this._current().length) {
       this.standby = false;
@@ -1789,7 +1792,7 @@
       var s = this.segs[i];
       var tr = collapse(s.translation);
       if (s.state !== 'final' || !tr) continue;
-      out.push({ seq: s.seq, source: collapse(s.source) || '…', translation: tr, source_language: s.sourceLanguage, target_language: s.targetLanguage });
+      out.push({ seq: s.seq, source: collapse(s.source) || '…', translation: tr, source_language: this._voiceOf(s.sourceLanguage), target_language: this._voiceOf(s.targetLanguage) });
     }
     return out;
   };
@@ -1820,19 +1823,7 @@
     if (this.statsTimer) return;
     this.statsTimer = this.clock.setTimeout(function () { self.statsTimer = null; self.emit('stats', self.publicStats()); }, 300);
   };
-  Interpreter.prototype._afterFinal = function () {
-    var a = this.autosave;
-    if (!a || this.autosaveBusy || this.closedByUser) return;
-    var self = this;
-    var unsaved = this.items().filter(function (x) { return !self.savedSeqs[x.seq]; }).length;
-    if (!unsaved) return;
-    if (unsaved < this.tuning.autosaveEvery && this.now() - a.lastAt < this.tuning.autosaveMs) return;
-    this.autosaveBusy = true; a.lastAt = this.now();
-    this.save(a.initData, a.mode).then(function (d) { self.emit('autosaved', d); }, function (e) { self.emit('autosaveError', e); })
-      .then(function () { self.autosaveBusy = false; });
-  };
-  Interpreter.prototype.enableAutosave = function (initData, mode) { this.autosave = { initData: initData || '', mode: mode || 'standalone', lastAt: this.now() }; };
-  Interpreter.prototype.save = function (initData, mode) {
+  Interpreter.prototype.save = function (initData) {
     if (!this.saveHistory) return Promise.resolve({ ok: true, saved: 0, disabled: true });
     var self = this;
     var run = this.saveChain.then(async function () {
@@ -1841,7 +1832,7 @@
       var f = self.opts.fetch || global.fetch, savedNow = 0, last = {};
       for (var i = 0; i < items.length; i += 300) {
         var batch = items.slice(i, i + 300);
-        var body = { mode: mode || 'standalone', session_id: self.sessionId, engine: 'live-translate', language_pair: self.langA + '|' + self.langB + '|' + self.mode, segments: batch, stats: self.publicStats() };
+        var body = { session_id: self.sessionId, segments: batch };
         var res = await f.call(global, '/api/vip/translator/history', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-App-Session': initData || '' }, body: JSON.stringify(body) });
         var data = await res.json().catch(function () { return {}; });
         if (!res.ok || !data.ok) throw new Error(data.message || tx('tl.e_save'));
@@ -1862,8 +1853,6 @@
   Interpreter.LANGUAGES = LANGUAGES;
   Interpreter.DEFAULT_TUNING = DEFAULT_TUNING;
   Interpreter.normLang = normLang;
-  Interpreter.langInfo = langInfo;
-  Interpreter.langLabel = langLabel;
   Interpreter.langTag = langTag;
   Interpreter._internals = { mergeText: mergeText, classifyError: classifyError, parseRetryDelayMs: parseRetryDelayMs, buildSetup: buildSetup, adjustLayout: adjustLayout, unknownFields: unknownFields,
     Resampler: Resampler, Player: Player, KeyPool: KeyPool, parseMime: parseMime, clampTuning: clampTuning, normMode: normMode,

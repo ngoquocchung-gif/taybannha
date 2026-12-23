@@ -31,14 +31,14 @@ _LIVE_TURN_COUNTER = 0
 
 def _system_prompt() -> str:
     ctx = language.language_context()
-    help_line = ('Use very simple English when an explanation is needed for the learner to understand the correction.'
+    help_line = ('Use very simple Spanish when an explanation is needed for the learner to understand the correction.'
                  if language.support_is_target(ctx) else
                  f"Use {ctx['support_name_en']} briefly when an explanation is needed for the learner to understand the correction.")
-    return (f"You are the real-time voice English coach for {language.learner_phrase(ctx)}.\n"
+    return (f"You are the real-time voice Spanish coach for {language.learner_phrase(ctx)}.\n"
             "Respond naturally and immediately to the learner's voice.\n"
-            "Understand the learner's English, answer the request, and coach them when useful.\n"
+            "Understand the learner's Spanish, answer the request, and coach them when useful.\n"
             "Keep spoken replies concise but complete. Correct only important mistakes.\n"
-            f"Use English for examples and practice sentences. {help_line}\n"
+            f"Use Spanish for examples and practice sentences. {help_line}\n"
             "Do not mention APIs, models, quotas, TTS, audio processing, or internal errors.")
 
 
@@ -229,6 +229,3 @@ async def respond_to_voice(audio_bytes: bytes, api_key: Optional[str] = None, sy
     ogg, text, model, _ = await _respond_to_voice_full(audio_bytes, api_key=api_key, system_instruction=system_instruction)
     return ogg, text, model
 
-
-async def respond_to_voice_with_transcript(audio_bytes: bytes, api_key: Optional[str] = None, system_instruction: Optional[str] = None) -> tuple[bytes, Optional[str], str, Optional[str]]:
-    return await _respond_to_voice_full(audio_bytes, api_key=api_key, system_instruction=system_instruction)

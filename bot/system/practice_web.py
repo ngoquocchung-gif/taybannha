@@ -19,67 +19,69 @@ LEVELS = ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')
 _MAX_AUDIO_BODY = 12 * 1024 * 1024
 _MAX_TEXT_BODY = 64 * 1024
 
-SPEAK_PLAN = {'A1': (45, 15, 40), 'A2': (45, 20, 45), 'B1': (40, 30, 60), 'B2': (30, 45, 80), 'C1': (25, 60, 100), 'C2': (20, 75, 120)}
-WRITE_TARGET = {'A1': (30, 60), 'A2': (50, 90), 'B1': (80, 130), 'B2': (120, 180), 'C1': (160, 240), 'C2': (200, 300)}
+SPEAK_PLAN = {'A1': (45, 2, 30), 'A2': (45, 8, 40), 'B1': (40, 30, 60), 'B2': (30, 45, 80), 'C1': (25, 60, 100), 'C2': (20, 75, 120)}
+WRITE_TARGET = {'A1': (1, 40), 'A2': (15, 80), 'B1': (80, 130), 'B2': (120, 180), 'C1': (160, 240), 'C2': (200, 300)}
 SPEAK_WPM = {'A1': (60, 95), 'A2': (75, 110), 'B1': (90, 125), 'B2': (110, 145), 'C1': (125, 160), 'C2': (135, 170)}
 
 PICTURE_SCENES = [
     ('A busy street market in the morning with fruit stalls, a seller weighing oranges and customers carrying bags',
      'Một khu chợ đông người buổi sáng: sạp trái cây, người bán đang cân cam, khách xách túi đi mua sắm.',
-     [('stall', 'sạp hàng'), ('seller', 'người bán'), ('weigh', 'cân'), ('customer', 'khách hàng'), ('bag', 'túi'), ('crowded', 'đông đúc')]),
+     [('puesto', 'sạp hàng'), ('vendedor', 'người bán'), ('pesar', 'cân'), ('cliente', 'khách hàng'), ('bolsa', 'túi'), ('lleno de gente', 'đông đúc')]),
     ('A modern office where a woman presents a chart to three colleagues sitting around a table with laptops',
      'Một văn phòng hiện đại: một chị đang trình bày biểu đồ cho ba đồng nghiệp ngồi quanh bàn có máy tính xách tay.',
-     [('present', 'trình bày'), ('chart', 'biểu đồ'), ('colleague', 'đồng nghiệp'), ('laptop', 'máy tính xách tay'), ('meeting', 'cuộc họp'), ('focused', 'tập trung')]),
+     [('presentar', 'trình bày'), ('gráfico', 'biểu đồ'), ('compañero de trabajo', 'đồng nghiệp'), (('laptop', 'portátil'), 'máy tính xách tay'), ('reunión', 'cuộc họp'), ('concentrado', 'tập trung')]),
     ('A family having a picnic in a green park, a dog running after a ball and children flying a kite',
      'Một gia đình đi dã ngoại ở công viên xanh: chú chó chạy theo quả bóng, bọn trẻ đang thả diều.',
-     [('picnic', 'dã ngoại'), ('blanket', 'tấm trải'), ('kite', 'con diều'), ('chase', 'đuổi theo'), ('grass', 'cỏ'), ('cheerful', 'vui vẻ')]),
+     [('pícnic', 'dã ngoại'), ('manta', 'tấm trải'), ('cometa', 'con diều'), ('perseguir', 'đuổi theo'), ('césped', 'cỏ'), ('alegre', 'vui vẻ')]),
     ('A small cafe on a rainy day, a barista making coffee and a student studying by the window',
      'Một quán cà phê nhỏ ngày mưa: nhân viên đang pha cà phê, một bạn sinh viên ngồi học bên cửa sổ.',
-     [('barista', 'người pha chế'), ('rainy', 'có mưa'), ('window', 'cửa sổ'), ('cozy', 'ấm cúng'), ('mug', 'cốc'), ('study', 'học bài')]),
+     [('barista', 'người pha chế'), ('lluvioso', 'có mưa'), ('ventana', 'cửa sổ'), ('acogedor', 'ấm cúng'), ('taza', 'cốc'), ('estudiar', 'học bài')]),
     ('A train station platform with travellers holding suitcases, a departure board and a train arriving',
      'Sân ga tàu: hành khách kéo vali, bảng giờ tàu chạy và một đoàn tàu đang vào ga.',
-     [('platform', 'sân ga'), ('suitcase', 'va li'), ('departure board', 'bảng giờ tàu'), ('arrive', 'đến nơi'), ('passenger', 'hành khách'), ('wait', 'chờ')]),
+     [('andén', 'sân ga'), ('maleta', 'va li'), ('panel de salidas', 'bảng giờ tàu'), ('llegar', 'đến nơi'), ('pasajero', 'hành khách'), ('esperar', 'chờ')]),
     ('A kitchen where a father and his daughter are cooking noodles together, vegetables on the counter',
      'Trong bếp, bố và con gái đang cùng nấu mì, rau củ bày trên kệ bếp.',
-     [('cook', 'nấu ăn'), ('noodles', 'mì'), ('counter', 'kệ bếp'), ('vegetables', 'rau củ'), ('stir', 'khuấy'), ('apron', 'tạp dề')]),
+     [('cocinar', 'nấu ăn'), ('fideos', 'mì'), ('encimera', 'kệ bếp'), ('verduras', 'rau củ'), ('remover', 'khuấy'), ('delantal', 'tạp dề')]),
     ('A beach at sunset with people swimming, a couple walking along the sand and a fishing boat far away',
      'Bãi biển lúc hoàng hôn: người đang bơi, một cặp đôi đi dạo trên cát, xa xa có chiếc thuyền đánh cá.',
-     [('sunset', 'hoàng hôn'), ('sand', 'cát'), ('wave', 'sóng'), ('fishing boat', 'thuyền đánh cá'), ('couple', 'cặp đôi'), ('peaceful', 'yên bình')]),
+     [('atardecer', 'hoàng hôn'), ('arena', 'cát'), ('ola', 'sóng'), ('barco de pesca', 'thuyền đánh cá'), ('pareja', 'cặp đôi'), ('tranquilo', 'yên bình')]),
     ('A school classroom where a teacher points at the whiteboard and students raise their hands',
      'Một lớp học: cô giáo chỉ lên bảng trắng, học sinh giơ tay phát biểu.',
-     [('whiteboard', 'bảng trắng'), ('raise a hand', 'giơ tay'), ('desk', 'bàn học'), ('uniform', 'đồng phục'), ('lesson', 'bài học'), ('eager', 'háo hức')]),
+     [(('pizarrón', 'pizarra'), 'bảng trắng'), ('levantar la mano', 'giơ tay'), (('escritorio', 'pupitre'), 'bàn học'), ('uniforme', 'đồng phục'), ('clase', 'bài học'), ('entusiasmado', 'háo hức')]),
     ('A small clinic where a doctor talks to a young patient while a nurse writes notes at a desk',
      'Một phòng khám nhỏ: bác sĩ trò chuyện với một bệnh nhân trẻ, y tá ghi chép ở bàn.',
-     [('doctor', 'bác sĩ'), ('patient', 'bệnh nhân'), ('nurse', 'y tá'), ('check-up', 'khám sức khỏe'), ('notes', 'ghi chú'), ('reassure', 'trấn an')]),
+     [('doctora', 'bác sĩ'), ('paciente', 'bệnh nhân'), ('enfermero', 'y tá'), ('revisión médica', 'khám sức khỏe'), ('notas', 'ghi chú'), ('tranquilizar', 'trấn an')]),
     ('A busy airport check-in counter with passengers queuing, a clerk weighing a suitcase and a child sitting on a trolley',
      'Quầy làm thủ tục ở sân bay đông người: hành khách xếp hàng, nhân viên cân va li, một em bé ngồi trên xe đẩy.',
-     [('queue', 'xếp hàng'), ('check-in', 'làm thủ tục'), ('luggage', 'hành lý'), ('trolley', 'xe đẩy'), ('clerk', 'nhân viên'), ('impatient', 'sốt ruột')]),
+     [('hacer fila', 'xếp hàng'), (('documentar', 'facturar'), 'làm thủ tục'), ('equipaje', 'hành lý'), ('carrito', 'xe đẩy'), ('empleado', 'nhân viên'), ('impaciente', 'sốt ruột')]),
     ('A supermarket aisle where a man compares two boxes of cereal while a woman pushes a trolley with a toddler',
      'Lối đi trong siêu thị: một người đàn ông so sánh hai hộp ngũ cốc, một người phụ nữ đẩy xe có em bé.',
-     [('aisle', 'lối đi'), ('shelf', 'kệ hàng'), ('compare', 'so sánh'), ('trolley', 'xe đẩy'), ('toddler', 'em bé tập đi'), ('label', 'nhãn')]),
+     [('pasillo', 'lối đi'), ('estante', 'kệ hàng'), ('comparar', 'so sánh'), ('carrito', 'xe đẩy'), ('niño pequeño', 'em bé tập đi'), ('etiqueta', 'nhãn')]),
     ('A city park in autumn with a runner, an old man feeding pigeons and two friends taking a selfie',
      'Công viên thành phố mùa thu: một người chạy bộ, ông cụ cho chim bồ câu ăn, hai người bạn chụp ảnh tự sướng.',
-     [('autumn', 'mùa thu'), ('fallen leaves', 'lá rụng'), ('pigeon', 'chim bồ câu'), ('selfie', 'ảnh tự sướng'), ('jog', 'chạy bộ'), ('bench', 'ghế đá')]),
+     [('otoño', 'mùa thu'), ('hojas caídas', 'lá rụng'), ('paloma', 'chim bồ câu'), ('selfi', 'ảnh tự sướng'), ('correr', 'chạy bộ'), (('banca', 'banco'), 'ghế đá')]),
     ('A computer room at a school where students work in pairs and a teacher helps one of them',
      'Phòng máy tính ở trường: học sinh làm việc theo cặp, thầy giáo giúp một bạn.',
-     [('screen', 'màn hình'), ('keyboard', 'bàn phím'), ('in pairs', 'theo cặp'), ('help', 'giúp đỡ'), ('concentrate', 'tập trung'), ('project', 'dự án')]),
+     [('pantalla', 'màn hình'), ('teclado', 'bàn phím'), ('en parejas', 'theo cặp'), ('ayudar', 'giúp đỡ'), ('concentrarse', 'tập trung'), ('proyecto', 'dự án')]),
     ('A small bakery early in the morning with a baker taking bread out of the oven and a customer waiting at the counter',
      'Tiệm bánh nhỏ buổi sáng sớm: thợ làm bánh lấy bánh mì ra khỏi lò, một khách chờ ở quầy.',
-     [('bakery', 'tiệm bánh'), ('oven', 'lò nướng'), ('loaf', 'ổ bánh mì'), ('golden', 'vàng ươm'), ('counter', 'quầy'), ('smell', 'mùi thơm')]),
+     [('panadería', 'tiệm bánh'), ('horno', 'lò nướng'), ('barra de pan', 'ổ bánh mì'), ('dorado', 'vàng ươm'), ('mostrador', 'quầy'), ('olor', 'mùi thơm')]),
     ('A rainy bus stop with people holding umbrellas, a bus arriving and a boy reading a book',
      'Trạm xe buýt ngày mưa: mọi người cầm ô, xe buýt đang đến, một cậu bé đọc sách.',
-     [('umbrella', 'cái ô'), ('bus stop', 'trạm xe buýt'), ('puddle', 'vũng nước'), ('soaked', 'ướt sũng'), ('commuter', 'người đi làm'), ('gloomy', 'ảm đạm')]),
+     [('paraguas', 'cái ô'), ('parada de autobús', 'trạm xe buýt'), ('charco', 'vũng nước'), ('empapado', 'ướt sũng'), ('viajero', 'người đi làm'), ('gris', 'ảm đạm')]),
     ('A family dinner at home with grandparents, parents and children sharing dishes and laughing',
      'Bữa tối gia đình: ông bà, bố mẹ và các con cùng chia sẻ món ăn và cười nói.',
-     [('dishes', 'các món ăn'), ('share', 'chia sẻ'), ('grandparents', 'ông bà'), ('chopsticks', 'đũa'), ('laugh', 'cười'), ('warm', 'ấm áp')]),
+     [('platos', 'các món ăn'), ('compartir', 'chia sẻ'), ('abuelos', 'ông bà'), ('palillos', 'đũa'), ('reír', 'cười'), ('cálido', 'ấm áp')]),
 ]
-PICTURE_HINTS = ['There is / There are…', 'In the background…', 'On the left / right…', 'He / She is + V-ing…', 'It looks like…', 'I think they feel… because…']
+PICTURE_HINTS = ['Hay…', 'Al fondo…', 'A la izquierda / A la derecha…', 'Está + -ando / -iendo…', 'Parece que…', 'Creo que se siente… porque…']
+PICTURE_TASK = 'Describe la imagen: qué ves, quiénes están y qué hacen.'
 
 QUIZ_TOPICS = {
     'vocab': 'vocabulary', 'grammar': 'grammar', 'listening': 'listening comprehension', 'mixed': 'mixed Spanish skills',
 }
 QUIZ_LABELS = {'vocab': 'Từ vựng', 'grammar': 'Ngữ pháp', 'listening': 'Nghe hiểu', 'mixed': 'Tổng hợp'}
 
+_WORD = re.compile(r"[^\W\d_]+(?:['’-][^\W\d_]+)*")
 _LOCKS = {}
 _TTS_CACHE = {}
 
@@ -282,11 +284,12 @@ async def tts_api(request):
         if not text:
             raise _UserError('empty', _t('pw.no_text'))
         text = text[:600]
-        key = hashlib.sha1(text.encode('utf-8')).hexdigest()
+        locale = language.language_context()['target_locale']
+        key = hashlib.sha1(f'{locale}|{text}'.encode('utf-8')).hexdigest()
         hit = _TTS_CACHE.get(key)
         if hit is None:
             from system import tts
-            wav, voice = await asyncio.to_thread(tts.synthesize_fast, text, 'en-US')
+            wav, voice = await asyncio.to_thread(tts.synthesize_fast, text, locale)
             hit = _TTS_CACHE[key] = (base64.b64encode(wav).decode('ascii'), str(voice or ''))
             while len(_TTS_CACHE) > 24:
                 _TTS_CACHE.pop(next(iter(_TTS_CACHE)))
@@ -303,21 +306,25 @@ def _challenge_dict(ch):
     }
 
 
-_PIC_TITLE = 'Mô tả hình ảnh'
-_PIC_PROMPT_VI = 'Hãy mô tả bức tranh bằng tiếng Anh: có những gì, ai đang làm gì, ở đâu.'
 _MAX_IMAGES = 16
 
 
 def _scene_for(ch):
-    prompt = str((ch or {}).get('prompt_en') or '')
-    for en, vi, vocab in PICTURE_SCENES:
-        if en in prompt:
-            return en, vi, vocab
-    m = re.search(r'Scene:\s*(.+?)\.?\s*$', prompt, re.S)
-    return (m.group(1).strip() if m else ''), '', [(w, '') for w in _ch_list(ch or {}, 'vocabulary', 8, 60)]
+    title = str((ch or {}).get('title') or '')
+    n = int(title[4:]) if re.fullmatch(r'pic:\d{1,2}', title) else 0
+    if 0 < n <= len(PICTURE_SCENES):
+        return PICTURE_SCENES[n - 1]
+    return '', '', [(w, '') for w in _ch_list(ch or {}, 'vocabulary', 8, 60)]
+
+
+def _regional(word):
+    if isinstance(word, str):
+        return word
+    return word[language.language_context()['target_locale'] == 'es-ES']
 
 
 def _scene_text(scene_en, scene_vi, vocab):
+    vocab = [(_regional(w), m) for w, m in vocab]
     lang = i18n.support()
     if lang == 'vi':
         return scene_vi, vocab
@@ -381,31 +388,27 @@ async def _picture_payload(challenge, level, sid, scene_en, scene_vi, vocab, dra
         'session_id': sid, 'kind': 'picture', 'level': level,
         'challenge': {'id': (challenge or {}).get('id'), 'title': _t('sp.picture'), 'prompt_en': (challenge or {}).get('prompt_en') or '',
                       'prompt_vi': _t('sp.pic_prompt'), 'followups': [], 'vocabulary': [w for w, _ in vocab], 'grammar_focus': _t('pw.pic_grammar'), 'level': level},
-        'scene_vi': scene_vi, 'scene_en': scene_en, 'vocab': [{'word': w, 'meaning': m} for w, m in vocab], 'hints': PICTURE_HINTS,
+        'scene_vi': scene_vi, 'vocab': [{'word': w, 'meaning': m} for w, m in vocab], 'hints': PICTURE_HINTS,
         'image_data': image_b64, 'image_mime': image_mime, 'image_note': image_note,
     }
 
 
 async def _picture_new(uid, level):
     recent = await asyncio.to_thread(learner.recent_speaking_challenges, uid, level, 'picture', 10)
-    seen = ' '.join((r.get('title') or '') for r in recent)
-    pool = [i for i, sc in enumerate(PICTURE_SCENES) if sc[0][:60] not in seen] or list(range(len(PICTURE_SCENES)))
+    seen = '|'.join([r.get('title') or '' for r in recent] + [''])
+    pool = [i for i, sc in enumerate(PICTURE_SCENES) if f'pic:{i + 1}|' not in seen] or list(range(len(PICTURE_SCENES)))
     idx = random.SystemRandom().choice(pool)
     scene_en, scene_vi, vocab = PICTURE_SCENES[idx]
-    title = f'Mô tả hình ảnh — {scene_en[:60]}'
-    prompt_en = f'Describe the picture in Spanish: what you can see, who the people are and what they are doing. Scene: {scene_en}.'
+    title, prompt_en = f'pic:{idx + 1}', PICTURE_TASK
     challenge = None
     try:
         h = learner._speaking_hash(level, 'picture', title, prompt_en)
         challenge = learner.get_speaking_challenge_by_hash(h) or learner.create_speaking_challenge(
-            level, 'picture', title, prompt_en, _PIC_PROMPT_VI, [], [w for w, _ in vocab], 'Present continuous / There is - There are')
+            level, 'picture', title, prompt_en, _t('sp.pic_prompt'), [], [_regional(w) for w, _ in vocab], _t('pw.pic_grammar'))
     except Exception as exc:
         config.logger.warning('[Practice] picture challenge not saved: %s', str(exc)[:200])
-    if challenge:
-        sid = learner.start_speaking_session(uid, challenge, mode='picture')
-    else:
-        sid = learner.start_speaking_session(uid, None, mode='picture', title=_PIC_TITLE)
-    return await _picture_payload(challenge or {'prompt_en': prompt_en}, level, sid, scene_en, scene_vi, vocab)
+    sid = learner.start_speaking_session(uid, challenge, mode='picture', title=title)
+    return await _picture_payload(challenge or {'title': title, 'prompt_en': prompt_en}, level, sid, scene_en, scene_vi, vocab)
 
 
 def _speak_fields(out, level):
@@ -449,16 +452,20 @@ def _speak_extra():
     s = 'simple Spanish' if language.support_is_target() else language.support_name()
     return (' Also include these extra keys in the SAME JSON object: "scores" (object with numeric 0-10 values for grammar, vocabulary, pronunciation, fluency '
             f'and task, where task = how well the answer addresses the speaking task), "highlights" (array of at most 2 short strings in {s} naming what '
-            f'the learner did well) and "next_focus" (ONE short sentence in {s}: the single most valuable thing to improve next). Be honest with numbers: '
-            'an answer under 10 words cannot score above 4, under 20 words above 6.')
+            f'the learner did well) and "next_focus" (ONE short sentence in {s}: the single most valuable thing to improve next). Score the communicative '
+            'goal, not the length: a short greeting or a two-word order that does what the task asks can score 9 or 10. "pronunciation" means how easily '
+            'a listener understands the recording. Seseo, yeísmo, aspirated s and any other natural regional accent are correct and never lower a score. '
+            'If the sound is not clear enough to judge pronunciation, leave "pronunciation" out of "scores" and return [] for pronunciation_issues. '
+            'Say that r and rr (pero / perro) or the stress (público / publicó) were confused only when it is clearly audible in the recording.')
 
 
 async def speaking_evaluate_api(request):
     async def run():
         uid = _uid(request)
         data = await _json_body(request, _MAX_AUDIO_BODY)
-        audio = _b64_audio(data.get('audio_data') or data.get('audio'))
-        if len(audio) < 2000:
+        typed = re.sub(r'\s+', ' ', str(data.get('text') or '')).strip()[:2000]
+        audio = b'' if typed else _b64_audio(data.get('audio_data') or data.get('audio'))
+        if not typed and len(audio) < 1000:
             raise _UserError('no_audio', _t('pw.short_audio'))
         seconds = _num(data.get('seconds'), 0, 600) or 0.0
         from system import ai, language, live_teacher, teacher_memory
@@ -477,12 +484,18 @@ async def speaking_evaluate_api(request):
             ctx = await asyncio.to_thread(live_teacher.feedback_context, uid)
         except Exception:
             ctx = ''
-        result = await asyncio.to_thread(ai.generate_json_audio, ai._feedback_prompt(instruction, ctx), audio, _audio_mime(audio))
+        if typed:
+            result = await asyncio.to_thread(ai.generate_json, ai._feedback_prompt(instruction, ctx, typed), 90)
+        else:
+            result = await asyncio.to_thread(ai.generate_json_audio, ai._feedback_prompt(instruction, ctx), audio, _audio_mime(audio))
         if not isinstance(result, dict):
             raise RuntimeError('invalid feedback')
+        if typed:
+            result.update(transcript=typed, pronunciation_feedback='', fluency_feedback='', pronunciation_issues=[],
+                          scores={k: v for k, v in (result.get('scores') if isinstance(result.get('scores'), dict) else {}).items() if k not in ('pronunciation', 'fluency')})
         transcript = str(result.get('transcript') or '').strip()
-        words = len(re.findall(r"[A-Za-z']+", transcript))
-        if words < 2:
+        words = len(_WORD.findall(transcript))
+        if not words:
             raise _UserError('no_speech', _t('pw.no_speech'), 422)
         score = _num(result.get('score_10'))
         mode = active.get('mode') or 'free'
@@ -501,7 +514,7 @@ async def speaking_evaluate_api(request):
             config.logger.warning('[Practice] learner memory update failed: %s', str(exc)[:200])
         wpm = round(words / seconds * 60) if seconds >= 3 else None
         out = {
-            'turn_id': turn_id, 'transcript': transcript, 'words': words, 'seconds': round(seconds, 1), 'wpm': wpm,
+            'turn_id': turn_id, 'typed': bool(typed), 'transcript': transcript, 'words': words, 'seconds': round(seconds, 1), 'wpm': wpm,
             'wpm_band': dict(zip(('low', 'high'), SPEAK_WPM[student['level']])),
             'score': round(score, 1) if score is not None else None, 'cefr': str(result.get('cefr_estimate') or '')[:3],
             'scores': _scores(result.get('scores'), ('grammar', 'vocabulary', 'pronunciation', 'fluency', 'task')),
@@ -567,10 +580,11 @@ async def listening_cloud_api(request):
     async def run():
         uid = _uid(request)
         level = _clean_level(request.query.get('level'), _student(uid)['level'])
-        support = language.language_context().get('support') or 'en'
-        await asyncio.to_thread(learner.assign_listening_support, support)
+        from commands import listening as cmd
+        support, bank = language.language_context()['support'], cmd._support()
+        await asyncio.to_thread(learner.assign_listening_support, bank)
         await asyncio.to_thread(community_library.offer_existing_listening)
-        ids = await asyncio.to_thread(learner.listening_cloud_ids, support)
+        ids = await asyncio.to_thread(learner.listening_cloud_ids, bank)
         return _ok({'level': level, 'locale': support, 'exclude': ids})
     return await _guard('listening_cloud', run)
 
@@ -604,7 +618,7 @@ async def listening_import_api(request):
                 raise _UserError('invalid', _t('pw.no_data'), 422)
             except cmd.ListeningError as exc:
                 raise _UserError('generate_failed', str(exc), 502)
-        await asyncio.to_thread(community_library.record_listening_download, lesson_id, mid, support, level, str(master.get('title') or ''),
+        await asyncio.to_thread(community_library.record_listening_download, lesson_id, mid, support.split('@')[0], level, str(master.get('title') or ''),
                                 str(audio.get('audio_id') or '') if had_audio else '')
         learner.start_listening_attempt(attempt_id)
         att = learner.get_listening_attempt(attempt_id)
@@ -692,7 +706,7 @@ def _writing_prompt(student, attempt, submission, prev):
 Level: {student['level']}
 Goal: {language.goal_en(student)}
 Task: {attempt['prompt_en']}
-Recommended length for this level: {lo}-{hi} words.
+Usual length for this level: {lo}-{hi} words (a guide, not a rule).
 {revise}
 Learner submission:
 {submission}
@@ -714,7 +728,7 @@ criteria: object with numeric 0-10 values for task (does it answer the task and 
 errors: array (max 6) of the most useful corrections, each {{"wrong": exact words from the submission, "right": corrected words, "type": one of grammar|vocabulary|spelling|punctuation|word_order|style, "why": one short sentence in {S}}}. [] if none.
 cefr_estimate: cautious CEFR estimate (A1-C2) of this text
 
-Be specific. Do not invent errors. Keep Spanish examples in Spanish and explanations in {S}. A text under 15 words cannot score above 4.
+Be specific. Do not invent errors. Keep Spanish examples in Spanish and explanations in {S}. Judge whether the text reaches the goal of the task. Do not lower the score because it is short: a correct one-line greeting that does what the task asks can score 9 or 10. Accept every natural regional choice.
 
 {language.prompt_block(student, ctx, areas=('grammar', 'vocabulary'), limit=4)}'''
 
@@ -724,7 +738,7 @@ async def writing_submit_api(request):
         uid = _uid(request)
         data = await _json_body(request, _MAX_TEXT_BODY)
         text = str(data.get('text') or '').strip()
-        if len(text) < 15:
+        if not _WORD.search(text):
             raise _UserError('too_short', _t('pw.too_short'))
         if len(text) > 12000:
             raise _UserError('too_long', _t('pw.too_long'))
@@ -767,7 +781,7 @@ async def writing_submit_api(request):
         except Exception as exc:
             config.logger.debug('[Practice] add_mistake skipped: %s', exc)
         out = {
-            'attempt_id': attempt_id, 'score': round(score, 1), 'previous': prev, 'words': len(re.findall(r"[A-Za-z']+", text)),
+            'attempt_id': attempt_id, 'score': round(score, 1), 'previous': prev, 'words': len(_WORD.findall(text)),
             'cefr': str(result.get('cefr_estimate') or '')[:3],
             'criteria': _scores(result.get('criteria'), ('task', 'grammar', 'vocabulary', 'structure', 'spelling')),
             'corrected': saved.get('corrected', ''), 'natural': saved.get('natural_version', ''), 'model_answer': saved.get('model_answer', ''),
@@ -1147,7 +1161,7 @@ def _review_speaking(uid, ident):
         scene_en, scene_vi, vocab = _scene_for(ch)
         scene_vi, vocab = _scene_text(scene_en, scene_vi, vocab)
         data = _image_load(ch.get('id'))
-        out.update({'challenge': dict(out['challenge'], title=_t('sp.picture'), prompt_vi=_t('sp.pic_prompt')), 'scene_en': scene_en, 'scene_vi': scene_vi,
+        out.update({'challenge': dict(out['challenge'], title=_t('sp.picture'), prompt_vi=_t('sp.pic_prompt')), 'scene_vi': scene_vi,
                     'vocab': [{'word': w, 'meaning': m} for w, m in vocab],
                     'image_data': base64.b64encode(data).decode('ascii') if data else '', 'image_mime': _image_mime(data) if data else ''})
     return out
@@ -1185,7 +1199,7 @@ def _review_writing(uid, ident):
     level = _clean_level(att.get('level'), 'B1')
     return {'title': att['title'], 'mode': mode, 'mode_label': _t('wr.m_' + mode), 'level': att['level'], 'prompt_en': att['prompt_en'], 'prompt_vi': (ch or {}).get('prompt_vi') or '',
             'target': dict(zip(('min', 'max'), WRITE_TARGET[level])), 'previous': round(float(before[0]['score']), 1) if before else None,
-            'text': text, 'words': len(re.findall(r"[A-Za-z']+", text)), 'score': round(float(att.get('score') or 0), 1), 'at': att.get('submitted_at'),
+            'text': text, 'words': len(_WORD.findall(text)), 'score': round(float(att.get('score') or 0), 1), 'at': att.get('submitted_at'),
             'corrected': att.get('corrected') or '', 'natural': att.get('natural_version') or '', 'model_answer': att.get('model_answer') or '',
             'feedback': {k: att.get(k + '_feedback') or '' for k in ('grammar', 'vocabulary', 'structure', 'style', 'spelling')},
             'strengths': att.get('strengths') or '', 'improvements': att.get('improvements') or '', 'next_task': att.get('next_task') or '',

@@ -8,7 +8,7 @@ import threading
 import time
 from pathlib import Path
 
-_LOG = logging.getLogger('EnglishBot')
+_LOG = logging.getLogger('Vozneli')
 API_URL = 'https://generativelanguage.googleapis.com/v1beta/models'
 SEARCH_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions'
 CATEGORIES = ('text', 'tts', 'live', 'live_translate', 'transcribe', 'transcribe_live', 'image', 'embedding')

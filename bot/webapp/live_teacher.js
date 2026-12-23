@@ -187,8 +187,11 @@
   var STEP_DONE_SHARE = 0.6;
   var STEP_MAX_HOLDS = 2;
   var MAX_KEEP_GOING = 4;
-  var CLOSING_RE = /that'?s (all|it) for today|(end|finish) (of )?(our|the|this|today'?s) (lesson|session|class)|see you (next time|again soon|in (the|our) next)|until next time|hẹn gặp lại|kết thúc (buổi|bài|tiết) học|(buổi|bài) học (hôm nay|của (chúng ta|mình)).{0,30}(đến đây|kết thúc)|dừng (lại )?(ở|tại) đây/i;
-  var STOP_RE = /\b(bye|goodbye|stop|have to go|gotta go|finish|enough)\b|tạm biệt|dừng|kết thúc|nghỉ|thôi|bận|để (hôm|lúc|khi) khác/i;
+  var CLOSING_RE = /that'?s (all|it) for today|(end|finish) (of )?(our|the|this|today'?s) (lesson|session|class)|see you (next time|again soon|in (the|our) next)|until next time|hẹn gặp lại|kết thúc (buổi|bài|tiết) học|(buổi|bài) học (hôm nay|của (chúng ta|mình)).{0,30}(đến đây|kết thúc)|dừng (lại )?(ở|tại) đây|(eso es )?todo por hoy|terminamos por hoy|hasta (la próxima|luego|pronto)|nos vemos (pronto|luego|la próxima)/i;
+  var STOP_RE = /\b(bye|goodbye|stop|have to go|gotta go|finish|enough)\b|tạm biệt|dừng|kết thúc|nghỉ|thôi|bận|để (hôm|lúc|khi) khác|adiós|hasta luego|tengo que irme|me voy|terminar|basta/i;
+  var WRAP_MS = 25000;
+  var HINT_TEXT = '[APP] HINT';
+  var RESTORED_TEXT = '[APP] CONNECTION RESTORED - this is the same session. Do not greet again. Continue from here:\n';
   var KEEP_GOING_TEXT = '[APP] LESSON NOT FINISHED - the learner did not ask to stop and there is time left. Do not say goodbye. Continue the LESSON PLAN now with one new example or question.';
 
   function lessonStore() {
@@ -304,6 +307,7 @@
 
   LiveTeacherClient.prototype.setState = function (state, text) {
     this.state = state;
+    if (this.call) this.call.run(state === 'live' || state === 'ending');
     this.syncPacer();
     syncWakeLock();
     this.emit('status', state, text || '');
@@ -360,6 +364,7 @@
 
   LiveTeacherClient.prototype.start = async function () {
     if (this.active) return;
+    if (this.state === 'dropped') this.stop('replaced');
     if (LIVE_CLIENTS.indexOf(this) < 0) LIVE_CLIENTS.push(this);
     var keys = ((this.opts.getKeys && this.opts.getKeys()) || []).map(function (k) { return String(k || '').trim(); }).filter(Boolean);
     if (!keys.length) throw new Error(Lx('lt.no_key'));
@@ -373,6 +378,8 @@
     this.summary = null;
     this.summarySaved = false;
     this.summarySavedAt = 0;
+    this.privateCall = false;
+    this.sessionId = null;
     this.handle = null;
     this.everLive = false;
     this.reconnects = 0;
@@ -393,6 +400,8 @@
     this.transcriptChars = 0;
     clearTimeout(this.analysisTimer);
     this.analysisTimer = null;
+    this.call = this.opts.call || null;
+    this.bindClock();
     this.setState('connecting', Lx('lt.preparing'));
     try {
       this.createAudioContext();
@@ -403,6 +412,8 @@
         var TP = global.AppWebView && global.AppWebView.teacher && global.AppWebView.teacher.get();
         if (TP) ctxBody = Object.assign({}, ctxBody || {}, { teacher: TP.id, voice: TP.voice });
       } catch (personaErr) {}
+      if (this.call && this.call.minutes) ctxBody = Object.assign({}, ctxBody || {}, { call_minutes: this.call.minutes });
+      if (this.opts.save && !this.opts.save()) { ctxBody = Object.assign({}, ctxBody || {}, { save: false }); this.privateCall = true; }
       var focus = typeof this.opts.focus === 'function' ? this.opts.focus() : (this.opts.focus || '');
       var d = await this.api('/api/vip/teacher/live/setup', { channel: this.channel, client_context: ctxBody, focus: focus || '' }, false, SETUP_TIMEOUT_MS);
       this.sessionId = d.session_id;
@@ -429,6 +440,53 @@
       if (this.userStopped) return;
       this.fail(e);
       throw e;
+    }
+  };
+
+  LiveTeacherClient.prototype.bindClock = function () {
+    var self = this;
+    if (!this.call) return;
+    this.call.onTick = function (used, left) { self.emit('clock', used, left); };
+    this.call.onUp = function (left) {
+      if (left <= 0) { self.timeUp = true; self.stop('time'); return; }
+      if (left <= WRAP_MS && self.state === 'live' && !self.ending) { self.timeUp = true; self.end(); }
+    };
+  };
+
+  LiveTeacherClient.prototype.hint = function () { return this.state === 'live' && this.sendText(HINT_TEXT); };
+
+  LiveTeacherClient.prototype.canRedial = function () {
+    return !!(this.everLive && !this.ending && this.call && this.call.canResume());
+  };
+
+  LiveTeacherClient.prototype.drop = function () {
+    var ws = this.ws;
+    this.ws = null;
+    clearTimeout(this.reconnectTimer);
+    this.pendingReconnect = false;
+    try { ws && ws.close(1000, 'dropped'); } catch (e) {}
+    this.teardownAudio();
+    this.setState('dropped', Lx('lt.dropped'));
+  };
+
+  LiveTeacherClient.prototype.redial = async function () {
+    if (this.state !== 'dropped' || !this.canRedial()) return false;
+    this.reconnects = 0;
+    this.paused = false;
+    this.setState('reconnecting', Lx('lt.resuming'));
+    try {
+      this.createAudioContext();
+      await this.openAudio();
+      if (this.state !== 'reconnecting') return false;
+      var resumed = !!this.handle;
+      await this.connect(true);
+      if (!resumed) {
+        this.sendText(RESTORED_TEXT + this.transcript.slice(-6).map(function (x) { return (x.r === 'L' ? 'LEARNER: ' : 'TEACHER: ') + x.t; }).join('\n'));
+      }
+      return true;
+    } catch (e) {
+      if (!this.userStopped) { this.emit('error', e); this.drop(); }
+      return false;
     }
   };
 
@@ -799,12 +857,14 @@
     this.paused = false;
     if (this.pacer && this.everLive) lessonRemember(this.lessonId, this.pacer.resumeStep(), this.pacer.total());
     this.setState('ended', reason === 'error' ? '' : Lx('lt.stopped'));
+    if (this.call && (this.everLive || reason !== 'error')) this.call.close();
     this.reportEnd(reason || 'user');
   };
 
   LiveTeacherClient.prototype.fail = function (err) {
     if (this.state === 'ended') return;
     this.emit('error', err instanceof Error ? err : new Error(String(err)));
+    if (this.canRedial()) { this.drop(); return; }
     if (this.state !== 'idle') this.stop('error');
     else this.teardownAudio();
   };
@@ -832,9 +892,9 @@
     this.userText = this.teacherText = '';
     var body = {
       session_id: this.sessionId, reason: reason, learner_turns: this.learnerTurns, teacher_turns: this.teacherTurns,
-      duration_sec: Math.round((Date.now() - this.startedAt) / 1000)
+      duration_sec: Math.round((this.call ? this.call.used() : Date.now() - this.startedAt) / 1000)
     };
-    if (this.opts.sendTranscript !== false && this.transcript && this.transcript.length) body.transcript = this.transcript.slice();
+    if (!this.privateCall && this.transcript && this.transcript.length) body.transcript = this.transcript.slice();
     var unloading = reason === 'pagehide';
     while (unloading && body.transcript && body.transcript.length > 1 && jsonBytes(body) > KEEPALIVE_MAX_BYTES) body.transcript.shift();
     var keepalive = jsonBytes(body) <= KEEPALIVE_MAX_BYTES;
@@ -873,7 +933,7 @@
   LiveTeacherClient.Player = Player;
   LiveTeacherClient.LessonPacer = LessonPacer;
   LiveTeacherClient.lessonResume = lessonResume;
-  LiveTeacherClient.version = 'V11_PERSONAL_TEACHER_20261103';
+  LiveTeacherClient.version = 'VOZNELI_1';
   global.LiveTeacherClient = LiveTeacherClient;
 
   global.addEventListener('message', function (ev) {
@@ -937,7 +997,7 @@
   }
   function levelMix(v) {
     var x = levelInfo(v), s = supportLang();
-    if (s.code === 'en') return '🇬🇧 100% English';
+    if (s.code === 'es') return '🇪🇸 100% español';
     return Lx('lt.mix', { flag: s.code === 'vi' ? '🇻🇳' : '🗣️', n: x.vi, lang: s.code === 'vi' ? 'tiếng Việt' : s.native, m: 100 - x.vi });
   }
   function levelSource() {

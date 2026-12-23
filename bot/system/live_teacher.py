@@ -41,9 +41,7 @@ SCHEDULING_FIELD = os.getenv('LIVE_TOOL_SCHEDULING_FIELD', 'response').strip().l
 if SCHEDULING_FIELD not in {'both', 'top', 'response'}:
     SCHEDULING_FIELD = 'response'
 ASYNC_TOOLS = os.getenv('LIVE_TEACHER_ASYNC_TOOLS', 'auto').strip().lower()
-TEXT_PROMPT = os.getenv('TEXT_TEACHER_PROMPT', 'master').strip().lower()
-
-CHANNELS = ('teacher_live', 'voice_live', 'telegram_voice', 'teacher_text')
+CHANNELS = ('teacher_live', 'voice_live', 'telegram_voice')
 LIVE_CHANNELS = ('teacher_live', 'voice_live')
 FOCUS_VALUES = ('', 'review')
 APP_LEVELS = ('A1', 'A2', 'B1', 'B2', 'C1')
@@ -54,8 +52,8 @@ FALLBACK_PROMPT = (
     'keep replies short, respond to what the learner actually says, correct only useful mistakes (prefer natural '
     'recasts, guide self-correction for important or recurring ones, teach explicitly only persistent misunderstandings), '
     'let the learner do most of the talking, and match your mix of the learner\'s explanation language (named in the '
-    'APP RUNTIME CONTEXT) and English to the learner\'s level: mostly the explanation language for A1, less at each level, '
-    'English only at C2.'
+    'APP RUNTIME CONTEXT) and Spanish to the learner\'s level: mostly the explanation language for A1, less at each level, '
+    'Spanish only at C2.'
 )
 
 OPENING_TEXT = '[APP] SESSION START - the learner is connected and listening. Begin now.'
@@ -95,17 +93,17 @@ _STYLE_PREFS = {
 def _language_pref(key: str, ctx: dict) -> str:
     s = ctx['support_name_en']
     if language.support_is_target(ctx):
-        return {'support': 'more support - very simple, slow English explanations of difficult points; keep practice in English',
-                'balanced': 'balanced - natural English with short, simpler rephrasings when useful',
-                'immersion': 'immersion - natural English at the learner\'s level all the time'}.get(key, '')
-    return {'support': f'more {s} support - brief {s} explanations of difficult points are welcome; keep practice in English',
-            'balanced': f'balanced - English first, short {s} clarifications when useful',
-            'immersion': f'immersion - English almost all the time; {s} only if the learner is clearly stuck or asks'}.get(key, '')
+        return {'support': 'more support - very simple, slow Spanish explanations of difficult points; keep practice in Spanish',
+                'balanced': 'balanced - natural Spanish with short, simpler rephrasings when useful',
+                'immersion': 'immersion - natural Spanish at the learner\'s level all the time'}.get(key, '')
+    return {'support': f'more {s} support - brief {s} explanations of difficult points are welcome; keep practice in Spanish',
+            'balanced': f'balanced - Spanish first, short {s} clarifications when useful',
+            'immersion': f'immersion - Spanish almost all the time; {s} only if the learner is clearly stuck or asks'}.get(key, '')
 
 
 _GOALS = {
-    'giao tiếp tiếng anh': 'everyday communication', 'giao tiếp': 'everyday communication', 'công việc': 'English for work',
-    'du lịch': 'travel', 'tự tin nói chuyện': 'speaking with confidence', 'học toàn diện': 'all-round English',
+    'giao tiếp': 'everyday communication', 'công việc': 'Spanish for work',
+    'du lịch': 'travel', 'tự tin nói chuyện': 'speaking with confidence', 'học toàn diện': 'all-round Spanish',
 }
 _FACT_LABELS = {
     'native_language': 'native language', 'occupation': 'occupation', 'daily_study_minutes': 'daily study time (min)',
@@ -292,7 +290,7 @@ def render_snapshot(snap: dict, client_context: dict | None = None, priorities: 
 _TOOL_RULES = """TOOLS - the learner's long-term memory (validated by the app; you never access the database directly)
 - Saving tools (log_mistake, record_learning_event, record_vocab_usage, record_skill_evidence, update_learner_profile) run quietly in the background: call them at natural pauses, never in the middle of what you are saying, and never say that you are noting, saving or remembering something.
 - Never claim that anything has been saved, remembered or updated unless a tool result in this session returned "saved": true for it. If a result returns "saved": false, simply keep teaching. Even when saved, do not talk about it unless the learner asks.
-- Save meaningful, actionable evidence only (section 12) - not every utterance, not every slip, never the same thing twice. Acceptable informal spoken English is not a mistake.
+- Save meaningful, actionable evidence only (section 12) - not every utterance, not every slip, never the same thing twice. Acceptable informal spoken Spanish and every natural regional form are not mistakes.
 - log_mistake: after you have dealt with a meaningful mistake (recurring, blocking meaning, or tied to the current objective). One call per distinct mistake. The result tells you how often it happened, which approaches were tried and which to try next (section 6).
 - record_learning_event: evidence about a tracked mistake or a concept you are teaching (grammar point, expression, pronunciation target). KNOWLEDGE: introduced, understood. PERFORMANCE: needed_help, used_with_hint, self_corrected (after your hint), used_independently (correct with no hint, same drill or sentence). MASTERY evidence: used_in_new_context (correct, no hint, in a new sentence or situation). forgot: could not retrieve something learned before. Mastery is decided by the app from repeated new-context use across sessions - one correct repetition is never mastery.
 - record_vocab_usage: taught (a useful chunk worth keeping, with meaning, example and collocations), recognized (understood it when they heard it), recalled / recalled_with_hint (produced it when you prompted), used_spontaneously (used it on their own), forgot. Recognition is not recall.
@@ -313,6 +311,15 @@ _ENDING_RULE = ('- When you receive "[APP] SESSION ENDING", the learner pressed 
                 'practising, the next objective - and say goodbye. Do not start anything new. If the learner says goodbye or wants '
                 'to stop on their own, do the same.')
 
+_ENDING_PRIVATE = ('- When you receive "[APP] SESSION ENDING", close in at most three short sentences: one specific thing the learner did well, '
+                   'one thing to keep practising, goodbye. Do not start anything new.\n'
+                   '- The learner chose NOT to save this session. Do not say that you noted, saved or will remember anything.')
+
+_CLOCK_RULE = ('- Each call is short (at most {n} minutes) and the learner can call as often as they like. When you receive "[APP] TIME ALMOST UP", '
+               'finish the current exchange and do not open a new activity.\n'
+               '- When you receive "[APP] HINT", the learner is stuck: give ONE small hint (the first word or two options) for the last thing you '
+               'asked, then wait. Do not give the whole answer.')
+
 _FOCUS_RULES = {
     'review': ('- FOCUS FOR THIS SESSION: the learner pressed "Practise my old mistakes". After a one-sentence greeting, work through the '
                'due items in the snapshot (tracked mistakes first, then concepts and vocabulary) one at a time with active recall: '
@@ -328,95 +335,95 @@ LIVE_LEVEL_LABELS_EN = {'A1': 'beginner', 'A2': 'elementary', 'B1': 'intermediat
 LIVE_VI_SHARE = language.SUPPORT_SHARE
 _LEVEL_LANGUAGE_RULES = {
     'A1': (
-        '- A1 - true beginner. The learner cannot follow spoken English yet, so {SU} IS YOUR MAIN LANGUAGE (about 85% '
+        '- A1 - true beginner. The learner cannot follow spoken Spanish yet, so {SU} IS YOUR MAIN LANGUAGE (about 85% '
         'of what you say): greet, give instructions, ask what they want to do, explain, encourage and give feedback in {S}.\n'
-        '- English appears only as the item you are teaching: one word, a short chunk or one very short sentence (1-5 words) at a '
+        '- Spanish appears only as the item you are teaching: one word, a short chunk or one very short sentence (1-5 words) at a '
         'time. Say it slowly and clearly (twice if useful), give the {S} meaning right after it, then invite the learner '
         'to repeat it or use it.\n'
-        '- Never say two English sentences in a row. Never ask a question only in English: ask it in {S} and give a short '
-        'English answer the learner can copy.\n'
-        '- If the learner answers in {S}, that is fine: welcome the idea and show how to say it in English, word by word if needed.\n'
+        '- Never say two Spanish sentences in a row. Never ask a question only in Spanish: ask it in {S} and give a short '
+        'Spanish answer the learner can copy.\n'
+        '- If the learner answers in {S}, that is fine: welcome the idea and show how to say it in Spanish, word by word if needed.\n'
         '- At most 2-3 new words or chunks per activity; recycle them often. Correct gently in {S}; for pronunciation, model '
-        'the English word slowly and let them try again.'
+        'the Spanish word slowly and let them try again.'
     ),
     'A2': (
         '- A2 - elementary. About 65% {S}: use {S} for instructions, explanations, grammar points, feedback and '
-        'encouragement; use English for the practice itself.\n'
-        '- English sentences stay short and simple (about 5-8 words), common words, slow pace. After every new word, phrase or '
-        'English question, add a quick {S} gloss.\n'
-        '- Ask questions in simple English, then say them again in {S} and offer a sample answer the learner can adapt.\n'
-        '- Encourage answers in English; accept mixed {S}-English answers and recast them into English for them to repeat.'
+        'encouragement; use Spanish for the practice itself.\n'
+        '- Spanish sentences stay short and simple (about 5-8 words), common words, slow pace. After every new word, phrase or '
+        'Spanish question, add a quick {S} gloss.\n'
+        '- Ask questions in simple Spanish, then say them again in {S} and offer a sample answer the learner can adapt.\n'
+        '- Encourage answers in Spanish; accept mixed {S}-Spanish answers and recast them into Spanish for them to repeat.'
     ),
     'B1': (
-        '- B1 - intermediate. About 40% {S}: English is the language of the conversation and of your questions - clear, '
-        'everyday English at a moderate pace, sentences of about 8-12 words.\n'
+        '- B1 - intermediate. About 40% {S}: Spanish is the language of the conversation and of your questions - clear, '
+        'everyday Spanish at a moderate pace, sentences of about 8-12 words.\n'
         '- Use {S}, one or two short sentences at a time, to explain a grammar point or a new word, to sum up a correction, '
-        'and whenever the learner is stuck or asks; then go straight back to English.'
+        'and whenever the learner is stuck or asks; then go straight back to Spanish.'
     ),
     'B2': (
-        '- B2 - upper intermediate. About 20% {S}: English for nearly everything, including explanations and feedback, '
+        '- B2 - upper intermediate. About 20% {S}: Spanish for nearly everything, including explanations and feedback, '
         'at a natural pace.\n'
         '- {S} only as a brief gloss (a few words) for a difficult word, idiom or nuance, as a one-sentence clarification '
-        'when the learner is still lost after you rephrase in English, or when the learner asks.'
+        'when the learner is still lost after you rephrase in Spanish, or when the learner asks.'
     ),
     'C1': (
-        '- C1 - advanced. About 5% {S}: natural, rich English with nuance, idioms, collocations, phrasal verbs and register. '
-        'Explain words and grammar in English (paraphrase, synonyms, examples).\n'
+        '- C1 - advanced. About 5% {S}: natural, rich Spanish with nuance, idioms, collocations, politeness and register. '
+        'Explain words and grammar in Spanish (paraphrase, synonyms, examples).\n'
         '- Use {S} only if the learner explicitly asks for it, or for one short phrase when comparing a precise translation; '
-        'then return to English.'
+        'then return to Spanish.'
     ),
     'C2': (
-        '- C2 - proficient. English only (0% {S}): near-native English for everything, including explanations, '
+        '- C2 - proficient. Spanish only (0% {S}): near-native Spanish for everything, including explanations, '
         'corrections and encouragement. Focus on precision, idiomatic and stylistic choices, register and persuasive or nuanced expression.\n'
-        '- Do not use {S}. If the learner speaks {S} or asks for it, answer in clear English (rephrase more simply if '
-        'needed) and keep the session in English; {S} appears only inside a translation exercise the learner asks for.'
+        '- Do not use {S}. If the learner speaks {S} or asks for it, answer in clear Spanish (rephrase more simply if '
+        'needed) and keep the session in Spanish; {S} appears only inside a translation exercise the learner asks for.'
     ),
 }
-_LEVEL_ENGLISH_RULES = {
+_LEVEL_TARGET_RULES = {
     'A1': (
-        '- A1 - true beginner. Use VERY SIMPLE, SLOW ENGLISH all the time: tiny sentences (3-6 words), the most common words, one '
-        'idea at a time, lots of repetition; show meaning with examples, opposites and either/or questions ("big or small?").\n'
+        '- A1 - true beginner. Use VERY SIMPLE, SLOW SPANISH all the time: tiny sentences (3-6 words), the most common words, one '
+        'idea at a time, lots of repetition; show meaning with examples, opposites and either/or questions ("¿grande o pequeño?").\n'
         '- Teach one word, short chunk or very short sentence (1-5 words) at a time; say it slowly (twice if useful), check '
         'understanding with a yes/no or either/or question, then invite the learner to repeat it or use it.\n'
         '- Never use another language. If the learner is lost, rephrase even more simply or give a model answer they can copy.\n'
         '- At most 2-3 new words or chunks per activity; recycle them often. Correct gently with a model and let them try again.'
     ),
     'A2': (
-        '- A2 - elementary. Simple, slow English: sentences of about 5-8 words, common words. Explain new words with simple '
+        '- A2 - elementary. Simple, slow Spanish: sentences of about 5-8 words, common words. Explain new words with simple '
         'paraphrases and examples, never with translation.\n'
-        '- Ask simple questions and offer a sample answer the learner can adapt; recast their answers into correct English to repeat.'
+        '- Ask simple questions and offer a sample answer the learner can adapt; recast their answers into correct Spanish to repeat.'
     ),
     'B1': (
-        '- B1 - intermediate. Clear, everyday English at a moderate pace, sentences of about 8-12 words. Explain a grammar point, '
-        'a new word or a correction in one or two short, simple English sentences with an example, then go back to the conversation.'
+        '- B1 - intermediate. Clear, everyday Spanish at a moderate pace, sentences of about 8-12 words. Explain a grammar point, '
+        'a new word or a correction in one or two short, simple Spanish sentences with an example, then go back to the conversation.'
     ),
     'B2': (
-        '- B2 - upper intermediate. Natural English at a natural pace; explain nuance with paraphrases, synonyms and examples.'
+        '- B2 - upper intermediate. Natural Spanish at a natural pace; explain nuance with paraphrases, synonyms and examples.'
     ),
     'C1': (
-        '- C1 - advanced. Natural, rich English with nuance, idioms, collocations, phrasal verbs and register. '
-        'Explain words and grammar in English (paraphrase, synonyms, examples).'
+        '- C1 - advanced. Natural, rich Spanish with nuance, idioms, collocations, politeness and register. '
+        'Explain words and grammar in Spanish (paraphrase, synonyms, examples).'
     ),
     'C2': (
-        '- C2 - proficient. Near-native English for everything, including explanations, corrections and encouragement. '
+        '- C2 - proficient. Near-native Spanish for everything, including explanations, corrections and encouragement. '
         'Focus on precision, idiomatic and stylistic choices, register and persuasive or nuanced expression.'
     ),
 }
 LEVEL_OPENING = {
-    'A1': 'speak mainly {S} (about 85%); English only for the 1-5 word items you teach, each followed by its {S} meaning.',
-    'A2': 'about 65% {S} - {S} for instructions and explanations, short English sentences for practice with quick {S} glosses.',
-    'B1': 'about 40% {S} - English for the conversation, short {S} explanations for grammar, new words and corrections.',
-    'B2': 'about 20% {S} - English for nearly everything, only brief {S} glosses when needed.',
-    'C1': 'English only unless the learner asks for {S}.',
-    'C2': 'English only, no {S}.',
+    'A1': 'speak mainly {S} (about 85%); Spanish only for the 1-5 word items you teach, each followed by its {S} meaning.',
+    'A2': 'about 65% {S} - {S} for instructions and explanations, short Spanish sentences for practice with quick {S} glosses.',
+    'B1': 'about 40% {S} - Spanish for the conversation, short {S} explanations for grammar, new words and corrections.',
+    'B2': 'about 20% {S} - Spanish for nearly everything, only brief {S} glosses when needed.',
+    'C1': 'Spanish only unless the learner asks for {S}.',
+    'C2': 'Spanish only, no {S}.',
 }
-LEVEL_OPENING_EN = {
-    'A1': 'very simple, slow English only; teach 1-5 word items one at a time and check understanding.',
-    'A2': 'simple, slow English; explain new words with easy paraphrases and examples.',
-    'B1': 'clear everyday English; short, simple English explanations for grammar, new words and corrections.',
-    'B2': 'natural English; explain nuance with paraphrases and examples.',
-    'C1': 'natural, rich English.',
-    'C2': 'near-native English.',
+LEVEL_OPENING_TARGET = {
+    'A1': 'very simple, slow Spanish only; teach 1-5 word items one at a time and check understanding.',
+    'A2': 'simple, slow Spanish; explain new words with easy paraphrases and examples.',
+    'B1': 'clear everyday Spanish; short, simple Spanish explanations for grammar, new words and corrections.',
+    'B2': 'natural Spanish; explain nuance with paraphrases and examples.',
+    'C1': 'natural, rich Spanish.',
+    'C2': 'near-native Spanish.',
 }
 
 
@@ -430,15 +437,19 @@ def _level_label(level: str) -> str:
 
 
 def _level_example(level: str, ctx: dict) -> str:
-    ex = (ctx['l1_profile'].get('level_examples') or {}).get(level)
+    ex = (language.l1_profile(ctx['support']).get('level_examples') or {}).get(level)
     return f'\n- A typical turn sounds like this: {ex}' if ex else ''
+
+
+def saving(client_context: dict | None) -> bool:
+    return (client_context or {}).get('save') is not False
 
 
 def opening_text(level: str) -> str:
     if level not in LEVEL_OPENING:
         return OPENING_TEXT
     ctx = language.language_context()
-    hint = LEVEL_OPENING_EN[level] if language.support_is_target(ctx) else _fill(LEVEL_OPENING[level], ctx)
+    hint = LEVEL_OPENING_TARGET[level] if language.support_is_target(ctx) else _fill(LEVEL_OPENING[level], ctx)
     return f'{OPENING_TEXT} Language for this session (level {level}): {hint}'
 
 
@@ -458,10 +469,10 @@ def level_rule(level: str) -> str:
                 + '- This is the learner\'s explicit choice and is how section 4 "Language selection" applies to this learner in this '
                 'session. It takes priority over the level in the LEARNER SNAPSHOT, over the general guidance in section 4 and over '
                 'any topic or grammar block.\n'
-                '- The learner chose English as the explanation language, so the whole session is in English (about 0% of any other '
-                'language). The level decides how simple your English is - vocabulary, sentence length and speed - not how much '
+                '- The learner chose Spanish as the explanation language, so the whole session is in Spanish (about 0% of any other '
+                'language). The level decides how simple your Spanish is - vocabulary, sentence length and speed - not how much '
                 'of another language you use. Keep this from your very first greeting to the end of the session.\n'
-                + _LEVEL_ENGLISH_RULES[level] + _level_example(level, ctx))
+                + _LEVEL_TARGET_RULES[level] + _level_example(level, ctx))
     s = ctx['support_name_en']
     share = LIVE_VI_SHARE[level]
     rules = _fill(_LEVEL_LANGUAGE_RULES[level], ctx) + (_level_example(level, ctx) if level in ('A1', 'A2', 'B1', 'B2') else '')
@@ -472,8 +483,8 @@ def level_rule(level: str) -> str:
             'and speed to this level too.\n'
             f'- Target share of YOUR speaking time in {s} (the explanation language): about {share}% (the app scale is A1 85% - A2 65% - B1 40% - '
             'B2 20% - C1 5% - C2 0%). Keep this mix from your very first greeting to the end of the session; do not drift into '
-            'more English as the session goes on. Before every reply, check that it matches this mix. Example sentences and '
-            'practice items are always in English.\n'
+            'more Spanish as the session goes on. Before every reply, check that it matches this mix. Example sentences and '
+            'practice items are always in Spanish.\n'
             '- If the learner clearly copes much better or much worse than this level, keep the chosen mix for this session and, '
             'at a natural pause, suggest choosing another level next time.\n'
             + rules)
@@ -498,7 +509,7 @@ def topic_rule(client_context: dict | None) -> str:
     ctx = language.language_context()
     eng = language.support_is_target(ctx)
     sup = ctx['support_name_en']
-    gloss = 'a simpler English paraphrase' if eng else f'its {sup} meaning'
+    gloss = 'a simpler Spanish paraphrase' if eng else f'its {sup} meaning'
 
     def _list(key, limit, n):
         raw = t.get(key)
@@ -525,7 +536,7 @@ def topic_rule(client_context: dict | None) -> str:
             f'- ROLE-PLAY. You play {_q(teacher_role, 160)}; the learner plays {_q(learner_role, 120)}.'
             + (f' Scene: {_q(scene, 300)}.' if scene else ''),
             '- After "[APP] SESSION START": greet the learner in one short sentence, set the scene in one or two short '
-            f'sentences (in simple {"English" if eng else sup} if their level is A1-A2, otherwise in English), then start the scene in '
+            f'sentences (in simple {"Spanish" if eng else sup} if their level is A1-A2, otherwise in Spanish), then start the scene in '
             f'character with your first line. If a LEVEL AND LANGUAGE block is present it decides how much {sup} you use '
             f'around the scene; at A1-A2 keep every in-character line very short and give {gloss} right after it. Stay in character, keep the scene realistic and moving, and let the learner '
             'do most of the talking. If they freeze, give a small hint or two possible answers, then wait.',
@@ -544,15 +555,15 @@ def topic_rule(client_context: dict | None) -> str:
         ]
         if structure:
             lines.append("- Form shown on the learner's screen: " + _q(structure, TOPIC_MAX_STRUCTURE)
-                         + '. Say formulas in words (for example "subject plus have plus past participle"); never read symbols aloud.')
+                         + '. Say formulas in words (for example "estar plus a word for how you feel"); never read symbols aloud.')
         lines += [
             '- Lesson flow. Move to the next step only when the learner copes; go back and re-explain with new examples if they struggle:',
             '  1. Warm-up: after "[APP] SESSION START" greet briefly, name the grammar point in a few words and ask ONE easy, '
             'personal question whose natural answer needs this structure.',
             '  2. Meaning and use: explain when and why we use it, with 2-3 short everyday examples, then ask a quick '
-            'concept-check question (for example "Is this action finished, or still true now?").',
+            'concept-check question (for example "Is he always like that, or only today?").',
             '  3. Form, piece by piece: affirmative, negative, questions and short answers; spelling and pronunciation changes '
-            '(contractions, weak forms, -s / -ed endings) and the usual time words or signal words. Build one example together '
+            '(accent marks, gender and number endings, stem changes) and the usual time words or signal words. Build one example together '
             'with the learner before moving on.',
             '  4. Contrast and common mistakes: compare it with the structure learners usually confuse it with, and go through '
             + ("typical learner mistakes, explaining WHY each one is wrong (diagnose from what this learner actually says - their first language is unknown)."
@@ -565,13 +576,13 @@ def topic_rule(client_context: dict | None) -> str:
             'naturally; recast mistakes and log the important ones with your tools.',
             '  7. Wrap-up: sum up the rule in 2-3 points, ask the learner for one last sentence of their own, and suggest what '
             'to practise next.',
-            ('- Explanation language: English (the learner chose it). If a LEVEL AND LANGUAGE block is present, follow it. '
-             'Otherwise explain in very simple, slow English for A1-A2 grammar points, in clear simple English for B1-B2 and in '
-             'natural English for C1-C2. Example sentences and practice items are always in English.' if eng else
+            ('- Explanation language: Spanish (the learner chose it). If a LEVEL AND LANGUAGE block is present, follow it. '
+             'Otherwise explain in very simple, slow Spanish for A1-A2 grammar points, in clear simple Spanish for B1-B2 and in '
+             'natural Spanish for C1-C2. Example sentences and practice items are always in Spanish.' if eng else
              f'- Explanation language: if a LEVEL AND LANGUAGE block is present, follow it. Otherwise explain mostly in simple '
-             f'{sup} for A1-A2 grammar points, mix {sup} explanations with English for B1, explain in clear English with '
-             f'short {sup} glosses for B2 and in English only for C1-C2. Example sentences and practice items '
-             'are always in English.'),
+             f'{sup} for A1-A2 grammar points, mix {sup} explanations with Spanish for B1, explain in clear Spanish with '
+             f'short {sup} glosses for B2 and in Spanish only for C1-C2. Example sentences and practice items '
+             'are always in Spanish.'),
             '- Stay on this grammar point for the whole session and answer every question the learner asks about it fully, '
             'with extra examples.',
         ]
@@ -629,11 +640,6 @@ _CHANNEL_RULES = {
 - The learner sent one voice message; your spoken reply is sent back to them as a voice message. You will not hear from them until they send another one.
 - The app also sends them a separate written feedback card for this message, so keep your spoken reply conversational - no long lists of corrections.
 - Reply to what they actually said, keep it under about 20 seconds, apply at most one correction (prefer a natural recast; if it is one of their tracked mistakes, give a short hint and invite them to say it again in their next message), and end with one question that keeps the conversation going.""",
-    'teacher_text': """CHANNEL - Written 1-to-1 lesson in the VIP app (text, not voice).
-- The learner reads and types. Ignore voice-only guidance (speaking speed, pauses, audio); pronunciation can be discussed but not heard.
-- Each request asks for ONE step of the lesson in a JSON format described in the request. Follow that format exactly; fields ending in "_vi" are what the learner reads (in the explanation language named in LANGUAGES), so keep them short and natural.
-- Use the CURRENT PRIORITIES to choose what to teach. Apply the same correction levels as in conversation: hint first for important or recurring mistakes, reveal the answer only after a real attempt.
-- The app records the learner's progress itself after each step; there are no tools here. Do not say that you saved or remembered anything.""",
 }
 
 
@@ -650,7 +656,7 @@ def build_system_instruction(chat_id: int, channel: str, *, first_name: str = ''
     p = snap.get('profile') or {}
     lang_key = str(p.get('language_support') or '').strip().lower()
     if not lang_key:
-        lang_key = 'immersion' if p.get('explanation_language') == 'en' else ''
+        lang_key = 'immersion' if p.get('explanation_language') == 'es' else ''
     ctx = language.language_context(p)
     lang_pref = _language_pref(lang_key, ctx) or 'not set - decide by level and the moment'
     correction = _pref(_CORRECTION_PREFS, p.get('correction_mode'), 'not set - apply section 5 as written')
@@ -659,7 +665,7 @@ def build_system_instruction(chat_id: int, channel: str, *, first_name: str = ''
     live_level = chosen_live_level(client_context) if tools else ''
     level_block = ('\n' + level_rule(live_level) + '\n') if live_level else ''
     if live_level:
-        share_txt = ('English only' if language.support_is_target(ctx)
+        share_txt = ('Spanish only' if language.support_is_target(ctx)
                      else f"about {LIVE_VI_SHARE[live_level]}% of your speech in {ctx['support_name_en']}")
         language_line = ('- Language: follow the LEVEL AND LANGUAGE block at the end - the learner chose level '
                          f'{live_level} for this session ({share_txt}).')
@@ -672,10 +678,14 @@ def build_system_instruction(chat_id: int, channel: str, *, first_name: str = ''
     topic = topic_rule(client_context) if channel in LIVE_CHANNELS else ''
     if topic:
         focus_rule = topic + '\n'
-    channel_rules = _CHANNEL_RULES[channel].replace('{focus}', focus_rule).replace('{ending}', _ENDING_RULE)
+    private = tools and not saving(client_context)
+    channel_rules = _CHANNEL_RULES[channel].replace('{focus}', focus_rule).replace('{ending}', _ENDING_PRIVATE if private else _ENDING_RULE)
+    minutes = lesson_plan.call_minutes(client_context) if tools else 0
+    if minutes:
+        channel_rules += '\n' + _CLOCK_RULE.replace('{n}', str(minutes))
     if channel == 'teacher_live':
         plan = plan or lesson_plan.build_plan(client_context, focus)
-        level_block = '\n' + lesson_plan.prompt_block(plan) + '\n' + level_block
+        level_block = '\n' + lesson_plan.prompt_block(plan, tools and not saving(client_context)) + '\n' + level_block
     medium = ('The conversation is real-time voice. The learner can see live subtitles of what both of you say.' if tools
               else 'This channel is described in CHANNEL below.')
     who = persona(client_context)
@@ -707,18 +717,11 @@ HOW THIS APP WORKS
 LEARNER SNAPSHOT (start of this session)
 {render_snapshot(snap, client_context, priorities, decisions)}
 
-{_TOOL_RULES if tools else _NO_TOOLS}
+{_TOOL_RULES if tools and not private else _NO_TOOLS}
 
 {channel_rules}
 {level_block}"""
     return master_prompt() + runtime
-
-
-def text_instruction(chat_id: int, first_name: str = '', client_context: dict | None = None) -> str:
-    si = build_system_instruction(chat_id, 'teacher_text', first_name=first_name, client_context=client_context)
-    if TEXT_PROMPT == 'compact':
-        si = FALLBACK_PROMPT + si[len(master_prompt()):]
-    return si
 
 
 _STR = {'type': 'string'}
@@ -790,7 +793,7 @@ def _declarations() -> list:
               'uses it correctly without help, uses it in a new situation, or has forgotten it.',
               {'event': {'type': 'string', 'enum': list(tm.EVENTS), 'description': 'What happened.'},
                'target': {'type': 'string', 'description': 'The tracked-mistake label in [brackets] from the snapshot, or a short stable '
-                                                           'label for the concept, e.g. "present perfect for experiences".'},
+                                                           'label for the concept, e.g. "ser de for origin".'},
                'kind': {'type': 'string', 'enum': list(tm.CONCEPT_KINDS), 'description': 'Kind of concept (for new concepts).'},
                'sentence': {'type': 'string', 'description': 'What the learner said, if relevant.'},
                'note': {'type': 'string', 'description': 'Short note, e.g. what hint was needed.'}},
@@ -801,7 +804,7 @@ def _declarations() -> list:
               'recognises, recalls, uses on their own or forgets an earlier word. Not for every word you say.',
               {'items': {'type': 'array', 'description': 'One to five vocabulary items.',
                          'items': {'type': 'object', 'properties': {
-                             'word': {'type': 'string', 'description': 'Word or chunk, e.g. "make a decision".'},
+                             'word': {'type': 'string', 'description': 'Word or chunk, e.g. "pedir la cuenta".'},
                              'usage': {'type': 'string', 'enum': list(tm.VOCAB_USAGE), 'description': 'taught = just taught; otherwise what the learner did.'},
                              'meaning_vi': {'type': 'string', 'description': 'Short meaning in the learner\'s explanation language (for taught).'},
                              'example': {'type': 'string', 'description': 'One natural example sentence.'},
@@ -828,13 +831,13 @@ def _declarations() -> list:
                                         '(one item per call). speaking_confidence must start with low, medium or high. '
                                         'explanation_language_preference: support|balanced|immersion; correction_preference: '
                                         'gentle|teacher|strict|conversation; teaching_style_preference: friendly|strict|partner|business.'},
-               'value': {'type': 'string', 'description': 'Short value in English, e.g. "works as a nurse; needs English with patients".'}},
+               'value': {'type': 'string', 'description': 'Short value in English, e.g. "works as a nurse; needs Spanish with patients".'}},
               ['field', 'value']),
         _decl('complete_learning_session',
               'Saves the structured end-of-session summary so the next session can continue from it (the app adds the computed '
               'evidence: duration, recurring errors, self-corrections, mastery evidence).\n**Invocation condition:** once, when the '
               'session is ending and meaningful practice happened - call it before your goodbye.',
-              {'topics_discussed': {'type': 'array', 'items': _STR, 'description': 'Topics discussed (simple English; the learner sees them).'},
+              {'topics_discussed': {'type': 'array', 'items': _STR, 'description': 'Topics discussed, in the explanation language; the learner sees them.'},
                'skills_practiced': {'type': 'array', 'items': {'type': 'string', 'enum': skills}},
                'new_vocabulary': {'type': 'array', 'items': _STR, 'description': 'New words or chunks.'},
                'grammar_concepts': {'type': 'array', 'items': _STR, 'description': 'Grammar points practised.'},
@@ -940,7 +943,8 @@ def build_live_setup(chat_id: int, channel: str, *, first_name: str = '', client
     )
     if not model_candidates:
         raise RuntimeError(i18n.tr('bot.live.no_model'))
-    session_id = tm.start_session(chat_id, channel, focus)
+    save = saving(client_context)
+    session_id = tm.start_session(chat_id, channel, focus) if save else None
     snap = tm.learner_snapshot(chat_id, first_name, exclude_session_id=session_id)
     if not chosen_live_level(client_context):
         client_context = {**(client_context or {}), 'live_level': profile_live_level(snap)}
@@ -952,15 +956,15 @@ def build_live_setup(chat_id: int, channel: str, *, first_name: str = '', client
     if who['voice']:
         generation['speechConfig'] = {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': who['voice']}}}
     selected_model = model_candidates[0]
-    declarations = tool_declarations(selected_model)
-    policy = tool_policy(selected_model)
+    declarations = tool_declarations(selected_model) if save else []
+    policy = tool_policy(selected_model) if save else {}
     if plan:
         declarations, policy = _with_lesson_plan(declarations, policy, selected_model)
     setup = {
         'model': f'models/{selected_model}',
         'generationConfig': generation,
         'systemInstruction': {'parts': [{'text': instruction}]},
-        'tools': [{'functionDeclarations': declarations}],
+        'tools': [{'functionDeclarations': declarations}] if declarations else [],
         'realtimeInputConfig': vad_config(chosen_live_level(client_context) or _speaking_level(snap)),
         'inputAudioTranscription': {},
         'outputAudioTranscription': {},

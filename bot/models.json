@@ -109,7 +109,7 @@
     "lesson_create": {
       "category": "text",
       "profile": "newest",
-      "where": "Tạo bài (taobai/hoc_homnay qua vip_lesson_core.js, lesson_factory.py)"
+      "where": "Tạo bài và viết lại lời giảng (crear.js qua vip_lesson_core.js, lời dẫn từ lesson_factory.py)"
     },
     "lesson_tts": {
       "category": "tts",
@@ -145,11 +145,6 @@
       "category": "text",
       "profile": "lite",
       "where": "Chấm nói từ audio (ai.transcribe_and_feedback)"
-    },
-    "translate": {
-      "category": "text",
-      "profile": "lite",
-      "where": "Dịch (live_translator.js, GEMINI_TRANSLATION_MODEL)"
     },
     "vocab6000_enrich": {
       "category": "text",
@@ -199,12 +194,12 @@
     "vip_content": {
       "category": "text",
       "profile": "lite",
-      "where": "Trang VIP IELTS/SAT (vip.html, MODELS)"
+      "where": "Trang VIP IELTS/SAT (không dùng ở Vozneli)"
     },
     "short_tts": {
       "category": "tts",
       "profile": "lite",
-      "where": "Đọc câu ngắn/từ vựng (tts.synthesize*, vip.html TTS_MODELS)"
+      "where": "Đọc câu ngắn/từ vựng (tts.synthesize*)"
     },
     "transcribe": {
       "category": "transcribe",
@@ -214,7 +209,7 @@
     "transcribe_live": {
       "category": "transcribe_live",
       "profile": "newest",
-      "where": "Phiên dịch Live (live_translator.js)"
+      "where": "Phiên âm trực tiếp (chưa dùng)"
     },
     "live_translate": {
       "category": "live_translate",

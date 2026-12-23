@@ -13,7 +13,7 @@ def enabled(feature):
 
 
 LINKS = (
-    ('/webapp/practica', 'practice'), ('/webapp/leccion', 'lessons'), ('/webapp/grammar', 'grammar'), ('/webapp/vip', 'teacher'),
+    ('/webapp/practica', 'practice'), ('/webapp/leccion', 'lessons'), ('/webapp/grammar', 'grammar'), ('/webapp/profesor', 'teacher'),
     ('/webapp/tu6000/', 'vocab'), ('/webapp/speaking', 'speaking'), ('/webapp/listening', 'listening'), ('/webapp/writing', 'writing'),
     ('/webapp/quiz', 'quiz'), ('tile:', 'chat'), ('cmd:', 'chat'),
 )

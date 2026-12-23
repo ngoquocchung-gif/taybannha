@@ -5,7 +5,7 @@
   const t = (k, v) => I.t('vz.' + k, v);
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const support = () => I.support(), locale = () => I.targetLocale();
-  const say = (o, lang) => (o && (o[lang || support()] || o.en || o.vi)) || '';
+  const say = (o, lang) => (o && (o[lang || support()] || o.en || o.vi || Object.values(o)[0])) || '';
   const regional = (v) => (typeof v === 'string' ? v : (v && (v[locale()] || v['es-ES'])) || '');
   const gloss = (o) => (o && (o[support()] || (support() === 'es' ? '' : o.en))) || '';
   const regionName = () => t('region.' + locale());
@@ -17,24 +17,36 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { return false; } return true; },
   };
 
+  let toastTimer = 0;
+  function toast(text) {
+    let el = document.querySelector('.vz-toast');
+    if (!el) { el = document.createElement('div'); el.className = 'vz-toast'; el.setAttribute('role', 'status'); document.body.append(el); }
+    el.textContent = text; el.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 6000);
+  }
+
   const voice = {
     supported() {
       const s = window.speechSynthesis;
       return !!(s && window.SpeechSynthesisUtterance && s.getVoices().some((v) => /^es/i.test(v.lang)));
     },
     stop() { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_) { return; } document.querySelectorAll('.vz-say.on').forEach((b) => b.classList.remove('on')); },
-    play(text, gender, btn) {
+    play(text, gender, btn, rate) {
       this.stop();
       const u = new window.SpeechSynthesisUtterance(text), list = window.speechSynthesis.getVoices();
-      u.lang = locale(); u.rate = 0.92; u.gender = gender || '';
+      u.lang = locale(); u.rate = rate || 0.92; u.gender = gender || '';
       u.voice = list.find((v) => v.lang.replace('_', '-') === locale()) || list.find((v) => /^es/i.test(v.lang)) || null;
-      if (btn) { btn.classList.add('on'); u.onend = u.onerror = () => btn.classList.remove('on'); }
+      const off = () => { if (btn) btn.classList.remove('on'); };
+      if (btn) btn.classList.add('on');
+      u.onstart = (e) => { const note = I.otherVoice(e.lang); if (note && !this.noted) { this.noted = true; toast(note); } };
+      u.onend = off;
+      u.onerror = (e) => { off(); if (/unavailable/.test(e.error || '')) toast(t('p.no_voice')); };
       window.speechSynthesis.speak(u);
     },
   };
   const sayBtn = (text, gender) => (voice.supported() ? `<button type="button" class="vz-say" data-say="${esc(text)}" data-gender="${esc(gender || '')}" aria-label="${esc(t('p.listen'))}: ${esc(text)}"><span aria-hidden="true">🔊</span></button>` : '');
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('.vz-say'); if (!b) return;
+    const b = e.target.closest('.vz-say[data-say]'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     if (b.classList.contains('on')) voice.stop(); else voice.play(b.dataset.say, b.dataset.gender, b);
   }, true);
@@ -43,7 +55,7 @@
   const Recognizer = () => window.SpeechRecognition || window.webkitSpeechRecognition;
   function record(module, item, res, opts) {
     const goal = G.goals[item.goal], ok = res.verdict === 'accept' || res.verdict === 'accept_with_region_note';
-    if ((!ok && !res.record) || !window.LearningEvents) return;
+    if (!goal || (!ok && !res.record) || !window.LearningEvents) return;
     const code = ok || item.lessonOnly ? '' : res.errors[0].code;
     const skill = code && C.grading.errors[code].skill === 'spelling' ? 'spelling' : goal.skill;
     const metadata = { goal: item.goal, context: item.id, hinted: !!opts.hinted, mode: item.mode === 'choice' ? 'choice' : opts.channel, locale: locale(), support: support(), verdict: res.verdict };
@@ -155,7 +167,8 @@
       if (k === 'next') { if (!state.left) { state.left = true; voice.stop(); opts.onNext(); } }
       else if (k === 'check') answer(input.value, 'text');
       else if (k === 'hint') { state.hinted = true; show('info', [esc(say(item.cue))]); if (input) input.focus({ preventScroll: true }); }
-      else if (k === 'model') { state.hinted = true; show('info', [esc(t('p.model_is'))]); fb.insertAdjacentHTML('beforeend', `<p class="vz-line"><span lang="es">${esc(model())}</span>${sayBtn(model())}</p>`); }
+      else if (k === 'model') { state.hinted = true; show('info', [esc(t('p.model_is'))]); fb.insertAdjacentHTML('beforeend', `<p class="vz-line"><span lang="es">${esc(model())}</span>${sayBtn(model())}</p>`); if (item.selfCheck && !btn('same')) acts.insertAdjacentHTML('beforeend', `<button type="button" class="vz-btn" data-a="same">${esc(t('p.same'))}</button>`); }
+      else if (k === 'same') { if (input.value.trim()) { show('info', [esc(t('p.same_done'))]); finish({ tag: '' }); } else input.focus(); }
       else if (k === 'mic') { if (state.rec) state.rec.stop(); else listen(); }
     });
     if (input) input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); answer(input.value, 'text'); } });
@@ -171,5 +184,5 @@
   function markSeen(id) { const s = store.get(SEEN, {}); s[id] = Date.now(); store.set(SEEN, s); }
   const back = (fn) => app && app.onBack && app.onBack(fn);
 
-  window.EsUI = { t, esc, say, regional, gloss, support, locale, regionName, store, voice, sayBtn, card, grader: G, usable, pick, back, sid };
+  window.EsUI = { t, esc, say, regional, gloss, support, locale, regionName, store, toast, voice, Recognizer, sayBtn, card, grader: G, usable, pick, back, sid };
 })();

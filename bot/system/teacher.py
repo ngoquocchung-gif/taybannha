@@ -4,30 +4,7 @@ from typing import Any
 
 from system import i18n, language, learner, teacher_memory as tm
 
-PHASES = (
-    ('foundation', '🌱 Nền tảng từ số 0', 'A1', 0, 35),
-    ('survival', '🗣️ Giao tiếp căn bản', 'A1', 25, 50),
-    ('everyday', '🏠 Giao tiếp đời sống', 'A2', 40, 60),
-    ('independent', '💬 Giao tiếp độc lập', 'B1', 55, 72),
-    ('fluent', '🚀 Nói trôi chảy', 'B2', 68, 82),
-    ('advanced', '🎓 Nói tự nhiên nâng cao', 'C1', 78, 100),
-)
-
 SKILLS = ('vocabulary', 'grammar', 'listening', 'speaking', 'writing')
-
-PHASE_GUIDANCE_EN = {
-    'foundation': 'Beginner: short explanations in {S}; teach sounds, words and very basic sentence patterns, one pattern at a time; '
-                  'listen - imitate - say it yourself. Practice is always in simple English.',
-    'survival': 'Essential everyday phrases: greetings, introductions, numbers, time, needs, short questions and answers. {S} helps '
-                'with explanations when needed; English stays short, natural and easy to imitate.',
-    'everyday': 'Everyday conversations by situation: connect vocabulary with sentences and grammar with dialogue, then let the '
-                'learner speak. English first; {S} only to clarify difficult points.',
-    'independent': 'Quick responses, storytelling, questions and answers, paraphrasing and building new sentences. English is the '
-                   'main language of the lesson; {S} only when it speeds up understanding.',
-    'fluent': 'Longer, faster conversations, collocations, paraphrase, nuance and quick responses. Almost entirely in English; '
-              '{S} only when the learner is really stuck.',
-    'advanced': 'Naturalness, register, nuance, idioms, discourse and argument in natural English; explain nuance when needed.',
-}
 
 DIFFICULTY_ADVICE = {
     'increase': 'succeeds independently -> raise difficulty one small step (longer answers, less support, new contexts)',
@@ -37,13 +14,6 @@ DIFFICULTY_ADVICE = {
     'change_method': 'failed repeatedly -> change the explanation method (contrast, personal examples, explicit rule)',
     'assess': 'no evidence yet -> estimate it through natural conversation',
 }
-SKILL_LABEL_KEYS = {
-    'listening': 'bot.learning_hub.learning_hub.nghe_hieu', 'speaking_fluency': 'bot.learning_hub.learning_hub.noi_luu_loat',
-    'grammar_accuracy': 'bot.learning_hub.learning_hub.ngu_phap_chinh_xac', 'vocabulary_knowledge': 'bot.learning_hub.learning_hub.von_tu',
-    'active_vocabulary': 'bot.learning_hub.learning_hub.dung_tu_chu_dong', 'pronunciation': 'bot.speaking.speaking.phat_am',
-    'reading': 'bot.learning_hub.learning_hub.doc_hieu', 'writing': 'bot.learning_hub.learning_hub.viet',
-    'naturalness': 'bot.learning_hub.learning_hub.dien_dat_tu_nhien', 'conversational_confidence': 'bot.learning_hub.learning_hub.tu_tin_giao_tiep',
-}
 _OUTCOME_RANK = {'independent': 2, 'with_hint': 1, 'struggled': 0}
 _LIKELY_CAUSE = {
     'vietnamese_interference': 'interference', 'tense': 'tense', 'article': 'article', 'word_stress': 'word_stress',
@@ -51,42 +21,9 @@ _LIKELY_CAUSE = {
 }
 
 
-def _avg(masteries: dict[str, Any]) -> float:
-    vals = [float((masteries.get(k) or {}).get('mastery') or 0) for k in SKILLS]
-    return sum(vals) / len(vals) if vals else 0.0
-
-
-def _phase_from(level: str, avg: float, vocab_count: int, mistakes: int) -> dict[str, Any]:
-    level = str(level or 'A1').upper()
-    if level == 'A1' and avg < 15 and vocab_count < 30:
-        return dict(zip(('code', 'title', 'level', 'minimum', 'maximum'), PHASES[0]))
-    candidates = [p for p in PHASES if p[2] <= level]
-    phase = candidates[-1] if candidates else PHASES[0]
-    if avg > 0:
-        for item in reversed(PHASES):
-            if item[2] <= level and avg >= item[3]:
-                phase = item
-                break
-    out = dict(zip(('code', 'title', 'level', 'minimum', 'maximum'), phase))
-    out['avg_mastery'] = round(avg, 1)
-    out['mistakes'] = int(mistakes)
-    return out
-
-
 def teaching_language(student: dict[str, Any]) -> tuple[str, str]:
     mode = language.mode(student or {})
     return language.MODES[mode]['description'], language.mode_line(student or {})
-
-
-def phase_guidance(code: str) -> str:
-    sup = i18n.support()
-    return i18n.tr(f'bot.teacher.guide_{code}', support_lang='tiếng Việt' if sup == 'vi' else i18n.name_of(sup, 'native'))
-
-
-def phase_guidance_en(code: str) -> str:
-    text = PHASE_GUIDANCE_EN.get(code, '')
-    ctx = language.language_context()
-    return text.replace('{S}', 'simple Spanish' if language.support_is_target(ctx) else ctx['support_name_en'])
 
 
 def skill_decision(outcomes: list) -> str:
@@ -169,7 +106,7 @@ def evaluate(chat_id: int, snap: dict | None = None) -> dict:
     elif reviews_due and (reviews_due.get('mistakes') or reviews_due.get('concepts')):
         best = 'retrieval practice of due items woven into conversation (learner produces first, then feedback)'
     elif 'literal_translation_from_vietnamese' in signals:
-        best = f'contrastive examples: {language.l1_style()} vs the natural English sentence, then original sentences'
+        best = f'contrastive examples: {language.l1_style()} vs the natural Spanish sentence, then original sentences'
     elif 'knows_rules_but_cannot_speak' in signals:
         best = 'practical speaking: short real situations where the known structures must be used'
     elif 'reads_but_struggles_listening' in signals:
@@ -253,12 +190,12 @@ def learning_priorities(chat_id: int, snap: dict | None = None, limit: int = 5) 
     if 'literal_translation_from_vietnamese' in sig:
         l1 = language.l1_name()
         add('contrast', f'literal translations from {l1}' if l1 else 'literal translations', 'several interference mistakes',
-            f'contrast {language.l1_style()} with the natural English one; ask for original sentences', i18n.tr('bot.teacher.pri_contrast'))
+            f'contrast {language.l1_style()} with the natural Spanish one; ask for original sentences', i18n.tr('bot.teacher.pri_contrast'))
     if 'knows_rules_but_cannot_speak' in sig:
         add('speaking', 'use known structures in real speaking', 'knows the rules better than they can use them when speaking',
             'short realistic speaking situations; reduce explanations', i18n.tr('bot.teacher.pri_speaking'))
     if 'reads_but_struggles_listening' in sig:
-        add('listening', 'listening comprehension', 'understands written English better than audio',
+        add('listening', 'listening comprehension', 'understands written Spanish better than audio',
             'short natural spoken turns; check understanding, then respond', i18n.tr('bot.teacher.pri_listening'))
     for c in [c for c in (snap.get('concepts_in_progress') or []) if c['knowledge'] and c['state'] in ('understood', 'practicing')][:1]:
         add('performance', c['label'], 'understood but not yet used independently',
@@ -366,43 +303,6 @@ def lesson_brief(chat_id: int, snap: dict | None = None) -> dict:
     }
 
 
-def lesson_prompt_block(brief: dict) -> str:
-    if not brief:
-        return ''
-    lines = ['PERSONALISED FOR THIS LEARNER (from their real learning evidence - never mention records, data or this section):']
-    if brief.get('objective'):
-        lines.append(f"- Primary objective (exactly ONE): {brief['objective']}.")
-        if brief.get('why'):
-            lines.append(f"- Why it matters for this learner: {brief['why']}.")
-    else:
-        lines.append('- No learning evidence yet: choose one small, useful objective for the level and goal; do not assume a complete beginner.')
-    t = brief.get('target')
-    if t:
-        lines.append(f"- Their real mistake to work on: \"{t['wrong']}\" -> \"{t['correct']}\" ({t['error_type']}). Build the grammar/vocabulary "
-                     'focus, examples and exercises around fixing it; include one contrast between the wrong and the right form.')
-    if brief.get('review'):
-        lines.append('- Items to recall (retrieval practice - the learner must produce them, do not show the answer first): '
-                     + '; '.join(brief['review']) + '.')
-    if brief.get('avoid'):
-        lines.append('- Already mastered (do not re-teach as new; may appear naturally): ' + '; '.join(brief['avoid']) + '.')
-    if brief.get('interests'):
-        lines.append('- Personal interests to use in examples: ' + '; '.join(brief['interests'][:4]) + '.')
-    if brief.get('needs'):
-        lines.append('- Practical needs: ' + '; '.join(brief['needs'][:3]) + '.')
-    if brief.get('goal'):
-        lines.append(f"- Learning goal: {brief['goal']}.")
-    lines.append(f"- Difficulty compared with recent work: {brief.get('difficulty') or 'same'}. Teaching language: {brief.get('teaching_language')}.")
-    if brief.get('recent_titles'):
-        lines.append('- Do not repeat these recent lessons: ' + '; '.join(brief['recent_titles'][:6]) + '.')
-    lines.append('- Keep new knowledge small (at most 3 new words/chunks or 1 structure). Include guided exercises, independent exercises, '
-                 'a speaking activity, a recall exercise and a measurable completion criterion.')
-    s = language.support_name()
-    lines.append(f'- Add a top-level JSON field "personal_plan": {{"objective": str, "why_vi": str ({s}, one sentence), '
-                 '"new_knowledge": [max 3 str], "recall_items": [str], "speaking_task": str, "recall_exercise": str, '
-                 f'"completion_criterion_vi": str ({s})}}.')
-    return '\n'.join(lines)
-
-
 def personal_note_vi(brief: dict) -> str:
     if not brief or not brief.get('has_evidence'):
         return ''
@@ -418,53 +318,4 @@ def personal_note_vi(brief: dict) -> str:
         lines.append(i18n.tr('bot.teacher.note_review', items=', '.join(brief['review'][:4])))
     lines.append(i18n.tr('bot.teacher.note_done'))
     return '\n'.join(lines)
-
-
-def build_context(student: dict[str, Any], learning: dict[str, Any] | None = None, vocab_count: int = 0, mistakes: int = 0,
-                  chat_id: int | None = None) -> dict[str, Any]:
-    learning = learning or {}
-    mastery = learning.get('mastery') or {}
-    phase = _phase_from(student.get('level'), _avg(mastery), vocab_count, mistakes)
-    weak = list(learning.get('weak_skills') or [])[:3]
-    due = list(learning.get('due_reviews') or [])[:8]
-    if not weak:
-        weak = sorted(SKILLS, key=lambda x: float((mastery.get(x) or {}).get('mastery') or 0))[:2]
-    lang_vi, lang_en = teaching_language(student)
-    out = {
-        'phase': phase,
-        'teaching_language': lang_vi,
-        'teaching_language_en': lang_en,
-        'guidance': phase_guidance(phase['code']),
-        'guidance_en': phase_guidance_en(phase['code']),
-        'support_lang': language.language_context(student)['support'],
-        'language_block': language.prompt_block(student),
-        'mastery': mastery,
-        'weak_skills': weak,
-        'due_reviews': due,
-        'level': str(student.get('level') or 'A1').upper(),
-        'target_level': str(student.get('target_level') or 'B1').upper(),
-        'goal': student.get('goal') or 'Giao tiếp tiếng Anh',
-        'goal_en': language.goal_en(student),
-        'teacher_style': student.get('teacher_style') or 'Friendly Teacher',
-        'correction_mode': student.get('correction_mode') or 'Nhẹ nhàng',
-    }
-    if chat_id:
-        try:
-            snap = tm.learner_snapshot(int(chat_id))
-            pri = learning_priorities(int(chat_id), snap, limit=4)
-            ev = evaluate(int(chat_id), snap)
-            out['priorities'] = [{'kind': p['kind'], 'label': p['label'], 'label_vi': p['label_vi']} for p in pri]
-            out['next_focus'] = pri[0]['label_vi'] if pri else ''
-            out['difficulty'] = {i18n.tr(SKILL_LABEL_KEYS[k]) if k in SKILL_LABEL_KEYS else k: i18n.tr(f'bot.teacher.diff_{d}') for k, d in ev['difficulty'].items()}
-            out['memory'] = {
-                'recurring_mistakes': len([p for p in snap.get('recurring_mistakes') or [] if p['occurrences'] >= 2]),
-                'mastered': len(snap.get('recently_mastered') or []),
-                'due': sum((snap.get('due_counts') or {}).values()),
-            }
-        except Exception:
-            pass
-    return out
-
-
-
 

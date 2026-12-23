@@ -737,8 +737,8 @@ def _rv_teacher(chat_id, now):
         c = learner.db()
         try:
             pats = _q(c, f"SELECT id,label,error_type,occurrences,next_review_at FROM mistake_patterns WHERE chat_id=? AND next_review_at<=? "
-                         f"AND status NOT IN ('merged','mastered') AND (error_type IN ({ph}) OR COALESCE(example_wrong,'')='' "
-                         f"OR COALESCE(example_correct,'')='') ORDER BY occurrences DESC LIMIT 8", (int(chat_id), now, *nt))
+                         f"AND status NOT IN ('merged','mastered') AND (? OR error_type IN ({ph}) OR COALESCE(example_wrong,'')='' "
+                         f"OR COALESCE(example_correct,'')='') ORDER BY occurrences DESC LIMIT 8", (int(chat_id), now, not enabled('chat'), *nt))
             cons = _q(c, "SELECT id,label,kind,state,next_review_at FROM concept_progress WHERE chat_id=? AND next_review_at<=? "
                          "AND state<>'mastered' ORDER BY CASE state WHEN 'forgotten' THEN 0 WHEN 'practicing' THEN 1 ELSE 2 END, "
                          "next_review_at LIMIT 8", (int(chat_id), now))
@@ -748,7 +748,7 @@ def _rv_teacher(chat_id, now):
         pron = r['error_type'] in ('pronunciation', 'word_stress', 'sentence_stress')
         out.append(_item(f"teacher:pattern:{r['id']}", 'teacher_live', 'pronunciation' if pron else 'general',
                          'speaking' if pron else 'mistakes', r['label'] or tr('bot.learning_hub.rv_teacher.loi_can_on'), 'due',
-                         PRIORITY_DUE - 5 + min(8, int(r['occurrences'] or 0)), '/webapp/vip?teacher=1',
+                         PRIORITY_DUE - 5 + min(8, int(r['occurrences'] or 0)), '/webapp/profesor',
                          subtitle=tr('bot.learning_hub.rv_teacher.lap_lai_lan_on_cung_giao', occurrences=int(r['occurrences'] or 0)), due_at=r['next_review_at'],
                          target={'pattern_id': r['id']}))
     cat = {'grammar': 'grammar', 'vocabulary': 'vocabulary', 'expression': 'vocabulary', 'pronunciation': 'speaking', 'listening': 'listening'}
@@ -756,7 +756,7 @@ def _rv_teacher(chat_id, now):
         k = r['kind'] or 'other'
         out.append(_item(f"teacher:concept:{r['id']}", 'teacher_live', cat.get(k, 'general') if cat.get(k) != 'speaking' else 'pronunciation',
                          cat.get(k, 'mistakes'), r['label'] or tr('bot.learning_hub.rv_teacher.kien_thuc_can_on'), 'due',
-                         PRIORITY_DUE - 8 + (6 if r['state'] == 'forgotten' else 0), '/webapp/vip?teacher=1',
+                         PRIORITY_DUE - 8 + (6 if r['state'] == 'forgotten' else 0), '/webapp/profesor',
                          subtitle=tr('bot.learning_hub.rv_teacher.on_cung_giao_vien_live', state=(tr('bot.learning_hub.rv_teacher.da_quen') + ' ') if r['state'] == 'forgotten' else ''),
                          due_at=r['next_review_at'], target={'concept_id': r['id']}))
     return out
@@ -806,7 +806,7 @@ def _rv_skills(chat_id, now):
 
 
 _ALL_SOURCES = (('errors', _rv_errors, 'practice'), ('review_coach', _rv_review_coach, 'chat'), ('vocab6000', _rv_vocab6000, 'vocab'),
-                ('grammar', _rv_grammar, 'grammar'), ('teacher_live', _rv_teacher, 'teacher'), ('lesson', _rv_lesson_errors, 'ai_lessons'),
+                ('grammar', _rv_grammar, 'grammar'), ('teacher_live', _rv_teacher, 'teacher'), ('lesson', _rv_lesson_errors, 'chat'),
                 ('skills', _rv_skills, 'teacher'))
 REVIEW_SOURCES = tuple((name, fn) for name, fn, feature in _ALL_SOURCES if enabled(feature))
 

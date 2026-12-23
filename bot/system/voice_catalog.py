@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import random
 import time
 from pathlib import Path
 from typing import Any
@@ -17,7 +16,6 @@ REFRESH_SECONDS = 7 * 24 * 3600
 RETRY_SECONDS = 6 * 3600
 PAGE_SIZE = 1000
 MAX_PAGES = 10
-RECENT_LIMIT = 6
 GENDERS = ("male", "female")
 MULTI_SPEAKER_VOICES = {
     "female": ("Achernar", "Aoede", "Autonoe", "Callirrhoe", "Despina", "Erinome", "Gacrux", "Kore", "Laomedeia", "Leda",
@@ -26,11 +24,6 @@ MULTI_SPEAKER_VOICES = {
              "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Umbriel", "Zubenelgenubi"),
 }
 _STATE: dict[str, Any] = {"catalog": None, "checked_at": 0.0}
-_RECENT: list[tuple[str, str]] = []
-
-
-class VoiceCatalogError(RuntimeError):
-    pass
 
 
 def registry_catalog() -> dict[str, Any]:
@@ -157,27 +150,3 @@ def public_catalog(catalog: dict[str, Any] | None = None) -> dict[str, Any]:
     pools = eligible(cat)
     return {"version": cat.get("version") or CATALOG_VERSION, "source": cat.get("source") or "registry",
             "fetched_at": cat.get("fetched_at") or 0, "male": pools["male"], "female": pools["female"]}
-
-
-def validate_profile(profile: Any, catalog: dict[str, Any] | None = None) -> bool:
-    if not isinstance(profile, dict):
-        return False
-    pools = eligible(catalog or current())
-    return (profile.get("male_voice_id") in pools["male"] and profile.get("female_voice_id") in pools["female"]
-            and profile.get("male_voice_gender") == "male" and profile.get("female_voice_gender") == "female")
-
-
-def select_pair(catalog: dict[str, Any] | None = None, rng=None) -> dict[str, Any]:
-    cat = catalog or current()
-    pools = eligible(cat)
-    if not pools["male"] or not pools["female"]:
-        raise VoiceCatalogError("no eligible male/female multi-speaker voice in the catalogue")
-    rng = rng or random.SystemRandom()
-    pairs = [(m, f) for m in pools["male"] for f in pools["female"]]
-    fresh = [p for p in pairs if p not in _RECENT] or pairs
-    male, female = rng.choice(fresh)
-    _RECENT.append((male, female))
-    del _RECENT[:-RECENT_LIMIT]
-    return {"male_voice_id": male, "female_voice_id": female, "male_voice_gender": "male", "female_voice_gender": "female",
-            "catalog_version": cat.get("version") or CATALOG_VERSION, "catalog_source": cat.get("source") or "registry",
-            "selected_at": int(time.time() * 1000)}

@@ -32,9 +32,11 @@
       try {
         speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(String(text || ''));
-        u.lang = lang || 'en-GB'; u.rate = 0.95; u.gender = gender || '';
-        const v = speechSynthesis.getVoices().find((x) => /^en(-|_)GB/i.test(x.lang)) || speechSynthesis.getVoices().find((x) => /^en/i.test(x.lang));
-        if (v) u.voice = v;
+        u.lang = lang || window.AppI18n.targetLocale(); u.rate = 0.95; u.gender = gender || '';
+        const all = speechSynthesis.getVoices(), v = all.find((x) => x.lang.replace('_', '-') === u.lang) || all.find((x) => x.lang.slice(0, 2) === u.lang.slice(0, 2));
+        if (!v) return res(false);
+        u.voice = v;
+        u.onstart = (e) => { const note = window.AppI18n.otherVoice(e.lang); if (note && !EX.voiceNoted) { EX.voiceNoted = true; EX.toast(note); } };
         u.onend = () => res(true); u.onerror = () => res(false);
         speechSynthesis.speak(u);
         setTimeout(() => res(true), Math.min(20000, 1500 + String(text || '').length * 90));

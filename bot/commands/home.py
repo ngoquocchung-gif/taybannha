@@ -18,7 +18,7 @@ async def live_conversation(m: Message):
     if not billing.is_vip(m.chat.id):
         await m.answer(tr('bot.home.live_conversation.hoi_thoai_ai_live_tinh_nang'), parse_mode='Markdown')
         return
-    url=f'{config.WEBAPP_BASE_URL}/webapp/voice'
+    url=f'{config.WEBAPP_BASE_URL}/webapp/profesor'
     markup=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text=tr('bot.home.live_conversation.mo_phong_hoi_thoai_live'), web_app=WebAppInfo(url=url))]])
     await m.answer(tr('bot.home.live_conversation.hoi_thoai_ai_live_ban_se'), reply_markup=markup, parse_mode='Markdown')
 
@@ -30,7 +30,7 @@ async def live_translator(m: Message):
     if not billing.is_vip(m.chat.id):
         await m.answer(tr('bot.home.live_translator.phien_dich_giong_noi_live_tinh'), parse_mode='Markdown')
         return
-    url = f'{config.WEBAPP_BASE_URL}/webapp/translator'
+    url = f'{config.WEBAPP_BASE_URL}/webapp/interprete'
     markup = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text=tr('bot.home.live_translator.mo_phien_dich_live'), web_app=WebAppInfo(url=url))]])
     await m.answer(tr('bot.home.live_translator.phien_dich_giong_noi_live_dich'), reply_markup=markup, parse_mode='Markdown')
 

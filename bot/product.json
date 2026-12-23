@@ -5,6 +5,9 @@
   "stage": "internal",
   "applicationId": "vn.vozneli.spanish",
   "debugSuffix": ".dev",
+  "live": {
+    "freeMinutes": 4
+  },
   "titles": {
     "en": "Vozneli: Learn Spanish",
     "vi": "Vozneli: Học tiếng Tây Ban Nha"
@@ -17,14 +20,14 @@
     "guide": true,
     "backup": true,
     "keys": true,
-    "ai_lessons": false,
-    "teacher": false,
-    "voice": false,
-    "interpreter": false,
-    "speaking": false,
-    "listening": false,
-    "writing": false,
-    "quiz": false,
+    "ai_lessons": true,
+    "teacher": true,
+    "voice": true,
+    "interpreter": true,
+    "speaking": true,
+    "listening": true,
+    "writing": true,
+    "quiz": true,
     "vocab": false,
     "career": false,
     "community": false,

@@ -126,7 +126,7 @@ def build_prompt(chat_id: int, session_id: int, lines: list) -> str:
 The transcript was produced by automatic speech recognition, so it can contain recognition errors.
 
 Rules:
-- Report only mistakes the LEARNER really made and that matter for learning. Prefer mistakes the teacher corrected or recast in the following TEACHER line. Ignore probable speech-recognition errors, fillers, false starts, unfinished sentences and acceptable informal spoken English. Never report anything the TEACHER said.
+- Report only mistakes the LEARNER really made and that matter for learning. Prefer mistakes the teacher corrected or recast in the following TEACHER line. Ignore probable speech-recognition errors, fillers, false starts, unfinished sentences and acceptable informal spoken Spanish. Never report anything the TEACHER said.
 - "learner_said" must be copied exactly from a single LEARNER line. Do not report pronunciation (there is no audio here).
 - "self_corrected" = true only if the learner produced the correct form themselves after a hint.
 - vocabulary: only useful words or chunks the TEACHER explicitly taught or explained (max 6), with a short meaning in {S} ("meaning_vi" is a historical key name).

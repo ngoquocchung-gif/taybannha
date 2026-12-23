@@ -26,49 +26,49 @@
    "name": "Lily",
    "gender": "female",
    "channel": "F",
-   "style": "hướng dẫn ấm áp"
+   "style": "warm guide"
   },
   {
    "characterId": "a",
    "name": "Ana",
    "gender": "female",
    "channel": "F",
-   "style": "niềm nở"
+   "style": "warm, welcoming"
   },
   {
    "characterId": "b",
    "name": "Bruno",
    "gender": "male",
    "channel": "M",
-   "style": "điềm tĩnh"
+   "style": "calm"
   },
   {
    "characterId": "c",
    "name": "Carmen",
    "gender": "female",
    "channel": "F",
-   "style": "chậm rãi"
+   "style": "slow, gentle"
   },
   {
    "characterId": "d",
    "name": "Diego",
    "gender": "male",
    "channel": "M",
-   "style": "thân thiện"
+   "style": "friendly"
   },
   {
    "characterId": "e",
    "name": "Elena",
    "gender": "female",
    "channel": "F",
-   "style": "nhẹ nhàng"
+   "style": "soft, gentle"
   },
   {
    "characterId": "f",
    "name": "Felipe",
    "gender": "male",
    "channel": "M",
-   "style": "lịch sự"
+   "style": "polite, clear"
   }
  ],
  "scenes": [

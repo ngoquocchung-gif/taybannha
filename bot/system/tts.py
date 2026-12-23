@@ -325,9 +325,13 @@ def _usage(tag, model, ok):
         pass
 
 
+def spoken_style(language, style):
+    return '; '.join(x for x in (i18n.accent(language), style) if x) or None
+
+
 def _rotate(text, language, style, tag, prefer_fast=False, max_keys=None, voice=None):
     return drive_sync(_rotate_plan(text, language, style, tag, prefer_fast, max_keys, voice),
-                      lambda model, key, voice: _wav_from_api(text, key, model, voice, style=style))
+                      lambda model, key, voice: _wav_from_api(text, key, model, voice, style=spoken_style(language, style)))
 
 
 def support_voice():
@@ -335,8 +339,8 @@ def support_voice():
 
 
 SYNTH_ARGS = {
-    'synthesize': lambda text, language='en-US', style=None, voice=None: (text, language, style, 'TTS', False, None, voice),
-    'synthesize_fast': lambda text, language='en-US': (text, language, None, 'TTS-Fast', True, 4),
+    'synthesize': lambda text, language='es-MX', style=None, voice=None: (text, language, style, 'TTS', False, None, voice),
+    'synthesize_fast': lambda text, language='es-MX': (text, language, None, 'TTS-Fast', True, 4),
     'synthesize_support': lambda text, language=None: (text, language or support_voice(), None, 'TTS', False, None),
 }
 
@@ -596,11 +600,11 @@ def _send_lesson(plan, language, _skip=()):
     return wav, {'model': model, 'voice': voice, 'mode': plan['mode'], 'synthesis_requests': 1, 'status': 'ok'}
 
 
-def synthesize(text, language='en-US', style=None, voice=None):
+def synthesize(text, language='es-MX', style=None, voice=None):
     return _rotate(*SYNTH_ARGS['synthesize'](text, language, style, voice))
 
 
-def synthesize_fast(text, language='en-US'):
+def synthesize_fast(text, language='es-MX'):
     return _rotate(*SYNTH_ARGS['synthesize_fast'](text, language))
 
 def synthesize_support(text, language=None):

@@ -161,7 +161,7 @@
 
   async function submit() {
     const d = W.data, text = W.text.trim(), n = EX.words(text);
-    if (n < 8) { EX.toast(Lx('wr.too_short'), 'err'); return; }
+    if (!n) { EX.toast(Lx('wr.too_short'), 'err'); return; }
     saveDraft();
     PX.screen('run', Lx('wr.title'), Lx('wp.grading')); PX.onBack(leave);
     const b = PX.busy(Lx('wr.grading_t'), [Lx('wr.g1'), Lx('wr.g2'), Lx('wr.g3')], Lx('wr.g_note'));

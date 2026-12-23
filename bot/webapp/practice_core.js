@@ -127,13 +127,13 @@
     let h = esc(text);
     (said || []).filter((s) => s && s.length > 1).sort((x, y) => y.length - x.length).forEach((s) => {
       const e = esc(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      try { h = h.replace(new RegExp('(^|[^\\w])(' + e + ')(?![\\w])', 'i'), (_, p, w) => p + '<mark>' + w + '</mark>'); } catch (_) {}
+      try { h = h.replace(new RegExp('(^|[^\\p{L}\\d])(' + e + ')(?![\\p{L}\\d])', 'iu'), (_, p, w) => p + '<mark>' + w + '</mark>'); } catch (_) {}
     });
     return h;
   };
   PX.usedWords = function (text, words) {
     const t = ' ' + EX.norm(text) + ' ';
-    return (words || []).filter((w) => { const k = EX.norm(w).replace(/^to /, ''); return k && (t.includes(' ' + k + ' ') || t.includes(' ' + k.replace(/e$/, '')) || (k.length > 4 && t.includes(' ' + k.slice(0, -1)))); });
+    return (words || []).filter((w) => { const k = EX.norm(w).replace(/^(el|la|los|las|un|una) /, ''); return k && (t.includes(' ' + k + ' ') || (k.length > 4 && t.includes(' ' + k.replace(/[aeo]?r$/, ''))) || (k.length > 4 && t.includes(' ' + k.slice(0, -1)))); });
   };
 
   const urls = new Set();
@@ -150,7 +150,7 @@
     text = String(text || '').trim(); if (!text) return;
     try { if (sayAudio) { sayAudio.pause(); sayAudio = null; } EX.stopSpeak(); } catch (_) {}
     const setBusy = (on) => { if (btn) btn.classList.toggle('busy', on); };
-    if (text.split(/\s+/).length <= 3 && EX.canSpeak()) { setBusy(true); await EX.speak(text, 'en-US'); setBusy(false); return; }
+    if (text.split(/\s+/).length <= 3 && EX.canSpeak()) { setBusy(true); const done = await EX.speak(text); setBusy(false); if (done) return; }
     setBusy(true);
     try {
       let u = sayCache.get(text);
@@ -159,7 +159,8 @@
       await sayAudio.play();
     } catch (_) {
       setBusy(false);
-      if (EX.canSpeak()) { setBusy(true); await EX.speak(text, 'en-US'); setBusy(false); } else EX.toast(Lx('wp.say_fail'), 'err');
+      setBusy(true); const done = await EX.speak(text); setBusy(false);
+      if (!done) EX.toast(Lx('wp.say_fail'), 'err');
     }
   };
 

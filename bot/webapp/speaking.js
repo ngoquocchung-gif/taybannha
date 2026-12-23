@@ -27,7 +27,7 @@
     const lv = (ov && ov.profile && ov.profile.level) || '';
     const recent = (st.recent || []).slice();
     const hist = recent.slice(0, 8).map((r) => ({
-      icon: r.mode === 'picture' ? '🖼️' : '🎤', title: r.mode === 'picture' ? (String(r.title || '').includes('— ') ? Lx('sp.pic_prefix', { name: String(r.title).replace(/^[^—]*— /, '') }) : Lx('sp.picture')) : String(r.title || Lx('sp.item')), sub: PX.ago(r.created_at) + ' · ' + PX.date(r.created_at),
+      icon: r.mode === 'picture' ? '🖼️' : '🎤', title: r.mode === 'picture' ? Lx('sp.picture') : String(r.title || Lx('sp.item')), sub: PX.ago(r.created_at) + ' · ' + PX.date(r.created_at),
       text: PX.num(r.score) + '/10', cls: PX.cls10(r.score),
     }));
     const kindIcon = (it) => (it.kind === 'picture' ? '🖼️' : '🎤');
@@ -41,8 +41,8 @@
       '<button class="px-mode" data-mode="task" style="--mk:var(--k-speak,#e0457b)"><span class="mi">🎤</span><b>' + Hx('sp.new_task') + '</b><small>' + Hx('sp.new_task_d', { level: lv || '–', prep: plan.prep, min: plan.min, max: plan.max }) + '</small><span class="mgo">' + Hx('sp.go') + '</span></button>' +
       '<button class="px-mode" data-mode="picture" style="--mk:var(--k-write,#d97706)"><span class="mi">🖼️</span><b>' + Hx('sp.picture') + '</b><small>' + Hx('sp.picture_d') + '</small><span class="mgo">' + Hx('sp.go') + '</span></button>' +
       '</div>' +
-      '<div class="px-sec"><h3>' + Hx('sp.deeper') + '</h3></div>' +
-      '<button class="px-link" data-go="/webapp/vip?teacher=1"><span class="li ava"><img class="t-ico" src="' + esc(teacherImg()) + '" alt="" width="40" height="40"></span><span class="lt"><b>' + Hx('app.lesson.gap_giao_vien') + '</b><small>' + Hx('sp.teacher_d') + '</small></span><span class="lc">›</span></button>' +
+      (!window.parent.AppProduct.features.teacher ? '' : '<div class="px-sec"><h3>' + Hx('sp.deeper') + '</h3></div>' +
+      '<button class="px-link" data-go="/webapp/profesor"><span class="li ava"><img class="t-ico" src="' + esc(teacherImg()) + '" alt="" width="40" height="40"></span><span class="lt"><b>' + Hx('app.lesson.gap_giao_vien') + '</b><small>' + Hx('sp.teacher_d') + '</small></span><span class="lc">›</span></button>') +
       '<details class="px-box fold"><summary>' + Hx('sp.tips_title') + '</summary><div><ul class="px-ul"><li>' + Lx('sp.tip1') + '</li><li>' + Lx('sp.tip2') + '</li><li>' + Lx('sp.tip3') + '</li><li>' + Lx('sp.tip4') + '</li></ul></div></details>' +
       (lib ? '<div class="px-sec"><h3>' + Hx('sp.yours') + '</h3><small>' + Hx('wp.n_tasks', { n: lib.length }) + '</small></div>' + PX.libList(lib, { icon: kindIcon, empty: Lx('sp.none') })
         : '<div class="px-sec"><h3>' + Hx('sp.recent') + '</h3></div>' + PX.hist(hist, Lx('sp.none_turn')));
@@ -129,7 +129,7 @@
       const img = d.image_data ? '<img class="px-img" src="data:' + esc(d.image_mime || 'image/png') + ';base64,' + d.image_data + '" alt="' + Hx('sp.pic_alt') + '">'
         : '<div class="px-img-ph"><div><b>' + Hx('sp.imagine') + '</b>' + esc(d.scene_vi) + '<br><small class="muted">' + esc(d.image_note || '') + '</small></div></div>';
       return '<div class="px-task"><div class="tt"><small>' + Hx('sp.picture') + ' · ' + esc(d.level) + '</small></div>' + img +
-        '<p class="en">Describe the picture: what can you see, who is there and what are they doing?</p>' +
+        '<p class="en" lang="es">' + esc(ch.prompt_en) + '</p>' +
         '<p class="vi" style="margin-top:0">' + Hx('sp.pic_prompt') + '</p>' +
         (d.image_data ? '<details><summary>' + Hx('sp.text_desc') + '</summary><p class="vi">' + esc(d.scene_vi) + '</p></details>' : '') +
         '<div class="px-lab">' + Hx('sp.words_tap') + '</div><div class="px-chips">' + (d.vocab || []).map((v) => '<button class="px-chip" data-say="' + esc(v.word) + '">🔊 ' + esc(v.word) + ' <small>' + esc(v.meaning) + '</small></button>').join('') + '</div>' +
@@ -151,7 +151,7 @@
     const stage = rec ? 'review' : 'idle';
     view.innerHTML = PX.steps([Lx('sp.step_prep'), Lx('sp.step_speak'), Lx('wp.step_fb')], rec ? 1 : 0) + taskCard() + '<div id="recBox"></div>';
     PX.bindSay(view);
-    drawRec(stage, opt.error);
+    drawRec(opt.stage || stage, opt.error);
   }
 
   function goalHtml(secs) {
@@ -166,20 +166,27 @@
     if (stage === 'idle') {
       box.innerHTML = '<div class="px-rec"><div class="px-prep" id="prep"><span>⏳</span><span>' + Hx('sp.step_prep') + '</span><b id="prepT">' + PX.sec(plan.prep) + '</b><button class="ex-btn sm soft" id="prepGo">' + Hx('sp.speak_now') + '</button></div>' +
         '<button class="px-mic" id="mic" aria-label="' + Hx('sp.rec_start') + '">🎙️</button><p class="px-rec-h">' + Hx('sp.prep_hint') + '</p>' +
-        (error ? '<p class="px-rec-h warnc"><b>' + esc(error) + '</b></p>' : '') + '</div>';
+        (error ? '<p class="px-rec-h warnc"><b>' + esc(error) + '</b></p>' : '') + '<button class="lnk" id="typeIt">' + Hx('sp.type_instead') + '</button></div>';
+      EX.$('typeIt').onclick = () => drawRec('type');
       const left = () => Math.max(0, Math.ceil((S.prepEnds - Date.now()) / 1000));
       if (left() > 0) EX.countdown(S.prepEnds, (s) => { const t = EX.$('prepT'); if (t) t.textContent = PX.sec(s); }, () => { const p = EX.$('prep'); if (p) p.innerHTML = '<span>✅</span><span>' + Hx('sp.prep_over') + '</span>'; });
       else { const p = EX.$('prep'); if (p) p.innerHTML = '<span>✅</span><span>' + Hx('sp.tap_mic') + '</span>'; }
-      EX.$('prepGo').onclick = () => { S.prepEnds = 0; startRec(); };
+      const early = EX.$('prepGo'); if (early) early.onclick = () => { S.prepEnds = 0; startRec(); };
       EX.$('mic').onclick = startRec;
+    } else if (stage === 'type') {
+      box.innerHTML = '<div class="px-ed"><textarea id="said" lang="es" rows="3" spellcheck="false" autocapitalize="sentences" placeholder="' + Hx('sp.type_ph') + '" aria-label="' + Hx('sp.type_ph') + '"></textarea></div><p class="px-rec-h">' + Hx('sp.type_note') + '</p>' +
+        (error ? '<p class="px-rec-h warnc"><b>' + esc(error) + '</b></p>' : '') + '<div class="ex-row"><button class="ex-btn ghost" id="toMic">' + Hx('sp.rec_start') + '</button><button class="ex-btn pri" id="sendText">' + Hx('sp.send') + '</button></div>';
+      const ta = EX.$('said'); ta.value = S.typed || ''; ta.focus();
+      EX.$('toMic').onclick = () => { S.typed = ta.value; drawRec('idle'); };
+      EX.$('sendText').onclick = () => { S.typed = ta.value.trim(); if (S.typed) submit(true); else ta.focus(); };
     } else if (stage === 'rec') {
       box.innerHTML = '<div class="px-rec"><button class="px-mic on" id="mic" aria-label="' + Hx('sp.rec_stop') + '">⏹</button><div class="px-rec-t" id="recT">0:00</div>' +
         '<div class="px-meter" id="meter">' + '<i></i>'.repeat(24) + '</div>' + goalHtml(0) +
         '<p class="px-rec-h">' + Hx('sp.recording') + '</p><div class="ex-row"><button class="ex-btn ghost sm" id="recCancel">' + Hx('wp.cancel') + '</button><button class="ex-btn pri" id="recDone">' + Hx('sp.done_listen') + '</button></div></div>';
     } else {
-      const ok = rec.seconds >= 3;
+      const ok = rec.seconds >= 0.6;
       box.innerHTML = '<div class="px-rec"><div class="px-own"><b>' + Hx('sp.own', { dur: PX.sec(rec.seconds) }) + '</b><audio controls preload="metadata" src="' + rec.url + '"></audio></div>' +
-        (rec.seconds < Math.max(8, S.data.plan.min / 2) ? '<p class="px-rec-h warnc">' + Hx('sp.short', { min: S.data.plan.min, max: S.data.plan.max }) + '</p>' : '<p class="px-rec-h">' + Hx('sp.sounds_ok') + '</p>') +
+        (rec.seconds < S.data.plan.min / 2 ? '<p class="px-rec-h warnc">' + Hx('sp.short', { min: S.data.plan.min, max: S.data.plan.max }) + '</p>' : '<p class="px-rec-h">' + Hx('sp.sounds_ok') + '</p>') +
         (error ? '<p class="px-rec-h warnc"><b>' + esc(error) + '</b></p>' : '') +
         '<div class="ex-row"><button class="ex-btn ghost" id="again">' + Hx('sp.rerecord') + '</button><button class="ex-btn pri" id="send"' + (ok ? '' : ' disabled') + '>' + Hx('sp.send') + '</button></div></div>';
       EX.$('again').onclick = () => { discardRec(); run(); };
@@ -223,21 +230,22 @@
   }
   function discardRec() { if (rec && rec.url) { try { URL.revokeObjectURL(rec.url); } catch (_) {} } rec = null; }
 
-  async function submit() {
-    if (!rec) return;
+  async function submit(typed) {
+    if (typed !== true && !rec) return;
     const mine = rec;
     PX.screen('run', S.kind === 'picture' ? Lx('sp.picture') : Lx('sp.new_task'), Lx('wp.grading')); PX.onBack(leave);
     const b = PX.busy(Lx('sp.grading_t'), [Lx('sp.g1'), Lx('sp.g2'), Lx('sp.g3')], Lx('sp.g_note'));
     try {
-      const audio = await EX.b64(mine.blob);
-      const j = await PX.api('POST', '/api/practice/speaking/evaluate', { session_id: S.data.session_id, audio_data: audio, mime: mine.mime, seconds: mine.seconds });
+      const said = typed === true ? { text: S.typed } : { audio_data: await EX.b64(mine.blob), mime: mine.mime, seconds: mine.seconds };
+      const j = await PX.api('POST', '/api/practice/speaking/evaluate', Object.assign({ session_id: S.data.session_id }, said));
+      S.typed = '';
       b.stop();
       S.tries++;
       result(j);
     } catch (e) {
       b.stop();
       if (e.status === 409) { discardRec(); PX.fail(e, null, Lx('sp.back_home'), home); return; }
-      run({ error: PX.msg(e) });
+      run({ error: PX.msg(e), stage: typed === true ? 'type' : '' });
     }
   }
 
@@ -262,7 +270,7 @@
       (r.highlights && r.highlights.length ? '<div class="px-box good"><h4>' + Hx('sp.did_well') + '</h4><ul class="px-ul">' + r.highlights.map((h) => '<li>' + esc(h) + '</li>').join('') + '</ul></div>' : '') +
       (focus ? '<div class="px-box focus"><h4>' + Hx('sp.next_focus') + '</h4><p>' + esc(focus) + '</p></div>' : '') +
       (Object.keys(r.scores || {}).length ? '<div class="px-box"><h4>' + Hx('wp.crit_title') + '</h4>' + PX.crit(r.scores, CRIT.map((k) => [k, Lx('wp.c_' + k)])) + '</div>' : '') +
-      '<div class="px-box"><h4>' + Hx('sp.pace') + '</h4><div class="px-pace"><span><b>' + r.words + '</b>' + Hx('sp.words') + '</span><span><b>' + PX.sec(r.seconds) + '</b>' + Hx('sp.duration') + '</span><span><b>' + (wpm == null ? '–' : wpm) + '</b>' + Hx('sp.wpm') + '</span></div><p class="muted small">' + esc(paceTxt) + '</p></div>' +
+      (r.typed ? '' : '<div class="px-box"><h4>' + Hx('sp.pace') + '</h4><div class="px-pace"><span><b>' + r.words + '</b>' + Hx('sp.words') + '</span><span><b>' + PX.sec(r.seconds) + '</b>' + Hx('sp.duration') + '</span><span><b>' + (wpm == null ? '–' : wpm) + '</b>' + Hx('sp.wpm') + '</span></div><p class="muted small">' + esc(paceTxt) + '</p></div>') +
       '<div class="px-box"><h4>' + Hx('sp.you_said') + '</h4><p class="px-say">' + PX.markErrors(r.transcript, (r.mistakes || []).map((m) => m.said)) + '</p>' +
       (words.length ? '<div class="px-lab">' + Hx('sp.used_words', { n: used.length, total: words.length }) + '</div><div class="px-chips">' + words.map((w) => '<span class="px-chip' + (used.includes(w) ? ' used' : '') + '">' + esc(w) + '</span>').join('') + '</div>' : '') + '</div>' +
       (r.corrected ? '<div class="px-box"><h4>' + Hx('sp.corrected') + ' ' + PX.spk(r.corrected) + '</h4><p class="px-say px-diff">' + PX.diff(r.transcript, r.corrected) + '</p>' +

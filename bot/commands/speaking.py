@@ -19,15 +19,16 @@ def _challenge_prompt(student, mode, recent):
     recent_text = '\n'.join(f"- {x['title']}: {x['prompt_en']}" for x in recent) or '(none)'
     focus = {
         'free': 'daily life, opinions, personal experiences and natural conversation',
-        'teacher': 'common learner mistakes, sentence building and natural spoken English',
-        'interview': 'realistic job interview questions and professional spoken English',
+        'teacher': 'common learner mistakes, sentence building and natural spoken Spanish',
+        'interview': 'realistic job interview questions and professional spoken Spanish',
         'pronunciation': 'short practical speaking prompts with clear, pronounceable sentences',
-    }.get(mode, 'natural spoken English')
+    }.get(mode, 'natural spoken Spanish')
     ctx = language.language_context(student)
     S = 'simple Spanish' if language.support_is_target(ctx) else ctx['support_name_en']
-    return f'''Create one new English speaking challenge for {language.learner_phrase(ctx)}.
+    return f'''Create one new Spanish speaking challenge for {language.learner_phrase(ctx)}.
 Level: {student['level']}
 Goal: {language.goal_en(student)}
+{language.region_line(ctx)}
 Mode: {mode}
 Focus: {focus}
 
@@ -36,13 +37,13 @@ The learner has already seen these challenges. Do not repeat or lightly paraphra
 
 Return exactly one JSON object with:
 title: short title
-a_prompt_en: the main English speaking prompt, 1-3 sentences
+a_prompt_en: the main Spanish speaking prompt, 1-3 sentences
 prompt_vi: concise instruction in {S} (historical key name)
-followups: array of 2-3 short English follow-up questions
-vocabulary: array of 3-6 useful English words or phrases
+followups: array of 2-3 short Spanish follow-up questions
+vocabulary: array of 3-6 useful Spanish words or phrases
 grammar_focus: one useful grammar focus
 
-Make the scenario genuinely different from the existing list. Keep it appropriate for the level. Do not use dictionary notation inside string fields.'''
+Make the scenario genuinely different from the existing list. Keep it appropriate for the level: at A1 one short everyday goal (greet, order, ask a price) that a single short sentence can reach. Do not use dictionary notation inside string fields.'''
 
 
 async def _new_challenge(chat_id, mode):
@@ -164,7 +165,7 @@ async def cb_speak_retry(c: CallbackQuery):
     if not sentence:
         return
     try:
-        wav, voice_name = await asyncio.to_thread(tts.synthesize_fast, sentence, 'en-US')
+        wav, voice_name = await asyncio.to_thread(tts.synthesize_fast, sentence, language.language_context()['target_locale'])
         await c.message.answer_voice(BufferedInputFile(wav, filename='speaking_retry.wav'), caption=tr('bot.speaking.cb_speak_retry.hay_noi_lai_cau_nay', voice_name=voice_name))
         await c.message.answer(tr('bot.speaking.cb_speak_retry.hay_noi_lai', sentence=html.escape(sentence)), reply_markup=menu.speaking_menu(vip=billing.is_vip(c.message.chat.id)), parse_mode='HTML')
     except Exception as e:
@@ -203,14 +204,14 @@ async def _start_picture(message):
     student = learner.get_student(message.chat.id)
     scene_en, scene_vi = random.SystemRandom().choice(PICTURE_SCENES)
     title = tr('bot.speaking.start_picture.mo_ta_hinh_anh')
-    prompt_en = f'Describe the picture in English: what you can see, who the people are and what they are doing. Scene: {scene_en}.'
+    prompt_en = f'Describe the picture in Spanish: what you can see, who the people are and what they are doing. Scene: {scene_en}.'
     challenge = None
     try:
         h = learner._speaking_hash(student['level'], 'picture', f'{title} — {scene_en[:60]}', prompt_en)
         challenge = learner.get_speaking_challenge_by_hash(h) or learner.create_speaking_challenge(
             student['level'], 'picture', f'{title} — {scene_en[:60]}', prompt_en,
             tr('bot.speaking.start_picture.hay_mo_ta_buc_tranh_bang'),
-            [], ['There is / There are', 'in the background', 'on the left / right', 'is + V-ing'], 'Present continuous')
+            [], ['hay', 'al fondo', 'a la izquierda / a la derecha', 'está + -ando / -iendo'], 'hay, estar + gerundio')
     except Exception as e:
         config.logger.warning('[Speaking] picture challenge failed: %s', e)
     if challenge:
@@ -376,7 +377,7 @@ async def voice(m: Message):
             fallback_text = str(feedback_result.get('natural_version') or feedback_result.get('corrected') or '').strip()
             if fallback_text:
                 try:
-                    wav, voice_name = await asyncio.wait_for(asyncio.to_thread(tts.synthesize_fast, fallback_text, 'en-US'), timeout=20)
+                    wav, voice_name = await asyncio.wait_for(asyncio.to_thread(tts.synthesize_fast, fallback_text, language.language_context()['target_locale']), timeout=20)
                     await m.answer_voice(BufferedInputFile(wav, filename='speaking_tts_fallback.wav'), caption=f'🔊 TTS · {voice_name}')
                 except Exception as exc:
                     config.logger.warning('[Speaking-TTS-Fallback] unavailable type=%s detail=%r', type(exc).__name__, str(exc)[:300])

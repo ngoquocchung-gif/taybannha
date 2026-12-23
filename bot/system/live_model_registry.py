@@ -10,7 +10,7 @@ from typing import Iterable
 
 import requests
 
-_LOG = logging.getLogger("EnglishBot")
+_LOG = logging.getLogger("Vozneli")
 _API_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 _CACHE_TTL = max(300, int(os.getenv("GEMINI_LIVE_MODEL_CACHE_TTL", "21600") or 21600))
 _HTTP_TIMEOUT = (4, 12)

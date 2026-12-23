@@ -16,7 +16,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
 )
-logger = logging.getLogger('EnglishBot')
+logger = logging.getLogger('Vozneli')
 
 LOCAL_USER_ID = 1000001
 LOCAL_USER_NAME = 'Bạn'
@@ -60,8 +60,6 @@ GEMINI_TRANSCRIBE_LIVE_MODEL = os.getenv('GEMINI_TRANSCRIBE_LIVE_MODEL', 'gemini
 GEMINI_TRANSCRIBE_MODEL = os.getenv('GEMINI_TRANSCRIBE_MODEL', 'gemini-3.5-transcribe').strip()
 GEMINI_TRANSLATION_MODEL = os.getenv('GEMINI_TRANSLATION_MODEL', 'gemini-3.5-flash-lite').strip()
 LIVE_TRANSLATION_ENABLED = os.getenv('LIVE_TRANSLATION_ENABLED', 'true').strip().lower() in {'1', 'true', 'yes', 'on'}
-LIVE_TRANSLATION_SAVE_HISTORY = os.getenv('LIVE_TRANSLATION_SAVE_HISTORY', 'true').strip().lower() in {'1', 'true', 'yes', 'on'}
-LIVE_TRANSLATION_POSTCHECK = os.getenv('LIVE_TRANSLATION_POSTCHECK', 'false').strip().lower() in {'1', 'true', 'yes', 'on'}
 
 
 def _tr_bool(name: str, default: bool) -> bool:
@@ -77,64 +75,10 @@ def _tr_int(name: str, default: int, low: int, high: int) -> int:
     return max(low, min(high, value))
 
 
-LIVE_TRANSLATION_SOURCE_LANGS = [x.strip() for x in os.getenv('LIVE_TRANSLATION_SOURCE_LANGS', '').split(',') if x.strip()][:4]
-LIVE_TRANSCRIBE_MODE = os.getenv('LIVE_TRANSCRIBE_MODE', 'SMART').strip().upper()
-if LIVE_TRANSCRIBE_MODE not in {'SMART', 'VERBATIM'}:
-    LIVE_TRANSCRIBE_MODE = ''
-LIVE_TRANSLATION_CUSTOM_VOCABULARY = [x.strip()[:60] for x in os.getenv('LIVE_TRANSLATION_CUSTOM_VOCABULARY', '').split(',') if x.strip()][:100]
-GEMINI_TRANSLATION_THINKING_LEVEL = os.getenv('GEMINI_TRANSLATION_THINKING_LEVEL', '').strip().lower()
-if GEMINI_TRANSLATION_THINKING_LEVEL not in {'', 'minimal', 'low', 'medium', 'high'}:
-    GEMINI_TRANSLATION_THINKING_LEVEL = ''
-LIVE_TRANSLATION_TUNING = {
-    'drafts': _tr_bool('LIVE_TRANSLATION_DRAFTS', True),
-    'draftDebounceMs': _tr_int('LIVE_TRANSLATION_DRAFT_DEBOUNCE_MS', 450, 150, 3000),
-    'draftMaxPerSegment': _tr_int('LIVE_TRANSLATION_DRAFT_MAX_PER_SEGMENT', 4, 1, 8),
-    'draftMinWords': _tr_int('LIVE_TRANSLATION_DRAFT_MIN_WORDS', 6, 2, 30),
-    'rpm': _tr_int('LIVE_TRANSLATION_RPM', 30, 4, 2000),
-    'burst': _tr_int('LIVE_TRANSLATION_BURST', 4, 1, 20),
-    'maxConcurrency': _tr_int('LIVE_TRANSLATION_MAX_CONCURRENCY', 2, 1, 4),
-    'timeoutMs': _tr_int('LIVE_TRANSLATION_TIMEOUT_MS', 8000, 2000, 30000),
-    'contextSegments': _tr_int('LIVE_TRANSLATION_CONTEXT_SEGMENTS', 2, 0, 4),
-    'clientVad': _tr_bool('LIVE_TRANSLATION_CLIENT_VAD', True),
-    'silenceGate': _tr_bool('LIVE_TRANSLATION_SILENCE_GATE', True),
-    'rotateMs': _tr_int('LIVE_TRANSCRIBE_ROTATE_SEC', 540, 60, 590) * 1000,
-    'thinkingLevel': GEMINI_TRANSLATION_THINKING_LEVEL,
-    'direction': (os.getenv('LIVE_TRANSLATION_DIRECTION', 'auto').strip().lower() if os.getenv('LIVE_TRANSLATION_DIRECTION', 'auto').strip().lower() in {'auto', 'en-vi', 'vi-en'} else 'auto'),
-}
-
-LIVE_TRANSLATE_SUPPORTED_LANGUAGES = (
-    'af', 'ak', 'sq', 'am', 'ar', 'hy', 'az', 'eu', 'be', 'bn', 'bg', 'my', 'ca', 'zh-Hans', 'zh-Hant', 'hr', 'cs', 'da',
-    'nl', 'en', 'et', 'fil', 'fi', 'fr', 'gl', 'ka', 'de', 'el', 'gu', 'ha', 'he', 'hi', 'hu', 'is', 'id', 'it', 'ja',
-    'jv', 'kn', 'kk', 'km', 'rw', 'ko', 'lo', 'lv', 'lt', 'mk', 'ms', 'ml', 'mr', 'mn', 'ne', 'no', 'fa', 'pl', 'pt-BR',
-    'pt-PT', 'pa', 'ro', 'ru', 'sr', 'sd', 'si', 'sk', 'sl', 'es', 'su', 'sw', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur',
-    'uz', 'vi', 'zu',
-)
-_LIVE_TRANSLATE_CODES = {code.lower(): code for code in LIVE_TRANSLATE_SUPPORTED_LANGUAGES}
-
-
-def _live_lang(name: str, default: str) -> str:
-    raw = os.getenv(name, '').strip().replace('_', '-').lower()
-    return _LIVE_TRANSLATE_CODES.get(raw) or _LIVE_TRANSLATE_CODES.get(raw.split('-')[0]) or default
-
-
 GEMINI_LIVE_TRANSLATE_MODEL = os.getenv('GEMINI_LIVE_TRANSLATE_MODEL', 'gemini-4-live-translate').strip()
 if 'live-translate' not in GEMINI_LIVE_TRANSLATE_MODEL.lower():
     GEMINI_LIVE_TRANSLATE_MODEL = 'gemini-4-live-translate'
-LIVE_INTERPRETER_LANG_A = _live_lang('LIVE_INTERPRETER_LANG_A', '')
-LIVE_INTERPRETER_LANG_B = _live_lang('LIVE_INTERPRETER_LANG_B', 'en')
 
-
-def live_interpreter_pair(support: str) -> tuple[str, str]:
-    a = LIVE_INTERPRETER_LANG_A or _LIVE_TRANSLATE_CODES.get(str(support).lower()) or 'en'
-    b = LIVE_INTERPRETER_LANG_B
-    if a == b:
-        return 'vi', 'en'
-    return a, b
-
-
-LIVE_INTERPRETER_MODE = os.getenv('LIVE_INTERPRETER_MODE', 'auto').strip().lower()
-if LIVE_INTERPRETER_MODE not in {'auto', 'a2b', 'b2a'}:
-    LIVE_INTERPRETER_MODE = 'auto'
 LIVE_INTERPRETER_TUNING = {
     'sendChunkMs': _tr_int('LIVE_INTERPRETER_CHUNK_MS', 100, 40, 200),
     'backlogMs': _tr_int('LIVE_INTERPRETER_BACKLOG_MS', 8000, 0, 20000),
@@ -242,10 +186,6 @@ DB_BUSY_TIMEOUT_MS = max(1000, int(os.getenv('DB_BUSY_TIMEOUT_MS', '30000')))
 WEBAPP_BASE_URL = os.getenv('WEBAPP_BASE_URL', '').strip().rstrip('/')
 
 
-LESSON_FACTORY_INTERVAL_MINUTES = int(os.getenv('LESSON_FACTORY_INTERVAL_MINUTES', '30'))
-LESSON_FACTORY_STARTUP_DELAY_SECONDS = int(os.getenv('LESSON_FACTORY_STARTUP_DELAY_SECONDS', '5'))
-LESSON_FACTORY_PREGENERATE_AUDIO = os.getenv('LESSON_FACTORY_PREGENERATE_AUDIO', 'true').strip().lower() in {'1', 'true', 'yes', 'on'}
-LESSON_FACTORY_PREGENERATE_IMAGE = os.getenv('LESSON_FACTORY_PREGENERATE_IMAGE', 'true').strip().lower() in {'1', 'true', 'yes', 'on'}
 
 
 

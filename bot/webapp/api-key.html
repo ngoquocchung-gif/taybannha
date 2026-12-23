@@ -164,7 +164,7 @@ async function checkKeys(){
 }
 $('check').onclick=checkKeys;
 $('clear').onclick=()=>{const go=()=>{keys=[];save();step(1);status('','')};if(tg&&tg.showConfirm)tg.showConfirm(Kx('xoa_toan_bo_api_key_khoi'),ok=>{if(ok)go()});else go()};
-const BACKS={taobai:['/webapp/taobai',()=>Lx('ak.make_lesson')],'hoc-homnay':['/webapp/hoc-homnay',()=>Lx('app.usage_label.bai_hoc_ai')],vip:['/webapp/vip',()=>'VIP']};
+const BACKS={crear:['/webapp/crear',()=>Lx('vz.c.title')],profesor:['/webapp/profesor',()=>Lx('vz.t.title')]};
 const qs=new URLSearchParams(location.search),rawBack=qs.get('back')||'';
 const fromName=(qs.get('from')||'').replace(/[\u0000-\u001f<>]/g,'').slice(0,40).trim();
 const backTo=BACKS[rawBack]||(/^\/webapp\/[\w\-./]+(\?[^#]*)?(#.*)?$/.test(rawBack)&&!/\.\.|api-key/.test(rawBack)?[rawBack,()=>fromName||Lx('ak.prev_page')]:null);

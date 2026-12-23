@@ -90,10 +90,10 @@ def main_menu(vip=False):
         [_btn(tr('bot.menu.main_menu.tu_vung'), 'menu:vocab'), _btn(tr('bot.menu.main_menu.ngu_phap'), 'menu:grammar')],
         [InlineKeyboardButton(text=tr('bot.menu.main_menu.6000_tu_mindmap'), web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/tu6000/'))] if config.WEBAPP_BASE_URL else [_btn(tr('bot.menu.main_menu.6000_tu_mindmap'), 'v6:home')],
         [_btn(tr('bot.menu.main_menu.luyen_nghe'), 'menu:listening'), _btn(tr('bot.menu.main_menu.hoi_thoai_ai'), 'menu:chat')],
-        [InlineKeyboardButton(text='🎙️ AI Live · VIP', web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/voice'))] if config.WEBAPP_BASE_URL else [_btn('🎙️ AI Live · VIP', 'menu:chat')],
-        [InlineKeyboardButton(text=tr('bot.menu.main_menu.phien_dich_giong_noi_live'), web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/translator'))] if config.WEBAPP_BASE_URL and vip else [_btn(tr('bot.menu.main_menu.phien_dich_live_vip'), 'vip:plans')],
-        [InlineKeyboardButton(text=tr('bot.menu.main_menu.gap_giao_vien'), web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/vip?teacher=1'))] if config.WEBAPP_BASE_URL and vip else [_btn(tr('bot.menu.main_menu.gap_giao_vien_vip'), 'vip:plans')],
-        [InlineKeyboardButton(text=tr('bot.menu.main_menu.tao_bai_hinh_anh'), web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/taobai'))] if config.WEBAPP_BASE_URL else [],
+        [InlineKeyboardButton(text='🎙️ AI Live · VIP', web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/profesor'))] if config.WEBAPP_BASE_URL else [_btn('🎙️ AI Live · VIP', 'menu:chat')],
+        [InlineKeyboardButton(text=tr('bot.menu.main_menu.phien_dich_giong_noi_live'), web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/interprete'))] if config.WEBAPP_BASE_URL and vip else [_btn(tr('bot.menu.main_menu.phien_dich_live_vip'), 'vip:plans')],
+        [InlineKeyboardButton(text=tr('bot.menu.main_menu.gap_giao_vien'), web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/profesor'))] if config.WEBAPP_BASE_URL and vip else [_btn(tr('bot.menu.main_menu.gap_giao_vien_vip'), 'vip:plans')],
+        [InlineKeyboardButton(text=tr('bot.menu.main_menu.tao_bai_hinh_anh'), web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/crear'))] if config.WEBAPP_BASE_URL else [],
         [_btn('📝 Quiz', 'menu:quiz'), _btn(tr('bot.menu.main_menu.luyen_viet'), 'menu:writing')],
         [_btn(tr('bot.menu.main_menu.tien_do'), 'menu:progress'), _btn(tr('bot.menu.main_menu.ho_so_cai_dat'), 'menu:settings')],
         [_btn(tr('bot.menu.main_menu.nang_cap_vip'), 'menu:vip')],
@@ -121,7 +121,7 @@ def writing_menu():
 def speaking_menu(vip=False):
     return InlineKeyboardMarkup(inline_keyboard=[
         [_btn(tr('bot.menu.speaking_menu.bai_noi_moi'), 'speak:new:free'), _btn(tr('bot.menu.speaking_menu.tu_do'), 'speak:free')],
-        [InlineKeyboardButton(text=tr('bot.menu.main_menu.gap_giao_vien'), web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/vip?teacher=1'))] if config.WEBAPP_BASE_URL and vip else [_btn(tr('bot.menu.main_menu.gap_giao_vien_vip'), 'vip:plans')],
+        [InlineKeyboardButton(text=tr('bot.menu.main_menu.gap_giao_vien'), web_app=WebAppInfo(url=f'{config.WEBAPP_BASE_URL}/webapp/profesor'))] if config.WEBAPP_BASE_URL and vip else [_btn(tr('bot.menu.main_menu.gap_giao_vien_vip'), 'vip:plans')],
         [_btn(tr('bot.menu.speaking_menu.phat_am'), 'speak:pronunciation'), _btn(tr('bot.menu.speaking_menu.mo_ta_hinh_anh'), 'speak:picture')],
         [_btn(tr('bot.menu.speaking_menu.dong_vai'), 'menu:roleplay'), _btn(tr('bot.menu.speaking_menu.thong_ke_noi'), 'speak:stats')],
         [_btn(tr('bot.menu.speaking_menu.huong_dan_bang_tieng_viet'), 'speak:vnhelp')],

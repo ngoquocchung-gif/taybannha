@@ -22,12 +22,13 @@ def _challenge_prompt(student, mode, recent):
         'opinion':'clear opinions with reasons, examples and a simple conclusion',
         'story':'short narratives with sequence, detail and natural connectors',
         'practical':'real-world writing such as requests, messages, reviews, plans or explanations',
-    }.get(mode,'practical English writing')
+    }.get(mode,'practical Spanish writing')
     ctx = language.language_context(student)
     S = 'simple Spanish' if language.support_is_target(ctx) else ctx['support_name_en']
-    return f'''Create one genuinely new English writing challenge for {language.learner_phrase(ctx)}.
+    return f'''Create one genuinely new Spanish writing challenge for {language.learner_phrase(ctx)}.
 Level: {student['level']}
 Goal: {language.goal_en(student)}
+{language.region_line(ctx)}
 Mode: {mode}
 Focus: {focus}
 
@@ -36,9 +37,9 @@ The learner has already seen these challenges. Do not repeat or lightly paraphra
 
 Return exactly one JSON object with:
 title: short title
-prompt_en: clear English writing task
+prompt_en: clear Spanish writing task
 prompt_vi: concise instruction in {S} (historical key name)
-requirements: array of 3-5 concrete requirements, including suggested length appropriate for the level
+requirements: array of 1-4 concrete communicative goals the text must reach (who, what, when, how polite), never a word count; at A1 a single short message must be enough
 vocabulary: array of 3-6 useful words or phrases
  grammar_focus: one useful grammar focus
 
@@ -146,7 +147,7 @@ async def cb_writing_submission(m: Message):
     student=learner.get_student(m.chat.id)
     ctx=language.language_context(student)
     S='simple Spanish' if language.support_is_target(ctx) else ctx['support_name_en']
-    prompt=f'''You are an expert English writing coach for {language.learner_phrase(ctx)}.
+    prompt=f'''You are an expert Spanish writing coach for {language.learner_phrase(ctx)}.
 Level: {student['level']}
 Goal: {language.goal_en(student)}
 Task: {attempt['prompt_en']}
@@ -168,7 +169,7 @@ model_answer: a strong example appropriate to the learner level, not excessively
 next_task: one short targeted retry task based on the learner's weaknesses
 score_10: overall score from 0 to 10
 
-Be specific. Do not invent errors. Keep English examples in English and explanations in {S}.'''
+Be specific. Do not invent errors. Keep Spanish examples in Spanish and explanations in {S}.'''
     try:
         result=await asyncio.to_thread(ai.generate_json,prompt,90,'newest')
         saved=learner.save_writing_feedback(attempt['id'],submission,result)

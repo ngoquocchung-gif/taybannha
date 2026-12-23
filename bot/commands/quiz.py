@@ -15,7 +15,7 @@ _TOPICS = {
     'listening': 'listening comprehension',
     'picture': 'visual vocabulary',
     'speaking': 'speaking',
-    'mixed': 'mixed English skills',
+    'mixed': 'mixed Spanish skills',
 }
 
 
@@ -27,7 +27,8 @@ def _question_prompt(level, topic, count=24):
     ctx = language.language_context({'level': level})
     S = 'simple Spanish' if language.support_is_target(ctx) else ctx['support_name_en']
     guidance = language.quiz_prompt({'level': level})
-    return f"""Create a batch of {count} high-quality English multiple-choice questions for {language.learner_phrase(ctx)} at CEFR level {level} about {topic}. {guidance}
+    return f"""Create a batch of {count} high-quality Spanish multiple-choice questions for {language.learner_phrase(ctx)} at CEFR level {level} about {topic}. {guidance}
+{language.region_line(ctx)}
 Return JSON only as an array of question objects with these fields: question, options, answer, explanation.
 Rules:
 - create exactly {count} different questions in this batch
@@ -37,7 +38,7 @@ Rules:
 - explanation should briefly explain why the correct answer is right, written in {S}
 - do not include A/B/C/D labels inside option text
 - questions must be meaningfully different, not minor rewrites
-- for listening comprehension, include a short English listening passage in the question field and make the choices answer the passage
+- for listening comprehension, include a short Spanish listening passage in the question field and make the choices answer the passage
 - keep every question appropriate for {level}
 - avoid ambiguous answers and repeated vocabulary patterns
 - keep each question concise so the full batch fits in the response
@@ -137,7 +138,7 @@ async def _maybe_refill(level, topic_key, topic):
 
 async def _generate(chat_id, topic_key, reset=True):
     s=learner.get_student(chat_id)
-    topic=_TOPICS.get(topic_key,'mixed English skills')
+    topic=_TOPICS.get(topic_key,'mixed Spanish skills')
     bank=language.bank_key(topic_key)
     if learner.quiz_bank_count(s['level'], bank) < _REFILL_THRESHOLD:
         await _generate_batch(s['level'], bank, topic)

@@ -466,7 +466,7 @@ _FEEDBACK_SCHEMA = (
     'sentence_structure|word_order|unnatural_expression|l1_interference|other (l1_interference = carried over from the learner\'s '
     'first language), "pattern": a short stable English label for the underlying issue, "explanation": one short sentence in the '
     'feedback language, "impact": blocks_meaning|noticeable|minor}. [] if none. '
-    'Acceptable informal spoken English is not an error.\n'
+    'Acceptable informal spoken Spanish is not an error.\n'
     '- pronunciation_issues: array (max 2) of clear intelligibility problems actually heard in the audio, each {"word": the word, '
     '"type": final_consonant|consonant_cluster|vowel|consonant|word_stress|sentence_stress|intonation|connected_speech|other, '
     '"issue": what you heard, "tip": how to fix it (mouth or tongue position if useful), "confidence": low|medium|high}. '
@@ -479,19 +479,21 @@ def transcribe_and_feedback(audio_bytes, language_instruction=None, learner_cont
     return generate_json_audio(_feedback_prompt(language_instruction, learner_context), audio_bytes)
 
 
-def _feedback_prompt(language_instruction=None, learner_context=''):
+def _feedback_prompt(language_instruction=None, learner_context='', typed=''):
     policy = language_instruction or language.feedback_prompt({})
-    prompt = (f'You are an English speaking coach for {language.learner_phrase()}. The attached audio is the learner speaking English. '
-              'First transcribe what the learner said as accurately as possible. Assess grammar, vocabulary, fluency and pronunciation '
+    source = (f'The learner could not record and typed the answer instead: {json.dumps(typed, ensure_ascii=False)}. Use it as the transcript. There is no '
+              'audio: say nothing about pronunciation, fluency or sounds, and leave those fields empty. ' if typed else
+              'The attached audio is the learner speaking Spanish. First transcribe what the learner said as accurately as possible. ')
+    prompt = (f'You are a Spanish speaking coach for {language.learner_phrase()}. ' + source + 'Assess grammar, vocabulary, fluency and pronunciation '
               'conservatively; do not claim exact phoneme errors unless the audio supports the observation. If the audio quality is '
               'insufficient for pronunciation analysis, say so briefly. Distinguish a real pronunciation problem from a likely '
               'transcription error, an accent difference, a grammatical error and an acceptable alternative pronunciation; prioritise '
-              'intelligibility, not accent. '
+              'intelligibility, not accent. Seseo, yeísmo and every other natural Spanish accent are correct. '
               + _FEEDBACK_SCHEMA + ' '
               + 'For "pattern" use one of these canonical labels exactly when it fits, otherwise a short new English label: '
               + error_taxonomy.prompt_list() + '. '
               + (str(learner_context).strip() + ' ' if learner_context else '')
-              + policy + ' Do not translate every English sentence. Correct only meaningful errors and keep corrected English examples in English.')
+              + policy + ' Do not translate every Spanish sentence. Correct only meaningful errors and keep corrected Spanish examples in Spanish.')
     return prompt
 
 
@@ -572,7 +574,7 @@ Return exactly these three sections:
 REPLY:
 A natural conversational reply. Keep it appropriate for the learner's level.
 CORRECTION:
-Only include a correction if the learner made a meaningful English mistake. Otherwise write NONE.
+Only include a correction if the learner made a meaningful Spanish mistake. Otherwise write NONE.
 NEXT:
 One short natural question or invitation that keeps the conversation going. Do not turn it into a grammar exercise unless useful.'''
     return full_prompt

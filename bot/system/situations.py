@@ -211,7 +211,7 @@ for group_key, place_names in PLACES.items():
             "icon": place_icon,
             "category": group_key,
             "category_label": f"{icon_group} {group_label}",
-            "description": f"Real-world English conversations at a {name}.",
+            "description": f"Real-world Spanish conversations at a {name}.",
             "situations": situations,
         }
 

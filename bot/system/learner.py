@@ -396,7 +396,7 @@ def create_speaking_challenge(level, mode, title, prompt_en, prompt_vi='', follo
         if c.execute('SELECT id FROM speaking_challenges WHERE content_hash=?',(content_hash,)).fetchone():
             c.close(); return None
         rows=c.execute('SELECT title,prompt_en FROM speaking_challenges WHERE level=? AND mode=? ORDER BY id DESC LIMIT 80',(level,mode)).fetchall()
-        if any(_speaking_similarity(prompt_en, r['prompt_en']) >= 0.82 for r in rows):
+        if mode != 'picture' and any(_speaking_similarity(prompt_en, r['prompt_en']) >= 0.82 for r in rows):
             c.close(); return None
         now=time.time()
         cur=c.execute("""INSERT INTO speaking_challenges(level,mode,title,prompt_en,prompt_vi,followups_json,vocabulary_json,grammar_focus,content_hash,semantic_hash,status,created_at)
@@ -650,7 +650,7 @@ def get_student(chat_id):
     with LOCK:
         c=db(); r=c.execute('SELECT * FROM students WHERE chat_id=?',(chat_id,)).fetchone()
         if not r:
-            now=time.time(); c.execute('INSERT INTO students(chat_id,level,target_level,goal,created_at,updated_at) VALUES(?,?,?,?,?,?)',(chat_id,config.DEFAULT_LEVEL,'B1','Giao tiếp tiếng Anh',now,now)); c.commit(); r=c.execute('SELECT * FROM students WHERE chat_id=?',(chat_id,)).fetchone()
+            now=time.time(); c.execute('INSERT INTO students(chat_id,level,target_level,goal,created_at,updated_at) VALUES(?,?,?,?,?,?)',(chat_id,config.DEFAULT_LEVEL,'B1','Giao tiếp',now,now)); c.commit(); r=c.execute('SELECT * FROM students WHERE chat_id=?',(chat_id,)).fetchone()
         _ensure_user(c,chat_id,touch=True); c.commit(); c.close(); return dict(r)
 
 def update_student(chat_id, **fields):
@@ -910,19 +910,6 @@ def get_last_chat_reply(chat_id, session_id=None):
 def clear_chat_session(chat_id):
     c=db(); c.execute('UPDATE chat_sessions SET active=0 WHERE chat_id=? AND active=1',(int(chat_id),)); c.commit(); c.close()
 
-def recent_mistakes(chat_id, limit=8):
-    limit=max(1,min(50,int(limit or 8)))
-    with LOCK:
-        c=db(); rows=c.execute("SELECT category,wrong,correct,explanation,created_at FROM mistakes WHERE chat_id=? ORDER BY id DESC LIMIT ?",(int(chat_id),limit)).fetchall(); c.close()
-    return [dict(r) for r in reversed(rows)]
-
-
-def mistake_count(chat_id):
-    with LOCK:
-        c=db(); row=c.execute('SELECT COUNT(*) n FROM mistakes WHERE chat_id=?',(int(chat_id),)).fetchone(); c.close()
-    return int(row['n'] or 0)
-
-
 def progress(chat_id):
     with LOCK:
         c=db(); s=dict(c.execute('SELECT * FROM students WHERE chat_id=?',(chat_id,)).fetchone()); v=c.execute('SELECT COUNT(*) n FROM vocab WHERE chat_id=?',(chat_id,)).fetchone()['n']; m=c.execute('SELECT COUNT(*) n FROM mistakes WHERE chat_id=?',(chat_id,)).fetchone()['n']; c.close(); s.update(vocab_count=v,mistakes=m); return s
@@ -969,41 +956,6 @@ def get_lesson_mastery(chat_id):
     with LOCK:
         c=db(); rows=c.execute("SELECT skill,mastery,attempts,correct,wrong,next_review FROM lesson_skill_mastery WHERE chat_id=? ORDER BY skill",(int(chat_id),)).fetchall(); c.close()
     return {str(r['skill']):dict(r) for r in rows}
-
-def get_due_lesson_reviews(chat_id, limit=10):
-    with LOCK:
-        c=db(); rows=c.execute("SELECT * FROM lesson_review_queue WHERE chat_id=? AND status='due' AND due_at<=? ORDER BY priority DESC,due_at ASC LIMIT ?",(int(chat_id),time.time(),int(limit))).fetchall(); c.close()
-    return [dict(r) for r in rows]
-
-def get_lesson_learning_context(chat_id, limit=8):
-    mastery=get_lesson_mastery(chat_id)
-    reviews=get_due_lesson_reviews(chat_id,limit)
-    weak=sorted(((k,v) for k,v in mastery.items()),key=lambda x:float(x[1].get('mastery') or 0))
-    return {'mastery':mastery,'weak_skills':[k for k,v in weak[:3]],'due_reviews':reviews}
-
-
-
-
-def record_generation_attempt(*, cycle_id, level, descriptor, attempt, status,
-                              content_hash=None, semantic_hash=None,
-                              similarity_max=0.0, lesson_id=None,
-                              rejection_reason=None, metadata=None, content=None):
-    with LOCK:
-        c = db()
-        c.execute("""INSERT INTO lesson_generation_registry(
-            cycle_id,level,place_id,situation_id,scenario_key,attempt,status,
-            content_hash,semantic_hash,content_json,similarity_max,lesson_id,rejection_reason,
-            metadata_json,created_at
-        ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (
-            str(cycle_id or ''), str(level or '').upper(),
-            descriptor.get('place_id'), descriptor.get('situation_id'), descriptor.get('scenario_key'),
-            int(attempt or 1), str(status), content_hash, semantic_hash,
-            json.dumps(content or {}, ensure_ascii=False),
-            float(similarity_max or 0.0), lesson_id, rejection_reason,
-            json.dumps(metadata or {}, ensure_ascii=False), time.time(),
-        ))
-        c.commit(); c.close()
-
 
 def reconcile_factory_inventory_from_filesystem():
     roots = [
@@ -1165,201 +1117,6 @@ def reconcile_factory_inventory_from_filesystem():
     return result
 
 
-def get_factory_inventory(*, levels=None, catalog_keys=None):
-    levels = tuple(str(x).upper() for x in (levels or ()))
-    with LOCK:
-        c = db()
-        where = ''
-        params = []
-        if levels:
-            marks = ','.join('?' for _ in levels)
-            where = f' WHERE level IN ({marks})'
-            params.extend(levels)
-        totals = c.execute(f"""
-            SELECT COUNT(*) AS total,
-                   SUM(CASE WHEN status='published' THEN 1 ELSE 0 END) AS published
-            FROM shared_lessons{where}
-        """, params).fetchone()
-        by_level_rows = c.execute(f"""
-            SELECT level, COUNT(*) AS total,
-                   SUM(CASE WHEN status='published' THEN 1 ELSE 0 END) AS published
-            FROM shared_lessons{where}
-            GROUP BY level ORDER BY level
-        """, params).fetchall()
-        latest = c.execute(f"""
-            SELECT id, level, title, status, created_at
-            FROM shared_lessons{where}
-            ORDER BY created_at DESC, id DESC LIMIT 1
-        """, params).fetchone()
-        coverage_rows = c.execute(f"""
-            SELECT level, place_id, situation_id,
-                   SUM(CASE WHEN status='published' THEN 1 ELSE 0 END) AS published,
-                   COUNT(*) AS total
-            FROM shared_lessons{where}
-            GROUP BY level, place_id, situation_id
-        """, params).fetchall()
-        attempt_where = where
-        attempt_rows = c.execute(f"""
-            SELECT level, place_id, situation_id, COUNT(*) AS attempts
-            FROM lesson_generation_registry{attempt_where}
-            GROUP BY level, place_id, situation_id
-        """, params).fetchall()
-        c.close()
-
-    coverage = {}
-    for r in coverage_rows:
-        key = (r['level'], r['place_id'], r['situation_id'])
-        coverage[key] = {'published': int(r['published'] or 0), 'total': int(r['total'] or 0), 'attempts': 0}
-    for r in attempt_rows:
-        key = (r['level'], r['place_id'], r['situation_id'])
-        coverage.setdefault(key, {'published': 0, 'total': 0, 'attempts': 0})['attempts'] = int(r['attempts'] or 0)
-
-    if catalog_keys is not None and levels:
-        keys = tuple(catalog_keys)
-        for level in levels:
-            for place_id, situation_id in keys:
-                coverage.setdefault((level, place_id, situation_id), {'published': 0, 'total': 0, 'attempts': 0})
-
-    return {
-        'db_path': str(DB_PATH),
-        'total': int(totals['total'] or 0),
-        'published': int(totals['published'] or 0),
-        'by_level': {str(r['level']): {'total': int(r['total'] or 0), 'published': int(r['published'] or 0)} for r in by_level_rows},
-        'latest': dict(latest) if latest else None,
-        'coverage': coverage,
-    }
-
-
-
-
-
-def get_published_generation_contents(*, level, place_id, situation_id, limit=250):
-    with LOCK:
-        c = db()
-        if place_id is None or situation_id is None:
-            published = c.execute("""SELECT id,content_json,content_hash,created_at
-                                   FROM shared_lessons
-                                   WHERE level=? AND status='published'
-                                   ORDER BY id DESC LIMIT ?""",
-                                 (str(level).upper(), max(1, int(limit)))).fetchall()
-            registry = c.execute("""SELECT -id AS id, content_json, content_hash, created_at
-                                  FROM lesson_generation_registry
-                                  WHERE level=?
-                                    AND status IN ('rejected_duplicate_semantic','rejected_duplicate_exact')
-                                    AND content_json IS NOT NULL AND content_json <> ''
-                                  ORDER BY id DESC LIMIT ?""",
-                                 (str(level).upper(), max(1, int(limit)))).fetchall()
-        else:
-            published = c.execute("""SELECT id,content_json,content_hash,created_at
-                                   FROM shared_lessons
-                                   WHERE level=? AND place_id=? AND situation_id=? AND status='published'
-                                   ORDER BY id DESC LIMIT ?""",
-                                 (str(level).upper(), place_id, situation_id, max(1, int(limit)))).fetchall()
-            registry = c.execute("""SELECT -id AS id, content_json, content_hash, created_at
-                                  FROM lesson_generation_registry
-                                  WHERE level=? AND place_id=? AND situation_id=?
-                                    AND status IN ('rejected_duplicate_semantic','rejected_duplicate_exact')
-                                    AND content_json IS NOT NULL AND content_json <> ''
-                                  ORDER BY id DESC LIMIT ?""",
-                                 (str(level).upper(), place_id, situation_id, max(1, int(limit)))).fetchall()
-        c.close()
-    out = [dict(r) for r in published] + [dict(r) for r in registry]
-    return out[:max(1, int(limit))]
-
-
-def commit_shared_lesson_atomic(level, category, theme, title, content, content_hash, quality_score, staging_dir, audio_meta=None):
-    staging = Path(staging_dir)
-    kind = staged_asset_kind(staging)
-    if not kind:
-        raise RuntimeError('staging required assets are incomplete')
-    audio_meta = audio_meta if isinstance(audio_meta, dict) else {}
-    now = time.time()
-    final_dir = None
-    with LOCK:
-        c = db()
-        try:
-            c.execute('BEGIN IMMEDIATE')
-            existing_hash = c.execute('SELECT id FROM shared_lessons WHERE content_hash=? LIMIT 1', (content_hash,)).fetchone()
-            if existing_hash:
-                c.rollback()
-                return None
-
-            used_ids = {int(r[0]) for r in c.execute('SELECT id FROM shared_lessons ORDER BY id').fetchall()}
-            asset_root = Path(config.DATA_DIR) / 'lesson_assets'
-            asset_root.mkdir(parents=True, exist_ok=True)
-            fs_ids = set()
-            try:
-                for child in asset_root.iterdir():
-                    if child.is_dir() and child.name.isdigit():
-                        fs_ids.add(int(child.name))
-            except OSError:
-                fs_ids = set()
-            lesson_id = 1
-            while lesson_id in used_ids or lesson_id in fs_ids:
-                lesson_id += 1
-
-            c.execute("""INSERT INTO shared_lessons(
-                              id,level,category,theme,title,content_json,content_hash,quality_score,status,
-                              created_at,published_at,place_id,place,place_category,situation_id,situation)
-                              VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                         (lesson_id, level, category, theme, title, json.dumps(content, ensure_ascii=False), content_hash,
-                          quality_score, 'validating', now, None, content.get('place_id'), content.get('place'),
-                          content.get('place_category'), content.get('situation_id'), content.get('situation')))
-            final_dir = asset_root / str(lesson_id)
-            config.logger.info(
-                '[LessonFactory] allocated reusable lesson_id=%s | db_used=%d fs_used=%d',
-                lesson_id, len(used_ids), len(fs_ids),
-            )
-            final_dir.parent.mkdir(parents=True, exist_ok=True)
-            if final_dir.exists():
-                raise RuntimeError(f'lesson asset directory already exists: {final_dir}')
-            shutil.move(str(staging), str(final_dir))
-            if kind == 'main':
-                paths = {
-                    'audio_main_path': str(final_dir / MAIN_AUDIO_NAMES[0]),
-                    'image_path': str(final_dir / 'lesson.jpg'),
-                }
-            elif kind == 'main_noimage':
-                paths = {'audio_main_path': str(final_dir / MAIN_AUDIO_NAMES[0])}
-            else:
-                paths = {
-                    'audio_en_path': str(final_dir / 'lesson_en.mp3'),
-                    'audio_vi_path': str(final_dir / 'guide_vi.mp3'),
-                    'image_path': str(final_dir / 'lesson.jpg'),
-                }
-            if not all(Path(v).exists() and Path(v).stat().st_size > 1024 for v in paths.values()):
-                raise RuntimeError('final required asset verification failed during commit')
-            if kind in ('main', 'main_noimage'):
-                c.execute("""UPDATE shared_lessons
-                             SET audio_main_path=?, audio_format=?, audio_timeline_json=?, audio_voice=?, image_path=?,
-                                 status='published', published_at=?
-                             WHERE id=?""",
-                          (paths['audio_main_path'], str(audio_meta.get('audio_format') or 'wav'),
-                           audio_meta.get('audio_timeline_json'), audio_meta.get('audio_voice'),
-                           paths.get('image_path'), time.time(), lesson_id))
-            else:
-                c.execute("""UPDATE shared_lessons
-                             SET audio_en_path=?, audio_vi_path=?, image_path=?, status='published', published_at=?
-                             WHERE id=?""",
-                          (paths['audio_en_path'], paths['audio_vi_path'], paths['image_path'], time.time(), lesson_id))
-            c.commit()
-            row = c.execute('SELECT * FROM shared_lessons WHERE id=?', (lesson_id,)).fetchone()
-            return _shared_row(row)
-        except sqlite3.IntegrityError:
-            c.rollback()
-            return None
-        except Exception:
-            try:
-                c.rollback()
-            except Exception:
-                pass
-            if final_dir is not None and final_dir.exists():
-                shutil.rmtree(final_dir, ignore_errors=True)
-            raise
-        finally:
-            c.close()
-
-
 def _lesson_text_complete(row) -> bool:
     try:
         raw = row['content_json'] if hasattr(row, 'keys') else row.get('content_json')
@@ -1476,6 +1233,12 @@ def clean_incomplete_shared_lessons():
 def cleanup_shared_lesson_integrity():
     return clean_incomplete_shared_lessons()
 
+def get_shared_lesson(lesson_id):
+    with LOCK:
+        c = db(); row = c.execute('SELECT * FROM shared_lessons WHERE id=?', (lesson_id,)).fetchone(); c.close()
+    return _shared_row(row)
+
+
 def insert_shared_lesson(*args, **kwargs):
     raise RuntimeError('insert_shared_lesson disabled: lessons must enter DB only through atomic factory commit')
 
@@ -1499,22 +1262,7 @@ def _shared_row(row):
 
 
 
-def get_shared_lesson(lesson_id):
-    with LOCK:
-        c = db(); row = c.execute('SELECT * FROM shared_lessons WHERE id=?', (lesson_id,)).fetchone(); c.close()
-    return _shared_row(row)
-
-
-
-
-
-
-
-
-
-
-
-_RELEVANCE_TOKEN = re.compile(r"[a-z][a-z']+")
+_RELEVANCE_TOKEN = re.compile(r"[^\W\d_]{2,}")
 _RELEVANCE_SCAN = 300
 
 
@@ -1754,24 +1502,6 @@ def staged_asset_kind(folder):
     if ok(MAIN_AUDIO_NAMES):
         return 'main_noimage'
     return None
-
-
-def save_shared_lesson_timeline(lesson_id, timeline):
-    if not isinstance(timeline, dict):
-        raise ValueError('timeline phải là object')
-    raw = json.dumps(timeline, ensure_ascii=False)
-    if len(raw) > 2_000_000:
-        raise ValueError('timeline quá lớn')
-    with LOCK:
-        c = db()
-        try:
-            cur = c.execute('UPDATE shared_lessons SET audio_timeline_json=? WHERE id=? AND audio_main_path IS NOT NULL', (raw, int(lesson_id)))
-            c.commit()
-            return cur.rowcount > 0
-        finally:
-            c.close()
-
-
 
 
 def set_shared_lesson_asset(lesson_id, field, path, voice=None):
