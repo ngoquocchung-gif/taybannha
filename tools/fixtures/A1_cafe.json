@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "es-mx-a1-cafe-001",
+  "target": "es",
+  "targetLocale": "es-MX",
+  "support": "vi",
+  "level": "A1",
+  "goal": "Gọi đồ uống, trả lời câu hỏi tiếp theo và yêu cầu thanh toán lịch sự.",
+  "title": "Gọi đồ uống tại quán cà phê",
+  "characters": [
+    {
+      "characterId": "n",
+      "name": "Lily",
+      "gender": "female",
+      "channel": "F",
+      "style": "hướng dẫn ấm áp"
+    },
+    {
+      "characterId": "a",
+      "name": "Ana",
+      "gender": "female",
+      "channel": "F",
+      "style": "niềm nở"
+    },
+    {
+      "characterId": "b",
+      "name": "Bruno",
+      "gender": "male",
+      "channel": "M",
+      "style": "điềm tĩnh"
+    },
+    {
+      "characterId": "c",
+      "name": "Carmen",
+      "gender": "female",
+      "channel": "F",
+      "style": "chậm rãi"
+    },
+    {
+      "characterId": "d",
+      "name": "Diego",
+      "gender": "male",
+      "channel": "M",
+      "style": "thân thiện"
+    },
+    {
+      "characterId": "e",
+      "name": "Elena",
+      "gender": "female",
+      "channel": "F",
+      "style": "nhẹ nhàng"
+    },
+    {
+      "characterId": "f",
+      "name": "Felipe",
+      "gender": "male",
+      "channel": "M",
+      "style": "lịch sự"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "segmentIds": [
+        "s1-l1",
+        "s1-l2",
+        "s1-l3",
+        "s1-l4"
+      ]
+    },
+    {
+      "id": "s2",
+      "segmentIds": [
+        "s2-l1",
+        "s2-l2",
+        "s2-l3",
+        "s2-l4"
+      ]
+    },
+    {
+      "id": "s3",
+      "segmentIds": [
+        "s3-l1",
+        "s3-l2",
+        "s3-l3",
+        "s3-l4"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1-l1",
+      "characterId": "n",
+      "kind": "guide",
+      "language": "vi-VN",
+      "text": "Hãy nghe cách khách gọi đồ uống."
+    },
+    {
+      "id": "s1-l2",
+      "characterId": "a",
+      "kind": "dialogue",
+      "language": "es-MX",
+      "text": "Buenos días. ¿Qué le sirvo?",
+      "gloss": "Chào anh. Anh dùng gì ạ?"
+    },
+    {
+      "id": "s1-l3",
+      "characterId": "b",
+      "kind": "dialogue",
+      "language": "es-MX",
+      "text": "Un café con leche, por favor.",
+      "gloss": "Cho tôi một cà phê sữa."
+    },
+    {
+      "id": "s1-l4",
+      "characterId": "a",
+      "kind": "dialogue",
+      "language": "es-MX",
+      "text": "Claro. Enseguida.",
+      "gloss": "Vâng, có ngay ạ."
+    },
+    {
+      "id": "s2-l1",
+      "characterId": "n",
+      "kind": "guide",
+      "language": "vi-VN",
+      "text": "Bây giờ, em thử gọi thêm một món nhé."
+    },
+    {
+      "id": "s2-l2",
+      "characterId": "d",
+      "kind": "dialogue",
+      "language": "es-MX",
+      "text": "¿Algo más?",
+      "gloss": "Chị dùng thêm gì không ạ?"
+    },
+    {
+      "id": "s2-l3",
+      "characterId": "c",
+      "kind": "dialogue",
+      "language": "es-MX",
+      "text": "Sí, un jugo de naranja, por favor.",
+      "gloss": "Có, cho tôi thêm một nước cam."
+    },
+    {
+      "id": "s2-l4",
+      "characterId": "d",
+      "kind": "dialogue",
+      "language": "es-MX",
+      "text": "Con gusto.",
+      "gloss": "Vâng ạ."
+    },
+    {
+      "id": "s3-l1",
+      "characterId": "n",
+      "kind": "guide",
+      "language": "vi-VN",
+      "text": "Cuối cùng, hãy chú ý cách hỏi xem có thể trả bằng thẻ hay không."
+    },
+    {
+      "id": "s3-l2",
+      "characterId": "e",
+      "kind": "dialogue",
+      "language": "es-MX",
+      "text": "La cuenta, por favor.",
+      "gloss": "Cho tôi xin hóa đơn."
+    },
+    {
+      "id": "s3-l3",
+      "characterId": "f",
+      "kind": "dialogue",
+      "language": "es-MX",
+      "text": "Son ochenta pesos.",
+      "gloss": "Tổng cộng là tám mươi peso ạ."
+    },
+    {
+      "id": "s3-l4",
+      "characterId": "e",
+      "kind": "dialogue",
+      "language": "es-MX",
+      "text": "¿Puedo pagar con tarjeta?",
+      "gloss": "Tôi có thể trả bằng thẻ không?"
+    }
+  ],
+  "audio": {
+    "state": "pending",
+    "file": null,
+    "timeline": []
+  },
+  "activities": [
+    {
+      "type": "choice",
+      "prompt": "Khách ở cảnh đầu gọi món gì?",
+      "choices": [
+        "Café con leche",
+        "Té verde",
+        "Agua mineral"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "type": "roleplay",
+      "prompt": "Người phục vụ hỏi “¿Algo más?”. Hãy lịch sự gọi thêm nước lọc.",
+      "examples": [
+        "Sí, un agua, por favor.",
+        "Sí, una botella de agua, por favor."
+      ],
+      "goal": "request_water_politely",
+      "acceptEquivalent": true
+    },
+    {
+      "type": "transfer",
+      "prompt": "Ở hiệu sách, em muốn biết có thể trả bằng thẻ hay không. Hãy hỏi nhân viên.",
+      "examples": [
+        "¿Puedo pagar con tarjeta?",
+        "¿Aceptan tarjetas?"
+      ],
+      "goal": "ask_card_payment",
+      "acceptEquivalent": true
+    }
+  ],
+  "expected": {
+    "dialogueRoles": 6,
+    "guides": 3,
+    "spokenSegments": 12,
+    "channels": [
+      "F",
+      "M"
+    ],
+    "ttsRequestsOnFirstSuccess": 1,
+    "ttsRequestsOnReplay": 0
+  }
+}

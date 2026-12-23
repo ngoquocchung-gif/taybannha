@@ -1,0 +1,58 @@
+[
+  {
+    "id": "T01",
+    "locale": "es-MX",
+    "goal": "Gọi nước cam",
+    "answer": "Un zumo de naranja, por favor.",
+    "expected": "Đạt, gợi ý jugo, không trừ điểm."
+  },
+  {
+    "id": "T02",
+    "locale": "es-ES",
+    "goal": "Gọi nước cam",
+    "answer": "Un jugo de naranja, por favor.",
+    "expected": "Đạt, gợi ý zumo."
+  },
+  {
+    "id": "T03",
+    "locale": "es-MX",
+    "goal": "Gọi cà phê",
+    "answer": "Una café, por favor.",
+    "expected": "Đúng ý, sửa un café."
+  },
+  {
+    "id": "T04",
+    "locale": "es-ES",
+    "goal": "Nói đang chán",
+    "answer": "Soy aburrido.",
+    "expected": "Sai ý, giải thích Estoy aburrido."
+  },
+  {
+    "id": "T05",
+    "locale": "es-MX",
+    "goal": "Nói mình là người tẻ nhạt",
+    "answer": "Soy aburrido.",
+    "expected": "Đạt."
+  },
+  {
+    "id": "T06",
+    "locale": "es-MX",
+    "goal": "Hỏi xin thêm trà",
+    "answer": "¿Me da más te?",
+    "expected": "Đúng ý, sửa té trong phần viết."
+  },
+  {
+    "id": "T07",
+    "locale": "es-ES",
+    "goal": "Từ chối gọi thêm",
+    "answer": "Nada más, gracias.",
+    "expected": "Đạt, kết thúc."
+  },
+  {
+    "id": "T08",
+    "locale": "es-MX",
+    "goal": "Gọi thêm",
+    "answer": "Sí, un pan dulce.",
+    "expected": "Đạt, thêm món."
+  }
+]

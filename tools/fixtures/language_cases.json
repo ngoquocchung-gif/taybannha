@@ -1,0 +1,23 @@
+[
+ {"id": "device-vi", "in": {"device": ["vi-VN"]}, "out": {"ui": "vi", "support": "vi", "native": null, "targetLocale": "es-MX", "mode": "support"}},
+ {"id": "device-en", "in": {"device": ["en-GB"]}, "out": {"ui": "en", "support": "en", "native": null}},
+ {"id": "device-es-not-released", "in": {"device": ["es-MX"]}, "out": {"ui": "en", "support": "en", "native": null}},
+ {"id": "device-unreleased-then-vi", "in": {"device": ["fr-FR", "vi-VN"]}, "out": {"ui": "vi", "support": "vi"}},
+ {"id": "device-unknown", "in": {"device": ["xx-YY"]}, "out": {"ui": "en", "support": "en"}},
+ {"id": "no-input", "in": {}, "out": {"ui": "en", "support": "en", "native": null, "target": "es", "targetLocale": "es-MX", "level": "A1", "mode": "support"}},
+ {"id": "ui-vi-support-en", "in": {"ui": "vi", "support": "en"}, "out": {"ui": "vi", "support": "en"}},
+ {"id": "ui-en-support-es", "in": {"ui": "en", "support": "es"}, "out": {"ui": "en", "support": "es", "supportIsTarget": true}},
+ {"id": "ui-french-pending", "in": {"ui": "fr", "device": ["vi-VN"]}, "out": {"ui": "en", "requestedUi": "fr"}},
+ {"id": "support-french-pending", "in": {"ui": "vi", "support": "fr"}, "out": {"ui": "vi", "support": "vi", "requestedSupport": "fr"}},
+ {"id": "native-is-not-guessed", "in": {"ui": "vi", "support": "vi"}, "out": {"native": null}},
+ {"id": "native-declared", "in": {"ui": "en", "native": "fr"}, "out": {"native": "fr", "ui": "en", "support": "en"}},
+ {"id": "region-spain", "in": {"targetLocale": "es-ES"}, "out": {"targetLocale": "es-ES"}},
+ {"id": "region-underscore", "in": {"targetLocale": "es_es"}, "out": {"targetLocale": "es-ES"}},
+ {"id": "region-unknown", "in": {"targetLocale": "es-AR"}, "out": {"targetLocale": "es-MX"}},
+ {"id": "target-cannot-change", "in": {"target": "en", "ui": "en"}, "out": {"target": "es"}},
+ {"id": "b1-balanced", "in": {"level": "b1"}, "out": {"level": "B1", "mode": "balanced"}},
+ {"id": "c1-immersion", "in": {"level": "C1"}, "out": {"mode": "immersion"}},
+ {"id": "mode-chosen", "in": {"level": "A1", "mode": "immersion"}, "out": {"mode": "immersion"}},
+ {"id": "junk-values", "in": {"ui": "", "support": "auto", "level": "Z9", "mode": "x", "device": ["en-US"]}, "out": {"ui": "en", "support": "en", "level": "A1", "mode": "support"}},
+ {"id": "arabic-when-released", "in": {"ui": "ar"}, "released": {"ui": ["en", "ar"], "support": ["en", "ar"]}, "out": {"ui": "ar", "support": "ar", "dir": "rtl"}}
+]

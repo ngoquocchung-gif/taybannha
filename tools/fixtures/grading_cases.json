@@ -1,0 +1,182 @@
+[
+  {
+    "id": "ES01",
+    "mode": "meaning",
+    "locale": "es-MX",
+    "prompt": "Nói rằng bạn 20 tuổi.",
+    "answer": "Soy veinte años.",
+    "expected": "correct_usage",
+    "reason": "Dùng tener để nói tuổi. Mẫu đúng là Tengo veinte años."
+  },
+  {
+    "id": "ES02",
+    "mode": "meaning",
+    "locale": "es-MX",
+    "prompt": "Nói rằng bạn 20 tuổi.",
+    "answer": "Tengo veinte años.",
+    "expected": "accept",
+    "reason": "Không cần yo."
+  },
+  {
+    "id": "ES03",
+    "mode": "meaning",
+    "locale": "es-MX",
+    "prompt": "Nói rằng hôm nay bạn đang chán.",
+    "answer": "Soy aburrido.",
+    "expected": "meaning_shift",
+    "reason": "Soy aburrido diễn tả tôi là người tẻ nhạt. Đang chán có thể nói Estoy aburrido hoặc Estoy aburrida."
+  },
+  {
+    "id": "ES04",
+    "mode": "meaning",
+    "locale": "es-MX",
+    "prompt": "Nói rằng cuộc họp diễn ra ở phòng 2.",
+    "answer": "La reunión es en la sala dos.",
+    "expected": "accept",
+    "reason": "Dùng ser cho địa điểm tổ chức sự kiện."
+  },
+  {
+    "id": "ES05",
+    "mode": "agreement",
+    "locale": "es-MX",
+    "prompt": "Nói rằng bạn thích những cuốn sách.",
+    "answer": "Me gusta los libros.",
+    "expected": "correct_agreement",
+    "reason": "Me gustan los libros."
+  },
+  {
+    "id": "ES06",
+    "mode": "agreement",
+    "locale": "es-MX",
+    "prompt": "Mô tả nước lạnh.",
+    "answer": "El agua está fría.",
+    "expected": "accept",
+    "reason": "Agua là danh từ giống cái, dùng el ở số ít trong trường hợp này."
+  },
+  {
+    "id": "ES07",
+    "mode": "spelling",
+    "locale": "es-MX",
+    "prompt": "Viết từ có nghĩa là năm, đơn vị thời gian.",
+    "answer": "ano",
+    "expected": "different_word",
+    "reason": "año khác ano. Không bỏ dấu của ñ khi chấm."
+  },
+  {
+    "id": "ES08",
+    "mode": "spelling",
+    "locale": "es-MX",
+    "prompt": "Trả lời có bằng một từ.",
+    "answer": "Si",
+    "expected": "accent_required",
+    "reason": "Sí là lời khẳng định."
+  },
+  {
+    "id": "ES09",
+    "mode": "spelling",
+    "locale": "es-MX",
+    "prompt": "Viết đại từ anh ấy.",
+    "answer": "el",
+    "expected": "accent_required",
+    "reason": "él khác el."
+  },
+  {
+    "id": "ES10",
+    "mode": "spelling",
+    "locale": "es-MX",
+    "prompt": "Viết dạng quá khứ đơn của hablar, ngôi él.",
+    "answer": "hablo",
+    "expected": "wrong_form",
+    "reason": "habló khác hablo về thì và ngôi."
+  },
+  {
+    "id": "ES11",
+    "mode": "spelling",
+    "locale": "es-MX",
+    "prompt": "Viết tên đồ uống café bằng Unicode tổ hợp.",
+    "answer": "café",
+    "expected": "accept",
+    "reason": "NFC cho kết quả café."
+  },
+  {
+    "id": "ES12",
+    "mode": "spelling",
+    "locale": "es-MX",
+    "prompt": "Viết từ chỉ chim cánh cụt.",
+    "answer": "pinguino",
+    "expected": "diaeresis_required",
+    "reason": "Dạng đúng là pingüino."
+  },
+  {
+    "id": "ES13",
+    "mode": "region",
+    "locale": "es-MX",
+    "prompt": "Yêu cầu nước cam, chấp nhận biểu đạt tự nhiên.",
+    "answer": "Un zumo de naranja, por favor.",
+    "expected": "accept_with_region_note",
+    "reason": "Hợp lệ. Ở Mexico có thể gợi ý jugo."
+  },
+  {
+    "id": "ES14",
+    "mode": "region",
+    "locale": "es-ES",
+    "prompt": "Đặt câu hỏi cho một nhóm người, không giới hạn đại từ.",
+    "answer": "¿Ustedes quieren café?",
+    "expected": "accept",
+    "reason": "Cách xưng hô lịch sự hợp lệ."
+  },
+  {
+    "id": "ES15",
+    "mode": "conjugation",
+    "locale": "es-ES",
+    "prompt": "Chia querer hiện tại cho vosotros.",
+    "answer": "quieren",
+    "expected": "wrong_person",
+    "reason": "vosotros queréis. Không phủ nhận ustedes quieren trong bài khác."
+  },
+  {
+    "id": "ES16",
+    "mode": "meaning",
+    "locale": "es-MX",
+    "prompt": "Nói món quà này dành cho bạn.",
+    "answer": "Este regalo es para ti.",
+    "expected": "accept",
+    "reason": "Chấp nhận câu tương đương trong ngữ cảnh trao quà."
+  },
+  {
+    "id": "ES17",
+    "mode": "meaning",
+    "locale": "es-MX",
+    "prompt": "Điền động từ chia đúng vào Quiero que tú ___ mañana, dùng venir.",
+    "answer": "vengas",
+    "expected": "accept",
+    "reason": "Mong muốn với chủ thể khác dùng subjuntivo ở đây."
+  },
+  {
+    "id": "ES18",
+    "mode": "context",
+    "locale": "es-MX",
+    "prompt": "Dịch từ was khi không có thêm ngữ cảnh.",
+    "answer": "era",
+    "expected": "need_context",
+    "reason": "Có thể dùng era, fue, estaba hoặc estuvo. Không chấm sai khi thiếu câu."
+  },
+  {
+    "id": "ES19",
+    "mode": "speech",
+    "locale": "es-MX",
+    "prompt": "Nhận xét âm r/rr khi hệ thống chỉ cung cấp bản chép lời.",
+    "answer": "pero",
+    "expected": "insufficient_audio",
+    "reason": "Không tự gán điểm âm vị."
+  },
+  {
+    "id": "ES20",
+    "mode": "meaning",
+    "locale": "es-MX",
+    "prompt": "Trong lần kể về một thói quen thời bé, điền De niño, todos los veranos ___ a la playa, dùng ir.",
+    "answer": "iba",
+    "expected": "accept",
+    "reason": "Imperfecto diễn tả thói quen trong bối cảnh này."
+  }
+]
