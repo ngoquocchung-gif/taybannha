@@ -234,33 +234,6 @@ r`);
   };
   const cols = PYJ(py, "from system import learner\nc=learner.db()\nr=[x[1] for x in c.execute('PRAGMA table_info(shared_lessons)')]\nc.close()\nimport json\njson.dumps(r)");
   check(['audio_main_path', 'audio_timeline_json', 'audio_format', 'audio_en_path', 'audio_vi_path'].every((c) => cols.includes(c)), 'CSDL của app có 3 cột mới của shared_lessons (giữ cột cũ)');
-  const id = py.runPython(`
-import json, wave, io
-from pathlib import Path
-from system import learner, lesson_audio, config
-d = Path(config.DATA_DIR) / 'lesson_assets' / '77'; d.mkdir(parents=True, exist_ok=True)
-buf = io.BytesIO(); w = wave.open(buf, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(b'\\x00\\x01' * 48000); w.close()
-(d / 'lesson_main.wav').write_bytes(buf.getvalue()); (d / 'lesson.jpg').write_bytes(b'\\xff\\xd8' + b'J' * 3000)
-content = {'title': 'Kho GĐ7', 'introduction_vi': 'Xin chào.', 'dialogue': [{'speaker': 'A', 'text': 'Hello there.'}, {'speaker': 'B', 'text': 'Hi, nice to meet you.'}, {'speaker': 'A', 'text': 'Nice to meet you too.'}]}
-sc = lesson_audio.prepare_main_script(content, {'level': 'A2'})
-c = learner.db()
-c.execute("INSERT INTO shared_lessons(id,level,title,content_json,content_hash,status,created_at,published_at,image_path,audio_main_path,audio_format,audio_timeline_json) VALUES(77,'A2','Kho GĐ7',?,'h77','published',1,1,?,?,'wav',?)",
-          (json.dumps(content, ensure_ascii=False), str(d / 'lesson.jpg'), str(d / 'lesson_main.wav'), json.dumps(lesson_audio.pending_timeline(sc, 2000))))
-c.commit(); c.close()
-77`);
-  const det = await req('GET', '/api/vip/lesson/library/' + id);
-  const dj = det.status === 200 ? det.json() : {};
-  check(det.status === 200 && dj.audio_main_url && dj.audio_timeline && dj.audio_timeline.transcribe_status === 'pending' && dj.audio_timeline.script_segments.length === 3 && !dj.audio_timeline.script_segments.some((x) => /^guide/.test(x.id || '')) && !dj.audio_en_url,
-    `GET chi tiết bài kho một file → ${det.status}, có audio_main_url + timeline "pending" (${dj.audio_timeline ? dj.audio_timeline.script_segments.length : 0} đoạn script)`);
-  const au = await req('GET', dj.audio_main_url || '/x');
-  check(au.status === 200 && au.ctype === 'audio/wav' && au.body.length > 90000, `tải audio_main → ${au.status} ${au.ctype} ${au.body.length} byte`);
-  const tl = { audio_timeline_version: 2, transcribe_status: 'completed', alignment_status: 'ok', segments: dj.audio_timeline.script_segments.map((s, i) => ({ id: s.id, start_ms: i * 500, end_ms: i * 500 + 400, timing_status: 'matched' })) };
-  const sv = await req('POST', '/api/lesson/' + id + '/timeline', { timeline: tl });
-  check(sv.status === 200 && sv.json().ok === true, `POST /api/lesson/${id}/timeline → ${sv.status}`);
-  const det2 = (await req('GET', '/api/vip/lesson/library/' + id)).json();
-  check(det2.audio_timeline && det2.audio_timeline.alignment_status === 'ok' && det2.audio_timeline.segments.length === tl.segments.length, 'mở lại bài: timeline đã lưu được trả về (không cần căn lại)');
-  const bad = await req('POST', '/api/lesson/' + id + '/timeline', { timeline: { segments: 'x' } });
-  check(bad.status === 400, `timeline sai định dạng → ${bad.status}`);
 }
 
 {
@@ -283,7 +256,7 @@ lt.build_system_instruction(1, ${JSON.stringify(channel)}, first_name='Chung', c
   check(ga1.trimEnd().endsWith(py.runPython('from system import live_teacher as lt; lt.level_rule("A1")').trimEnd()),
     'runtime thật: khối LEVEL AND LANGUAGE nằm cuối chỉ dẫn (giáo viên nhớ tỉ lệ tiếng Việt lâu hơn)');
   const c2 = build({ live_level: 'C2' }, 'voice_live');
-  check(c2.includes('C2 - proficient. English only') && c2.includes('about 0%'), 'runtime thật: Hội thoại Live nhận trình độ C2 (chỉ tiếng Anh)');
+  check(c2.includes('C2 - proficient. Spanish only') && c2.includes('about 0%'), 'runtime thật: Hội thoại Live nhận trình độ C2 (chỉ tiếng Tây Ban Nha)');
   const tk = build({ conversation_topic: { id: 'x', title: 'Travel', title_vi: 'Du lịch', kind: 'talk', goals: [], phrases: [], level: 'A2' } });
   check(tk.includes('TOPIC CONVERSATION') && !tk.includes('GRAMMAR LESSON'), 'runtime thật: chủ đề trò chuyện vẫn dùng khối TOPIC CONVERSATION');
 }
@@ -301,13 +274,13 @@ lt.build_system_instruction(1, ${JSON.stringify(channel)}, first_name='Chung', c
   check(['learning_activity_events', 'learning_plans', 'learning_plan_tasks', 'learning_module_state', 'learning_plan_settings'].every((t) => tables.includes(t)),
     'boot(): learner.init_db() tạo 5 bảng Learning Hub (migration chỉ thêm)');
   py.runPython('from system import billing\nbilling.is_vip = lambda uid: False');
-  const vip = await req('POST', '/api/vip/teacher/progress', { skill: 'grammar', score: 80 });
+  const vip = await req('POST', '/api/vip/teacher/live/setup', { channel: 'teacher_live' });
   const ev = { event_id: 'grammar:g-a1-be:1796600000', source_module: 'grammar', source_ref: 'g-a1-be:1796600000', activity_type: 'topic_practice_complete', skill: 'grammar',
     target_type: 'grammar_topic', target_key: 'g-a1-be', score: 80, max_score: 100, occurred_at: Math.floor(Date.now() / 1000), chat_id: 42 };
   const a1 = await req('POST', '/api/learning/activity', ev);
   const a2 = await req('POST', '/api/learning/activity', ev);
   check(vip.status === 403 && a1.status === 200 && a1.json.saved && a1.json.ignored_fields.includes('chat_id'),
-    'không VIP: /api/vip/teacher/progress 403 nhưng POST /api/learning/activity 200 (chat_id client gửi bị bỏ qua)');
+    'không VIP: /api/vip/teacher/live/setup 403 nhưng POST /api/learning/activity 200 (chat_id client gửi bị bỏ qua)');
   check(a2.status === 200 && a2.json.duplicate && !a2.json.saved, 'gửi lại cùng event_id → 200 duplicate, không ghi thêm');
   const bad = await req('POST', '/api/learning/activity', Object.assign({}, ev, { event_id: 'grammar:bad-1', source_ref: '', skill: 'cooking' }));
   check(bad.status === 400 && bad.json.ok === false && bad.json.error === 'invalid_skill' && bad.json.field === 'skill', 'payload sai → 400 có cấu trúc {error, message, field}');

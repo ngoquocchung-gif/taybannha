@@ -176,7 +176,7 @@ check(v6i['count'] == 2, '6000 từ: đếm đúng 2 từ đến hạn (không t
 check('grammar:g-a1-be' in ids and next(i for i in q['items'] if i['item_id'] == 'grammar:g-a2-past')['reason'] == 'weak_area',
       'Ngữ pháp: chủ điểm quá hạn = due, chủ điểm yếu (30%) = weak_area; id sai bị bỏ')
 check(len(ids) == len(set(ids)), 'không có item trùng')
-LINK_RX = re.compile(r'^(/webapp/(tu6000/#/(review|learn)|grammar(\?topic=[a-z0-9\-]+|#/review)?|practica\?mode=(review|speak|quick)(&(goal|skill)=[a-z_]+)?|leccion\?id=es-[a-z0-9\-]+|vip\?teacher=1)|cmd:/ontap|tile:menu:(speaking|listening|writing|vocab|lesson|grammar|roleplay|quiz))$')
+LINK_RX = re.compile(r'^(/webapp/(tu6000/#/(review|learn)|grammar(\?topic=[a-z0-9\-]+|#/review)?|practica\?mode=(review|speak|quick)(&(goal|skill)=[a-z_]+)?|leccion\?id=es-[a-z0-9\-]+|profesor)|cmd:/ontap|tile:menu:(speaking|listening|writing|vocab|lesson|grammar|roleplay|quiz))$')
 check(all(LINK_RX.match(i['deep_link']) for i in q['items']), 'mọi deep link thuộc danh sách route đã xác minh')
 reasons = [i['reason'] for i in q['items']]
 first_non_due = next((k for k, r in enumerate(reasons) if r != 'due'), len(reasons))

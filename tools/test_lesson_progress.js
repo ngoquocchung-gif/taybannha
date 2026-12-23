@@ -28,8 +28,7 @@ function fetchBy(rules, okDelayMs) {
 
 function harness(rules, okDelayMs) {
   const steps = [];
-  const stop = new Error('stop-after-generation');
-  const ui = { step: (id, st, text) => steps.push({ id, st, text: text || '' }), lesson() { throw stop; }, image() {}, audio() {}, lessonAudio() {} };
+  const ui = { step: (id, st, text) => steps.push({ id, st, text: text || '' }) };
   const api = {
     post: async (url) => {
       if (url === '/api/vip/lesson/context') return { job_id: 'j1', models: MODELS, prompt: 'p', context: { place: 'seminar room' }, topic: '' };
@@ -38,17 +37,17 @@ function harness(rules, okDelayMs) {
     },
   };
   const deps = {
-    ui, api,
+    ui, api, store: { save: async () => {} },
     makeGemini: () => Core.createGemini({ fetch: fetchBy(rules, okDelayMs), getKeys: () => ['AIzaKEY_ONE_00000000000'], models: MODELS, ttsModels: [], ttsVoices: ['Kore'], sleep: async () => {}, reportModel() {}, reportNoFree() {} }),
   };
-  return { steps, deps, stop };
+  return { steps, deps };
 }
 
 const generateTexts = (steps) => steps.filter((s) => s.id === 'generate').map((s) => s.text);
 
 test('bước "AI đang tạo bài học" chỉ hiện số giây, dù các model đầu bị 503 hoặc không có gói miễn phí', async () => {
   const h = harness({ 'gemini-4-hydrogen': { status: 503, message: 'overloaded' }, 'gemini-3.8-flash': { status: 429, message: NO_FREE } }, 1300);
-  await assert.rejects(Core.createLesson(h.deps, { topic: '' }), (e) => e === h.stop);
+  assert.strictEqual((await Core.createLesson(h.deps, { topic: '' })).ok, true);
   const texts = generateTexts(h.steps);
   const running = h.steps.filter((s) => s.id === 'generate' && s.st === 'run').map((s) => s.text).filter(Boolean);
   assert.ok(running.length >= 1, 'đồng hồ giây phải chạy: ' + JSON.stringify(texts));
@@ -58,7 +57,7 @@ test('bước "AI đang tạo bài học" chỉ hiện số giây, dù các mode
 
 test('bước tạo bài xong không in tên model', async () => {
   const h = harness({}, 0);
-  await assert.rejects(Core.createLesson(h.deps, { topic: '' }), (e) => e === h.stop);
+  assert.strictEqual((await Core.createLesson(h.deps, { topic: '' })).ok, true);
   const done = h.steps.filter((s) => s.id === 'generate' && s.st === 'ok');
   assert.strictEqual(done.length, 1);
   assert.strictEqual(done[0].text, '');

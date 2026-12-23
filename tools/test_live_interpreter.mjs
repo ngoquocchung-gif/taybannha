@@ -195,7 +195,7 @@ const F = () => new Float32Array(240);
   setPlay(3000);
   for (let i = 0; i < 10; i++) { it.onPcm(pcm(0.02)); t0.v += 20; }
   check(fwd.length === 0, 'tiết kiệm quota + loa ngoài: lúc micro nghỉ không gửi gì');
-  it.setSilenceGate(false); setPlay(0); t0.v += 2000;
+  it.tuning.silenceGate = false; setPlay(0); t0.v += 2000;
   for (let i = 0; i < 5; i++) { it.onPcm(pcm(0.0005)); t0.v += 20; }
   check(fwd.length === 5 && it.publicStats().silenceGate === false, 'tắt tiết kiệm quota giữa phiên → gửi liên tục ngay');
 }
@@ -290,8 +290,8 @@ const F = () => new Float32Array(240);
   const { it } = makeIt(w, { on: { output: (o) => outs.push(o) } });
   it.setOutputMode('headphones');
   check(it.tuning.echoGuard === false && outs.at(-1).effective === 'headphones', 'chọn Tai nghe → micro luôn nghe');
-  it.setHeadphones(false);
-  check(it.outputState().mode === 'speaker' && it.tuning.echoGuard === true, 'API cũ setHeadphones(false) → Loa ngoài');
+  it.setOutputMode('speaker');
+  check(it.outputState().mode === 'speaker' && it.tuning.echoGuard === true, 'chọn Loa ngoài → bật chống vọng');
   it.setOutputMode('auto');
   it.output.detected = 'Bluetooth headset'; it._applyOutput();
   check(it.outputState().effective === 'headphones' && it.tuning.echoGuard === false, 'Tự động + đã nhận tai nghe Bluetooth → không chặn micro');

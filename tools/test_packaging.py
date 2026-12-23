@@ -162,13 +162,17 @@ if (APP / 'www').exists():
     W = APP / 'www'
     product = json.loads((APP / 'bot' / 'product.json').read_text(encoding='utf-8'))
     names = [p.relative_to(W).as_posix() for p in W.rglob('*') if p.is_file()]
-    need = ['webapp/leccion.html', 'webapp/practica.html', 'webapp/grammar.html', 'webapp/es_content.js', 'webapp/es_grader.js', 'webapp/es_ui.js', 'product.js']
+    need = ['webapp/leccion.html', 'webapp/crear.html', 'webapp/lesson_files.js', 'webapp/vip_lesson_core.js', 'webapp/practica.html', 'webapp/grammar.html', 'webapp/es_content.js', 'webapp/es_grader.js', 'webapp/es_ui.js', 'product.js']
     check(all(n in names for n in need), 'www/ có trang bài học, luyện tập, ngữ pháp và nội dung', [n for n in need if n not in names])
-    hidden = [n for n in names if re.search(r'exam|vocab6000|teacher_|vip\.html|career|translator|voice\.html|speaking|listening|writing|quiz|hoc_homnay|taobai|ads\.js|premium|community|word_audio', n)]
+    features = json.loads((APP / 'bot' / 'product.json').read_text(encoding='utf-8'))['features']
+    pages = {'vocab': r'vocab6000|word_audio', 'teacher': r'profesor|live_teacher', 'career': 'career', 'interpreter': r'interprete\.|live_interpreter|interpreter_facts', 'speaking': 'speaking', 'listening': 'listening',
+             'writing': 'writing', 'quiz': 'quiz', 'ads': r'ads\.js', 'pro': 'premium', 'community': 'community'}
+    off = '|'.join(['hoc_homnay', 'taobai'] + [rx for f, rx in pages.items() if features[f] is not True])
+    hidden = [n for n in names if re.search(off, n)]
     check(not hidden, 'www/ không chứa trang và kho của phần đang ẩn', hidden[:5])
     z = zipfile.ZipFile(W / 'bot.zip')
     inside = z.namelist()
-    check({'bot/content/es/bank.json', 'bot/content/es/grammar.json', 'bot/content/es/lessons/es-a1-cafe-001.json', 'bot/product.json'} <= set(inside), 'bot.zip có nội dung tiếng Tây Ban Nha')
+    check({'bot/content/es/bank.json', 'bot/content/es/grammar.json', 'bot/content/es/ideas.json', 'bot/content/es/lessons/es-a1-cafe-001.json', 'bot/product.json'} <= set(inside), 'bot.zip có nội dung tiếng Tây Ban Nha')
     data = [n for n in inside if re.search(r'6000.*\.(json|db|csv)|words.*\.json|\.db$|\.wav$|\.mp3$', n)]
     check(not data, 'bot.zip không chứa kho từ tiếng Anh', data[:5])
     old = []

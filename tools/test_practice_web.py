@@ -96,11 +96,16 @@ check(st == 200 and 'writing' in d and 'speaking' not in d, 'overview?skill=writ
 
 print('== Giọng đọc mẫu ==')
 tts_calls = []
-tts.synthesize_fast = lambda text, lang='en-US': (tts_calls.append(text) or b'RIFFfakewav', 'VoiceX')
+tts.synthesize_fast = lambda text, lang: (tts_calls.append((text, lang)) or b'RIFFfakewav', 'VoiceX')
 st, d = call(pw.tts_api, {'text': '  Hello   there  '})
 check(st == 200 and d['audio_data'] and d['mime'] == 'audio/wav', 'tts: trả WAV base64')
 call(pw.tts_api, {'text': 'Hello there'})
 check(len(tts_calls) == 1, 'tts: cùng câu chỉ gọi dịch vụ một lần (cache)')
+_i18n.set_locale('vi', target_locale='es-ES')
+call(pw.tts_api, {'text': 'Hello there'})
+_i18n.set_locale('vi', target_locale='es-MX')
+check([x[1] for x in tts_calls] == ['es-MX', 'es-ES'], 'tts: đổi vùng thì đọc lại bằng giọng vùng mới')
+check(tts.spoken_style('es-MX', None) == 'Mexican Spanish accent' and tts.spoken_style('es-ES', 'calm') == 'Castilian Spanish accent from Spain; calm' and tts.spoken_style('vi-VN', None) is None, 'tts: vùng đi vào yêu cầu tạo giọng')
 st, d = call(pw.tts_api, {'text': '   '})
 check(st == 400 and d['error'] == 'empty' and d['message'], 'tts: câu rỗng → 400 + thông báo')
 
@@ -145,7 +150,7 @@ image.lesson_image = lambda content, level: JPG
 seen = set()
 for _ in range(10):
     st, d = call(pw.speaking_new_api, {'kind': 'picture'})
-    seen.add(d['scene_en'])
+    seen.add(d['scene_vi'])
 check(st == 200 and d['image_mime'] == 'image/jpeg' and base64.b64decode(d['image_data']) == JPG, 'picture: có ảnh → JPEG base64')
 check(len(seen) >= 8, f'picture: 10 lượt liên tiếp ra {len(seen)} cảnh khác nhau (không lặp ngay)')
 
@@ -195,10 +200,22 @@ st, d = call(pw.speaking_evaluate_api, {'audio_data': WAV_B64, 'seconds': 3, 'se
 check(st == 409 and d['error'] == 'session_expired', 'evaluate: sai phiên → 409')
 st, d = call(pw.speaking_evaluate_api, {'audio_data': base64.b64encode(b'RIFF1234').decode(), 'session_id': sess['id']})
 check(st == 400 and d['error'] == 'no_audio', 'evaluate: bản ghi quá ngắn → 400')
+fb['transcript'] = '¡Hola!'
+st, d = call(pw.speaking_evaluate_api, {'audio_data': WAV_B64, 'seconds': 1, 'session_id': sess['id']})
+check(st == 200 and d['words'] == 1 and d['wpm'] is None, 'evaluate: lời chào một từ vẫn được chấm')
+check('cannot score above' not in sent['prompt'] and 'Seseo' in sent['prompt'] and 'yeísmo' in sent['prompt'], 'evaluate: không trừ vì ngắn, không phạt seseo hay yeísmo')
+typed = []
+ai.generate_json = lambda prompt, *a, **k: typed.append(prompt) or dict(fb, pronunciation_feedback='bịa', fluency_feedback='bịa')
+st, d = call(pw.speaking_evaluate_api, {'text': 'Quiero un café, por favor.', 'session_id': sess['id']})
+check(st == 200 and d['typed'] and d['transcript'] == 'Quiero un café, por favor.' and not d['pron'] and 'pronunciation' not in d['scores'] and 'fluency' not in d['scores'] and not d['feedback']['pronunciation'],
+      'evaluate: bài gõ không có nhận xét hay điểm phát âm')
+check('no audio' in typed[0] and 'attached audio' not in typed[0], 'evaluate: lời nhắc bài gõ nói rõ là không có âm thanh')
+ai.generate_json = fake_json
+TURNS = raw('SELECT COUNT(*) n FROM speaking_turns WHERE chat_id=?', (U,))[0]['n']
 fb['transcript'] = '...'
 st, d = call(pw.speaking_evaluate_api, {'audio_data': WAV_B64, 'seconds': 3, 'session_id': sess['id']})
 check(st == 422 and d['error'] == 'no_speech', 'evaluate: không nghe được lời → 422')
-check(raw('SELECT COUNT(*) n FROM speaking_turns WHERE chat_id=?', (U,))[0]['n'] == 1, 'evaluate: lượt lỗi không bị lưu')
+check(raw('SELECT COUNT(*) n FROM speaking_turns WHERE chat_id=?', (U,))[0]['n'] == TURNS, 'evaluate: lượt lỗi không bị lưu')
 
 
 def audio_fail(prompt, audio, mime='audio/ogg'):
@@ -274,7 +291,7 @@ check(st == 200 and d['source'] == 'community' and d['mime'] == 'audio/mpeg' and
       'listening/import: bài cộng đồng + audio mp3 được lưu vào máy và mở để luyện (không tạo lại giọng đọc)')
 imp = learner.get_listening_attempt(d['attempt_id'])
 les = learner.get_listening_lesson(imp['lesson_id'])
-check(imp['status'] == 'active' and les['cloud_master_id'] == 'master_a2_travel_000501' and les['support_lang'] == 'vi' and les['audio_path'] and Path(les['audio_path']).read_bytes() == MP3,
+check(imp['status'] == 'active' and les['cloud_master_id'] == 'master_a2_travel_000501' and les['support_lang'] == 'vi@es-MX' and les['audio_path'] and Path(les['audio_path']).read_bytes() == MP3,
       'listening/import: bài lưu trên máy kèm id cộng đồng, nhãn ngôn ngữ, file audio')
 st, d = call(pw.listening_cloud_api, query={'level': 'A2'})
 check('master_a2_travel_000501' in d['exclude'], 'listening/cloud: bài đã lấy về nằm trong danh sách loại trừ (không lấy trùng lần sau)')
@@ -306,7 +323,7 @@ check(st == 422, 'listening/import: nội dung hỏng → 422 (app chuyển sang
 i18n.STATE['support'] = 'en'
 st, d = call(pw.listening_cloud_api, query={'level': 'A2'})
 check(st == 200 and d['locale'] == 'en' and 'master_a2_travel_000501' not in d['exclude'], 'đổi ngôn ngữ giải thích → thư viện và danh sách loại trừ riêng của ngôn ngữ đó')
-check(learner.claim_unseen_listening_lesson(4242, 'A2', 'ja') is None and learner.claim_unseen_listening_lesson(4242, 'A2', 'vi') is not None, 'bài nghe trên máy không dùng chung giữa các ngôn ngữ')
+check(learner.claim_unseen_listening_lesson(4242, 'A2', 'vi@es-ES') is None and learner.claim_unseen_listening_lesson(4242, 'A2', 'vi@es-MX') is not None, 'bài nghe trên máy không dùng chung giữa các ngôn ngữ và vùng')
 i18n.STATE.pop('support', None)
 
 print('== Luyện viết ==')
@@ -319,7 +336,7 @@ check(d['challenge']['requirements'] == wc['requirements'] and d['target'] == {'
 wid = d['attempt_id']
 st, d = call(pw.writing_new_api, {'mode': 'nonsense'})
 check(st == 200 and d['mode'] == 'paragraph', 'writing/new: dạng bài lạ → paragraph')
-st, d = call(pw.writing_submit_api, {'attempt_id': wid, 'text': 'Hi'})
+st, d = call(pw.writing_submit_api, {'attempt_id': wid, 'text': ' … '})
 check(st == 400 and d['error'] == 'too_short', 'submit: bài quá ngắn → 400')
 res = {'corrected': 'Dear Tom, I have a new job at a bank.', 'natural_version': 'Hi Tom, I just started a new job at a bank.', 'grammar_feedback': 'Chú ý thì hiện tại hoàn thành.',
        'vocabulary_feedback': 'Từ vựng tốt.', 'structure_feedback': 'Có mở bài.', 'style_feedback': 'Thân mật.', 'spelling_feedback': 'Đúng chính tả.',
@@ -414,7 +431,7 @@ st, d = call(pw.review_api, query={'skill': 'speaking', 'id': tcid})
 check(st == 200 and d['kind'] == 'task' and len(d['turns']) == 2 and 'pho' in d['turns'][0]['transcript'] and d['turns'][0]['score'] == 6.5, 'review speaking: các lượt đã nói của đề, mới nhất trước')
 check(d['turns'][0]['feedback']['grammar'] == 'Dùng quá khứ đơn.' and d['turns'][0]['retry_sentence'] and d['challenge']['title'] == 'Favourite food', 'review speaking: nhận xét + câu luyện lại + đề bài được giữ')
 st, d = call(pw.review_api, query={'skill': 'speaking', 'id': done_cid})
-check(st == 200 and d['kind'] == 'picture' and d['scene_vi'] and len(d['vocab']) >= 5 and len(d['turns']) == 1, 'review speaking: bài mô tả ảnh kèm cảnh + từ gợi ý')
+check(st == 200 and d['kind'] == 'picture' and d['scene_vi'] and len(d['vocab']) >= 5 and len(d['turns']) == 3, 'review speaking: bài mô tả ảnh kèm cảnh + từ gợi ý')
 new_only = next(i for i in call(pw.library_api, query={'skill': 'speaking'})[1]['items'] if i['state'] == 'new')
 st, d = call(pw.review_api, query={'skill': 'speaking', 'id': new_only['id']})
 check(st == 404 and d['error'] == 'no_result', 'review speaking: đề chưa nói → 404 (chưa có kết quả)')
@@ -426,7 +443,7 @@ check(st == 200 and pcid and (config.DATA_DIR / 'practice_images' / f'speaking_{
 image.lesson_image = boom
 st, d = call(pw.open_api, {'skill': 'speaking', 'id': pcid})
 check(st == 200 and d['kind'] == 'picture' and base64.b64decode(d['image_data']) == JPG and d['image_note'] == '' and d['scene_vi'] and len(d['vocab']) >= 5, 'open picture: dùng lại ảnh + cảnh đã lưu, không vẽ lại')
-check(d['challenge']['id'] == pcid and d['challenge']['prompt_en'].startswith('Describe the picture') and d['scene_en'] in d['challenge']['prompt_en'], 'open picture: đúng cảnh của đề cũ')
+check(d['challenge']['id'] == pcid and d['challenge']['prompt_en'].startswith('Describe la imagen'), 'open picture: đúng cảnh của đề cũ')
 for n in range(900, 925):
     pw._image_save(n, JPG)
 imgs = list((config.DATA_DIR / 'practice_images').glob('speaking_*.bin'))

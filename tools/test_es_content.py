@@ -93,15 +93,8 @@ spain = ' '.join(t for _c, k, t in materialize(lessons[0], 'es-ES', 'en') if k =
 check('zumo' in spain and 'euros' in spain and 'jugo' not in spain and 'pesos' not in spain, 'bản Tây Ban Nha dùng zumo và euro')
 
 print('Hai nơi hiển thị dùng chung một nguồn')
-script = r"""
-const fs=require('fs');const read=(n)=>JSON.parse(fs.readFileSync('bot/content/es/'+n+'.json','utf8'));
-global.window={ES_CONTENT:{grammar:read('grammar')},AppI18n:{support:()=>'vi',targetLocale:()=>'es-MX'}};
-require(process.cwd()+'/bot/webapp/teacher_grammar.js');console.log(JSON.stringify(window.TEACHER_GRAMMAR));
-"""
-room = json.loads(subprocess.run(['node', '-e', script], cwd=APP, capture_output=True, text=True, check=True).stdout)
-check([t['id'] for t in room['topics']] == [t['id'] for t in topics], 'phòng giáo viên và trang ngữ pháp cùng ID')
-check(all([p[0] for p in a['p']] == [e['es'] if isinstance(e['es'], str) else e['es']['es-MX'] for e in b['examples']] for a, b in zip(room['topics'], topics)), 'cùng câu ví dụ')
-check(all(t['vi'] and t['d'] and t['f'] and t['g'] and t['p'] and t['m'] for t in room['topics']), 'phòng giáo viên có đủ trường cần dùng')
+room = (APP / 'bot' / 'webapp' / 'profesor.js').read_text(encoding='utf-8')
+check('C.grammar.topics.map((g) =>' in room and 'id: g.id' in room and 'g.examples.map' in room, 'phòng giáo viên lấy ID, câu ví dụ và lỗi từ grammar.json')
 
 print('Câu trong ngân hàng')
 bad = [k for k, x in G.items.items() if x['goal'] not in G.goals or not three(x['prompt'])]

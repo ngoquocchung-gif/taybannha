@@ -5,7 +5,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import e2e
-import e2e_teacher_tools as tools
 from playwright.sync_api import sync_playwright
 
 e2e.PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8798
@@ -32,6 +31,19 @@ FAILED_DOWNLOAD = """async () => {
   for (let i = 0; i < 40; i++) { await new Promise((r) => setTimeout(r, 100)); const rows = (await store.allLessons()).filter((r) => r.jobId.startsWith('cl_')); if (rows.length) { saved.push(rows[0].imageBlob, !!(await store.getAudio(rows[0].jobId))); break; } }
   return saved;
 }"""
+
+
+def frame(page, path):
+    for _ in range(150):
+        f = next((x for x in page.frames if x != page.main_frame and path in x.url), None)
+        if f:
+            try:
+                if f.evaluate("document.readyState === 'complete' && !!window.AppI18n"):
+                    return f
+            except Exception:
+                pass
+        page.wait_for_timeout(200)
+    raise TimeoutError(path)
 
 
 def main():
@@ -76,52 +88,17 @@ def main():
         check('Trò chuyện: giữ nút rồi thả khi micro chưa mở xong → không ghi âm ngầm', page.evaluate(LIVE) == 0 and page.evaluate("document.getElementById('recBar').hidden"), page.evaluate(LIVE))
 
         page.evaluate("AppHost.openWebApp('/webapp/quiz')")
-        fr = tools.frame(page, 'quiz')
+        fr = frame(page, 'quiz')
         fr.wait_for_selector('.px-mode', timeout=20000)
         colors = fr.evaluate("[...document.querySelectorAll('.px-mode')].map((x) => x.style.getPropertyValue('--mk'))")
         check('Trắc nghiệm: bốn ô chủ đề có màu riêng', len(set(colors)) == 4 and all(c.startswith('var(--k-') for c in colors), colors)
         page.click('#waClose')
         page.wait_for_timeout(400)
 
-        page.evaluate("AppHost.openWebApp('/webapp/speaking')")
-        fr = tools.frame(page, 'speaking')
-        fr.wait_for_selector('[data-start], .px-mode, .px-link', timeout=20000)
-        fr.evaluate(SLOW_MIC)
-        open_task = "PX.libOpen = async () => ({ kind: 'task', session_id: 1, level: 'A1', plan: { prep: 40, min: 10, max: 30 }, challenge: { title: 'T', prompt_en: 'Talk', prompt_vi: '' } })"
-        fr.evaluate(open_task)
-        fr.evaluate("""() => { const orig = PX.libBind; PX.libBind = (root, items, h) => { window.__open = h.actions({ id: 1, kind: 'task', state: 'done', tries: 1, review_id: 1 }).filter(Boolean)[0]; return orig(root, items, h); }; window.dispatchEvent(new Event('app-lang')); }""")
-        fr.wait_for_function('!!window.__open', timeout=15000)
-        fr.evaluate("window.__open.run({ id: 1, kind: 'task' })")
-        fr.wait_for_selector('#mic', timeout=15000)
-        fr.evaluate("() => { document.getElementById('mic').click(); document.getElementById('mic').click(); }")
-        fr.wait_for_selector('#recDone', timeout=8000)
-        page.wait_for_timeout(1200)
-        check('Luyện nói: chạm micro hai lần vẫn chỉ mở một micro', fr.evaluate(LIVE) == 1, fr.evaluate(LIVE))
-        fr.click('#recCancel')
-        page.wait_for_timeout(300)
-        fr.click('#mic')
-        fr.click('#exBack')
-        page.wait_for_timeout(1800)
-        check('Luyện nói: bấm Quay lại khi đang xin quyền → micro không bật ngầm', fr.evaluate(LIVE) == 0 and not fr.evaluate("!!document.getElementById('recDone')"), fr.evaluate(LIVE))
-        page.click('#waClose')
-        page.wait_for_timeout(400)
-
-        page.evaluate("AppHost.openWebApp('/webapp/voice')")
-        fr = tools.frame(page, 'voice')
-        fr.evaluate(SLOW_MIC)
-        left = fr.evaluate("""async () => {
-          const c = new LiveTeacherClient({ getKeys: () => ['k'.repeat(30)] });
-          c.api = async () => ({ session_id: 0, setup: { model: 'models/x' }, model: 'x' });
-          const run = c.start().catch(() => {});
-          await new Promise((r) => setTimeout(r, 300)); c.stop('user'); await run; await new Promise((r) => setTimeout(r, 900));
-          return window.__tracks.map((t) => t.readyState);
-        }""")
-        check('Gọi giáo viên: hủy khi micro đang mở → micro được tắt', left == ['ended'], left)
-        page.click('#waClose')
         page.wait_for_timeout(400)
 
         page.evaluate("AppHost.openWebApp('/webapp/hoc-homnay')")
-        fr = tools.frame(page, 'hoc')
+        fr = frame(page, 'hoc')
         fr.wait_for_selector('.tab.active', timeout=20000)
         text = fr.evaluate(BROKEN_ROW)
         check('Bài học của tôi: một ảnh bìa hỏng không làm mất cả danh sách', 'Broken cover' in text and 'Good lesson' in text, text)

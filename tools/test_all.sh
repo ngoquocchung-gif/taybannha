@@ -34,8 +34,8 @@ if [ "$JSBAD" = 0 ]; then echo "--- OK: node --check"; else echo "--- LỖI: nod
 step "Bản dựng"
 STRICT_PATCHES=1 run python3 tools/build.py bot
 
-PY_TESTS="identity packaging commercial_config i18n language_context es_content es_grader error_taxonomy error_review learning_hub
-  runtime_py models model_registry quota user_text reminder_defaults rtl live_webapp_audio lesson_single_audio practice_web teacher_persona community_library v6_list_audio"
+PY_TESTS="identity packaging commercial_config i18n language_context es_content es_grader lesson_contract error_taxonomy error_review learning_hub
+  runtime_py models model_registry quota user_text reminder_defaults rtl lesson_audio practice_web teacher_persona live_teacher interpreter_history community_library v6_list_audio"
 for t in $PY_TESTS; do step "$t"; run python3 "tools/test_$t.py"; done
 for t in tools/test_*.mjs tools/test_*.js; do
   case "$t" in *test_pyodide.mjs) continue;; esac
@@ -43,6 +43,7 @@ for t in tools/test_*.mjs tools/test_*.js; do
 done
 if [ "${RUN_PYODIDE_TESTS:-1}" != "0" ]; then step "test_pyodide (môi trường Python thật)"; run node tools/test_pyodide.mjs; fi
 if [ "${RUN_E2E:-0}" = "1" ]; then step "e2e_vozneli (trọn buổi học ngoại tuyến trên Chromium)"; run python3 tools/e2e_vozneli.py; fi
+if [ "${RUN_E2E:-0}" = "1" ]; then step "e2e_ai_lesson (tạo bài bằng AI, Gemini giả lập)"; run python3 tools/e2e_ai_lesson.py; fi
 
 echo
 if [ "$FAIL" = 0 ]; then echo "✅ test_all: tất cả đều đạt"; else echo "❌ test_all: có bước lỗi"; fi

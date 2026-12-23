@@ -74,50 +74,5 @@ try:
 except Exception as exc:
     check(False, f'live_webapp không nạp được: {exc!r}')
 
-print('giao diện chọn giáo viên (đợt 19) – kiểm tĩnh nguồn; hành vi thật do tools/e2e_teacher_voice.py kiểm trên trình duyệt')
-vip = (APP / 'bot' / 'webapp' / 'vip.html').read_text(encoding='utf-8')
-tr = (APP / 'bot' / 'webapp' / 'teacher_room.js').read_text(encoding='utf-8')
-m1 = re.search(r'id="trOpenTopics">.*?<b>(.*?)</b>', vip)
-m2 = re.search(r'id="trOpenGrammar">.*?<b>(.*?)</b>', vip)
-check(m1 and m1.group(1) == 'Trò chuyện với cô Lily theo chủ đề', f'vip.html: nút chủ đề = "{m1 and m1.group(1)}"')
-check(m2 and m2.group(1) == 'Học ngữ pháp với cô Lily', f'vip.html: nút ngữ pháp = "{m2 and m2.group(1)}"')
-check("Lx('rm.topics_btn', { t: TEACHER_LOWER })" in tr and "Lx('rm.grammar_btn', { t: TEACHER_LOWER })" in tr and 'renderTeacherLabels();' in tr,
-      'teacher_room.js: tên hai nút lấy từ giáo viên đang chọn (cô Lily / thầy Leo), gọi mỗi lần vẽ trang chính')
-live = (APP / 'bot' / 'webapp' / 'live_teacher.js').read_text(encoding='utf-8')
-check(all(('function %s(' % f) in tr for f in ('ensureVoiceSheet', 'renderVoiceSheet', 'openVoiceSheet', 'closeVoiceSheet')), 'teacher_room.js: đủ các hàm của bảng giáo viên & giọng đọc (không bị cắt mất khi sửa)')
-css_all = (APP / 'bot' / 'webapp' / 'teacher_room.css').read_text(encoding='utf-8')
-check(not re.search(r'data-play|tr-v-play|previewVoice|liveGreeting|greetParts|LEARNER_GREET|previewAudio', tr) and not re.search(r'tr-v-play', css_all),
-      'teacher_room.js/.css: không còn nút ▶ nghe thử (data-play, tr-v-play, previewVoice, lời chào 2 thứ tiếng… đã xóa)')
-check(not re.search(r'speakPreview|PREVIEW_SYSTEM|previewSpokeText|pcm16ToWavBlob|previewOnce', live),
-      'live_teacher.js: đã xóa speakPreview và toàn bộ phần nghe thử giọng bằng Gemini Live')
-code_only = re.sub(r'/\*.*?\*/', '', tr, flags=re.S)
-code_only = re.sub(r'(^|[^:])//[^\n]*', r'\1', code_only)
-check(not re.search(r'window\.tts\b|\btts\s*\(|mergeAudioBlobs|generateContent|ttsGreeting|speechConfig\s*:|languageCode', code_only),
-      'chọn giáo viên/giọng KHÔNG gọi TTS (không có tts()/mergeAudioBlobs/generateContent trong teacher_room.js)')
-check('syncWakeLock' in live and "wakeLock.request('screen')" in live.replace("nav.wakeLock.request('screen')", "wakeLock.request('screen')"),
-      'buổi Live đang chạy giữ màn hình sáng (Screen Wake Lock) – cần cho buổi PRO không giới hạn thời gian')
-prem = (APP / 'src' / 'premium.js').read_text(encoding='utf-8')
-check('freeTeacherMin: 4' in prem and 'freeSessionMin: 4' in prem and 'freeInterpMin: 4' in prem and "feature === 'teacher' ? CFG.freeTeacherMin : feature === 'interp' ? CFG.freeInterpMin : CFG.freeSessionMin" in prem and 'if (!mins || isPro()) return;' in prem,
-      'premium.js: buổi miễn phí với giáo viên, Hội thoại Live và Phiên dịch Live đều mặc định 4 phút; PRO không hẹn giờ')
-check('freeInterp: 0' in prem and 'freeLimit: 0' in prem and 'lockExam: true' in prem and "const unlimited = (feature) => limitOf(feature) === 0;" in prem,
-      'premium.js: giáo viên, Hội thoại Live và Phiên dịch Live không giới hạn số buổi (0 = không giới hạn), Luyện thi khóa cho PRO')
-build = (APP / 'tools' / 'build.py').read_text(encoding='utf-8')
-check("'freeSessionMin': _int('PRO_FREE_SESSION_MIN', 4)" in build and "'cycleDays': _int('PRO_CYCLE_DAYS', 30) or 30" in build and "'freeInterp': _int('PRO_FREE_INTERP', 0)" in build and "'freeTeacherMin': _int('PRO_FREE_TEACHER_MIN', 4)" in build,
-      'build.py: mặc định 4 phút/cuộc gọi miễn phí, không giới hạn số cuộc gọi')
-css = (APP / 'bot' / 'webapp' / 'teacher_room.css').read_text(encoding='utf-8')
-check(re.search(r'\[data-ava\]\{[^}]*overflow:hidden[^}]*border-radius:50%', css) and re.search(r'\[data-ava\] img\{[^}]*width:100%[^}]*height:100%[^}]*object-fit:cover', css),
-      'teacher_room.css: luật chung [data-ava] (cắt tròn) + [data-ava] img (100 %, cover) – ảnh không bao giờ giãn theo cỡ gốc')
-vip_html = (APP / 'bot' / 'webapp' / 'vip.html').read_text(encoding='utf-8')
-bad = [m for m in re.findall(r'<span class="([^"]*)" data-ava>', tr + vip_html) if 'tr-ava' not in m]
-check(not bad, 'mọi <span … data-ava> trong teacher_room.js/vip.html đều là .tr-ava (có kích thước CSS rõ ràng): ' + str(bad))
-check(all(x in css for x in ('.tr-say .tr-say-ava{flex:none;width:40px;height:40px', '.tr-typing .tr-mini-ava{flex:none;width:40px;height:40px', '.tr-intro-ava{flex:none;width:56px;height:56px')),
-      'teacher_room.css: bong bóng lời giáo viên 40 px, hàng "đang soạn" 40 px, màn giới thiệu 56 px')
-try:
-    from PIL import Image
-    av = Image.open(APP / 'bot' / 'webapp' / 'leo_avatar.webp')
-    check(av.size == (440, 440), f'leo_avatar.webp {av.size}')
-except ImportError:
-    check(True, '(bỏ qua kiểm ảnh: chưa cài Pillow)')
-
 print(f'\n{sum(results)}/{len(results)} kiểm tra đạt')
 sys.exit(0 if all(results) else 1)

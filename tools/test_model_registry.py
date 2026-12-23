@@ -387,7 +387,7 @@ ai.generate('lesson 2', profile='newest')
 check(sent3 == [top[1]], f'lần sau không chờ lại model đang quá tải → {sent3}')
 WWW = APP / 'www'
 if (WWW / 'index.html').exists():
-    allowed = {'models.json', 'webapp/vip.html', 'webapp/vip_lesson_core.js', 'webapp/live_translator.js', 'webapp/live_interpreter.js', 'webapp/exam_core.js'}
+    allowed = {'models.json', 'webapp/vip_lesson_core.js', 'webapp/live_interpreter.js', 'webapp/exam_core.js'}
     found = set()
     for f in WWW.rglob('*'):
         if f.is_file() and f.suffix in ('.js', '.html', '.json') and 'vendor' not in f.parts:

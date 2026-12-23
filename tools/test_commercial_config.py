@@ -75,7 +75,7 @@ check('$rc_monthly' not in plans and '$rc_six_month' not in plans, 'Không bán 
 check(all(k in prem for k in ("monthly: '@@premium.product_names.1_thang'", "six_month: '@@premium.product_names.6_thang'")), 'Vẫn nhận diện tên gói cũ 1 tháng / 6 tháng của khách đã mua')
 
 print('Trình độ A1–C2 mở cho bản miễn phí')
-lvl_files = ['bot/webapp/live_teacher.js', 'bot/webapp/teacher_room.js', 'bot/webapp/voice.html']
+lvl_files = ['bot/webapp/live_teacher.js', 'bot/webapp/live_call.js', 'bot/webapp/profesor.js']
 lt = (APP / 'bot/webapp/live_teacher.js').read_text(encoding='utf-8')
 check(re.search(r"\['A1', \d+\], \['A2', \d+\], \['B1', \d+\], \['B2', \d+\], \['C1', \d+\], \['C2', \d+\]", lt), 'live_teacher.js có đủ 6 trình độ A1–C2')
 lock = []

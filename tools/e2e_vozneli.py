@@ -26,13 +26,13 @@ INIT = r"""
   window.Date = Shifted;
   Object.defineProperty(navigator, 'onLine', { get: () => false });
   window.__asked = [];
-  if (navigator.mediaDevices) navigator.mediaDevices.getUserMedia = (c) => { window.top.__asked.push(c); return Promise.reject(new DOMException('denied', 'NotAllowedError')); };
+  if (navigator.mediaDevices) navigator.mediaDevices.getUserMedia = (c) => { window.top.__asked.push(c); const mic = localStorage.getItem('__mic'); if (!mic) return Promise.reject(new DOMException('denied', 'NotAllowedError')); const a = new AudioContext(), out = a.createMediaStreamDestination(); if (mic === 'tone') { const o = a.createOscillator(); o.connect(out); o.start(); } window.top.__tracks = out.stream.getTracks(); return Promise.resolve(out.stream); };
   const mode = localStorage.getItem('__speech');
   delete window.SpeechRecognition; delete window.webkitSpeechRecognition;
   if (mode) window.SpeechRecognition = class {
-    start() { window.top.__asked.push('speech'); const said = JSON.parse(localStorage.getItem('__said') || '{}'); setTimeout(() => {
+    start() { window.top.__asked.push('speech'); window.top.__heardLang = this.lang; const said = JSON.parse(localStorage.getItem('__said') || '{}'); setTimeout(() => {
       if (said.error) this.onerror && this.onerror({ error: said.error });
-      else this.onresult && this.onresult({ results: [[{ transcript: said.text, confidence: said.confidence }]] });
+      else this.onresult && this.onresult({ results: [said.alts ? said.alts.map((x) => ({ transcript: x })) : [{ transcript: said.text, confidence: said.confidence }]] });
       this.onend && this.onend(); }, 30); }
     stop() { this.onend && this.onend(); } abort() {}
   };

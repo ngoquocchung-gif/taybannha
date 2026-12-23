@@ -26,10 +26,9 @@ FEATURES = PRODUCT['features']
 FEATURE_FILES = {
     'vocab': ('vocab6000/',),
     'career': ('career_english',),
-    'teacher': ('teacher_room', 'teacher_content.js', 'teacher_topics.js', 'live_teacher.js', 'vip.html', 'leo_', 'lily_'),
-    'voice': ('voice.html',),
-    'interpreter': ('translator.html', 'live_translator.js', 'live_interpreter.js'),
-    'ai_lessons': ('hoc_homnay.html', 'taobai.html', 'vip_lesson_core.js'),
+    'teacher': ('profesor.', 'live_teacher.js', 'leo_', 'lily_'),
+    'interpreter': ('interprete.', 'interpreter_facts.js', 'live_interpreter.js'),
+    'ai_lessons': ('crear.', 'vip_lesson_core.js'),
     'community': ('community_lib.js',),
     'speaking': ('speaking.',),
     'listening': ('listening.',),
@@ -37,11 +36,11 @@ FEATURE_FILES = {
     'quiz': ('quiz.',),
     'chat': ('api-key.html',),
     'lessons': ('leccion.',),
-    'practice': ('practica.html', 'practice_es.js'),
+    'practice': ('practica.html', 'practice_es.js', 'sonidos.'),
     'grammar': ('grammar.',),
 }
 SHARED_FILES = {('exam_core.js', 'exam.css', 'practice_core.js', 'practice.css'): ('speaking', 'listening', 'writing', 'quiz', 'career'),
-                ('teacher_grammar.js',): ('teacher',), ('lesson_view.',): ('lessons', 'ai_lessons')}
+                ('live_call.js', 'live.css'): ('teacher', 'interpreter'), ('lesson_view.', 'lesson_files.js', 'lesson_voice.js', 'lesson_player.js'): ('lessons', 'ai_lessons')}
 HIDDEN_FILES = (tuple(prefix for feature, files in FEATURE_FILES.items() if FEATURES.get(feature) is not True for prefix in files)
                 + tuple(prefix for files, users in SHARED_FILES.items() if not any(FEATURES.get(f) is True for f in users) for prefix in files))
 PY_SKIP_DIRS = {'__pycache__', 'tests', 'tools', 'logs', 'temp', '.git', 'data', 'vozneli_data'}
@@ -49,9 +48,9 @@ PY_APP_PREFIXES = ('pw.', 'wp.', 'sp.', 'wr.', 'v6.l10n.', 'cl.', 'ce.err.', 'qz
 WEB_BOT_PREFIXES = ('bot.situations.',)
 
 ROUTE_MAP = {
-    'api-key': 'api-key.html', 'voice': 'voice.html', 'translator': 'translator.html', 'taobai': 'taobai.html',
-    'hoc-homnay': 'hoc_homnay.html', 'vip-content': 'vip.html', 'vip': 'vip.html', 'tu6000/': 'vocab6000/index.html',
-    'tu6000': 'vocab6000/index.html', 'live-translator.js': 'live_translator.js', 'live-interpreter.js': 'live_interpreter.js',
+    'api-key': 'api-key.html', 'interprete': 'interprete.html',
+    'crear': 'crear.html', 'tu6000/': 'vocab6000/index.html',
+    'tu6000': 'vocab6000/index.html', 'live-interpreter.js': 'live_interpreter.js',
     'live-teacher.js': 'live_teacher.js', 'vip-lesson-core.js': 'vip_lesson_core.js',
     'lesson-view.js': 'lesson_view.js', 'lesson-view.css': 'lesson_view.css',
     'grammar': 'grammar.html', 'career-english': 'career_english.html',
@@ -98,34 +97,7 @@ JS_PATCHES = {
 }
 
 
-THEMED = {'vip.html': 'live', 'voice.html': 'live', 'translator.html': 'live', 'taobai.html': 'light', 'hoc_homnay.html': 'light', 'api-key.html': 'light'}
-
-
-def _models_json():
-    for p in (SRC / 'models.json', APP / 'bot' / 'models.json'):
-        try:
-            if p.exists():
-                return json.loads(p.read_text(encoding='utf-8'))
-        except Exception:
-            pass
-    return {}
-
-
-def app_tts_order_js():
-    leg = (_models_json().get('legacy_until') or {}) or {'gemini-3.1-flash-tts-preview': '2026-12-18', 'gemini-2.5-flash-preview-tts': '2026-12-18'}
-    return ("function appTtsOrder(list){const LEG=" + json.dumps(leg, separators=(',', ':')) + ";"
-            "const today=new Date().toISOString().slice(0,10);const modern=shuffle(list.filter(m=>!LEG[m]));"
-            "const legacy=list.filter(m=>LEG[m]&&today<LEG[m]);return modern.length?modern.concat(legacy):legacy}\n")
-
-
-APP_TTS_ORDER_JS = app_tts_order_js()
-
-HTML_PATCHES = {
-    'vip.html': [
-        ("async function tts(text,lang='en-US',", APP_TTS_ORDER_JS + "async function tts(text,lang='en-US',"),
-        ("return l||shuffle(TTS_MODELS)}", "return l||appTtsOrder(TTS_MODELS)}"),
-    ],
-}
+THEMED = {'api-key.html': 'light'}
 
 
 def strict_patches():
@@ -153,7 +125,6 @@ def apply_patches(text, patches, rel_name):
 
 
 def add_theme(text, rel):
-    text = apply_patches(text, HTML_PATCHES.get(rel.as_posix(), []), rel.as_posix())
     kind = THEMED.get(rel.as_posix())
     up = '../' * (len(rel.parts) - 1)
     link = ''
@@ -244,7 +215,11 @@ def build_i18n():
 
 def build_content():
     src = SRC / 'content' / 'es'
-    data = {name: json.loads((src / f'{name}.json').read_text(encoding='utf-8')) for name in ('grading', 'verbs', 'bank', 'grammar')}
+    data = {name: json.loads((src / f'{name}.json').read_text(encoding='utf-8')) for name in ('grading', 'verbs', 'bank', 'grammar', 'sounds')}
+    if FEATURES.get('teacher') is True:
+        data['topics'] = json.loads((src / 'topics.json').read_text(encoding='utf-8'))['topics']
+    if FEATURES.get('ai_lessons') is True:
+        data['ideas'] = json.loads((src / 'ideas.json').read_text(encoding='utf-8'))['ideas']
     data['lessons'] = sorted((json.loads(p.read_text(encoding='utf-8')) for p in (src / 'lessons').glob('*.json')), key=lambda x: x['order'])
     (WWW / 'webapp' / 'es_content.js').write_text('window.ES_CONTENT=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
     log('nội dung tiếng Tây Ban Nha:', len(data['lessons']), 'bài,', len(data['grammar']['topics']), 'chủ điểm,', len(data['bank']['items']), 'câu')
@@ -397,14 +372,21 @@ def strip_features(html):
     return re.sub(r'<script [^>]*data-feature="(\w+)"[^>]*></script>\n?', tag, html)
 
 
+def check_live_gate():
+    live = [f for f in ('teacher', 'voice', 'interpreter') if FEATURES.get(f) is True]
+    if live and PRODUCT['stage'] != 'internal' and FEATURES.get('ads') is not True:
+        sys.exit(f'Chưa được bật {live} trong bản công khai khi chưa có video thưởng (S19).')
+
+
 def write_product():
-    data = {k: PRODUCT[k] for k in ('productId', 'name', 'stage', 'titles', 'features')}
+    data = {k: PRODUCT[k] for k in ('productId', 'name', 'stage', 'live', 'titles', 'features')}
     (WWW / 'product.js').write_text('window.AppProduct=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 
 
 def main():
     if not (SRC / 'system' / 'learner.py').exists():
         sys.exit(f'BOT_SRC không đúng: {SRC} (thiếu system/learner.py)')
+    check_live_gate()
     if WWW.exists():
         shutil.rmtree(WWW)
     WWW.mkdir(parents=True)

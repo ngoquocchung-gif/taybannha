@@ -441,7 +441,7 @@ def _png(w=320, h=300):
 prompts = []
 orig_gen = image_service.generate_image
 image_service.generate_image = lambda prompt: (prompts.append(prompt), _png())[1]
-st, js = call(cw.image_api, {'lesson': {'title': 'Family chats at the playground', 'image_scene': 'Parents chatting at a playground'}})
+st, js = call(cw.image_api, {'lesson': {'title': 'Family chats at the playground', 'imageScene': 'Parents chatting at a playground'}})
 check(st == 200 and js['mime'] == 'image/png' and base64.b64decode(js['data'])[:4] == b'\x89PNG' and 'Parents chatting at a playground' in prompts[-1],
       'POST /api/community/image tạo ảnh từ nội dung bài (không cần job trong Python, không tốn lượt Gemini)')
 def _boom(prompt):

@@ -38,7 +38,7 @@ function gem(f, extra, keys) {
   g.reports = reports;
   return g;
 }
-const PLAN = { mode: 'single', voice: 'Kore', voice_identities: 1, speakers: [{ speaker: 'S1', voice: 'Kore' }], turns: [{ speaker: 'S1', text: 'Hello there.', style: 'calm' }] };
+const PLAN = { speakers: [{ speaker: 'S1', voice: 'Kore' }], turns: [{ speaker: 'S1', text: 'Hello there.', style: 'calm' }] };
 
 test('tạo bài: model mới nhất không có gói miễn phí (429 limit: 0) → tự dùng model miễn phí kế tiếp, không tốn lượt, báo registry 1 lần', async () => {
   const f = makeFetch({ 'gemini-4-hydrogen': { status: 429, message: NO_FREE + 'gemini-4-hydrogen', apiStatus: 'RESOURCE_EXHAUSTED' } });
@@ -85,33 +85,33 @@ test('billing: lỗi 400 "only accessible to billed users" cũng là không có 
 test('audio bài học: TTS mới nhất không miễn phí → dùng TTS miễn phí kế tiếp; chỉ 1 request tạo audio, request bị từ chối không tính', async () => {
   const f = makeFetch({ 'gemini-3.8-flash-tts': { status: 429, message: NO_FREE + 'gemini-3.8-flash-tts' } });
   const g = gem(f);
-  const a = await g.synthesizeOnce(PLAN, { jobId: 'j1' });
+  const a = await g.speak(PLAN, { jobId: 'j1' });
   assert.strictEqual(a.model, 'gemini-3.8-flash-lite-tts');
   assert.strictEqual(a.httpRequestCount, 1);
   assert.deepStrictEqual(a.info.freeTierSkipped, ['gemini-3.8-flash-tts']);
   assert.strictEqual(g.state.ttsHttpCount.j1, 1);
   assert.deepStrictEqual(g.reports, ['gemini-3.8-flash-tts']);
-  const b = await g.synthesizeOnce(PLAN, { jobId: 'j2' });
+  const b = await g.speak(PLAN, { jobId: 'j2' });
   assert.strictEqual(b.model, 'gemini-3.8-flash-lite-tts');
   assert.strictEqual(f.calls.filter(c => c.audio).length, 3, 'lần sau không thử lại model không miễn phí');
 });
 test('audio bài học: lỗi khác (500) vẫn KHÔNG lùi model/không gửi lại (đúng 1 request)', async () => {
   const f = makeFetch({ 'gemini-3.8-flash-tts': { status: 500, message: 'boom' } });
   const g = gem(f);
-  await assert.rejects(g.synthesizeOnce(PLAN, { jobId: 'j3' }), e => e.kind === 'server' && e.ttsInfo.httpRequestCount === 1);
+  await assert.rejects(g.speak(PLAN, { jobId: 'j3' }), e => e.kind === 'server' && e.ttsInfo.httpRequestCount === 1);
   assert.strictEqual(f.calls.length, 1);
 });
 test('audio bài học: 429 quota thường vẫn KHÔNG lùi model (đúng 1 request)', async () => {
   const f = makeFetch({ 'gemini-3.8-flash-tts': { status: 429, message: RATE + 'gemini-3.8-flash-tts' } });
   const g = gem(f);
-  await assert.rejects(g.synthesizeOnce(PLAN, { jobId: 'j4' }), e => e.kind === 'quota');
+  await assert.rejects(g.speak(PLAN, { jobId: 'j4' }), e => e.kind === 'quota');
   assert.strictEqual(f.calls.length, 1);
   assert.deepStrictEqual(g.reports, []);
 });
 test('audio bài học: mọi TTS không miễn phí → no_free_tier, httpRequestCount = 0 (không có audio nào được tạo)', async () => {
   const f = makeFetch({ 'gemini-3.8-flash-tts': { status: 429, message: NO_FREE + 'a' }, 'gemini-3.8-flash-lite-tts': { status: 429, message: NO_FREE + 'b' } });
   const g = gem(f);
-  await assert.rejects(g.synthesizeOnce(PLAN, { jobId: 'j5' }), e => e.kind === 'no_free_tier' && e.ttsInfo.httpRequestCount === 0);
+  await assert.rejects(g.speak(PLAN, { jobId: 'j5' }), e => e.kind === 'no_free_tier' && e.ttsInfo.httpRequestCount === 0);
 });
 test('căn thời gian audio: transcribe mới nhất không miễn phí → thử transcribe kế tiếp', async () => {
   const seen = [];
@@ -126,7 +126,7 @@ test('căn thời gian audio: transcribe mới nhất không miễn phí → th�
     return resp(200, {});
   };
   const reported = [];
-  const r = await Core.transcribeLessonAudio(new Blob([new Uint8Array(100)], { type: 'audio/wav' }), { fetch: f, keys: ['k'], sleep: async () => {}, model: 'gemini-4-transcribe', fallbackModels: ['gemini-3.5-transcribe'], reportNoFree: m => reported.push(m), languageCodes: [] });
+  const r = await Core.transcribe(new Blob([new Uint8Array(100)], { type: 'audio/wav' }), { fetch: f, keys: ['k'], sleep: async () => {}, model: 'gemini-4-transcribe', fallbackModels: ['gemini-3.5-transcribe'], reportNoFree: m => reported.push(m), languageCodes: [] });
   assert.deepStrictEqual(seen, ['gemini-4-transcribe', 'gemini-3.5-transcribe']);
   assert.strictEqual(r.model, 'gemini-3.5-transcribe'); assert.deepStrictEqual(reported, ['gemini-4-transcribe']);
 });
