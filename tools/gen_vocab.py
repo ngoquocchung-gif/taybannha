@@ -81,7 +81,7 @@ def stressed(parts):
 
 
 def plural(word):
-    if word[-1] in 'aeiouáéó':
+    if word[-1] in 'aeiouáéóú':
         return word + 's'
     if word.endswith('z'):
         return word[:-1] + 'ces'
@@ -195,7 +195,7 @@ def entry(es, pos, gloss, definition, ex, told, extra, branch, meta):
     elif 'pl' in extra and pos != 'noun':
         raise ValueError(f'{es}: chỉ danh từ và tính từ có số nhiều')
     if pos == 'verb':
-        ending = re.sub(r'se$', '', two[0])[-2:]
+        ending = plain(re.sub(r'se$', '', two[0]))[-2:]
         if ending not in ('ar', 'er', 'ir'):
             raise ValueError(f'{es}: không phải động từ nguyên thể')
         item['verb'] = {'end': '-' + ending}

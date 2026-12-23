@@ -49,11 +49,16 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 - **Kiểm thử (S25):** `e2e_audit.py`, `e2e_device.py`, `measure.py`, `check_apk.py`. Workflow kiểm APK trước khi đưa lên Releases.
 - **Phát hành (S26):** `docs/RELEASE.md`, `store/`, `release_check.py`; bản công khai dừng build khi thiếu cấu hình, tự ẩn lộ trình chưa duyệt. Chính sách nói rõ lịch sử phiên dịch có trong bản sao lưu Google, nội dung gửi khi tạo audio từ vựng và giải thích kế hoạch. Bỏ hai ảnh động giáo viên không dùng (1,7 MB).
 
+## 23/12/2026 · Từ vựng nấu ăn và nhà hàng (S23)
+
+- Thêm chủ đề Nấu ăn và nhà hàng: 200 mục A2, năm ngôn ngữ, ghi khác biệt Mexico và Tây Ban Nha. Tổng 600 mục trong 30 ngày; ID và ngày của 400 mục cũ giữ nguyên.
+- `gen_vocab.py`: số nhiều của từ tận cùng -ú (`menús`) và động từ -ír (`freír`).
+
 ## Chưa xác minh
 
-- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 400 mục từ vựng chưa có giáo viên duyệt.
+- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 600 mục từ vựng chưa có giáo viên duyệt.
 
-- Cài và mở APK, cài cạnh Engmio. GitHub đã build được APK debug 0.1.1, 19 MB; bước đưa lên Releases và bước kiểm APK mới chưa chạy trên GitHub.
+- Cài và mở APK, cài cạnh Engmio. GitHub đã build, kiểm APK và đưa bản debug 0.1.15 (21 MB) lên Releases ngày 23/12/2026; chưa có kết quả thử trên máy thật.
 - Tên Vozneli chưa tra cứu xong nhãn hiệu; quyền dùng ảnh Lily, Leo chưa được chủ dự án xác nhận.
 - Máy Android thật: giọng đọc, nhận dạng tiếng nói, quyền micro, TalkBack, xoay máy, thông báo.
 - Khôi phục API key sau khi gỡ và cài lại, có và không có Google Play Services.
