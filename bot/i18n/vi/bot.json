@@ -1319,5 +1319,21 @@
  "bot.learning_hub.vz.err_once": "Bạn vừa nhầm ở phần này",
  "bot.learning_hub.vz.err_spaced": "Đến lúc thử lại trong tình huống mới",
  "bot.learning_hub.vz.lesson_title": "Bài học: {title}",
- "bot.learning_hub.vz.lesson_why": "Bài tiếp theo trong danh sách"
+ "bot.learning_hub.vz.lesson_why": "Bài tiếp theo trong danh sách",
+ "bot.lesson_web.vz.localize_no": "Bài này đã có lời giải thích bằng ngôn ngữ bạn chọn.",
+ "bot.lesson_web.vz.localize_bad": "Lời giải thích mới chưa đạt nên bài cũ được giữ nguyên. Hãy thử lại.",
+ "bot.lesson_web.vz.r_other": "Bài AI viết chưa đạt kiểm tra nên không được lưu.",
+ "bot.lesson_web.vz.r_not_spanish": "Bài AI viết có phần không phải tiếng Tây Ban Nha nên không được lưu.",
+ "bot.lesson_web.vz.r_wrong_target": "AI viết bài sai ngôn ngữ nên bài không được lưu.",
+ "bot.lesson_web.vz.r_wrong_support": "Lời giải thích không đúng ngôn ngữ bạn chọn nên bài không được lưu.",
+ "bot.lesson_web.vz.r_wrong_region": "Bài không đúng vùng tiếng Tây Ban Nha bạn chọn nên không được lưu.",
+ "bot.lesson_web.vz.r_wrong_level": "Bài không đúng trình độ bạn chọn nên không được lưu.",
+ "bot.lesson_web.vz.r_too_hard": "Bài khó hơn trình độ bạn chọn nên không được lưu.",
+ "bot.lesson_web.vz.r_missing_scenes": "Hội thoại chưa đủ ba cảnh nên bài không được lưu.",
+ "bot.lesson_web.vz.r_missing_turns": "Hội thoại thiếu lượt nói nên bài không được lưu.",
+ "bot.lesson_web.vz.r_unknown_speaker": "Có câu thoại không rõ ai nói nên bài không được lưu.",
+ "bot.lesson_web.vz.r_bad_characters": "Nhân vật trong bài chưa rõ ràng nên bài không được lưu.",
+ "bot.lesson_web.vz.r_bad_quiz": "Có câu hỏi sai đáp án nên bài không được lưu.",
+ "bot.lesson_web.vz.r_duplicate": "Bài gần giống một bài bạn đã có nên không được lưu.",
+ "bot.lesson_web.vz.r_unsafe_text": "Bài có nội dung không phù hợp nên không được lưu."
 }

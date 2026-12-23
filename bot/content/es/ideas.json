@@ -1,0 +1,21 @@
+{
+ "schemaVersion": 1,
+ "ideas": [
+  {"id": "market", "icon": "🍅", "from": "A1", "brief": "buying fruit and vegetables at a market stall", "label": {"vi": "Mua trái cây ở chợ", "en": "Buying fruit at the market", "es": "Comprar fruta en el mercado"}},
+  {"id": "bus", "icon": "🚌", "from": "A1", "brief": "taking a city bus and asking which stop to get off at", "label": {"vi": "Đi xe buýt trong thành phố", "en": "Taking the city bus", "es": "Ir en autobús por la ciudad"}},
+  {"id": "family", "icon": "👪", "from": "A1", "brief": "talking about your family with a new classmate", "label": {"vi": "Kể về gia đình", "en": "Talking about your family", "es": "Hablar de tu familia"}},
+  {"id": "time", "icon": "🕒", "from": "A1", "brief": "agreeing on a time and place to meet a friend", "label": {"vi": "Hẹn giờ gặp bạn", "en": "Setting a time to meet", "es": "Quedar con un amigo"}},
+  {"id": "hotel", "icon": "🏨", "from": "A1", "brief": "checking in at a small hotel", "label": {"vi": "Nhận phòng khách sạn", "en": "Checking in at a hotel", "es": "Registrarse en un hotel"}},
+  {"id": "restaurant", "icon": "🍽️", "from": "A1", "brief": "ordering a meal in a family restaurant", "label": {"vi": "Gọi món ở nhà hàng", "en": "Ordering in a restaurant", "es": "Pedir en un restaurante"}},
+  {"id": "clothes", "icon": "👕", "from": "A2", "brief": "trying on clothes and asking for another size", "label": {"vi": "Mua quần áo", "en": "Shopping for clothes", "es": "Comprar ropa"}},
+  {"id": "pharmacy", "icon": "💊", "from": "A2", "brief": "asking for help at a pharmacy for a mild cold", "label": {"vi": "Ở hiệu thuốc", "en": "At the pharmacy", "es": "En la farmacia"}},
+  {"id": "trip", "icon": "🧳", "from": "A2", "brief": "telling a friend about a weekend trip", "label": {"vi": "Kể về chuyến đi cuối tuần", "en": "Telling a friend about a trip", "es": "Contar un viaje de fin de semana"}},
+  {"id": "flat", "icon": "🔑", "from": "A2", "brief": "visiting a flat to rent and asking about costs", "label": {"vi": "Đi xem phòng thuê", "en": "Viewing a flat to rent", "es": "Visitar un piso en alquiler"}},
+  {"id": "interview", "icon": "💼", "from": "B1", "brief": "a job interview for a part-time position", "label": {"vi": "Phỏng vấn xin việc", "en": "A job interview", "es": "Una entrevista de trabajo"}},
+  {"id": "complaint", "icon": "📦", "from": "B1", "brief": "returning a faulty product and asking for a refund", "label": {"vi": "Trả hàng bị lỗi", "en": "Returning a faulty product", "es": "Devolver un producto defectuoso"}},
+  {"id": "neighbour", "icon": "🏘️", "from": "B1", "brief": "solving a noise problem politely with a neighbour", "label": {"vi": "Nói chuyện với hàng xóm về tiếng ồn", "en": "Talking to a noisy neighbour", "es": "Hablar con un vecino ruidoso"}},
+  {"id": "remote", "icon": "💻", "from": "B2", "brief": "negotiating remote work days with a manager", "label": {"vi": "Xin làm việc từ xa", "en": "Negotiating remote work", "es": "Negociar el teletrabajo"}},
+  {"id": "tourism", "icon": "🏛️", "from": "B2", "brief": "debating the effects of mass tourism on a neighbourhood", "label": {"vi": "Tranh luận về du lịch đại trà", "en": "Debating mass tourism", "es": "Debatir sobre el turismo masivo"}},
+  {"id": "mediation", "icon": "🤝", "from": "C1", "brief": "mediating between two colleagues who disagree about a project", "label": {"vi": "Hòa giải hai đồng nghiệp", "en": "Mediating between colleagues", "es": "Mediar entre dos compañeros"}}
+ ]
+}

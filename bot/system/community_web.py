@@ -143,7 +143,7 @@ async def image_api(request):
         if not isinstance(lesson, dict):
             raise ValueError('lesson')
         from system import image as image_service, vip_lesson
-        prompt = str(data.get('image_prompt') or '').strip()[:2000] or vip_lesson.fallback_image_prompt(lesson)
+        prompt = str(data.get('image_prompt') or '').strip()[:2000] or vip_lesson.image_prompt({'imageScene': str(lesson.get('imageScene') or lesson.get('title') or '')[:300]})
         try:
             raw = await asyncio.wait_for(asyncio.to_thread(image_service.generate_image, prompt), timeout=config.VIP_LESSON_IMAGE_TIMEOUT_SEC)
         except asyncio.TimeoutError:
