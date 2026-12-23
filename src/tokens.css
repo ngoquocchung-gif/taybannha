@@ -1,0 +1,79 @@
+:root{
+  color-scheme:light dark;
+  --c-primary:#9d2449;
+  --c-primary-fill:#9d2449;
+  --c-primary-strong:#84193a;
+  --c-primary-soft:#fdeef3;
+  --c-primary-line:#f1c1d1;
+  --c-on-primary:#ffffff;
+  --c-secondary:#7c3aed;
+  --c-secondary-soft:#f4eeff;
+  --c-success:#15803d;--c-success-fill:#16a34a;--c-success-soft:#e8f6ed;
+  --c-warning:#b45309;--c-warning-fill:#f59e0b;--c-warning-soft:#fff5e1;
+  --c-danger:#c81e1e;--c-danger-fill:#dc2626;--c-danger-soft:#fdeceb;
+  --c-info:#0b6aa2;--c-info-soft:#e6f2fa;
+  --c-bg:#f5f6fb;
+  --c-surface:#ffffff;
+  --c-surface-2:#f0f2f8;
+  --c-surface-3:#e7eaf3;
+  --c-border:#e3e6ef;
+  --c-border-strong:#cfd4e2;
+  --c-text:#141a2e;
+  --c-text-2:#363d55;
+  --c-muted:#5b6378;
+  --c-scrim:rgba(10,12,28,.56);
+  --c-overlay-text:#ffffff;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --font-ipa:"Noto Sans","Segoe UI","Lucida Sans Unicode","DejaVu Sans",system-ui,sans-serif;
+  --fs-xs:12.5px;--fs-sm:14px;--fs-md:16px;--fs-lg:18px;--fs-xl:21px;--fs-2xl:26px;
+  --lh:1.55;--fw-med:600;--fw-bold:700;--fw-heavy:800;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;
+  --r-sm:10px;--r-md:14px;--r-lg:18px;--r-xl:22px;--r-pill:999px;
+  --sh-1:0 1px 2px rgba(16,22,48,.05),0 1px 6px rgba(16,22,48,.04);
+  --sh-2:0 2px 4px rgba(16,22,48,.04),0 8px 24px rgba(16,22,48,.07);
+  --sh-pop:0 12px 36px rgba(16,22,48,.18);
+  --tap:48px;--dur:.18s;--ease:cubic-bezier(.2,.7,.2,1);
+  --focus:0 0 0 3px color-mix(in srgb,var(--c-primary) 35%,transparent);
+  --k-vocab:#7c3aed;--k-grammar:#2563eb;--k-listen:#0f766e;--k-speak:#be185d;--k-write:#c2410c;--k-quiz:#b45309;
+  --k-ai:#9d2449;--k-live:#0e7490;--k-exam:#1d4ed8;--k-v6:#6d28d9;
+  --k-streak:#ea580c;
+  --r-2xl:26px;
+  --sh-soft:0 1px 2px rgba(16,22,48,.04),0 6px 20px rgba(16,22,48,.06);
+  --sh-lift:0 10px 30px rgba(109,21,49,.28);
+  --g-hero:linear-gradient(135deg,#6d1531 0%,#9d2449 48%,#c43e2a 100%);
+  --g-night:linear-gradient(140deg,#2b0d18 0%,#4c1226 58%,#6b2413 100%);
+  --c-on-hero:#ffffff;--c-on-hero-2:rgba(255,255,255,.84);--c-hero-glass:rgba(255,255,255,.16);--c-hero-line:rgba(255,255,255,.26);
+  --c-hero-cta:#ffffff;--c-hero-cta-text:#6d1531;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=light]){
+    --c-primary:#f7aac4;--c-primary-fill:#b83260;--c-primary-strong:#c94473;--c-primary-soft:#3a1c2a;--c-primary-line:#6b3049;
+    --c-secondary:#c4b5fd;--c-secondary-soft:#2a2350;
+    --c-success:#86efac;--c-success-fill:#16a34a;--c-success-soft:#15302a;
+    --c-warning:#fcd34d;--c-warning-fill:#d97706;--c-warning-soft:#352a12;
+    --c-danger:#fca5a5;--c-danger-fill:#dc2626;--c-danger-soft:#3a1d24;
+    --c-info:#7dd3fc;--c-info-soft:#14293a;
+    --c-bg:#0c0f1d;--c-surface:#161a2e;--c-surface-2:#1e2340;--c-surface-3:#272d4f;--c-border:#2a3050;--c-border-strong:#3a4168;
+    --c-text:#eceefa;--c-text-2:#cdd1e6;--c-muted:#a0a7c2;--c-scrim:rgba(0,0,0,.66);
+    --sh-1:0 1px 2px rgba(0,0,0,.4);--sh-2:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);--sh-pop:0 16px 40px rgba(0,0,0,.55);
+    --k-vocab:#c4b5fd;--k-grammar:#93c5fd;--k-listen:#5eead4;--k-speak:#f9a8d4;--k-write:#fdba74;--k-quiz:#fcd34d;
+    --k-ai:#f7aac4;--k-live:#67e8f9;--k-exam:#93c5fd;--k-v6:#c4b5fd;
+    --k-streak:#fdba74;--sh-soft:0 1px 2px rgba(0,0,0,.35);--sh-lift:0 10px 30px rgba(0,0,0,.45);--g-hero:linear-gradient(135deg,#4c1226 0%,#84193a 50%,#9c3322 100%);
+  }
+}
+[data-theme=dark]{
+  --c-primary:#f7aac4;--c-primary-fill:#b83260;--c-primary-strong:#c94473;--c-primary-soft:#3a1c2a;--c-primary-line:#6b3049;
+  --c-secondary:#c4b5fd;--c-secondary-soft:#2a2350;
+  --c-success:#86efac;--c-success-fill:#16a34a;--c-success-soft:#15302a;
+  --c-warning:#fcd34d;--c-warning-fill:#d97706;--c-warning-soft:#352a12;
+  --c-danger:#fca5a5;--c-danger-fill:#dc2626;--c-danger-soft:#3a1d24;
+  --c-info:#7dd3fc;--c-info-soft:#14293a;
+  --c-bg:#0c0f1d;--c-surface:#161a2e;--c-surface-2:#1e2340;--c-surface-3:#272d4f;--c-border:#2a3050;--c-border-strong:#3a4168;
+  --c-text:#eceefa;--c-text-2:#cdd1e6;--c-muted:#a0a7c2;--c-scrim:rgba(0,0,0,.66);
+  --sh-1:0 1px 2px rgba(0,0,0,.4);--sh-2:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);--sh-pop:0 16px 40px rgba(0,0,0,.55);
+  --k-vocab:#c4b5fd;--k-grammar:#93c5fd;--k-listen:#5eead4;--k-speak:#f9a8d4;--k-write:#fdba74;--k-quiz:#fcd34d;
+  --k-ai:#f7aac4;--k-live:#67e8f9;--k-exam:#93c5fd;--k-v6:#c4b5fd;
+    --k-streak:#fdba74;--sh-soft:0 1px 2px rgba(0,0,0,.35);--sh-lift:0 10px 30px rgba(0,0,0,.45);--g-hero:linear-gradient(135deg,#4c1226 0%,#84193a 50%,#9c3322 100%);
+}
+@media (prefers-reduced-motion: reduce){:root{--dur:0s}}

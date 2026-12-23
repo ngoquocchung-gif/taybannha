@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#f5f6fb">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data: https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com; frame-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'">
+<title>__APP_NAME__</title>
+<script src="product.js"></script>
+<script src="i18n.js"></script>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-learn" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13"/></symbol>
+    <symbol id="i-tutor" viewBox="0 0 24 24"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9.5L5 20.5v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/><path d="M12 7.6l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z"/></symbol>
+    <symbol id="i-progress" viewBox="0 0 24 24"><path d="M3 21h18M6 17v-5M11 17V7M16 17v-8M21 17V4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-3.9 4.4-6 8-6s6.6 2.1 8 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.2 5.5 5.4 5.5 10.2a5.5 5.5 0 0 1-11 0c0-2.2 1-3.7 2.2-4.7 0 2 .9 3.2 2.1 3.2 0-3.1-.1-5.6 1.2-8.7z"/></symbol>
+    <symbol id="i-words" viewBox="0 0 24 24"><path d="M4 7.5 12 3.5l8 4-8 4zM4 12l8 4 8-4M4 16.5l8 4 8-4"/></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5.5H5a1 1 0 0 1-1-1zM20 15h-3v5.5h2a1 1 0 0 0 1-1z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.2l2.5 2.5 4.6-5.2"/></symbol>
+    <symbol id="i-grammar" viewBox="0 0 24 24"><path d="M3.5 19 8.5 5l5 14M5.6 13.6h5.8M15.5 19h5M18 9v10M16 9h4"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 4A3 3 0 0 0 6.5 7a3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4zM14.5 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9.5 12 4.5l10 5-10 5zM6 11.5v4.8c3.4 2.3 8.6 2.3 12 0v-4.8M22 9.5V15"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.5l1.8 4.7 4.7 1.8-4.7 1.8L11 16.5l-1.8-4.7L4.5 10l4.7-1.8zM18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.7 2.3c-.7.3-1.2 1-1.2 1.8M12 16.8h.01"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M17 6l3 3M14.5 8.5l2 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16.5l-5-5L6 20"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c.6-3.3 3-5.5 6-5.5s5.4 2.2 6 5.5M15 14.6c.5-.1 1-.2 1.5-.2 2.6 0 4.6 1.9 5 4.9"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8.5v7M11 5v14M15 8v8M19 10.5v3M21.5 12h-.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9.5L5 20.5v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1zM8 9h8M8 12.5h5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4.5h11.5l-2 4 2 4H5"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.7M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.7M4 20v-5h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.8 4.8 0 0 1-.6-9.6A6 6 0 0 1 17.8 9a4.8 4.8 0 0 1-.3 9.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6h.01"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4h4l8 4.5v-13L7 10zM18.5 9a4 4 0 0 1 0 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19zM12 10v4.5M12 17.4h.01"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 4.5v5M8 14.5v5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-book-ab" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 5.5h.01M12 12h.01M12 18.5h.01" stroke-width="3.2"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3.5 8.5 8 12l4-6.5 4 6.5 4.5-3.5-1.8 10H5.3z"/><path d="M5.6 21h12.8"/></symbol>
+  </defs>
+</svg>
+
+<div id="boot" class="boot">
+  <div class="boot-card">
+    <img class="boot-logo" src="app-logo.png" alt="__APP_NAME__" width="192" height="192">
+    <h1>__APP_NAME__</h1>
+    <div class="muted" data-i18n="app.html.common.gia_su_tieng_anh_chay_ngay">An English tutor that runs right on your phone</div>
+    <div class="bar"><i id="bootBar"></i></div>
+    <div id="bootText" class="muted small" data-i18n="app.html.common.dang_khoi_dong">Starting…</div>
+  </div>
+</div>
+
+<header class="appbar">
+  <button class="icon" id="btnBack" hidden aria-label="Back" data-i18n-attr="aria-label:app.html.common.quay_lai"><svg class="ic"><use href="#i-back"/></svg></button>
+  <img class="appbar-logo" id="appLogo" src="app-mark.png" alt="" width="32" height="32">
+  <div class="appbar-title"><b id="viewTitle">__APP_NAME__</b><span id="status" class="muted small" role="status" aria-live="polite"></span></div>
+  <button class="icon" id="btnSearchTop" hidden aria-label="Search" data-i18n-attr="aria-label:app.html.common.tim"><svg class="ic"><use href="#i-search"/></svg></button>
+  <button class="icon avatar-btn" id="btnProfile" data-view="settings" aria-label="Your profile" data-i18n-attr="aria-label:app.html.common.ho_so_cua_ban"><span id="avatarInitial">B</span></button>
+  <div class="topprog" id="topProg" hidden><i></i></div>
+</header>
+
+<main id="views">
+  <section id="vHome" class="view" aria-label="Home" data-i18n-attr="aria-label:app.html.home.trang_chu">
+    <section class="hero" aria-labelledby="hello">
+      <div class="hero-top">
+        <div class="greet-tx"><div class="today" id="today"></div><h1 class="hello" id="hello" data-i18n="app.html.home.chao_ban">Hi there</h1></div>
+        <button class="level-pill" id="levelBadge" data-view="progress" aria-label="Current level and goal" data-i18n-attr="aria-label:app.html.home.trinh_do_hien_tai_va_muc">A1 → B1</button>
+      </div>
+    </section>
+
+    <button class="card-row due" id="ctaReview" data-webapp="/webapp/practica?mode=review" data-feature="practice" hidden>
+      <span class="ri" style="--k:var(--c-warning)"><svg class="ic"><use href="#i-review"/></svg></span>
+      <span class="rt"><b id="reviewTitle" data-i18n="vz.home.review_title"></b><small id="reviewWhy" data-i18n="vz.home.review_sub"></small></span>
+      <span class="btn btn-warn btn-sm" aria-hidden="true" data-i18n="vz.home.review_go"></span>
+    </button>
+    <button class="card-row speak-cta" id="ctaSpeak" data-webapp="/webapp/practica?mode=speak" data-feature="practice">
+      <span class="ri lg" style="--k:var(--k-speak)"><svg class="ic"><use href="#i-mic"/></svg></span>
+      <span class="rt"><b data-i18n="vz.home.speak_title"></b><small data-i18n="vz.home.speak_sub"></small></span>
+      <svg class="ic chev"><use href="#i-chev"/></svg>
+    </button>
+    <div class="note home-soon" id="homeSoon" data-i18n="vz.home.soon" hidden></div>
+    <div id="inbox"></div>
+
+    <h3 class="sec" id="quickHead" data-i18n="vz.home.quick"></h3>
+    <div class="quick" id="quickGrid">
+      <button class="tile" data-webapp="/webapp/practica?mode=quick" data-feature="practice" style="--k:var(--k-quiz)"><i><svg class="ic"><use href="#i-quiz"/></svg></i><span data-i18n="vz.home.t_quick"></span></button>
+      <button class="tile" data-webapp="/webapp/leccion" data-feature="lessons" style="--k:var(--k-listen)"><i><svg class="ic"><use href="#i-learn"/></svg></i><span data-i18n="vz.home.t_lessons"></span></button>
+      <button class="tile" data-webapp="/webapp/grammar" data-feature="grammar" style="--k:var(--k-grammar)"><i><svg class="ic"><use href="#i-grammar"/></svg></i><span data-i18n="vz.home.t_grammar"></span></button>
+      <button class="tile" data-webapp="/webapp/grammar#/verbs" data-feature="grammar" style="--k:var(--k-write)"><i><svg class="ic"><use href="#i-target"/></svg></i><span data-i18n="vz.home.t_verbs"></span></button>
+    </div>
+
+    <template data-feature="ads"><div id="nativeSlot" class="native-slot" hidden><div class="native-lbl" data-i18n="app.html.home.quang_cao"></div><div class="native-box"></div></div></template>
+    <div class="foot muted small"><svg class="ic xs"><use href="#i-lock"/></svg> <span data-i18n="app.html.home.moi_du_lieu_hoc_tap_luu"></span></div>
+  </section>
+
+  <section id="vLearn" class="view" hidden aria-label="Learn" data-i18n-attr="aria-label:app.html.learn.hoc_tap">
+    <div data-feature="lessons">
+      <div class="sec-head"><h3 class="sec" data-i18n="vz.learn.lessons"></h3><span class="sec-note" data-i18n="vz.learn.lessons_note"></span></div>
+      <div id="learnLessons" class="ll-list"></div>
+    </div>
+    <div data-feature="grammar">
+      <div class="sec-head"><h3 class="sec" data-i18n="vz.learn.skills"></h3></div>
+      <button class="exam-card" data-webapp="/webapp/grammar"><span class="ri lg" style="--k:var(--k-grammar)"><svg class="ic"><use href="#i-grammar"/></svg></span><span class="rt"><b data-i18n="vz.home.t_grammar"></b><small data-i18n="vz.learn.grammar_sub"></small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+      <button class="exam-card" data-webapp="/webapp/grammar#/verbs"><span class="ri lg" style="--k:var(--k-write)"><svg class="ic"><use href="#i-target"/></svg></span><span class="rt"><b data-i18n="vz.home.t_verbs"></b><small data-i18n="vz.learn.verbs_sub"></small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+    </div>
+    <div class="note home-soon" id="learnSoon" data-i18n="vz.home.soon" hidden></div>
+    <template data-feature="ai_lessons"><div class="ai-grid">
+      <button class="ai-tile" data-webapp="/webapp/hoc-homnay?tab=mine" style="--k:var(--k-listen)"><span class="ri"><svg class="ic"><use href="#i-archive"/></svg></span><b data-i18n="app.html.lai.bai_hoc_cua_toi"></b><small data-i18n="app.html.lai.mo_lai_bai_ai_da_tao"></small></button>
+      <button class="ai-tile accent" data-webapp="/webapp/hoc-homnay?tab=create" style="--k:var(--k-write)"><span class="ri"><svg class="ic"><use href="#i-sparkle"/></svg></span><b data-i18n="app.html.lai.tao_bai_moi"></b><small data-i18n="app.html.lai.nhap_chu_de_ai_viet_ve"></small></button>
+    </div></template>
+  </section>
+
+  <section id="vTutor" class="view" hidden aria-label="AI Tutor" data-i18n-attr="aria-label:app.html.tutor.gia_su_ai">
+    <template data-feature="teacher"><button class="btn btn-hero btn-lg btn-block" data-webapp="/webapp/vip?teacher=1"><svg class="ic"><use href="#i-mic"/></svg><span data-i18n="app.html.tutor.gap_giao_vien"></span></button></template>
+    <template data-feature="voice"><button class="bento-tile wide" data-webapp="/webapp/voice" style="--k:var(--k-live)"><span class="ri"><svg class="ic"><use href="#i-wave"/></svg></span><span class="tx"><b data-i18n="app.html.tutor.hoi_thoai_live"></b></span></button></template>
+    <template data-feature="interpreter"><button class="bento-tile wide" data-webapp="/webapp/translator" style="--k:var(--k-listen)"><span class="ri"><svg class="ic"><use href="#i-globe"/></svg></span><span class="tx"><b data-i18n="app.html.tutor.phien_dich_live"></b></span></button></template>
+  </section>
+
+  <section id="vProgress" class="view" hidden aria-label="Progress" data-i18n-attr="aria-label:app.html.progress.tien_do"><div id="progressBody"></div></section>
+
+  <section id="vLesson" class="view" hidden>
+    <div id="screen"></div>
+    <div id="empty" class="empty" hidden>
+      <div class="empty-ico"><svg class="ic"><use href="#i-learn"/></svg></div>
+      <b data-i18n="app.html.lesson.chua_co_bai_nao_dang_mo">No lesson open yet</b>
+      <div class="muted" data-i18n="app.html.lesson.vao_hoc_tap_de_chon_bai">Go to Learn to choose a lesson, or tap Start learning on Home.</div>
+      <button class="btn btn-primary" id="emptyHome" data-i18n="app.html.lesson.ve_trang_chu">Back to Home</button>
+    </div>
+  </section>
+
+  <section id="vLibrary" class="view" hidden>
+    <div class="lib-top">
+      <div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="libSearch" type="search" placeholder="Search words, topics, lesson content…" autocomplete="off" aria-label="Search the library" data-i18n-attr="placeholder:app.html.library.tim_tu_chu_de_noi_dung;aria-label:app.html.library.tim_trong_kho_bai"></div>
+      <div class="chips" id="libChips" aria-label="Filter by skill" data-i18n-attr="aria-label:app.html.library.loc_theo_ky_nang"></div>
+      <div class="chips days" id="libDays" aria-label="Filter by date" data-i18n-attr="aria-label:app.html.library.loc_theo_ngay"></div>
+    </div>
+    <div id="libList"></div>
+  </section>
+
+  <section id="vGuide" class="view" hidden data-no-swap><div id="guideBody" class="guide"></div></section>
+
+  <section id="vSettings" class="view" hidden aria-label="Profile" data-i18n-attr="aria-label:app.html.settings.ca_nhan"><div id="settingsBody" class="page"></div></section>
+</main>
+
+<button class="fab" id="fab" hidden aria-label="Reply to the tutor" data-i18n-attr="aria-label:app.html.settings.tra_loi_gia_su"><svg class="ic"><use href="#i-pen"/></svg></button>
+<footer class="composer" id="composer" hidden>
+  <div class="ans-head"><span id="ansLabel" data-i18n="app.html.settings.cau_tra_loi_cua_ban">Your answer</span><button class="ans-x" id="ansClose" aria-label="Close" data-i18n-attr="aria-label:app.html.settings.dong"><svg class="ic sm"><use href="#i-close"/></svg></button></div>
+  <div class="ans-row">
+    <textarea id="input" rows="1" placeholder="Write your answer in English…" aria-label="Answer" data-i18n-attr="placeholder:app.html.settings.viet_cau_tra_loi_bang_tieng;aria-label:app.html.settings.cau_tra_loi"></textarea>
+    <button class="icon send" id="btnSend" hidden aria-label="Send" data-i18n-attr="aria-label:app.html.settings.gui"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-2.5-6.5z"/></svg></button>
+    <button class="icon mic" id="btnMic" aria-label="Record" data-i18n-attr="aria-label:app.html.settings.ghi_am"><svg class="ic"><use href="#i-mic"/></svg></button>
+  </div>
+</footer>
+<div id="recBar" class="rec" hidden role="status"><span class="dot"></span><span id="recTime">0:00</span><span class="muted small" data-i18n="app.html.settings.dang_ghi_am_tha_tay_hoac">Recording… release or tap Send</span><button id="recCancel" class="link" data-i18n="app.html.settings.huy">Cancel</button><button id="recSend" class="pill" data-i18n="app.html.settings.gui">Send</button></div>
+
+<nav class="tabbar" id="tabbar" aria-label="Main navigation" data-i18n-attr="aria-label:app.html.settings.dieu_huong_chinh">
+  <button data-view="home" class="on" aria-label="Home" data-i18n-attr="aria-label:app.html.settings.trang_chu"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="app.html.settings.trang_chu">Home</span></button>
+  <button data-view="learn" aria-label="Learn" data-i18n-attr="aria-label:app.html.settings.hoc_tap"><svg class="ic"><use href="#i-learn"/></svg><span data-i18n="app.html.settings.hoc_tap">Learn</span><b class="badge" id="lessonDot" hidden></b></button>
+  <button data-view="tutor" data-feature="teacher" aria-label="AI Tutor" data-i18n-attr="aria-label:app.html.settings.gia_su_ai"><svg class="ic"><use href="#i-tutor"/></svg><span data-i18n="app.html.settings.gia_su_ai">AI Tutor</span></button>
+  <button data-view="progress" aria-label="Progress" data-i18n-attr="aria-label:app.html.settings.tien_do"><svg class="ic"><use href="#i-progress"/></svg><span data-i18n="app.html.settings.tien_do">Progress</span></button>
+  <button data-view="settings" aria-label="Profile" data-i18n-attr="aria-label:app.html.settings.ca_nhan"><svg class="ic"><use href="#i-user"/></svg><span data-i18n="app.html.settings.ca_nhan">Profile</span></button>
+</nav>
+
+<div id="sheet" class="sheet" hidden><div class="sheet-card" id="sheetCard" role="dialog" aria-modal="true"></div></div>
+<div id="webapp" class="webapp" hidden>
+  <div class="wa-bar"><button class="icon" id="waClose" aria-label="Back" data-i18n-attr="aria-label:app.html.settings.quay_lai"><svg class="ic"><use href="#i-back"/></svg></button><b id="waTitle">WebApp</b><button class="icon" id="waReport" aria-label="Report AI content" title="Report AI content" data-i18n-attr="aria-label:app.html.settings.bao_cao_noi_dung_ai;title:app.html.settings.bao_cao_noi_dung_ai"><svg class="ic"><use href="#i-flag"/></svg></button><button class="icon" id="waMore" aria-label="Page options" title="Options" data-i18n-attr="aria-label:app.html.settings.tuy_chon_trang;title:app.html.settings.tuy_chon"><svg class="ic"><use href="#i-more"/></svg></button></div>
+  <iframe id="waFrame" allow="microphone; autoplay; clipboard-write; fullscreen" title="WebApp"></iframe>
+</div>
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+<script src="ads.js" data-feature="ads"></script>
+<script src="guide.js"></script>
+<script src="pretty.js"></script>
+<script src="backup_pack.js"></script>
+<script src="persist.js"></script>
+<script src="community.js" data-feature="community"></script>
+<script src="word_audio.js" data-feature="vocab"></script>
+<script src="premium.js" data-feature="pro"></script>
+<script src="webapp/es_content.js" data-feature="grammar"></script>
+<script src="app.js"></script>
+</body>
+</html>

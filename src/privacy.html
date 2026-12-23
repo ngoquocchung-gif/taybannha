@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="priv.title">Privacy Policy</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f6fb;--card:#fff;--text:#161a2b;--muted:#5b6378;--line:#e3e6f0;--pri:#9d2449}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1120;--card:#171b2e;--text:#eceefa;--muted:#a6adc6;--line:#2b3150;--pri:#8b85ff}}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px}h2{font-size:18.5px;margin:26px 0 8px}
+.meta{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14.5px}th,td{border-top:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top;overflow-wrap:anywhere}th:first-child{width:28%}th{color:var(--muted);font-weight:600}
+a{color:var(--pri)}ul{padding-inline-start:20px}li{margin:4px 0}
+</style>
+<script src="i18n.js"></script>
+</head>
+<body>
+<main>
+<h1 data-i18n="priv.title"></h1>
+<div class="meta"><span data-i18n="priv.app"></span> <b>__APP_NAME__</b> (<span data-i18n="priv.app_id"></span> __APP_ID__) · <span data-i18n="priv.developer"></span>: <b>__DEVELOPER__</b> · <span data-i18n="priv.contact"></span>: <a href="mailto:__CONTACT_EMAIL__">__CONTACT_EMAIL__</a> · <span data-i18n="priv.updated"></span>: __UPDATED__</div>
+
+<div class="card"><b data-i18n="priv.summary"></b> __SUMMARY__ <span data-i18n-html="priv.summary_data"></span></div>
+
+<h2 data-i18n="priv.s1"></h2>
+<ul>
+<li data-i18n="priv.d_profile"></li>
+<li data-i18n="priv.d_keys"></li>
+<li data-i18n="priv.d_private"></li>
+<li data-i18n="priv.d_backup"></li>
+</ul>
+
+<h2 data-i18n="priv.s2"></h2>
+<table>
+<tr><th data-i18n="priv.th_service"></th><th data-i18n="priv.th_data"></th><th data-i18n="priv.th_purpose"></th></tr>
+<tr><td>Google Gemini API<br><a href="https://ai.google.dev/gemini-api/terms" data-i18n="priv.terms"></a> · <a href="https://policies.google.com/privacy" data-i18n="priv.privacy_link"></a></td><td data-i18n="priv.gemini_data"></td><td data-i18n="priv.gemini_use"></td></tr>
+<!--feature:ai_lessons--><tr><td><span data-i18n="priv.cf_name"></span><br><a href="https://www.cloudflare.com/privacypolicy/" data-i18n="priv.privacy_link"></a></td><td data-i18n="priv.cf_data"></td><td data-i18n="priv.cf_use"></td></tr><!--/feature-->
+__PRO_ROWS__<!--feature:chat--><tr><td><span data-i18n="priv.yt_name"></span><br><a href="https://policies.google.com/privacy" data-i18n="priv.privacy_link"></a></td><td data-i18n="priv.yt_data"></td><td data-i18n="priv.yt_use"></td></tr><!--/feature-->
+<!--feature:chat--><tr><td data-i18n="priv.report_name"></td><td data-i18n="priv.report_data"></td><td data-i18n="priv.report_use"></td></tr><!--/feature-->
+</table>
+<p data-i18n="priv.https"></p>
+
+<h2 data-i18n="priv.s3"></h2>
+<ul>
+<li data-i18n-html="priv.mic"></li>
+<li data-i18n-html="priv.notif"></li>
+<li data-i18n-html="priv.internet"></li>
+</ul>
+
+<h2 data-i18n="priv.s_keep"></h2>
+<ul data-i18n-html="priv.keep"></ul>
+
+<h2 data-i18n="priv.s_sec"></h2>
+<p data-i18n="priv.sec"></p>
+
+<h2 data-i18n="priv.s4"></h2>
+<p data-i18n="priv.age"></p>
+
+<h2 data-i18n="priv.s5"></h2>
+<p><span data-i18n="priv.rights"></span> <a href="mailto:__CONTACT_EMAIL__">__CONTACT_EMAIL__</a></p>
+
+<h2 data-i18n="priv.s6"></h2>
+<p data-i18n="priv.changes"></p>
+</main>
+</body>
+</html>
