@@ -1,0 +1,396 @@
+{
+ "schemaVersion": 1,
+ "lessonId": "es-a1-presentarse-001",
+ "revision": 1,
+ "order": 2,
+ "target": "es",
+ "level": "A1",
+ "icon": "👋",
+ "title": {
+  "vi": "Làm quen với bạn mới",
+  "en": "Meet someone new",
+  "es": "Conocer a alguien"
+ },
+ "goal": {
+  "vi": "Chào hỏi, nói tên, quê quán và tuổi.",
+  "en": "Say hello and give your name, origin and age.",
+  "es": "Saludar y decir tu nombre, origen y edad."
+ },
+ "locales": [
+  "es-MX",
+  "es-ES"
+ ],
+ "characters": [
+  {
+   "characterId": "n",
+   "name": "Lily",
+   "gender": "female",
+   "channel": "F",
+   "style": "hướng dẫn ấm áp"
+  },
+  {
+   "characterId": "a",
+   "name": "Ana",
+   "gender": "female",
+   "channel": "F",
+   "style": "niềm nở"
+  },
+  {
+   "characterId": "b",
+   "name": "Bruno",
+   "gender": "male",
+   "channel": "M",
+   "style": "điềm tĩnh"
+  },
+  {
+   "characterId": "c",
+   "name": "Carmen",
+   "gender": "female",
+   "channel": "F",
+   "style": "chậm rãi"
+  },
+  {
+   "characterId": "d",
+   "name": "Diego",
+   "gender": "male",
+   "channel": "M",
+   "style": "thân thiện"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "title": {
+    "vi": "Chào và nói tên",
+    "en": "Hello and names",
+    "es": "Saludar y decir el nombre"
+   },
+   "segmentIds": [
+    "s1-l1",
+    "s1-l2",
+    "s1-l3",
+    "s1-l4"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": {
+    "vi": "Quê quán",
+    "en": "Where you are from",
+    "es": "El origen"
+   },
+   "segmentIds": [
+    "s2-l1",
+    "s2-l2",
+    "s2-l3",
+    "s2-l4"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": {
+    "vi": "Tuổi",
+    "en": "Age",
+    "es": "La edad"
+   },
+   "segmentIds": [
+    "s3-l1",
+    "s3-l2",
+    "s3-l3",
+    "s3-l4"
+   ]
+  }
+ ],
+ "segments": [
+  {
+   "id": "s1-l1",
+   "characterId": "n",
+   "kind": "guide",
+   "text": {
+    "vi": "Hãy để ý hai cách nói tên.",
+    "en": "Notice two ways to give a name.",
+    "es": "Fíjate en dos formas de decir el nombre."
+   }
+  },
+  {
+   "id": "s1-l2",
+   "characterId": "a",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Hola, soy Ana. ¿Cómo te llamas?",
+    "es-ES": "Hola, soy Ana. ¿Cómo te llamas?"
+   },
+   "gloss": {
+    "vi": "Chào bạn, mình là Ana. Bạn tên gì?",
+    "en": "Hi, I’m Ana. What’s your name?"
+   }
+  },
+  {
+   "id": "s1-l3",
+   "characterId": "b",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Me llamo Bruno. Mucho gusto.",
+    "es-ES": "Me llamo Bruno. Encantado."
+   },
+   "gloss": {
+    "vi": "Mình tên Bruno. Rất vui được gặp bạn.",
+    "en": "My name is Bruno. Nice to meet you."
+   }
+  },
+  {
+   "id": "s1-l4",
+   "characterId": "a",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Igualmente.",
+    "es-ES": "Igualmente."
+   },
+   "gloss": {
+    "vi": "Mình cũng vậy.",
+    "en": "Likewise."
+   }
+  },
+  {
+   "id": "s2-l1",
+   "characterId": "n",
+   "kind": "guide",
+   "text": {
+    "vi": "Quê quán và nghề nghiệp dùng ser.",
+    "en": "Origin and job use ser.",
+    "es": "El origen y el trabajo van con ser."
+   }
+  },
+  {
+   "id": "s2-l2",
+   "characterId": "c",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "¿De dónde eres?",
+    "es-ES": "¿De dónde eres?"
+   },
+   "gloss": {
+    "vi": "Bạn đến từ đâu?",
+    "en": "Where are you from?"
+   }
+  },
+  {
+   "id": "s2-l3",
+   "characterId": "d",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Soy de Vietnam. Soy estudiante.",
+    "es-ES": "Soy de Vietnam. Soy estudiante."
+   },
+   "gloss": {
+    "vi": "Mình đến từ Việt Nam. Mình là sinh viên.",
+    "en": "I’m from Vietnam. I’m a student."
+   }
+  },
+  {
+   "id": "s2-l4",
+   "characterId": "c",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "¡Qué bien! Yo soy profesora.",
+    "es-ES": "¡Qué bien! Yo soy profesora."
+   },
+   "gloss": {
+    "vi": "Hay quá! Mình là giáo viên.",
+    "en": "Great! I’m a teacher."
+   }
+  },
+  {
+   "id": "s3-l1",
+   "characterId": "n",
+   "kind": "guide",
+   "text": {
+    "vi": "Nói tuổi dùng tener.",
+    "en": "Age uses tener.",
+    "es": "La edad va con tener."
+   }
+  },
+  {
+   "id": "s3-l2",
+   "characterId": "a",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "¿Cuántos años tienes?",
+    "es-ES": "¿Cuántos años tienes?"
+   },
+   "gloss": {
+    "vi": "Bạn bao nhiêu tuổi?",
+    "en": "How old are you?"
+   }
+  },
+  {
+   "id": "s3-l3",
+   "characterId": "b",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Tengo veinte años. ¿Y tú?",
+    "es-ES": "Tengo veinte años. ¿Y tú?"
+   },
+   "gloss": {
+    "vi": "Mình hai mươi tuổi. Còn bạn?",
+    "en": "I’m twenty. And you?"
+   }
+  },
+  {
+   "id": "s3-l4",
+   "characterId": "a",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Tengo veintiséis.",
+    "es-ES": "Tengo veintiséis."
+   },
+   "gloss": {
+    "vi": "Mình hai mươi sáu.",
+    "en": "I’m twenty-six."
+   }
+  }
+ ],
+ "glossary": [
+  {
+   "id": "w-name",
+   "text": {
+    "es-MX": "me llamo…",
+    "es-ES": "me llamo…"
+   },
+   "gloss": {
+    "vi": "tôi tên là…",
+    "en": "my name is…",
+    "es": "para decir tu nombre"
+   }
+  },
+  {
+   "id": "w-nice",
+   "text": {
+    "es-MX": "mucho gusto",
+    "es-ES": "encantado / encantada"
+   },
+   "gloss": {
+    "vi": "rất vui được gặp",
+    "en": "nice to meet you",
+    "es": "saludo al conocer a alguien"
+   }
+  },
+  {
+   "id": "w-likewise",
+   "text": {
+    "es-MX": "igualmente",
+    "es-ES": "igualmente"
+   },
+   "gloss": {
+    "vi": "tôi cũng vậy",
+    "en": "likewise",
+    "es": "yo también"
+   }
+  },
+  {
+   "id": "w-from",
+   "text": {
+    "es-MX": "soy de…",
+    "es-ES": "soy de…"
+   },
+   "gloss": {
+    "vi": "tôi đến từ…",
+    "en": "I’m from…",
+    "es": "para decir tu origen"
+   }
+  },
+  {
+   "id": "w-years",
+   "text": {
+    "es-MX": "tener … años",
+    "es-ES": "tener … años"
+   },
+   "gloss": {
+    "vi": "… tuổi",
+    "en": "to be … years old",
+    "es": "para decir la edad"
+   }
+  }
+ ],
+ "activities": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "item": "ch_intro_reply"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "item": "ch_intro_age"
+  },
+  {
+   "id": "w1",
+   "type": "open",
+   "item": "age_self"
+  },
+  {
+   "id": "t1",
+   "type": "transfer",
+   "item": "age_friend"
+  },
+  {
+   "id": "t2",
+   "type": "transfer",
+   "item": "intro_other"
+  }
+ ],
+ "roleplay": {
+  "title": {
+   "vi": "Gặp Ana ở lớp học",
+   "en": "Meet Ana in class",
+   "es": "Conoces a Ana en clase"
+  },
+  "start": "name",
+  "nodes": {
+   "name": {
+    "character": "a",
+    "say": {
+     "es-MX": "Hola, soy Ana. ¿Cómo te llamas?",
+     "es-ES": "Hola, soy Ana. ¿Cómo te llamas?"
+    },
+    "item": "intro_name",
+    "next": "from"
+   },
+   "from": {
+    "character": "a",
+    "say": {
+     "es-MX": "Mucho gusto. ¿De dónde eres?",
+     "es-ES": "Encantada. ¿De dónde eres?"
+    },
+    "item": "origin_self",
+    "next": "age"
+   },
+   "age": {
+    "character": "a",
+    "say": {
+     "es-MX": "¡Qué bien! ¿Cuántos años tienes?",
+     "es-ES": "¡Qué bien! ¿Cuántos años tienes?"
+    },
+    "item": "age_any",
+    "next": "end"
+   },
+   "end": {
+    "character": "a",
+    "say": {
+     "es-MX": "¡Muy bien! Nos vemos en clase.",
+     "es-ES": "¡Muy bien! Nos vemos en clase."
+    },
+    "end": true
+   }
+  }
+ },
+ "topics": [
+  "es-a1-ser-intro",
+  "es-a1-tener-age"
+ ],
+ "audio": {
+  "state": "pending",
+  "file": null,
+  "timeline": []
+ }
+}

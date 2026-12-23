@@ -1,0 +1,3536 @@
+{
+ "schemaVersion": 1,
+ "goals": {
+  "order": {
+   "id": "order",
+   "skill": "speaking",
+   "title": {
+    "vi": "Gọi món lịch sự",
+    "en": "Order politely",
+    "es": "Pedir algo con cortesía"
+   },
+   "topic": "es-a1-querer-order",
+   "items": [
+    "order_coffee",
+    "order_juice",
+    "order_tea_bakery",
+    "order_water_station",
+    "order_any",
+    "ch_cafe_what",
+    "ch_querer_polite"
+   ]
+  },
+  "more": {
+   "id": "more",
+   "skill": "speaking",
+   "title": {
+    "vi": "Gọi thêm hoặc kết thúc",
+    "en": "Add something or finish",
+    "es": "Pedir algo más o terminar"
+   },
+   "topic": "es-a1-querer-order",
+   "items": [
+    "more_or_finish",
+    "more_tea"
+   ]
+  },
+  "card": {
+   "id": "card",
+   "skill": "speaking",
+   "title": {
+    "vi": "Hỏi trả bằng thẻ",
+    "en": "Ask to pay by card",
+    "es": "Preguntar si puedes pagar con tarjeta"
+   },
+   "topic": null,
+   "items": [
+    "ask_card_cafe",
+    "ask_card_bookshop",
+    "ch_cafe_bill"
+   ]
+  },
+  "age": {
+   "id": "age",
+   "skill": "speaking",
+   "title": {
+    "vi": "Nói tuổi",
+    "en": "Say someone’s age",
+    "es": "Decir la edad"
+   },
+   "topic": "es-a1-tener-age",
+   "items": [
+    "age_self",
+    "age_friend",
+    "age_brother",
+    "age_any",
+    "ch_intro_age",
+    "ch_tener_age"
+   ]
+  },
+  "state": {
+   "id": "state",
+   "skill": "speaking",
+   "title": {
+    "vi": "Nói cảm giác lúc này",
+    "en": "Say how you feel now",
+    "es": "Decir cómo te sientes"
+   },
+   "topic": "es-a1-estar-state",
+   "items": [
+    "bored_now",
+    "tired_now"
+   ]
+  },
+  "trait": {
+   "id": "trait",
+   "skill": "speaking",
+   "title": {
+    "vi": "Mô tả tính cách",
+    "en": "Describe what someone is like",
+    "es": "Describir el carácter"
+   },
+   "topic": "es-a1-ser-intro",
+   "items": [
+    "boring_person",
+    "boring_film"
+   ]
+  },
+  "event": {
+   "id": "event",
+   "skill": "writing",
+   "title": {
+    "vi": "Nói nơi diễn ra sự kiện",
+    "en": "Say where an event is",
+    "es": "Decir dónde es un evento"
+   },
+   "topic": "es-a1-ser-intro",
+   "items": [
+    "event_meeting",
+    "event_party",
+    "ch_ser_place"
+   ]
+  },
+  "likes": {
+   "id": "likes",
+   "skill": "writing",
+   "title": {
+    "vi": "Nói điều mình thích",
+    "en": "Say what you like",
+    "es": "Decir lo que te gusta"
+   },
+   "topic": "es-a1-gender-number",
+   "items": [
+    "like_books",
+    "like_dogs"
+   ]
+  },
+  "agree": {
+   "id": "agree",
+   "skill": "writing",
+   "title": {
+    "vi": "Hợp giống và số",
+    "en": "Gender and number agreement",
+    "es": "Concordancia de género y número"
+   },
+   "topic": "es-a1-gender-number",
+   "items": [
+    "cold_water",
+    "red_a_problem",
+    "ch_gender_hand",
+    "ch_plural_water"
+   ]
+  },
+  "gift": {
+   "id": "gift",
+   "skill": "speaking",
+   "title": {
+    "vi": "Trao quà",
+    "en": "Give a gift",
+    "es": "Dar un regalo"
+   },
+   "topic": null,
+   "items": [
+    "gift_for_you",
+    "gift_for_mother"
+   ]
+  },
+  "invite": {
+   "id": "invite",
+   "skill": "speaking",
+   "title": {
+    "vi": "Hỏi một nhóm người",
+    "en": "Ask a group",
+    "es": "Preguntar a un grupo"
+   },
+   "topic": "es-a1-querer-order",
+   "items": [
+    "group_coffee",
+    "group_water"
+   ]
+  },
+  "name": {
+   "id": "name",
+   "skill": "speaking",
+   "title": {
+    "vi": "Giới thiệu tên",
+    "en": "Say your name",
+    "es": "Decir tu nombre"
+   },
+   "topic": "es-a1-ser-intro",
+   "items": [
+    "intro_name",
+    "intro_other",
+    "ch_intro_reply"
+   ]
+  },
+  "origin": {
+   "id": "origin",
+   "skill": "speaking",
+   "title": {
+    "vi": "Nói quê quán",
+    "en": "Say where you are from",
+    "es": "Decir de dónde eres"
+   },
+   "topic": "es-a1-ser-intro",
+   "items": [
+    "origin_self",
+    "origin_friend"
+   ]
+  },
+  "place": {
+   "id": "place",
+   "skill": "speaking",
+   "title": {
+    "vi": "Hỏi vị trí một nơi",
+    "en": "Ask where a place is",
+    "es": "Preguntar dónde está un lugar"
+   },
+   "topic": "es-a1-hay-estar",
+   "items": [
+    "where_pharmacy",
+    "where_station",
+    "where_bathroom",
+    "where_bathroom_street",
+    "ch_dir_where",
+    "ch_estar_place"
+   ]
+  },
+  "exist": {
+   "id": "exist",
+   "skill": "speaking",
+   "title": {
+    "vi": "Hỏi có thứ gì gần đây",
+    "en": "Ask whether something is nearby",
+    "es": "Preguntar si hay algo cerca"
+   },
+   "topic": "es-a1-hay-estar",
+   "items": [
+    "exist_atm",
+    "exist_supermarket",
+    "exist_atm_or_finish",
+    "ch_dir_hay",
+    "ch_hay_one"
+   ]
+  },
+  "thanks": {
+   "id": "thanks",
+   "skill": "speaking",
+   "title": {
+    "vi": "Cảm ơn",
+    "en": "Say thank you",
+    "es": "Dar las gracias"
+   },
+   "topic": null,
+   "items": [
+    "thanks"
+   ]
+  },
+  "spelling": {
+   "id": "spelling",
+   "skill": "spelling",
+   "title": {
+    "vi": "Chính tả và dấu",
+    "en": "Spelling and accents",
+    "es": "Ortografía y tildes"
+   },
+   "topic": null,
+   "items": [
+    "spell_year",
+    "spell_yes",
+    "spell_he",
+    "spell_cafe",
+    "spell_penguin",
+    "spell_tomorrow",
+    "spell_boy",
+    "spell_bilingual"
+   ]
+  },
+  "conj_ser": {
+   "id": "conj_ser",
+   "skill": "grammar",
+   "title": {
+    "vi": "Chia ser",
+    "en": "Conjugate ser",
+    "es": "Conjugar ser"
+   },
+   "topic": null,
+   "items": [
+    "conj_ser_tu",
+    "conj_ser_usted",
+    "conj_ser_ustedes",
+    "conj_ser_p0",
+    "conj_ser_p3",
+    "conj_ser_p4"
+   ]
+  },
+  "conj_estar": {
+   "id": "conj_estar",
+   "skill": "grammar",
+   "title": {
+    "vi": "Chia estar",
+    "en": "Conjugate estar",
+    "es": "Conjugar estar"
+   },
+   "topic": null,
+   "items": [
+    "conj_estar_yo",
+    "conj_estar_p1",
+    "conj_estar_p2",
+    "conj_estar_p3",
+    "conj_estar_p4",
+    "conj_estar_p5"
+   ]
+  },
+  "conj_tener": {
+   "id": "conj_tener",
+   "skill": "grammar",
+   "title": {
+    "vi": "Chia tener",
+    "en": "Conjugate tener",
+    "es": "Conjugar tener"
+   },
+   "topic": null,
+   "items": [
+    "conj_tener_tu",
+    "conj_tener_p0",
+    "conj_tener_p2",
+    "conj_tener_p3",
+    "conj_tener_p4",
+    "conj_tener_p5"
+   ]
+  },
+  "conj_ir": {
+   "id": "conj_ir",
+   "skill": "grammar",
+   "title": {
+    "vi": "Chia ir",
+    "en": "Conjugate ir",
+    "es": "Conjugar ir"
+   },
+   "topic": null,
+   "items": [
+    "conj_ir_habit",
+    "conj_ir_ustedes",
+    "conj_ir_vosotros",
+    "conj_ir_p0",
+    "conj_ir_p1",
+    "conj_ir_p2",
+    "conj_ir_p3"
+   ]
+  },
+  "conj_querer": {
+   "id": "conj_querer",
+   "skill": "grammar",
+   "title": {
+    "vi": "Chia querer",
+    "en": "Conjugate querer",
+    "es": "Conjugar querer"
+   },
+   "topic": null,
+   "items": [
+    "conj_querer_vosotros",
+    "conj_querer_nosotros",
+    "conj_querer_p0",
+    "conj_querer_p1",
+    "conj_querer_p2",
+    "conj_querer_p5"
+   ]
+  },
+  "conj_hablar": {
+   "id": "conj_hablar",
+   "skill": "grammar",
+   "title": {
+    "vi": "Chia hablar",
+    "en": "Conjugate hablar",
+    "es": "Conjugar hablar"
+   },
+   "topic": null,
+   "items": [
+    "conj_hablar_el_past",
+    "conj_hablar_p0",
+    "conj_hablar_p1",
+    "conj_hablar_p2",
+    "conj_hablar_p3",
+    "conj_hablar_p4",
+    "conj_hablar_p5"
+   ]
+  },
+  "conj_comer": {
+   "id": "conj_comer",
+   "skill": "grammar",
+   "title": {
+    "vi": "Chia comer",
+    "en": "Conjugate comer",
+    "es": "Conjugar comer"
+   },
+   "topic": null,
+   "items": [
+    "conj_comer_p0",
+    "conj_comer_p1",
+    "conj_comer_p2",
+    "conj_comer_p3",
+    "conj_comer_p4",
+    "conj_comer_p5"
+   ]
+  },
+  "conj_vivir": {
+   "id": "conj_vivir",
+   "skill": "grammar",
+   "title": {
+    "vi": "Chia vivir",
+    "en": "Conjugate vivir",
+    "es": "Conjugar vivir"
+   },
+   "topic": null,
+   "items": [
+    "conj_vivir_p0",
+    "conj_vivir_p1",
+    "conj_vivir_p2",
+    "conj_vivir_p3",
+    "conj_vivir_p4",
+    "conj_vivir_p5"
+   ]
+  },
+  "conj_venir": {
+   "id": "conj_venir",
+   "skill": "grammar",
+   "title": {
+    "vi": "Chia venir",
+    "en": "Conjugate venir",
+    "es": "Conjugar venir"
+   },
+   "topic": null,
+   "items": [
+    "conj_venir_wish",
+    "conj_venir_wish_self"
+   ]
+  },
+  "context": {
+   "id": "context",
+   "skill": "writing",
+   "title": {
+    "vi": "Cần thêm ngữ cảnh",
+    "en": "Needs more context",
+    "es": "Falta contexto"
+   },
+   "topic": null,
+   "items": [
+    "was_no_context"
+   ]
+  },
+  "sound": {
+   "id": "sound",
+   "skill": "pronunciation",
+   "title": {
+    "vi": "Nghe âm r và rr",
+    "en": "r and rr sounds",
+    "es": "Sonidos r y rr"
+   },
+   "topic": null,
+   "items": [
+    "sound_r_rr"
+   ]
+  }
+ },
+ "items": {
+  "order_coffee": {
+   "id": "order_coffee",
+   "goal": "order",
+   "mode": "open",
+   "prompt": {
+    "vi": "Bạn ở quán cà phê. Hãy lịch sự gọi một cà phê.",
+    "en": "You are in a café. Politely order a coffee.",
+    "es": "Estás en una cafetería. Pide un café con cortesía."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [sí] [{ask}] [también] {coffee} [{polite}]"
+    }
+   ],
+   "model": {
+    "es-MX": "Quiero un café con leche, por favor.",
+    "es-ES": "Quiero un café con leche, por favor."
+   },
+   "cue": {
+    "vi": "Bắt đầu bằng Quiero… hoặc Me da…, rồi thêm por favor.",
+    "en": "Start with Quiero… or Me da…, then add por favor.",
+    "es": "Empieza con Quiero… o Me da… y termina con por favor."
+   }
+  },
+  "order_juice": {
+   "id": "order_juice",
+   "goal": "order",
+   "mode": "open",
+   "prompt": {
+    "vi": "Gọi một ly nước cam.",
+    "en": "Order an orange juice.",
+    "es": "Pide un vaso de naranja exprimida."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [sí] [{ask}] [también] {juice} [{polite}]"
+    }
+   ],
+   "model": {
+    "es-MX": "Un jugo de naranja, por favor.",
+    "es-ES": "Un zumo de naranja, por favor."
+   },
+   "cue": {
+    "vi": "Ở Mexico là jugo, ở Tây Ban Nha là zumo.",
+    "en": "It is jugo in Mexico and zumo in Spain.",
+    "es": "En México es jugo y en España es zumo."
+   }
+  },
+  "order_tea_bakery": {
+   "id": "order_tea_bakery",
+   "goal": "order",
+   "mode": "open",
+   "prompt": {
+    "vi": "Bây giờ bạn ở tiệm bánh. Hãy gọi một tách trà.",
+    "en": "Now you are in a bakery. Order a tea.",
+    "es": "Ahora estás en una panadería. Pide un té."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [sí] [{ask}] [también] {tea} [{polite}]"
+    }
+   ],
+   "model": {
+    "es-MX": "Quiero un té, por favor.",
+    "es-ES": "Quiero un té, por favor."
+   },
+   "cue": {
+    "vi": "Té là danh từ giống đực: un té.",
+    "en": "Té is masculine: un té.",
+    "es": "Té es masculino: un té."
+   }
+  },
+  "order_water_station": {
+   "id": "order_water_station",
+   "goal": "order",
+   "mode": "open",
+   "prompt": {
+    "vi": "Bạn đang ở ga tàu và khát nước. Hãy hỏi mua nước.",
+    "en": "You are at a train station and thirsty. Ask for water.",
+    "es": "Estás en la estación y tienes sed. Pide agua."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [sí] [{ask}] [también] {water} [{polite}]"
+    }
+   ],
+   "model": {
+    "es-MX": "Una botella de agua, por favor.",
+    "es-ES": "Una botella de agua, por favor."
+   },
+   "cue": {
+    "vi": "Una botella de… hoặc Un agua…",
+    "en": "Una botella de… or Un agua…",
+    "es": "Una botella de… o Un agua…"
+   }
+  },
+  "order_any": {
+   "id": "order_any",
+   "goal": "order",
+   "mode": "open",
+   "prompt": {
+    "vi": "Hãy lịch sự gọi một đồ uống.",
+    "en": "Politely order a drink.",
+    "es": "Pide una bebida con cortesía."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [sí] [{ask}] [también] {coffee} [{polite}]"
+    },
+    {
+     "p": "[{greet}] [sí] [{ask}] [también] {tea} [{polite}]"
+    },
+    {
+     "p": "[{greet}] [sí] [{ask}] [también] {juice} [{polite}]"
+    },
+    {
+     "p": "[{greet}] [sí] [{ask}] [también] {water} [{polite}]"
+    }
+   ],
+   "model": {
+    "es-MX": "Quiero un café con leche, por favor.",
+    "es-ES": "Quiero un café con leche, por favor."
+   },
+   "cue": {
+    "vi": "Quiero un…, por favor.",
+    "en": "Quiero un…, por favor.",
+    "es": "Quiero un…, por favor."
+   }
+  },
+  "more_or_finish": {
+   "id": "more_or_finish",
+   "goal": "more",
+   "mode": "open",
+   "prompt": {
+    "vi": "Người phục vụ hỏi “¿Algo más?”. Hãy gọi thêm một món hoặc nói là đủ rồi.",
+    "en": "The server asks “¿Algo más?”. Order one more thing, or say that is all.",
+    "es": "Te preguntan “¿Algo más?”. Pide otra cosa o di que es todo."
+   },
+   "accept": [
+    {
+     "p": "no [eso es todo] [{polite}]",
+     "tag": "finish"
+    },
+    {
+     "p": "[no] (nada más|eso es todo|es todo|nada|así está bien|está bien así|con eso está bien|solo eso) [{polite}]",
+     "tag": "finish"
+    },
+    {
+     "p": "no {polite}",
+     "tag": "finish"
+    },
+    {
+     "p": "[no] {polite} (nada más|eso es todo|es todo)",
+     "tag": "finish"
+    },
+    {
+     "p": "[{greet}] [sí] [{ask}] [también] {coffee} [{polite}]",
+     "tag": "add"
+    },
+    {
+     "p": "[{greet}] [sí] [{ask}] [también] {tea} [{polite}]",
+     "tag": "add"
+    },
+    {
+     "p": "[{greet}] [sí] [{ask}] [también] {juice} [{polite}]",
+     "tag": "add"
+    },
+    {
+     "p": "[{greet}] [sí] [{ask}] [también] {water} [{polite}]",
+     "tag": "add"
+    },
+    {
+     "p": "[{greet}] [sí] [{ask}] [también] {food} [{polite}]",
+     "tag": "add"
+    },
+    {
+     "p": "[sí] (me da|me pone|me sirve|me trae|quiero|quisiera) (más|otro|otra) (té|café|agua|pan|jugo|zumo) [{polite}]",
+     "tag": "add"
+    }
+   ],
+   "model": {
+    "es-MX": "Sí, un pan dulce, por favor.",
+    "es-ES": "Nada más, gracias."
+   },
+   "cue": {
+    "vi": "Gọi thêm: Sí, un… Kết thúc: Nada más, gracias.",
+    "en": "To add: Sí, un… To finish: Nada más, gracias.",
+    "es": "Para pedir: Sí, un… Para terminar: Nada más, gracias."
+   }
+  },
+  "more_tea": {
+   "id": "more_tea",
+   "goal": "more",
+   "mode": "open",
+   "prompt": {
+    "vi": "Bạn muốn thêm trà. Hãy hỏi xin thêm.",
+    "en": "You would like more tea. Ask for some.",
+    "es": "Quieres más té. Pídelo."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] (me da|me pone|me sirve|me trae|quiero|quisiera|me puede dar|me puede traer) (más té|otro té|un té más|un poco más de té|más té verde) [{polite}]"
+    }
+   ],
+   "model": {
+    "es-MX": "¿Me da más té, por favor?",
+    "es-ES": "¿Me pone más té, por favor?"
+   },
+   "cue": {
+    "vi": "¿Me da más…?",
+    "en": "¿Me da más…?",
+    "es": "¿Me da más…?"
+   }
+  },
+  "ask_card_cafe": {
+   "id": "ask_card_cafe",
+   "goal": "card",
+   "mode": "open",
+   "prompt": {
+    "vi": "Người phục vụ đã báo số tiền. Hãy hỏi có thể trả bằng thẻ không.",
+    "en": "The server has told you the total. Ask whether you can pay by card.",
+    "es": "Ya sabes el total. Pregunta si puedes pagar con tarjeta."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] (puedo|se puede|podemos|podría) pagar con [la|mi|una] tarjeta [de crédito|de débito] [{polite}]"
+    },
+    {
+     "p": "[{greet}] (aceptan|acepta|aceptáis|toman|tomáis) [la] (tarjeta|tarjetas) [de crédito|de débito] [{polite}]"
+    },
+    {
+     "p": "[{greet}] (se puede|puedo) con tarjeta [{polite}]"
+    },
+    {
+     "p": "[{greet}] con tarjeta se puede [{polite}]"
+    }
+   ],
+   "model": {
+    "es-MX": "¿Puedo pagar con tarjeta?",
+    "es-ES": "¿Puedo pagar con tarjeta?"
+   },
+   "cue": {
+    "vi": "¿Puedo pagar con…?",
+    "en": "¿Puedo pagar con…?",
+    "es": "¿Puedo pagar con…?"
+   }
+  },
+  "ask_card_bookshop": {
+   "id": "ask_card_bookshop",
+   "goal": "card",
+   "mode": "open",
+   "prompt": {
+    "vi": "Ở hiệu sách, bạn muốn biết có thể trả bằng thẻ hay không. Hãy hỏi nhân viên.",
+    "en": "In a bookshop, you want to know whether you can pay by card. Ask the assistant.",
+    "es": "En una librería quieres saber si puedes pagar con tarjeta. Pregunta."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] (puedo|se puede|podemos|podría) pagar con [la|mi|una] tarjeta [de crédito|de débito] [{polite}]"
+    },
+    {
+     "p": "[{greet}] (aceptan|acepta|aceptáis|toman|tomáis) [la] (tarjeta|tarjetas) [de crédito|de débito] [{polite}]"
+    },
+    {
+     "p": "[{greet}] (se puede|puedo) con tarjeta [{polite}]"
+    },
+    {
+     "p": "[{greet}] con tarjeta se puede [{polite}]"
+    }
+   ],
+   "model": {
+    "es-MX": "¿Aceptan tarjetas?",
+    "es-ES": "¿Aceptan tarjetas?"
+   },
+   "cue": {
+    "vi": "¿Aceptan…?",
+    "en": "¿Aceptan…?",
+    "es": "¿Aceptan…?"
+   }
+  },
+  "age_self": {
+   "id": "age_self",
+   "goal": "age",
+   "mode": "open",
+   "prompt": {
+    "vi": "Nói rằng bạn 20 tuổi.",
+    "en": "Say that you are 20 years old.",
+    "es": "Di que tienes 20 años."
+   },
+   "accept": [
+    {
+     "p": "[yo] tengo (veinte|20) años [de edad]"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[yo] (soy|estoy) [de] (veinte|20) [años]",
+     "code": "ser_tener_age",
+     "fix": "Tengo veinte años.",
+     "intent": "done"
+    },
+    {
+     "p": "[mi] edad es (veinte|20) [años]",
+     "code": "ser_tener_age",
+     "fix": "Tengo veinte años.",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "Tengo veinte años.",
+    "es-ES": "Tengo veinte años."
+   },
+   "cue": {
+    "vi": "Dùng tener: Tengo…",
+    "en": "Use tener: Tengo…",
+    "es": "Usa tener: Tengo…"
+   }
+  },
+  "age_friend": {
+   "id": "age_friend",
+   "goal": "age",
+   "mode": "open",
+   "prompt": {
+    "vi": "Bạn của bạn, Lucía, 25 tuổi. Hãy nói tuổi của Lucía.",
+    "en": "Your friend Lucía is 25. Say how old Lucía is.",
+    "es": "Tu amiga Lucía cumplió 25. Di su edad."
+   },
+   "accept": [
+    {
+     "p": "[mi amiga] [lucía|ella] tiene (veinticinco|25) años [de edad]"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[mi amiga] [lucía|ella] (es|está) [de] (veinticinco|25) [años]",
+     "code": "ser_tener_age",
+     "fix": "Lucía tiene veinticinco años.",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "Lucía tiene veinticinco años.",
+    "es-ES": "Lucía tiene veinticinco años."
+   },
+   "cue": {
+    "vi": "Với ella, tener thành tiene.",
+    "en": "With ella, tener becomes tiene.",
+    "es": "Con ella, tener es tiene."
+   }
+  },
+  "age_brother": {
+   "id": "age_brother",
+   "goal": "age",
+   "mode": "open",
+   "prompt": {
+    "vi": "Kể rằng em trai bạn 12 tuổi.",
+    "en": "Say that your brother is 12.",
+    "es": "Di que tu hermano cumplió 12."
+   },
+   "accept": [
+    {
+     "p": "mi [hermano|hermanito] [menor|pequeño] tiene (doce|12) años"
+    },
+    {
+     "p": "(mi hermano|mi hermanito|él) [menor|pequeño] tiene (doce|12) años"
+    }
+   ],
+   "errors": [
+    {
+     "p": "(mi hermano|mi hermanito|él) [menor|pequeño] (es|está) [de] (doce|12) [años]",
+     "code": "ser_tener_age",
+     "fix": "Mi hermano tiene doce años.",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "Mi hermano tiene doce años.",
+    "es-ES": "Mi hermano tiene doce años."
+   },
+   "cue": {
+    "vi": "Mi hermano tiene…",
+    "en": "Mi hermano tiene…",
+    "es": "Mi hermano tiene…"
+   }
+  },
+  "age_any": {
+   "id": "age_any",
+   "goal": "age",
+   "mode": "open",
+   "prompt": {
+    "vi": "Trả lời “¿Cuántos años tienes?” bằng tuổi bạn muốn nói.",
+    "en": "Answer “¿Cuántos años tienes?” with any age.",
+    "es": "Responde a “¿Cuántos años tienes?”."
+   },
+   "accept": [
+    {
+     "p": "[yo] tengo {number} [años]"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[yo] (soy|estoy) [de] {number} [años]",
+     "code": "ser_tener_age",
+     "fix": "Tengo … años.",
+     "intent": "done"
+    },
+    {
+     "p": "[yo] tiene {number} [años]",
+     "code": "verb_person",
+     "fix": "Tengo … años.",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "Tengo treinta años.",
+    "es-ES": "Tengo treinta años."
+   },
+   "cue": {
+    "vi": "Tengo … años.",
+    "en": "Tengo … años.",
+    "es": "Tengo … años."
+   }
+  },
+  "bored_now": {
+   "id": "bored_now",
+   "goal": "state",
+   "mode": "open",
+   "prompt": {
+    "vi": "Nói rằng hôm nay bạn đang chán.",
+    "en": "Say that you are bored today.",
+    "es": "Di que hoy sientes aburrimiento."
+   },
+   "accept": [
+    {
+     "p": "[hoy] [yo] [hoy] estoy [muy|un poco|bastante|algo] (aburrido|aburrida) [hoy|ahora]"
+    },
+    {
+     "p": "[hoy] [yo] me aburro [mucho] [hoy]"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[hoy] [yo] [hoy] soy [muy|un poco|bastante] (aburrido|aburrida) [hoy|ahora]",
+     "code": "estar_ser_state",
+     "fix": "Estoy aburrido. / Estoy aburrida.",
+     "intent": "missed"
+    }
+   ],
+   "model": {
+    "es-MX": "Hoy estoy aburrido. / Hoy estoy aburrida.",
+    "es-ES": "Hoy estoy aburrido. / Hoy estoy aburrida."
+   },
+   "cue": {
+    "vi": "Cảm giác lúc này: Estoy…",
+    "en": "A feeling right now: Estoy…",
+    "es": "Algo que sientes ahora: Estoy…"
+   }
+  },
+  "tired_now": {
+   "id": "tired_now",
+   "goal": "state",
+   "mode": "open",
+   "prompt": {
+    "vi": "Sau giờ làm, nói rằng bạn mệt.",
+    "en": "After work, say that you are tired.",
+    "es": "Después del trabajo, di que sientes cansancio."
+   },
+   "accept": [
+    {
+     "p": "[hoy] [yo] [hoy] estoy [muy|un poco|bastante|algo] (cansado|cansada) [hoy|ahora]"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[hoy] [yo] [hoy] soy [muy|un poco|bastante] (cansado|cansada) [hoy|ahora]",
+     "code": "estar_ser_state",
+     "fix": "Estoy cansado. / Estoy cansada.",
+     "intent": "missed"
+    }
+   ],
+   "model": {
+    "es-MX": "Estoy cansado. / Estoy cansada.",
+    "es-ES": "Estoy cansado. / Estoy cansada."
+   },
+   "cue": {
+    "vi": "Estoy…",
+    "en": "Estoy…",
+    "es": "Estoy…"
+   }
+  },
+  "boring_person": {
+   "id": "boring_person",
+   "goal": "trait",
+   "mode": "open",
+   "prompt": {
+    "vi": "Nói đùa rằng bạn là người tẻ nhạt.",
+    "en": "Joke that you are a boring person.",
+    "es": "Di en broma que tu carácter no es divertido."
+   },
+   "accept": [
+    {
+     "p": "[yo] soy [muy|un poco|bastante] (aburrido|aburrida)"
+    },
+    {
+     "p": "[yo] soy una persona [muy|un poco] aburrida"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[yo] estoy [muy|un poco|bastante] (aburrido|aburrida)",
+     "code": "ser_estar_trait",
+     "fix": "Soy aburrido. / Soy aburrida.",
+     "intent": "missed"
+    }
+   ],
+   "model": {
+    "es-MX": "Soy aburrido. / Soy aburrida.",
+    "es-ES": "Soy aburrido. / Soy aburrida."
+   },
+   "cue": {
+    "vi": "Tính cách: Soy…",
+    "en": "Character: Soy…",
+    "es": "Carácter: Soy…"
+   }
+  },
+  "boring_film": {
+   "id": "boring_film",
+   "goal": "trait",
+   "mode": "open",
+   "prompt": {
+    "vi": "Nói rằng bộ phim đó dở, xem chán. Dùng la película.",
+    "en": "Say that the film is boring. Use la película.",
+    "es": "Di que la película no es entretenida. Usa la película."
+   },
+   "accept": [
+    {
+     "p": "(la|esta|esa) película es [muy|un poco|bastante] aburrida"
+    }
+   ],
+   "errors": [
+    {
+     "p": "(la|esta|esa) película está [muy|un poco|bastante] aburrida",
+     "code": "ser_estar_trait",
+     "fix": "La película es aburrida.",
+     "intent": "missed"
+    }
+   ],
+   "model": {
+    "es-MX": "La película es aburrida.",
+    "es-ES": "La película es aburrida."
+   },
+   "cue": {
+    "vi": "La película es…",
+    "en": "La película es…",
+    "es": "La película es…"
+   }
+  },
+  "event_meeting": {
+   "id": "event_meeting",
+   "goal": "event",
+   "mode": "open",
+   "prompt": {
+    "vi": "Nói rằng cuộc họp diễn ra ở phòng 2.",
+    "en": "Say that the meeting is in room 2.",
+    "es": "Di el lugar de la reunión: sala 2."
+   },
+   "accept": [
+    {
+     "p": "[la reunión] (es|será|va a ser|tiene lugar) en la sala [número] (dos|2)"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[la reunión] está en la sala [número] (dos|2)",
+     "code": "ser_event_place",
+     "fix": "La reunión es en la sala dos.",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "La reunión es en la sala dos.",
+    "es-ES": "La reunión es en la sala dos."
+   },
+   "cue": {
+    "vi": "La reunión es en…",
+    "en": "La reunión es en…",
+    "es": "La reunión es en…"
+   }
+  },
+  "event_party": {
+   "id": "event_party",
+   "goal": "event",
+   "mode": "open",
+   "prompt": {
+    "vi": "Nói rằng bữa tiệc diễn ra ở nhà Ana.",
+    "en": "Say that the party is at Ana’s house.",
+    "es": "Di el lugar de la fiesta: la casa de Ana."
+   },
+   "accept": [
+    {
+     "p": "[la fiesta] (es|será|va a ser) en [la] casa de ana"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[la fiesta] está en [la] casa de ana",
+     "code": "ser_event_place",
+     "fix": "La fiesta es en casa de Ana.",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "La fiesta es en casa de Ana.",
+    "es-ES": "La fiesta es en casa de Ana."
+   },
+   "cue": {
+    "vi": "La fiesta es en…",
+    "en": "La fiesta es en…",
+    "es": "La fiesta es en…"
+   }
+  },
+  "like_books": {
+   "id": "like_books",
+   "goal": "likes",
+   "mode": "open",
+   "prompt": {
+    "vi": "Nói rằng bạn thích những cuốn sách.",
+    "en": "Say that you like books.",
+    "es": "Di que tienes afición a los libros."
+   },
+   "accept": [
+    {
+     "p": "[a mí] me (gustan|encantan) [mucho] los libros [mucho]"
+    }
+   ],
+   "model": {
+    "es-MX": "Me gustan los libros.",
+    "es-ES": "Me gustan los libros."
+   },
+   "cue": {
+    "vi": "Los libros là số nhiều.",
+    "en": "Los libros is plural.",
+    "es": "Los libros es plural."
+   }
+  },
+  "like_dogs": {
+   "id": "like_dogs",
+   "goal": "likes",
+   "mode": "open",
+   "prompt": {
+    "vi": "Nói rằng bạn thích chó.",
+    "en": "Say that you like dogs.",
+    "es": "Di que tienes cariño a los perros."
+   },
+   "accept": [
+    {
+     "p": "[a mí] me (gustan|encantan) [mucho] los perros [mucho]"
+    }
+   ],
+   "model": {
+    "es-MX": "Me gustan los perros.",
+    "es-ES": "Me gustan los perros."
+   },
+   "cue": {
+    "vi": "Los perros là số nhiều.",
+    "en": "Los perros is plural.",
+    "es": "Los perros es plural."
+   }
+  },
+  "cold_water": {
+   "id": "cold_water",
+   "goal": "agree",
+   "mode": "open",
+   "prompt": {
+    "vi": "Mô tả nước lạnh.",
+    "en": "Describe cold water.",
+    "es": "Describe el agua: temperatura baja."
+   },
+   "accept": [
+    {
+     "p": "el agua (está|es) [muy] fría"
+    },
+    {
+     "p": "[el] agua [muy] fría"
+    }
+   ],
+   "model": {
+    "es-MX": "El agua está fría.",
+    "es-ES": "El agua está fría."
+   },
+   "cue": {
+    "vi": "Agua là giống cái dù đi với el.",
+    "en": "Agua is feminine even though it takes el.",
+    "es": "Agua es femenino aunque lleva el."
+   }
+  },
+  "red_a_problem": {
+   "id": "red_a_problem",
+   "goal": "agree",
+   "mode": "open",
+   "prompt": {
+    "vi": "Nói rằng bạn có một vấn đề (problema).",
+    "en": "Say that you have a problem (problema).",
+    "es": "Di que existe un problema para ti."
+   },
+   "accept": [
+    {
+     "p": "[yo] tengo un [pequeño|gran] problema"
+    }
+   ],
+   "model": {
+    "es-MX": "Tengo un problema.",
+    "es-ES": "Tengo un problema."
+   },
+   "cue": {
+    "vi": "Problema là giống đực.",
+    "en": "Problema is masculine.",
+    "es": "Problema es masculino."
+   }
+  },
+  "gift_for_you": {
+   "id": "gift_for_you",
+   "goal": "gift",
+   "mode": "open",
+   "prompt": {
+    "vi": "Nói món quà này dành cho bạn (người đang nghe).",
+    "en": "Say that this gift is for the person you are talking to.",
+    "es": "Entrega un regalo a la otra persona."
+   },
+   "accept": [
+    {
+     "p": "[toma] (este|el) regalo es para (ti|usted|vosotros|vosotras|ustedes)"
+    },
+    {
+     "p": "[toma] [esto|este] es para (ti|usted|vosotros|vosotras|ustedes)"
+    },
+    {
+     "p": "[toma] [un regalo] para (ti|usted|vosotros|ustedes)"
+    },
+    {
+     "p": "(te|le) (traigo|doy|regalo) (esto|un regalo|este regalo)"
+    }
+   ],
+   "model": {
+    "es-MX": "Este regalo es para ti.",
+    "es-ES": "Este regalo es para ti."
+   },
+   "cue": {
+    "vi": "…es para ti.",
+    "en": "…es para ti.",
+    "es": "…es para ti."
+   }
+  },
+  "gift_for_mother": {
+   "id": "gift_for_mother",
+   "goal": "gift",
+   "mode": "open",
+   "prompt": {
+    "vi": "Nói món quà này dành cho mẹ bạn.",
+    "en": "Say that this gift is for your mother.",
+    "es": "Di que el regalo es para tu madre."
+   },
+   "accept": [
+    {
+     "p": "[toma] (este|el) regalo es para (mi madre|mi mamá)"
+    },
+    {
+     "p": "(esto|este) es para (mi madre|mi mamá)"
+    },
+    {
+     "p": "[un regalo] para (mi madre|mi mamá)"
+    }
+   ],
+   "model": {
+    "es-MX": "Este regalo es para mi mamá.",
+    "es-ES": "Este regalo es para mi madre."
+   },
+   "cue": {
+    "vi": "…es para mi…",
+    "en": "…es para mi…",
+    "es": "…es para mi…"
+   }
+  },
+  "group_coffee": {
+   "id": "group_coffee",
+   "goal": "invite",
+   "mode": "open",
+   "prompt": {
+    "vi": "Hỏi cả nhóm xem họ có muốn cà phê không.",
+    "en": "Ask a group whether they want coffee.",
+    "es": "Pregunta a un grupo si quiere café."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [vosotros|vosotras|ustedes] (queréis|quieren) [tomar] [un] café [{polite}]"
+    },
+    {
+     "p": "[{greet}] [a] [vosotros|ustedes] (os|les) apetece [un] café"
+    }
+   ],
+   "model": {
+    "es-MX": "¿Quieren café?",
+    "es-ES": "¿Queréis café?"
+   },
+   "cue": {
+    "vi": "Mexico: ¿Quieren…? Tây Ban Nha: ¿Queréis…?",
+    "en": "Mexico: ¿Quieren…? Spain: ¿Queréis…?",
+    "es": "México: ¿Quieren…? España: ¿Queréis…?"
+   }
+  },
+  "group_water": {
+   "id": "group_water",
+   "goal": "invite",
+   "mode": "open",
+   "prompt": {
+    "vi": "Hỏi cả nhóm xem họ có muốn nước không.",
+    "en": "Ask a group whether they want water.",
+    "es": "Pregunta a un grupo si quiere agua."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [vosotros|vosotras|ustedes] (queréis|quieren) [tomar|beber] agua [{polite}]"
+    },
+    {
+     "p": "[{greet}] [a] [vosotros|ustedes] (os|les) apetece [un poco de] agua"
+    }
+   ],
+   "model": {
+    "es-MX": "¿Quieren agua?",
+    "es-ES": "¿Queréis agua?"
+   },
+   "cue": {
+    "vi": "Mexico: ¿Quieren…? Tây Ban Nha: ¿Queréis…?",
+    "en": "Mexico: ¿Quieren…? Spain: ¿Queréis…?",
+    "es": "México: ¿Quieren…? España: ¿Queréis…?"
+   }
+  },
+  "intro_name": {
+   "id": "intro_name",
+   "goal": "name",
+   "mode": "open",
+   "prompt": {
+    "vi": "Chào và nói tên của bạn.",
+    "en": "Say hello and tell your name.",
+    "es": "Saluda y di tu nombre."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [yo] (me llamo|soy|mi nombre es) _ [_] [_] [mucho gusto|encantado|encantada]"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[{greet}] [yo] me llamo es _ [_] [_]",
+     "code": "llamarse_form",
+     "fix": "Me llamo…",
+     "intent": "done"
+    },
+    {
+     "p": "[{greet}] yo llamo _ [_] [_]",
+     "code": "llamarse_form",
+     "fix": "Me llamo…",
+     "intent": "done"
+    },
+    {
+     "p": "[{greet}] mi llamo _ [_] [_]",
+     "code": "llamarse_form",
+     "fix": "Me llamo…",
+     "intent": "done"
+    }
+   ],
+   "errorsFirst": true,
+   "model": {
+    "es-MX": "Hola, me llamo Lan. Mucho gusto.",
+    "es-ES": "Hola, me llamo Lan. Encantada."
+   },
+   "cue": {
+    "vi": "Me llamo… hoặc Soy…",
+    "en": "Me llamo… or Soy…",
+    "es": "Me llamo… o Soy…"
+   }
+  },
+  "intro_other": {
+   "id": "intro_other",
+   "goal": "name",
+   "mode": "open",
+   "prompt": {
+    "vi": "Giới thiệu bạn của bạn tên Bruno.",
+    "en": "Introduce your friend Bruno.",
+    "es": "Presenta a tu amigo Bruno."
+   },
+   "accept": [
+    {
+     "p": "(él|este|mi amigo) (es|se llama) [mi amigo] bruno"
+    },
+    {
+     "p": "[se llama|es] [mi amigo] bruno"
+    },
+    {
+     "p": "(él|este) es mi amigo bruno"
+    },
+    {
+     "p": "mi amigo se llama bruno"
+    }
+   ],
+   "errors": [
+    {
+     "p": "(él|este|mi amigo) se llama es bruno",
+     "code": "llamarse_form",
+     "fix": "Se llama Bruno.",
+     "intent": "done"
+    },
+    {
+     "p": "(él|este|mi amigo) (me llamo|llama) bruno",
+     "code": "llamarse_form",
+     "fix": "Se llama Bruno.",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "Él es mi amigo Bruno.",
+    "es-ES": "Este es mi amigo Bruno."
+   },
+   "cue": {
+    "vi": "Él es… hoặc Se llama…",
+    "en": "Él es… or Se llama…",
+    "es": "Él es… o Se llama…"
+   }
+  },
+  "origin_self": {
+   "id": "origin_self",
+   "goal": "origin",
+   "mode": "open",
+   "prompt": {
+    "vi": "Trả lời “¿De dónde eres?” bằng nơi bạn đến.",
+    "en": "Answer “¿De dónde eres?” with where you are from.",
+    "es": "Responde a “¿De dónde eres?”."
+   },
+   "accept": [
+    {
+     "p": "[yo] soy de [la|el|los|las] _ [_] [_]"
+    },
+    {
+     "p": "[yo] soy {nationality}"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[yo] estoy de [la|el|los|las] _ [_] [_]",
+     "code": "ser_origin",
+     "fix": "Soy de…",
+     "intent": "done"
+    },
+    {
+     "p": "[yo] tengo de _ [_]",
+     "code": "ser_origin",
+     "fix": "Soy de…",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "Soy de Vietnam.",
+    "es-ES": "Soy de Vietnam."
+   },
+   "cue": {
+    "vi": "Soy de…",
+    "en": "Soy de…",
+    "es": "Soy de…"
+   }
+  },
+  "origin_friend": {
+   "id": "origin_friend",
+   "goal": "origin",
+   "mode": "open",
+   "prompt": {
+    "vi": "Nói rằng Ana đến từ México.",
+    "en": "Say that Ana is from Mexico.",
+    "es": "Di el país de Ana: México."
+   },
+   "accept": [
+    {
+     "p": "(ana|ella|mi amiga ana|mi amiga) es (de méxico|mexicana)"
+    },
+    {
+     "p": "es (de méxico|mexicana)"
+    }
+   ],
+   "errors": [
+    {
+     "p": "(ana|ella|mi amiga ana|mi amiga) está de méxico",
+     "code": "ser_origin",
+     "fix": "Ana es de México.",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "Ana es de México.",
+    "es-ES": "Ana es de México."
+   },
+   "cue": {
+    "vi": "Ana es de…",
+    "en": "Ana es de…",
+    "es": "Ana es de…"
+   }
+  },
+  "where_pharmacy": {
+   "id": "where_pharmacy",
+   "goal": "place",
+   "mode": "open",
+   "prompt": {
+    "vi": "Bạn cần đến hiệu thuốc (farmacia). Hãy hỏi một người trên phố.",
+    "en": "You need the pharmacy (farmacia). Ask someone in the street.",
+    "es": "Necesitas ir a la farmacia. Pregunta en la calle."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [sabe] dónde está la farmacia [{polite}]"
+    },
+    {
+     "p": "[{greet}] dónde queda la farmacia [{polite}]"
+    },
+    {
+     "p": "[{greet}] cómo (llego|puedo llegar|voy|se va|se llega) a la farmacia [{polite}]"
+    },
+    {
+     "p": "[{greet}] [dónde] hay una farmacia [{near}] [{polite}]"
+    },
+    {
+     "p": "[{greet}] (busco|estoy buscando) (la farmacia|una farmacia) [{polite}]"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[{greet}] dónde es la farmacia [{polite}]",
+     "code": "estar_location",
+     "fix": "¿Dónde está la farmacia?",
+     "intent": "done"
+    },
+    {
+     "p": "[{greet}] dónde está una farmacia [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Dónde hay una farmacia?",
+     "intent": "done"
+    },
+    {
+     "p": "[{greet}] [dónde] hay la farmacia [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Dónde está la farmacia?",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "Disculpe, ¿dónde está la farmacia?",
+    "es-ES": "Perdone, ¿dónde está la farmacia?"
+   },
+   "cue": {
+    "vi": "Bắt đầu bằng Disculpe hoặc Perdone, rồi ¿dónde está…?",
+    "en": "Start with Disculpe or Perdone, then ¿dónde está…?",
+    "es": "Empieza con Disculpe o Perdone y luego ¿dónde está…?"
+   }
+  },
+  "where_station": {
+   "id": "where_station",
+   "goal": "place",
+   "mode": "open",
+   "prompt": {
+    "vi": "Bạn sắp trễ tàu. Hãy hỏi đường đến nhà ga (estación).",
+    "en": "You are about to miss your train. Ask for the station (estación).",
+    "es": "Vas a perder el tren. Pregunta por la estación."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [sabe] dónde está la estación [de tren|de trenes|de metro|del metro|de autobuses] [{polite}]"
+    },
+    {
+     "p": "[{greet}] dónde queda la estación [de tren|de trenes|de metro|del metro|de autobuses] [{polite}]"
+    },
+    {
+     "p": "[{greet}] cómo (llego|puedo llegar|voy|se va|se llega) a la estación [de tren|de trenes|de metro|del metro|de autobuses] [{polite}]"
+    },
+    {
+     "p": "[{greet}] [dónde] hay una estación [de tren|de trenes|de metro|del metro|de autobuses] [{near}] [{polite}]"
+    },
+    {
+     "p": "[{greet}] (busco|estoy buscando) (la estación|una estación) [de tren|de trenes|de metro|del metro|de autobuses] [{polite}]"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[{greet}] dónde es la estación [de tren|de trenes|de metro|del metro|de autobuses] [{polite}]",
+     "code": "estar_location",
+     "fix": "¿Dónde está la estación?",
+     "intent": "done"
+    },
+    {
+     "p": "[{greet}] dónde está una estación [de tren|de trenes|de metro|del metro|de autobuses] [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Dónde hay una estación?",
+     "intent": "done"
+    },
+    {
+     "p": "[{greet}] [dónde] hay la estación [de tren|de trenes|de metro|del metro|de autobuses] [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Dónde está la estación?",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "Disculpe, ¿cómo llego a la estación?",
+    "es-ES": "Perdone, ¿cómo llego a la estación?"
+   },
+   "cue": {
+    "vi": "¿Dónde está…? hoặc ¿Cómo llego a…?",
+    "en": "¿Dónde está…? or ¿Cómo llego a…?",
+    "es": "¿Dónde está…? o ¿Cómo llego a…?"
+   }
+  },
+  "where_bathroom": {
+   "id": "where_bathroom",
+   "goal": "place",
+   "mode": "open",
+   "prompt": {
+    "vi": "Ở nhà hàng, hãy hỏi nhà vệ sinh (baño) ở đâu.",
+    "en": "In a restaurant, ask where the bathroom (baño) is.",
+    "es": "En un restaurante, pregunta por el baño."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [sabe] dónde está el baño [{polite}]"
+    },
+    {
+     "p": "[{greet}] dónde queda el baño [{polite}]"
+    },
+    {
+     "p": "[{greet}] cómo (llego|puedo llegar|voy|se va|se llega) a el baño [{polite}]"
+    },
+    {
+     "p": "[{greet}] [dónde] hay un baño [{near}] [{polite}]"
+    },
+    {
+     "p": "[{greet}] (busco|estoy buscando) (el baño|un baño) [{polite}]"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[{greet}] dónde es el baño [{polite}]",
+     "code": "estar_location",
+     "fix": "¿Dónde está el baño?",
+     "intent": "done"
+    },
+    {
+     "p": "[{greet}] dónde está un baño [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Dónde hay un baño?",
+     "intent": "done"
+    },
+    {
+     "p": "[{greet}] [dónde] hay el baño [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Dónde está el baño?",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "Disculpe, ¿dónde está el baño?",
+    "es-ES": "Perdone, ¿dónde está el baño?"
+   },
+   "cue": {
+    "vi": "¿Dónde está el…?",
+    "en": "¿Dónde está el…?",
+    "es": "¿Dónde está el…?"
+   }
+  },
+  "exist_atm": {
+   "id": "exist_atm",
+   "goal": "exist",
+   "mode": "open",
+   "prompt": {
+    "vi": "Bạn cần rút tiền. Hỏi xem có máy rút tiền (cajero) nào gần đây không.",
+    "en": "You need cash. Ask whether there is an ATM (cajero) nearby.",
+    "es": "Necesitas dinero. Pregunta por un cajero cercano."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [sabe si] [dónde] hay (alguna|algún|un cajero) [cajero] [automático] [{near}] [{polite}]"
+    },
+    {
+     "p": "[{greet}] [dónde] hay un cajero [automático] [{near}] [{polite}]"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[{greet}] [dónde] (está|es|tiene) un cajero [automático] [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Hay un cajero cerca?",
+     "intent": "done"
+    },
+    {
+     "p": "[{greet}] [dónde] hay el cajero [automático] [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Hay un cajero cerca?",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "¿Hay un cajero cerca?",
+    "es-ES": "¿Hay un cajero por aquí?"
+   },
+   "cue": {
+    "vi": "¿Hay un…?",
+    "en": "¿Hay un…?",
+    "es": "¿Hay un…?"
+   }
+  },
+  "exist_supermarket": {
+   "id": "exist_supermarket",
+   "goal": "exist",
+   "mode": "open",
+   "prompt": {
+    "vi": "Bạn mới đến khu này. Hỏi xem có siêu thị (supermercado) nào gần đây không.",
+    "en": "You are new in the area. Ask whether there is a supermarket (supermercado) nearby.",
+    "es": "Eres nuevo en el barrio. Pregunta por un supermercado cercano."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [sabe si] [dónde] hay (alguna|algún|un supermercado) [supermercado] [{near}] [{polite}]"
+    },
+    {
+     "p": "[{greet}] [dónde] hay un supermercado [{near}] [{polite}]"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[{greet}] [dónde] (está|es|tiene) un supermercado [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Hay un supermercado cerca?",
+     "intent": "done"
+    },
+    {
+     "p": "[{greet}] [dónde] hay el supermercado [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Hay un supermercado cerca?",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "¿Hay un supermercado cerca?",
+    "es-ES": "¿Hay un supermercado cerca?"
+   },
+   "cue": {
+    "vi": "¿Hay un…?",
+    "en": "¿Hay un…?",
+    "es": "¿Hay un…?"
+   }
+  },
+  "where_bathroom_street": {
+   "id": "where_bathroom_street",
+   "goal": "place",
+   "mode": "open",
+   "prompt": {
+    "vi": "Hãy hỏi hiệu thuốc (farmacia) ở đâu.",
+    "en": "Ask where the pharmacy (farmacia) is.",
+    "es": "Pregunta por la farmacia."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [sabe] dónde está la farmacia [{polite}]"
+    },
+    {
+     "p": "[{greet}] dónde queda la farmacia [{polite}]"
+    },
+    {
+     "p": "[{greet}] cómo (llego|puedo llegar|voy|se va|se llega) a la farmacia [{polite}]"
+    },
+    {
+     "p": "[{greet}] [dónde] hay una farmacia [{near}] [{polite}]"
+    },
+    {
+     "p": "[{greet}] (busco|estoy buscando) (la farmacia|una farmacia) [{polite}]"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[{greet}] dónde es la farmacia [{polite}]",
+     "code": "estar_location",
+     "fix": "¿Dónde está la farmacia?",
+     "intent": "done"
+    },
+    {
+     "p": "[{greet}] dónde está una farmacia [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Dónde hay una farmacia?",
+     "intent": "done"
+    },
+    {
+     "p": "[{greet}] [dónde] hay la farmacia [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Dónde está la farmacia?",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "¿dónde está la farmacia?",
+    "es-ES": "¿Dónde está la farmacia?"
+   },
+   "cue": {
+    "vi": "¿Dónde está la…?",
+    "en": "¿Dónde está la…?",
+    "es": "¿Dónde está la…?"
+   }
+  },
+  "exist_atm_or_finish": {
+   "id": "exist_atm_or_finish",
+   "goal": "exist",
+   "mode": "open",
+   "prompt": {
+    "vi": "Hỏi thêm về máy rút tiền (cajero), hoặc nói là đủ rồi.",
+    "en": "Ask about an ATM (cajero), or say that is all.",
+    "es": "Pregunta por un cajero o di que es todo."
+   },
+   "accept": [
+    {
+     "p": "[{greet}] [sí] [sabe si] [dónde] hay (alguna|algún|un cajero) [cajero] [automático] [{near}] [{polite}]",
+     "tag": "ask"
+    },
+    {
+     "p": "[{greet}] [sí] [dónde] hay un cajero [automático] [{near}] [{polite}]",
+     "tag": "ask"
+    },
+    {
+     "p": "no [eso es todo] [{polite}]",
+     "tag": "finish"
+    },
+    {
+     "p": "[no] (nada más|eso es todo|es todo|nada|así está bien|está bien así|con eso está bien|solo eso) [{polite}]",
+     "tag": "finish"
+    },
+    {
+     "p": "no {polite}",
+     "tag": "finish"
+    },
+    {
+     "p": "[no] {polite} (nada más|eso es todo|es todo)",
+     "tag": "finish"
+    }
+   ],
+   "errors": [
+    {
+     "p": "[{greet}] [dónde] (está|es|tiene) un cajero [automático] [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Hay un cajero cerca?",
+     "intent": "done"
+    },
+    {
+     "p": "[{greet}] [dónde] hay el cajero [automático] [{near}] [{polite}]",
+     "code": "hay_estar",
+     "fix": "¿Hay un cajero cerca?",
+     "intent": "done"
+    }
+   ],
+   "model": {
+    "es-MX": "Sí, ¿hay un cajero cerca?",
+    "es-ES": "Sí, ¿hay un cajero cerca?"
+   },
+   "cue": {
+    "vi": "¿Hay un cajero…? hoặc Nada más, gracias.",
+    "en": "¿Hay un cajero…? or Nada más, gracias.",
+    "es": "¿Hay un cajero…? o Nada más, gracias."
+   }
+  },
+  "thanks": {
+   "id": "thanks",
+   "goal": "thanks",
+   "mode": "open",
+   "prompt": {
+    "vi": "Cảm ơn người đã giúp bạn.",
+    "en": "Thank the person who helped you.",
+    "es": "Da las gracias."
+   },
+   "accept": [
+    {
+     "p": "[perfecto|genial|muy bien|vale|ok] [muchas|mil] gracias [por todo|por su ayuda|por la ayuda|adiós|hasta luego]"
+    },
+    {
+     "p": "(muy amable|se lo agradezco) [gracias]"
+    }
+   ],
+   "model": {
+    "es-MX": "Muchas gracias.",
+    "es-ES": "Muchas gracias."
+   },
+   "cue": {
+    "vi": "Muchas gracias.",
+    "en": "Muchas gracias.",
+    "es": "Muchas gracias."
+   }
+  },
+  "spell_year": {
+   "id": "spell_year",
+   "goal": "spelling",
+   "mode": "spelling",
+   "prompt": {
+    "vi": "Viết từ có nghĩa là năm, đơn vị thời gian.",
+    "en": "Write the word for year.",
+    "es": "Escribe la palabra: doce meses."
+   },
+   "answers": [
+    "año"
+   ],
+   "model": {
+    "es-MX": "año",
+    "es-ES": "año"
+   },
+   "cue": {
+    "vi": "Chú ý dấu và chữ đặc biệt.",
+    "en": "Check accents and special letters.",
+    "es": "Atención a las tildes y letras especiales."
+   },
+   "codes": [
+    "enye"
+   ]
+  },
+  "spell_yes": {
+   "id": "spell_yes",
+   "goal": "spelling",
+   "mode": "spelling",
+   "prompt": {
+    "vi": "Trả lời có bằng một từ.",
+    "en": "Answer yes with one word.",
+    "es": "Responde de forma afirmativa con una palabra."
+   },
+   "answers": [
+    "sí"
+   ],
+   "model": {
+    "es-MX": "sí",
+    "es-ES": "sí"
+   },
+   "cue": {
+    "vi": "Chú ý dấu và chữ đặc biệt.",
+    "en": "Check accents and special letters.",
+    "es": "Atención a las tildes y letras especiales."
+   },
+   "codes": [
+    "accent_mark"
+   ]
+  },
+  "spell_he": {
+   "id": "spell_he",
+   "goal": "spelling",
+   "mode": "spelling",
+   "prompt": {
+    "vi": "Viết đại từ anh ấy.",
+    "en": "Write the pronoun he.",
+    "es": "Escribe el pronombre: tercera persona, masculino."
+   },
+   "answers": [
+    "él"
+   ],
+   "model": {
+    "es-MX": "él",
+    "es-ES": "él"
+   },
+   "cue": {
+    "vi": "Chú ý dấu và chữ đặc biệt.",
+    "en": "Check accents and special letters.",
+    "es": "Atención a las tildes y letras especiales."
+   },
+   "codes": [
+    "accent_mark"
+   ]
+  },
+  "spell_cafe": {
+   "id": "spell_cafe",
+   "goal": "spelling",
+   "mode": "spelling",
+   "prompt": {
+    "vi": "Viết tên đồ uống cà phê.",
+    "en": "Write the word for coffee.",
+    "es": "Escribe el nombre de la bebida negra y caliente."
+   },
+   "answers": [
+    "café"
+   ],
+   "model": {
+    "es-MX": "café",
+    "es-ES": "café"
+   },
+   "cue": {
+    "vi": "Chú ý dấu và chữ đặc biệt.",
+    "en": "Check accents and special letters.",
+    "es": "Atención a las tildes y letras especiales."
+   },
+   "codes": [
+    "accent_mark"
+   ]
+  },
+  "spell_penguin": {
+   "id": "spell_penguin",
+   "goal": "spelling",
+   "mode": "spelling",
+   "prompt": {
+    "vi": "Viết từ chỉ chim cánh cụt.",
+    "en": "Write the word for penguin.",
+    "es": "Escribe el nombre del ave que vive en la Antártida."
+   },
+   "answers": [
+    "pingüino"
+   ],
+   "model": {
+    "es-MX": "pingüino",
+    "es-ES": "pingüino"
+   },
+   "cue": {
+    "vi": "Chú ý dấu và chữ đặc biệt.",
+    "en": "Check accents and special letters.",
+    "es": "Atención a las tildes y letras especiales."
+   },
+   "codes": [
+    "diaeresis"
+   ]
+  },
+  "spell_tomorrow": {
+   "id": "spell_tomorrow",
+   "goal": "spelling",
+   "mode": "spelling",
+   "prompt": {
+    "vi": "Viết từ có nghĩa là ngày mai.",
+    "en": "Write the word for tomorrow.",
+    "es": "Escribe la palabra: el día después de hoy."
+   },
+   "answers": [
+    "mañana"
+   ],
+   "model": {
+    "es-MX": "mañana",
+    "es-ES": "mañana"
+   },
+   "cue": {
+    "vi": "Chú ý dấu và chữ đặc biệt.",
+    "en": "Check accents and special letters.",
+    "es": "Atención a las tildes y letras especiales."
+   },
+   "codes": [
+    "enye"
+   ]
+  },
+  "spell_boy": {
+   "id": "spell_boy",
+   "goal": "spelling",
+   "mode": "spelling",
+   "prompt": {
+    "vi": "Viết từ có nghĩa là cậu bé.",
+    "en": "Write the word for boy.",
+    "es": "Escribe la palabra: persona de pocos años, masculino."
+   },
+   "answers": [
+    "niño"
+   ],
+   "model": {
+    "es-MX": "niño",
+    "es-ES": "niño"
+   },
+   "cue": {
+    "vi": "Chú ý dấu và chữ đặc biệt.",
+    "en": "Check accents and special letters.",
+    "es": "Atención a las tildes y letras especiales."
+   },
+   "codes": [
+    "enye"
+   ]
+  },
+  "spell_bilingual": {
+   "id": "spell_bilingual",
+   "goal": "spelling",
+   "mode": "spelling",
+   "prompt": {
+    "vi": "Viết từ có nghĩa là song ngữ.",
+    "en": "Write the word for bilingual.",
+    "es": "Escribe la palabra: persona que habla dos lenguas."
+   },
+   "answers": [
+    "bilingüe"
+   ],
+   "model": {
+    "es-MX": "bilingüe",
+    "es-ES": "bilingüe"
+   },
+   "cue": {
+    "vi": "Chú ý dấu và chữ đặc biệt.",
+    "en": "Check accents and special letters.",
+    "es": "Atención a las tildes y letras especiales."
+   },
+   "codes": [
+    "diaeresis"
+   ]
+  },
+  "conj_hablar_el_past": {
+   "id": "conj_hablar_el_past",
+   "goal": "conj_hablar",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Viết dạng quá khứ đơn của hablar, ngôi él.",
+    "en": "Write the preterite of hablar for él.",
+    "es": "Escribe hablar en indefinido, con él."
+   },
+   "verb": "hablar",
+   "tense": "preterite",
+   "person": 2,
+   "model": {
+    "es-MX": "habló",
+    "es-ES": "habló"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_querer_vosotros": {
+   "id": "conj_querer_vosotros",
+   "goal": "conj_querer",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia querer hiện tại cho vosotros.",
+    "en": "Conjugate querer in the present for vosotros.",
+    "es": "Conjuga querer en presente con vosotros."
+   },
+   "verb": "querer",
+   "tense": "present",
+   "person": 4,
+   "model": {
+    "es-MX": "queréis",
+    "es-ES": "queréis"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   },
+   "locales": [
+    "es-ES"
+   ]
+  },
+  "conj_venir_wish": {
+   "id": "conj_venir_wish",
+   "goal": "conj_venir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Điền động từ chia đúng: Quiero que tú ___ mañana (venir).",
+    "en": "Fill in: Quiero que tú ___ mañana (venir).",
+    "es": "Completa: Quiero que tú ___ mañana (venir)."
+   },
+   "verb": "venir",
+   "tense": "subjunctive",
+   "person": 1,
+   "model": {
+    "es-MX": "vengas",
+    "es-ES": "vengas"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_ir_habit": {
+   "id": "conj_ir_habit",
+   "goal": "conj_ir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Điền: De niño, todos los veranos ___ a la playa (ir, tôi).",
+    "en": "Fill in: De niño, todos los veranos ___ a la playa (ir, I).",
+    "es": "Completa: De niño, todos los veranos ___ a la playa (ir, yo)."
+   },
+   "verb": "ir",
+   "tense": "imperfect",
+   "person": 0,
+   "model": {
+    "es-MX": "iba",
+    "es-ES": "iba"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_ser_tu": {
+   "id": "conj_ser_tu",
+   "goal": "conj_ser",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: tú ___ (ser)",
+    "en": "Present tense: tú ___ (ser)",
+    "es": "Presente: tú ___ (ser)"
+   },
+   "verb": "ser",
+   "tense": "present",
+   "person": 1,
+   "model": {
+    "es-MX": "eres",
+    "es-ES": "eres"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_ser_usted": {
+   "id": "conj_ser_usted",
+   "goal": "conj_ser",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: usted ___ (ser)",
+    "en": "Present tense: usted ___ (ser)",
+    "es": "Presente: usted ___ (ser)"
+   },
+   "verb": "ser",
+   "tense": "present",
+   "person": 2,
+   "model": {
+    "es-MX": "es",
+    "es-ES": "es"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_ser_ustedes": {
+   "id": "conj_ser_ustedes",
+   "goal": "conj_ser",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ustedes ___ (ser)",
+    "en": "Present tense: ustedes ___ (ser)",
+    "es": "Presente: ustedes ___ (ser)"
+   },
+   "verb": "ser",
+   "tense": "present",
+   "person": 5,
+   "model": {
+    "es-MX": "son",
+    "es-ES": "son"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_querer_nosotros": {
+   "id": "conj_querer_nosotros",
+   "goal": "conj_querer",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: nosotros ___ (querer)",
+    "en": "Present tense: nosotros ___ (querer)",
+    "es": "Presente: nosotros ___ (querer)"
+   },
+   "verb": "querer",
+   "tense": "present",
+   "person": 3,
+   "model": {
+    "es-MX": "queremos",
+    "es-ES": "queremos"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_tener_tu": {
+   "id": "conj_tener_tu",
+   "goal": "conj_tener",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: tú ___ (tener)",
+    "en": "Present tense: tú ___ (tener)",
+    "es": "Presente: tú ___ (tener)"
+   },
+   "verb": "tener",
+   "tense": "present",
+   "person": 1,
+   "model": {
+    "es-MX": "tienes",
+    "es-ES": "tienes"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_ir_ustedes": {
+   "id": "conj_ir_ustedes",
+   "goal": "conj_ir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ustedes ___ (ir)",
+    "en": "Present tense: ustedes ___ (ir)",
+    "es": "Presente: ustedes ___ (ir)"
+   },
+   "verb": "ir",
+   "tense": "present",
+   "person": 5,
+   "model": {
+    "es-MX": "van",
+    "es-ES": "van"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_estar_yo": {
+   "id": "conj_estar_yo",
+   "goal": "conj_estar",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: yo ___ (estar)",
+    "en": "Present tense: yo ___ (estar)",
+    "es": "Presente: yo ___ (estar)"
+   },
+   "verb": "estar",
+   "tense": "present",
+   "person": 0,
+   "model": {
+    "es-MX": "estoy",
+    "es-ES": "estoy"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_ir_vosotros": {
+   "id": "conj_ir_vosotros",
+   "goal": "conj_ir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: vosotros ___ (ir)",
+    "en": "Present tense: vosotros ___ (ir)",
+    "es": "Presente: vosotros ___ (ir)"
+   },
+   "verb": "ir",
+   "tense": "present",
+   "person": 4,
+   "model": {
+    "es-MX": "vais",
+    "es-ES": "vais"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   },
+   "locales": [
+    "es-ES"
+   ]
+  },
+  "was_no_context": {
+   "id": "was_no_context",
+   "goal": "context",
+   "mode": "sense",
+   "prompt": {
+    "vi": "Dịch từ “was” khi không có thêm ngữ cảnh.",
+    "en": "Translate “was” with no further context.",
+    "es": "Traduce “was” sin más contexto."
+   },
+   "senses": [
+    "era",
+    "fue",
+    "estaba",
+    "estuvo",
+    "fui",
+    "estuve"
+   ],
+   "model": {
+    "es-MX": "era / fue / estaba / estuvo",
+    "es-ES": "era / fue / estaba / estuvo"
+   },
+   "cue": {
+    "vi": "Cần cả câu mới chọn được.",
+    "en": "You need the whole sentence to choose.",
+    "es": "Hace falta la frase completa."
+   }
+  },
+  "sound_r_rr": {
+   "id": "sound_r_rr",
+   "goal": "sound",
+   "mode": "phoneme",
+   "prompt": {
+    "vi": "Nói “pero” rồi “perro”.",
+    "en": "Say “pero”, then “perro”.",
+    "es": "Di “pero” y luego “perro”."
+   },
+   "model": {
+    "es-MX": "pero / perro",
+    "es-ES": "pero / perro"
+   },
+   "cue": {
+    "vi": "Nghe và so sánh.",
+    "en": "Listen and compare.",
+    "es": "Escucha y compara."
+   }
+  },
+  "conj_ser_p0": {
+   "id": "conj_ser_p0",
+   "goal": "conj_ser",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: yo ___ (ser)",
+    "en": "Present tense: yo ___ (ser)",
+    "es": "Presente: yo ___ (ser)"
+   },
+   "verb": "ser",
+   "tense": "present",
+   "person": 0,
+   "model": {
+    "es-MX": "soy",
+    "es-ES": "soy"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_ser_p3": {
+   "id": "conj_ser_p3",
+   "goal": "conj_ser",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: nosotros ___ (ser)",
+    "en": "Present tense: nosotros ___ (ser)",
+    "es": "Presente: nosotros ___ (ser)"
+   },
+   "verb": "ser",
+   "tense": "present",
+   "person": 3,
+   "model": {
+    "es-MX": "somos",
+    "es-ES": "somos"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_ser_p4": {
+   "id": "conj_ser_p4",
+   "goal": "conj_ser",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: vosotros ___ (ser)",
+    "en": "Present tense: vosotros ___ (ser)",
+    "es": "Presente: vosotros ___ (ser)"
+   },
+   "verb": "ser",
+   "tense": "present",
+   "person": 4,
+   "model": {
+    "es-MX": "sois",
+    "es-ES": "sois"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   },
+   "locales": [
+    "es-ES"
+   ]
+  },
+  "conj_estar_p1": {
+   "id": "conj_estar_p1",
+   "goal": "conj_estar",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: tú ___ (estar)",
+    "en": "Present tense: tú ___ (estar)",
+    "es": "Presente: tú ___ (estar)"
+   },
+   "verb": "estar",
+   "tense": "present",
+   "person": 1,
+   "model": {
+    "es-MX": "estás",
+    "es-ES": "estás"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_estar_p2": {
+   "id": "conj_estar_p2",
+   "goal": "conj_estar",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ella ___ (estar)",
+    "en": "Present tense: ella ___ (estar)",
+    "es": "Presente: ella ___ (estar)"
+   },
+   "verb": "estar",
+   "tense": "present",
+   "person": 2,
+   "model": {
+    "es-MX": "está",
+    "es-ES": "está"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_estar_p3": {
+   "id": "conj_estar_p3",
+   "goal": "conj_estar",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: nosotros ___ (estar)",
+    "en": "Present tense: nosotros ___ (estar)",
+    "es": "Presente: nosotros ___ (estar)"
+   },
+   "verb": "estar",
+   "tense": "present",
+   "person": 3,
+   "model": {
+    "es-MX": "estamos",
+    "es-ES": "estamos"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_estar_p4": {
+   "id": "conj_estar_p4",
+   "goal": "conj_estar",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: vosotros ___ (estar)",
+    "en": "Present tense: vosotros ___ (estar)",
+    "es": "Presente: vosotros ___ (estar)"
+   },
+   "verb": "estar",
+   "tense": "present",
+   "person": 4,
+   "model": {
+    "es-MX": "estáis",
+    "es-ES": "estáis"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   },
+   "locales": [
+    "es-ES"
+   ]
+  },
+  "conj_estar_p5": {
+   "id": "conj_estar_p5",
+   "goal": "conj_estar",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ustedes ___ (estar)",
+    "en": "Present tense: ustedes ___ (estar)",
+    "es": "Presente: ustedes ___ (estar)"
+   },
+   "verb": "estar",
+   "tense": "present",
+   "person": 5,
+   "model": {
+    "es-MX": "están",
+    "es-ES": "están"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_tener_p0": {
+   "id": "conj_tener_p0",
+   "goal": "conj_tener",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: yo ___ (tener)",
+    "en": "Present tense: yo ___ (tener)",
+    "es": "Presente: yo ___ (tener)"
+   },
+   "verb": "tener",
+   "tense": "present",
+   "person": 0,
+   "model": {
+    "es-MX": "tengo",
+    "es-ES": "tengo"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_tener_p2": {
+   "id": "conj_tener_p2",
+   "goal": "conj_tener",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ella ___ (tener)",
+    "en": "Present tense: ella ___ (tener)",
+    "es": "Presente: ella ___ (tener)"
+   },
+   "verb": "tener",
+   "tense": "present",
+   "person": 2,
+   "model": {
+    "es-MX": "tiene",
+    "es-ES": "tiene"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_tener_p3": {
+   "id": "conj_tener_p3",
+   "goal": "conj_tener",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: nosotros ___ (tener)",
+    "en": "Present tense: nosotros ___ (tener)",
+    "es": "Presente: nosotros ___ (tener)"
+   },
+   "verb": "tener",
+   "tense": "present",
+   "person": 3,
+   "model": {
+    "es-MX": "tenemos",
+    "es-ES": "tenemos"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_tener_p4": {
+   "id": "conj_tener_p4",
+   "goal": "conj_tener",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: vosotros ___ (tener)",
+    "en": "Present tense: vosotros ___ (tener)",
+    "es": "Presente: vosotros ___ (tener)"
+   },
+   "verb": "tener",
+   "tense": "present",
+   "person": 4,
+   "model": {
+    "es-MX": "tenéis",
+    "es-ES": "tenéis"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   },
+   "locales": [
+    "es-ES"
+   ]
+  },
+  "conj_tener_p5": {
+   "id": "conj_tener_p5",
+   "goal": "conj_tener",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ustedes ___ (tener)",
+    "en": "Present tense: ustedes ___ (tener)",
+    "es": "Presente: ustedes ___ (tener)"
+   },
+   "verb": "tener",
+   "tense": "present",
+   "person": 5,
+   "model": {
+    "es-MX": "tienen",
+    "es-ES": "tienen"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_ir_p0": {
+   "id": "conj_ir_p0",
+   "goal": "conj_ir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: yo ___ (ir)",
+    "en": "Present tense: yo ___ (ir)",
+    "es": "Presente: yo ___ (ir)"
+   },
+   "verb": "ir",
+   "tense": "present",
+   "person": 0,
+   "model": {
+    "es-MX": "voy",
+    "es-ES": "voy"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_ir_p1": {
+   "id": "conj_ir_p1",
+   "goal": "conj_ir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: tú ___ (ir)",
+    "en": "Present tense: tú ___ (ir)",
+    "es": "Presente: tú ___ (ir)"
+   },
+   "verb": "ir",
+   "tense": "present",
+   "person": 1,
+   "model": {
+    "es-MX": "vas",
+    "es-ES": "vas"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_ir_p2": {
+   "id": "conj_ir_p2",
+   "goal": "conj_ir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ella ___ (ir)",
+    "en": "Present tense: ella ___ (ir)",
+    "es": "Presente: ella ___ (ir)"
+   },
+   "verb": "ir",
+   "tense": "present",
+   "person": 2,
+   "model": {
+    "es-MX": "va",
+    "es-ES": "va"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_ir_p3": {
+   "id": "conj_ir_p3",
+   "goal": "conj_ir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: nosotros ___ (ir)",
+    "en": "Present tense: nosotros ___ (ir)",
+    "es": "Presente: nosotros ___ (ir)"
+   },
+   "verb": "ir",
+   "tense": "present",
+   "person": 3,
+   "model": {
+    "es-MX": "vamos",
+    "es-ES": "vamos"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_querer_p0": {
+   "id": "conj_querer_p0",
+   "goal": "conj_querer",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: yo ___ (querer)",
+    "en": "Present tense: yo ___ (querer)",
+    "es": "Presente: yo ___ (querer)"
+   },
+   "verb": "querer",
+   "tense": "present",
+   "person": 0,
+   "model": {
+    "es-MX": "quiero",
+    "es-ES": "quiero"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_querer_p1": {
+   "id": "conj_querer_p1",
+   "goal": "conj_querer",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: tú ___ (querer)",
+    "en": "Present tense: tú ___ (querer)",
+    "es": "Presente: tú ___ (querer)"
+   },
+   "verb": "querer",
+   "tense": "present",
+   "person": 1,
+   "model": {
+    "es-MX": "quieres",
+    "es-ES": "quieres"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_querer_p2": {
+   "id": "conj_querer_p2",
+   "goal": "conj_querer",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ella ___ (querer)",
+    "en": "Present tense: ella ___ (querer)",
+    "es": "Presente: ella ___ (querer)"
+   },
+   "verb": "querer",
+   "tense": "present",
+   "person": 2,
+   "model": {
+    "es-MX": "quiere",
+    "es-ES": "quiere"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_querer_p5": {
+   "id": "conj_querer_p5",
+   "goal": "conj_querer",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ustedes ___ (querer)",
+    "en": "Present tense: ustedes ___ (querer)",
+    "es": "Presente: ustedes ___ (querer)"
+   },
+   "verb": "querer",
+   "tense": "present",
+   "person": 5,
+   "model": {
+    "es-MX": "quieren",
+    "es-ES": "quieren"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_hablar_p0": {
+   "id": "conj_hablar_p0",
+   "goal": "conj_hablar",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: yo ___ (hablar)",
+    "en": "Present tense: yo ___ (hablar)",
+    "es": "Presente: yo ___ (hablar)"
+   },
+   "verb": "hablar",
+   "tense": "present",
+   "person": 0,
+   "model": {
+    "es-MX": "hablo",
+    "es-ES": "hablo"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_hablar_p1": {
+   "id": "conj_hablar_p1",
+   "goal": "conj_hablar",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: tú ___ (hablar)",
+    "en": "Present tense: tú ___ (hablar)",
+    "es": "Presente: tú ___ (hablar)"
+   },
+   "verb": "hablar",
+   "tense": "present",
+   "person": 1,
+   "model": {
+    "es-MX": "hablas",
+    "es-ES": "hablas"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_hablar_p2": {
+   "id": "conj_hablar_p2",
+   "goal": "conj_hablar",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ella ___ (hablar)",
+    "en": "Present tense: ella ___ (hablar)",
+    "es": "Presente: ella ___ (hablar)"
+   },
+   "verb": "hablar",
+   "tense": "present",
+   "person": 2,
+   "model": {
+    "es-MX": "habla",
+    "es-ES": "habla"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_hablar_p3": {
+   "id": "conj_hablar_p3",
+   "goal": "conj_hablar",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: nosotros ___ (hablar)",
+    "en": "Present tense: nosotros ___ (hablar)",
+    "es": "Presente: nosotros ___ (hablar)"
+   },
+   "verb": "hablar",
+   "tense": "present",
+   "person": 3,
+   "model": {
+    "es-MX": "hablamos",
+    "es-ES": "hablamos"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_hablar_p4": {
+   "id": "conj_hablar_p4",
+   "goal": "conj_hablar",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: vosotros ___ (hablar)",
+    "en": "Present tense: vosotros ___ (hablar)",
+    "es": "Presente: vosotros ___ (hablar)"
+   },
+   "verb": "hablar",
+   "tense": "present",
+   "person": 4,
+   "model": {
+    "es-MX": "habláis",
+    "es-ES": "habláis"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   },
+   "locales": [
+    "es-ES"
+   ]
+  },
+  "conj_hablar_p5": {
+   "id": "conj_hablar_p5",
+   "goal": "conj_hablar",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ustedes ___ (hablar)",
+    "en": "Present tense: ustedes ___ (hablar)",
+    "es": "Presente: ustedes ___ (hablar)"
+   },
+   "verb": "hablar",
+   "tense": "present",
+   "person": 5,
+   "model": {
+    "es-MX": "hablan",
+    "es-ES": "hablan"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_comer_p0": {
+   "id": "conj_comer_p0",
+   "goal": "conj_comer",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: yo ___ (comer)",
+    "en": "Present tense: yo ___ (comer)",
+    "es": "Presente: yo ___ (comer)"
+   },
+   "verb": "comer",
+   "tense": "present",
+   "person": 0,
+   "model": {
+    "es-MX": "como",
+    "es-ES": "como"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_comer_p1": {
+   "id": "conj_comer_p1",
+   "goal": "conj_comer",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: tú ___ (comer)",
+    "en": "Present tense: tú ___ (comer)",
+    "es": "Presente: tú ___ (comer)"
+   },
+   "verb": "comer",
+   "tense": "present",
+   "person": 1,
+   "model": {
+    "es-MX": "comes",
+    "es-ES": "comes"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_comer_p2": {
+   "id": "conj_comer_p2",
+   "goal": "conj_comer",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ella ___ (comer)",
+    "en": "Present tense: ella ___ (comer)",
+    "es": "Presente: ella ___ (comer)"
+   },
+   "verb": "comer",
+   "tense": "present",
+   "person": 2,
+   "model": {
+    "es-MX": "come",
+    "es-ES": "come"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_comer_p3": {
+   "id": "conj_comer_p3",
+   "goal": "conj_comer",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: nosotros ___ (comer)",
+    "en": "Present tense: nosotros ___ (comer)",
+    "es": "Presente: nosotros ___ (comer)"
+   },
+   "verb": "comer",
+   "tense": "present",
+   "person": 3,
+   "model": {
+    "es-MX": "comemos",
+    "es-ES": "comemos"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_comer_p4": {
+   "id": "conj_comer_p4",
+   "goal": "conj_comer",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: vosotros ___ (comer)",
+    "en": "Present tense: vosotros ___ (comer)",
+    "es": "Presente: vosotros ___ (comer)"
+   },
+   "verb": "comer",
+   "tense": "present",
+   "person": 4,
+   "model": {
+    "es-MX": "coméis",
+    "es-ES": "coméis"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   },
+   "locales": [
+    "es-ES"
+   ]
+  },
+  "conj_comer_p5": {
+   "id": "conj_comer_p5",
+   "goal": "conj_comer",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ustedes ___ (comer)",
+    "en": "Present tense: ustedes ___ (comer)",
+    "es": "Presente: ustedes ___ (comer)"
+   },
+   "verb": "comer",
+   "tense": "present",
+   "person": 5,
+   "model": {
+    "es-MX": "comen",
+    "es-ES": "comen"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_vivir_p0": {
+   "id": "conj_vivir_p0",
+   "goal": "conj_vivir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: yo ___ (vivir)",
+    "en": "Present tense: yo ___ (vivir)",
+    "es": "Presente: yo ___ (vivir)"
+   },
+   "verb": "vivir",
+   "tense": "present",
+   "person": 0,
+   "model": {
+    "es-MX": "vivo",
+    "es-ES": "vivo"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_vivir_p1": {
+   "id": "conj_vivir_p1",
+   "goal": "conj_vivir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: tú ___ (vivir)",
+    "en": "Present tense: tú ___ (vivir)",
+    "es": "Presente: tú ___ (vivir)"
+   },
+   "verb": "vivir",
+   "tense": "present",
+   "person": 1,
+   "model": {
+    "es-MX": "vives",
+    "es-ES": "vives"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_vivir_p2": {
+   "id": "conj_vivir_p2",
+   "goal": "conj_vivir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ella ___ (vivir)",
+    "en": "Present tense: ella ___ (vivir)",
+    "es": "Presente: ella ___ (vivir)"
+   },
+   "verb": "vivir",
+   "tense": "present",
+   "person": 2,
+   "model": {
+    "es-MX": "vive",
+    "es-ES": "vive"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_vivir_p3": {
+   "id": "conj_vivir_p3",
+   "goal": "conj_vivir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: nosotros ___ (vivir)",
+    "en": "Present tense: nosotros ___ (vivir)",
+    "es": "Presente: nosotros ___ (vivir)"
+   },
+   "verb": "vivir",
+   "tense": "present",
+   "person": 3,
+   "model": {
+    "es-MX": "vivimos",
+    "es-ES": "vivimos"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_vivir_p4": {
+   "id": "conj_vivir_p4",
+   "goal": "conj_vivir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: vosotros ___ (vivir)",
+    "en": "Present tense: vosotros ___ (vivir)",
+    "es": "Presente: vosotros ___ (vivir)"
+   },
+   "verb": "vivir",
+   "tense": "present",
+   "person": 4,
+   "model": {
+    "es-MX": "vivís",
+    "es-ES": "vivís"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   },
+   "locales": [
+    "es-ES"
+   ]
+  },
+  "conj_vivir_p5": {
+   "id": "conj_vivir_p5",
+   "goal": "conj_vivir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Chia ở hiện tại: ustedes ___ (vivir)",
+    "en": "Present tense: ustedes ___ (vivir)",
+    "es": "Presente: ustedes ___ (vivir)"
+   },
+   "verb": "vivir",
+   "tense": "present",
+   "person": 5,
+   "model": {
+    "es-MX": "viven",
+    "es-ES": "viven"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "conj_venir_wish_self": {
+   "id": "conj_venir_wish_self",
+   "goal": "conj_venir",
+   "mode": "conjugation",
+   "prompt": {
+    "vi": "Điền: Mi madre quiere que yo ___ pronto (venir).",
+    "en": "Fill in: Mi madre quiere que yo ___ pronto (venir).",
+    "es": "Completa: Mi madre quiere que yo ___ pronto (venir)."
+   },
+   "verb": "venir",
+   "tense": "subjunctive",
+   "person": 0,
+   "model": {
+    "es-MX": "venga",
+    "es-ES": "venga"
+   },
+   "cue": {
+    "vi": "Xem lại bảng chia của động từ này.",
+    "en": "Check this verb’s table.",
+    "es": "Revisa la tabla de este verbo."
+   }
+  },
+  "ch_cafe_what": {
+   "id": "ch_cafe_what",
+   "goal": "order",
+   "mode": "choice",
+   "prompt": {
+    "vi": "Khách ở cảnh đầu gọi món gì?",
+    "en": "What does the customer order in the first scene?",
+    "es": "¿Qué pide el cliente en la primera escena?"
+   },
+   "choices": [
+    "Café con leche",
+    "Té verde",
+    "Agua mineral"
+   ],
+   "correct": 0,
+   "why": {
+    "vi": "Khách nói “Un café con leche, por favor.”",
+    "en": "The customer says “Un café con leche, por favor.”",
+    "es": "El cliente dice “Un café con leche, por favor.”"
+   },
+   "lessonOnly": true
+  },
+  "ch_cafe_bill": {
+   "id": "ch_cafe_bill",
+   "goal": "card",
+   "mode": "choice",
+   "prompt": {
+    "vi": "Câu nào dùng để xin hóa đơn?",
+    "en": "Which sentence asks for the bill?",
+    "es": "¿Qué frase sirve para pedir la cuenta?"
+   },
+   "choices": [
+    "¿Algo más?",
+    "La cuenta, por favor.",
+    "Con gusto."
+   ],
+   "correct": 1,
+   "why": {
+    "vi": "La cuenta là hóa đơn.",
+    "en": "La cuenta is the bill.",
+    "es": "La cuenta es el papel con el total."
+   }
+  },
+  "ch_intro_reply": {
+   "id": "ch_intro_reply",
+   "goal": "name",
+   "mode": "choice",
+   "prompt": {
+    "vi": "Ai đó nói “Mucho gusto”. Bạn đáp thế nào?",
+    "en": "Someone says “Mucho gusto”. What do you reply?",
+    "es": "Alguien dice “Mucho gusto”. ¿Qué respondes?"
+   },
+   "choices": [
+    "Igualmente.",
+    "La cuenta, por favor.",
+    "Está lejos."
+   ],
+   "correct": 0,
+   "why": {
+    "vi": "Igualmente nghĩa là “tôi cũng vậy”.",
+    "en": "Igualmente means “likewise”.",
+    "es": "Igualmente significa “yo también”."
+   }
+  },
+  "ch_intro_age": {
+   "id": "ch_intro_age",
+   "goal": "age",
+   "mode": "choice",
+   "prompt": {
+    "vi": "Câu nào nói tuổi?",
+    "en": "Which sentence gives an age?",
+    "es": "¿Qué frase dice una edad?"
+   },
+   "choices": [
+    "Soy estudiante.",
+    "Tengo veinte años.",
+    "Soy de Vietnam."
+   ],
+   "correct": 1,
+   "why": {
+    "vi": "Nói tuổi dùng tener.",
+    "en": "Age uses tener.",
+    "es": "Para la edad usamos tener."
+   }
+  },
+  "ch_dir_where": {
+   "id": "ch_dir_where",
+   "goal": "place",
+   "mode": "choice",
+   "prompt": {
+    "vi": "Hiệu thuốc nằm ở đâu?",
+    "en": "Where is the pharmacy?",
+    "es": "¿Dónde está la farmacia?"
+   },
+   "choices": [
+    "En la esquina, al lado del banco.",
+    "En la plaza.",
+    "Enfrente del parque."
+   ],
+   "correct": 0,
+   "why": {
+    "vi": "Trong cảnh đầu: “Está en la esquina, al lado del banco.”",
+    "en": "In the first scene: “Está en la esquina, al lado del banco.”",
+    "es": "En la primera escena: “Está en la esquina, al lado del banco.”"
+   },
+   "lessonOnly": true
+  },
+  "ch_dir_hay": {
+   "id": "ch_dir_hay",
+   "goal": "exist",
+   "mode": "choice",
+   "prompt": {
+    "vi": "Bạn chưa biết ở đây có máy rút tiền không. Hỏi thế nào?",
+    "en": "You do not know whether there is an ATM here. What do you ask?",
+    "es": "No sabes si existe un cajero aquí. ¿Qué preguntas?"
+   },
+   "choices": [
+    "¿Dónde está el cajero?",
+    "¿Hay un cajero cerca?",
+    "¿Es un cajero cerca?"
+   ],
+   "correct": 1,
+   "why": {
+    "vi": "Chưa biết có hay không thì dùng hay.",
+    "en": "Use hay when you do not know whether one exists.",
+    "es": "Usamos hay cuando no sabemos si existe."
+   }
+  },
+  "ch_ser_place": {
+   "id": "ch_ser_place",
+   "goal": "event",
+   "mode": "choice",
+   "prompt": {
+    "vi": "Buổi hòa nhạc tổ chức ở công viên. Câu nào đúng?",
+    "en": "The concert takes place in the park. Which is right?",
+    "es": "El concierto tiene lugar en el parque. ¿Qué frase es correcta?"
+   },
+   "choices": [
+    "El concierto es en el parque.",
+    "El concierto está en el parque."
+   ],
+   "correct": 0,
+   "why": {
+    "vi": "Nơi diễn ra sự kiện dùng ser.",
+    "en": "Use ser for where an event takes place.",
+    "es": "Para el lugar de un evento usamos ser."
+   }
+  },
+  "ch_estar_place": {
+   "id": "ch_estar_place",
+   "goal": "place",
+   "mode": "choice",
+   "prompt": {
+    "vi": "Bạn chỉ chỗ quyển sách trên bàn. Câu nào đúng?",
+    "en": "You point to the book on the table. Which is right?",
+    "es": "Señalas el libro en la mesa. ¿Qué frase es correcta?"
+   },
+   "choices": [
+    "El libro es en la mesa.",
+    "El libro está en la mesa."
+   ],
+   "correct": 1,
+   "why": {
+    "vi": "Vị trí của đồ vật dùng estar.",
+    "en": "Use estar for where an object is.",
+    "es": "Para la posición de un objeto usamos estar."
+   }
+  },
+  "ch_hay_one": {
+   "id": "ch_hay_one",
+   "goal": "exist",
+   "mode": "choice",
+   "prompt": {
+    "vi": "Kể rằng gần nhà bạn có một hiệu thuốc.",
+    "en": "Say that there is a pharmacy near your home.",
+    "es": "Cuenta que existe una farmacia cerca de tu casa."
+   },
+   "choices": [
+    "Hay una farmacia cerca de mi casa.",
+    "Está una farmacia cerca de mi casa."
+   ],
+   "correct": 0,
+   "why": {
+    "vi": "Giới thiệu thứ mới bằng hay.",
+    "en": "Introduce something new with hay.",
+    "es": "Presentamos algo nuevo con hay."
+   }
+  },
+  "ch_tener_age": {
+   "id": "ch_tener_age",
+   "goal": "age",
+   "mode": "choice",
+   "prompt": {
+    "vi": "Bà của bạn 80 tuổi. Câu nào đúng?",
+    "en": "Your grandmother is 80. Which is right?",
+    "es": "Tu abuela cumplió 80. ¿Qué frase es correcta?"
+   },
+   "choices": [
+    "Mi abuela es ochenta años.",
+    "Mi abuela tiene ochenta años."
+   ],
+   "correct": 1,
+   "why": {
+    "vi": "Nói tuổi dùng tener.",
+    "en": "Age uses tener.",
+    "es": "Para la edad usamos tener."
+   }
+  },
+  "ch_gender_hand": {
+   "id": "ch_gender_hand",
+   "goal": "agree",
+   "mode": "choice",
+   "prompt": {
+    "vi": "Chọn cụm đúng.",
+    "en": "Choose the right phrase.",
+    "es": "Elige la expresión correcta."
+   },
+   "choices": [
+    "el mano",
+    "la mano"
+   ],
+   "correct": 1,
+   "why": {
+    "vi": "Mano kết thúc bằng o nhưng là giống cái.",
+    "en": "Mano ends in o but is feminine.",
+    "es": "Mano termina en o, pero es femenino."
+   }
+  },
+  "ch_plural_water": {
+   "id": "ch_plural_water",
+   "goal": "agree",
+   "mode": "choice",
+   "prompt": {
+    "vi": "Nhiều chai nước lạnh: chọn cụm đúng.",
+    "en": "Several cold waters: choose the right phrase.",
+    "es": "Varias aguas: elige la expresión correcta."
+   },
+   "choices": [
+    "las aguas frías",
+    "los aguas fríos"
+   ],
+   "correct": 0,
+   "why": {
+    "vi": "Agua là giống cái: el agua fría, las aguas frías.",
+    "en": "Agua is feminine: el agua fría, las aguas frías.",
+    "es": "Agua es femenino: el agua fría, las aguas frías."
+   }
+  },
+  "ch_querer_polite": {
+   "id": "ch_querer_polite",
+   "goal": "order",
+   "mode": "choice",
+   "prompt": {
+    "vi": "Câu nào lịch sự khi gọi món?",
+    "en": "Which is a polite way to order?",
+    "es": "¿Qué frase es cortés para pedir?"
+   },
+   "choices": [
+    "Quiero un té, por favor.",
+    "Un té ahora."
+   ],
+   "correct": 0,
+   "why": {
+    "vi": "Por favor làm câu nhẹ hơn.",
+    "en": "Por favor softens the request.",
+    "es": "Por favor hace la frase más amable."
+   }
+  }
+ }
+}

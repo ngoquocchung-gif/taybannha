@@ -1,0 +1,1143 @@
+{
+ "schemaVersion": 1,
+ "slots": {
+  "number": [
+   "dos",
+   "tres",
+   "cuatro",
+   "cinco",
+   "seis",
+   "siete",
+   "ocho",
+   "nueve",
+   "diez",
+   "once",
+   "doce",
+   "trece",
+   "catorce",
+   "quince",
+   "dieciséis",
+   "diecisiete",
+   "dieciocho",
+   "diecinueve",
+   "veinte",
+   "veintiún",
+   "veintidós",
+   "veintitrés",
+   "veinticuatro",
+   "veinticinco",
+   "veintiséis",
+   "veintisiete",
+   "veintiocho",
+   "veintinueve",
+   "treinta",
+   "treinta y un",
+   "treinta y dos",
+   "treinta y tres",
+   "treinta y cuatro",
+   "treinta y cinco",
+   "treinta y seis",
+   "treinta y siete",
+   "treinta y ocho",
+   "treinta y nueve",
+   "cuarenta",
+   "cuarenta y un",
+   "cuarenta y dos",
+   "cuarenta y tres",
+   "cuarenta y cuatro",
+   "cuarenta y cinco",
+   "cuarenta y seis",
+   "cuarenta y siete",
+   "cuarenta y ocho",
+   "cuarenta y nueve",
+   "cincuenta",
+   "cincuenta y un",
+   "cincuenta y dos",
+   "cincuenta y tres",
+   "cincuenta y cuatro",
+   "cincuenta y cinco",
+   "cincuenta y seis",
+   "cincuenta y siete",
+   "cincuenta y ocho",
+   "cincuenta y nueve",
+   "sesenta",
+   "sesenta y un",
+   "sesenta y dos",
+   "sesenta y tres",
+   "sesenta y cuatro",
+   "sesenta y cinco",
+   "sesenta y seis",
+   "sesenta y siete",
+   "sesenta y ocho",
+   "sesenta y nueve",
+   "setenta",
+   "setenta y un",
+   "setenta y dos",
+   "setenta y tres",
+   "setenta y cuatro",
+   "setenta y cinco",
+   "setenta y seis",
+   "setenta y siete",
+   "setenta y ocho",
+   "setenta y nueve",
+   "ochenta",
+   "ochenta y un",
+   "ochenta y dos",
+   "ochenta y tres",
+   "ochenta y cuatro",
+   "ochenta y cinco",
+   "ochenta y seis",
+   "ochenta y siete",
+   "ochenta y ocho",
+   "ochenta y nueve",
+   "noventa",
+   "noventa y un",
+   "noventa y dos",
+   "noventa y tres",
+   "noventa y cuatro",
+   "noventa y cinco",
+   "noventa y seis",
+   "noventa y siete",
+   "noventa y ocho",
+   "noventa y nueve",
+   "cien",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59",
+   "60",
+   "61",
+   "62",
+   "63",
+   "64",
+   "65",
+   "66",
+   "67",
+   "68",
+   "69",
+   "70",
+   "71",
+   "72",
+   "73",
+   "74",
+   "75",
+   "76",
+   "77",
+   "78",
+   "79",
+   "80",
+   "81",
+   "82",
+   "83",
+   "84",
+   "85",
+   "86",
+   "87",
+   "88",
+   "89",
+   "90",
+   "91",
+   "92",
+   "93",
+   "94",
+   "95",
+   "96",
+   "97",
+   "98",
+   "99",
+   "100",
+   "101",
+   "102",
+   "103",
+   "104",
+   "105",
+   "106",
+   "107",
+   "108",
+   "109",
+   "110"
+  ],
+  "greet": [
+   "hola",
+   "buenos días",
+   "buenas tardes",
+   "buenas noches",
+   "buenas",
+   "perdone",
+   "disculpe",
+   "perdón",
+   "disculpa",
+   "oiga",
+   "hola buenos días",
+   "hola buenas tardes",
+   "hola buenas"
+  ],
+  "ask": [
+   "quiero",
+   "yo quiero",
+   "quisiera",
+   "me da",
+   "me pone",
+   "me sirve",
+   "me trae",
+   "deme",
+   "póngame",
+   "tráigame",
+   "ponme",
+   "dame",
+   "me gustaría",
+   "querría",
+   "voy a querer",
+   "para mí",
+   "me puede dar",
+   "me puede traer",
+   "me puede poner",
+   "puede darme",
+   "puede traerme",
+   "me das",
+   "me pones",
+   "me podría dar",
+   "me podría traer",
+   "quiero pedir",
+   "quisiera pedir"
+  ],
+  "polite": [
+   "por favor",
+   "gracias",
+   "muchas gracias",
+   "por favor gracias",
+   "porfa"
+  ],
+  "coffee": [
+   "un café",
+   "un café con leche",
+   "un café solo",
+   "un café americano",
+   "un cortado",
+   "un café de olla",
+   "dos cafés",
+   "dos cafés con leche",
+   "un café con leche y un pan dulce"
+  ],
+  "tea": [
+   "un té",
+   "un té verde",
+   "un té negro",
+   "un té con limón",
+   "un té con leche",
+   "dos tés"
+  ],
+  "juice": [
+   "un jugo de naranja",
+   "un zumo de naranja",
+   "un jugo",
+   "un zumo",
+   "un jugo natural de naranja",
+   "un zumo natural de naranja",
+   "dos jugos de naranja",
+   "dos zumos de naranja"
+  ],
+  "water": [
+   "agua",
+   "un agua",
+   "un agua mineral",
+   "un agua sin gas",
+   "un agua con gas",
+   "un vaso de agua",
+   "una botella de agua",
+   "una botella de agua mineral",
+   "agua mineral",
+   "agua sin gas",
+   "dos aguas",
+   "dos botellas de agua"
+  ],
+  "food": [
+   "un pan dulce",
+   "un bollo",
+   "un sándwich",
+   "un bocadillo",
+   "una torta",
+   "un chocolate",
+   "un chocolate caliente",
+   "un pan",
+   "dos panes dulces",
+   "un cruasán",
+   "una manzana"
+  ],
+  "near": [
+   "cerca",
+   "cerca de aquí",
+   "por aquí",
+   "por aquí cerca",
+   "aquí cerca",
+   "en esta calle"
+  ],
+  "nationality": [
+   "vietnamita",
+   "estadounidense",
+   "inglés",
+   "inglesa",
+   "francés",
+   "francesa",
+   "brasileño",
+   "brasileña",
+   "mexicano",
+   "mexicana",
+   "español",
+   "española",
+   "canadiense",
+   "alemán",
+   "alemana",
+   "japonés",
+   "japonesa",
+   "coreano",
+   "coreana",
+   "italiano",
+   "italiana",
+   "indio",
+   "india",
+   "chino",
+   "china"
+  ]
+ },
+ "nouns": {
+  "café": {
+   "g": "m",
+   "n": "s",
+   "o": "cafés"
+  },
+  "cafés": {
+   "g": "m",
+   "n": "p",
+   "o": "café"
+  },
+  "té": {
+   "g": "m",
+   "n": "s",
+   "o": "tés"
+  },
+  "tés": {
+   "g": "m",
+   "n": "p",
+   "o": "té"
+  },
+  "jugo": {
+   "g": "m",
+   "n": "s",
+   "o": "jugos"
+  },
+  "jugos": {
+   "g": "m",
+   "n": "p",
+   "o": "jugo"
+  },
+  "zumo": {
+   "g": "m",
+   "n": "s",
+   "o": "zumos"
+  },
+  "zumos": {
+   "g": "m",
+   "n": "p",
+   "o": "zumo"
+  },
+  "pan": {
+   "g": "m",
+   "n": "s",
+   "o": "panes"
+  },
+  "panes": {
+   "g": "m",
+   "n": "p",
+   "o": "pan"
+  },
+  "bollo": {
+   "g": "m",
+   "n": "s",
+   "o": "bollos"
+  },
+  "bollos": {
+   "g": "m",
+   "n": "p",
+   "o": "bollo"
+  },
+  "sándwich": {
+   "g": "m",
+   "n": "s",
+   "o": "sándwiches"
+  },
+  "sándwiches": {
+   "g": "m",
+   "n": "p",
+   "o": "sándwich"
+  },
+  "bocadillo": {
+   "g": "m",
+   "n": "s",
+   "o": "bocadillos"
+  },
+  "bocadillos": {
+   "g": "m",
+   "n": "p",
+   "o": "bocadillo"
+  },
+  "cortado": {
+   "g": "m",
+   "n": "s",
+   "o": "cortados"
+  },
+  "cortados": {
+   "g": "m",
+   "n": "p",
+   "o": "cortado"
+  },
+  "chocolate": {
+   "g": "m",
+   "n": "s",
+   "o": "chocolates"
+  },
+  "chocolates": {
+   "g": "m",
+   "n": "p",
+   "o": "chocolate"
+  },
+  "cajero": {
+   "g": "m",
+   "n": "s",
+   "o": "cajeros"
+  },
+  "cajeros": {
+   "g": "m",
+   "n": "p",
+   "o": "cajero"
+  },
+  "banco": {
+   "g": "m",
+   "n": "s",
+   "o": "bancos"
+  },
+  "bancos": {
+   "g": "m",
+   "n": "p",
+   "o": "banco"
+  },
+  "libro": {
+   "g": "m",
+   "n": "s",
+   "o": "libros"
+  },
+  "libros": {
+   "g": "m",
+   "n": "p",
+   "o": "libro"
+  },
+  "perro": {
+   "g": "m",
+   "n": "s",
+   "o": "perros"
+  },
+  "perros": {
+   "g": "m",
+   "n": "p",
+   "o": "perro"
+  },
+  "regalo": {
+   "g": "m",
+   "n": "s",
+   "o": "regalos"
+  },
+  "regalos": {
+   "g": "m",
+   "n": "p",
+   "o": "regalo"
+  },
+  "problema": {
+   "g": "m",
+   "n": "s",
+   "o": "problemas"
+  },
+  "problemas": {
+   "g": "m",
+   "n": "p",
+   "o": "problema"
+  },
+  "metro": {
+   "g": "m",
+   "n": "s"
+  },
+  "parque": {
+   "g": "m",
+   "n": "s",
+   "o": "parques"
+  },
+  "parques": {
+   "g": "m",
+   "n": "p",
+   "o": "parque"
+  },
+  "hotel": {
+   "g": "m",
+   "n": "s",
+   "o": "hoteles"
+  },
+  "hoteles": {
+   "g": "m",
+   "n": "p",
+   "o": "hotel"
+  },
+  "baño": {
+   "g": "m",
+   "n": "s",
+   "o": "baños"
+  },
+  "baños": {
+   "g": "m",
+   "n": "p",
+   "o": "baño"
+  },
+  "supermercado": {
+   "g": "m",
+   "n": "s",
+   "o": "supermercados"
+  },
+  "supermercados": {
+   "g": "m",
+   "n": "p",
+   "o": "supermercado"
+  },
+  "museo": {
+   "g": "m",
+   "n": "s",
+   "o": "museos"
+  },
+  "museos": {
+   "g": "m",
+   "n": "p",
+   "o": "museo"
+  },
+  "agua": {
+   "g": "f",
+   "n": "s",
+   "o": "aguas"
+  },
+  "aguas": {
+   "g": "f",
+   "n": "p",
+   "o": "agua"
+  },
+  "leche": {
+   "g": "f",
+   "n": "s"
+  },
+  "botella": {
+   "g": "f",
+   "n": "s",
+   "o": "botellas"
+  },
+  "botellas": {
+   "g": "f",
+   "n": "p",
+   "o": "botella"
+  },
+  "torta": {
+   "g": "f",
+   "n": "s",
+   "o": "tortas"
+  },
+  "tortas": {
+   "g": "f",
+   "n": "p",
+   "o": "torta"
+  },
+  "tarjeta": {
+   "g": "f",
+   "n": "s",
+   "o": "tarjetas"
+  },
+  "tarjetas": {
+   "g": "f",
+   "n": "p",
+   "o": "tarjeta"
+  },
+  "cuenta": {
+   "g": "f",
+   "n": "s",
+   "o": "cuentas"
+  },
+  "cuentas": {
+   "g": "f",
+   "n": "p",
+   "o": "cuenta"
+  },
+  "farmacia": {
+   "g": "f",
+   "n": "s",
+   "o": "farmacias"
+  },
+  "farmacias": {
+   "g": "f",
+   "n": "p",
+   "o": "farmacia"
+  },
+  "estación": {
+   "g": "f",
+   "n": "s",
+   "o": "estaciones"
+  },
+  "estaciones": {
+   "g": "f",
+   "n": "p",
+   "o": "estación"
+  },
+  "plaza": {
+   "g": "f",
+   "n": "s",
+   "o": "plazas"
+  },
+  "plazas": {
+   "g": "f",
+   "n": "p",
+   "o": "plaza"
+  },
+  "esquina": {
+   "g": "f",
+   "n": "s",
+   "o": "esquinas"
+  },
+  "esquinas": {
+   "g": "f",
+   "n": "p",
+   "o": "esquina"
+  },
+  "reunión": {
+   "g": "f",
+   "n": "s",
+   "o": "reuniones"
+  },
+  "reuniones": {
+   "g": "f",
+   "n": "p",
+   "o": "reunión"
+  },
+  "sala": {
+   "g": "f",
+   "n": "s",
+   "o": "salas"
+  },
+  "salas": {
+   "g": "f",
+   "n": "p",
+   "o": "sala"
+  },
+  "mano": {
+   "g": "f",
+   "n": "s",
+   "o": "manos"
+  },
+  "manos": {
+   "g": "f",
+   "n": "p",
+   "o": "mano"
+  },
+  "clase": {
+   "g": "f",
+   "n": "s",
+   "o": "clases"
+  },
+  "clases": {
+   "g": "f",
+   "n": "p",
+   "o": "clase"
+  },
+  "fiesta": {
+   "g": "f",
+   "n": "s",
+   "o": "fiestas"
+  },
+  "fiestas": {
+   "g": "f",
+   "n": "p",
+   "o": "fiesta"
+  },
+  "panadería": {
+   "g": "f",
+   "n": "s",
+   "o": "panaderías"
+  },
+  "panaderías": {
+   "g": "f",
+   "n": "p",
+   "o": "panadería"
+  },
+  "canción": {
+   "g": "f",
+   "n": "s",
+   "o": "canciones"
+  },
+  "canciones": {
+   "g": "f",
+   "n": "p",
+   "o": "canción"
+  },
+  "película": {
+   "g": "f",
+   "n": "s",
+   "o": "películas"
+  },
+  "películas": {
+   "g": "f",
+   "n": "p",
+   "o": "película"
+  },
+  "librería": {
+   "g": "f",
+   "n": "s",
+   "o": "librerías"
+  },
+  "librerías": {
+   "g": "f",
+   "n": "p",
+   "o": "librería"
+  },
+  "manzana": {
+   "g": "f",
+   "n": "s",
+   "o": "manzanas"
+  },
+  "manzanas": {
+   "g": "f",
+   "n": "p",
+   "o": "manzana"
+  }
+ },
+ "adjectives": [
+  [
+   "frío",
+   "fría",
+   "fríos",
+   "frías"
+  ],
+  [
+   "aburrido",
+   "aburrida",
+   "aburridos",
+   "aburridas"
+  ],
+  [
+   "cansado",
+   "cansada",
+   "cansados",
+   "cansadas"
+  ],
+  [
+   "verde",
+   "verde",
+   "verdes",
+   "verdes"
+  ],
+  [
+   "bueno",
+   "buena",
+   "buenos",
+   "buenas"
+  ]
+ ],
+ "articles": {
+  "un": [
+   "m",
+   "s"
+  ],
+  "una": [
+   "f",
+   "s"
+  ],
+  "unos": [
+   "m",
+   "p"
+  ],
+  "unas": [
+   "f",
+   "p"
+  ],
+  "el": [
+   "m",
+   "s"
+  ],
+  "la": [
+   "f",
+   "s"
+  ],
+  "los": [
+   "m",
+   "p"
+  ],
+  "las": [
+   "f",
+   "p"
+  ]
+ },
+ "stressedA": [
+  "agua"
+ ],
+ "region": [
+  {
+   "concept": "juice",
+   "es-MX": [
+    "jugo",
+    "jugos"
+   ],
+   "es-ES": [
+    "zumo",
+    "zumos"
+   ]
+  },
+  {
+   "concept": "sandwich",
+   "es-MX": [
+    "torta",
+    "tortas"
+   ],
+   "es-ES": [
+    "bocadillo",
+    "bocadillos"
+   ]
+  },
+  {
+   "concept": "mobile",
+   "es-MX": [
+    "celular"
+   ],
+   "es-ES": [
+    "móvil"
+   ]
+  },
+  {
+   "concept": "car",
+   "es-MX": [
+    "carro",
+    "coche"
+   ],
+   "es-ES": [
+    "coche"
+   ]
+  },
+  {
+   "concept": "straight",
+   "es-MX": [
+    "derecho"
+   ],
+   "es-ES": [
+    "recto"
+   ]
+  },
+  {
+   "concept": "block",
+   "es-MX": [
+    "cuadras",
+    "cuadra"
+   ],
+   "es-ES": [
+    "calles",
+    "calle"
+   ]
+  }
+ ],
+ "errors": {
+  "ser_tener_age": {
+   "verdict": "correct_usage",
+   "skill": "grammar",
+   "message": {
+    "vi": "Khi nói tuổi, tiếng Tây Ban Nha dùng tener.",
+    "en": "Spanish uses tener for age.",
+    "es": "Para decir la edad, usamos tener."
+   }
+  },
+  "estar_ser_state": {
+   "verdict": "meaning_shift",
+   "skill": "grammar",
+   "message": {
+    "vi": "Với ser, câu này nói về tính cách. Muốn nói cảm giác lúc này, dùng estar.",
+    "en": "With ser this describes what someone is like. For how you feel right now, use estar.",
+    "es": "Con ser hablas de cómo es una persona. Para cómo te sientes ahora, usa estar."
+   }
+  },
+  "ser_estar_trait": {
+   "verdict": "meaning_shift",
+   "skill": "grammar",
+   "message": {
+    "vi": "Với estar, câu này nói về cảm giác lúc này. Muốn nói tính cách, dùng ser.",
+    "en": "With estar this describes how you feel now. To say what someone is like, use ser.",
+    "es": "Con estar hablas de cómo te sientes ahora. Para el carácter, usa ser."
+   }
+  },
+  "ser_event_place": {
+   "verdict": "correct_usage",
+   "skill": "grammar",
+   "message": {
+    "vi": "Nơi một sự kiện diễn ra dùng ser.",
+    "en": "Use ser for where an event takes place.",
+    "es": "Para el lugar de un evento, usamos ser."
+   }
+  },
+  "estar_location": {
+   "verdict": "correct_usage",
+   "skill": "grammar",
+   "message": {
+    "vi": "Hỏi một nơi nằm ở đâu thì dùng estar.",
+    "en": "Use estar to ask where a place is.",
+    "es": "Para preguntar dónde está un lugar, usamos estar."
+   }
+  },
+  "hay_estar": {
+   "verdict": "correct_usage",
+   "skill": "grammar",
+   "message": {
+    "vi": "Hay đi với thứ chưa xác định (un, una). Estar đi với nơi đã xác định (el, la).",
+    "en": "Use hay with something unspecified (un, una) and estar with a specific place (el, la).",
+    "es": "Hay va con algo no concreto (un, una). Estar va con un lugar concreto (el, la)."
+   }
+  },
+  "ser_origin": {
+   "verdict": "correct_usage",
+   "skill": "grammar",
+   "message": {
+    "vi": "Nói quê quán dùng ser de.",
+    "en": "Use ser de to say where you are from.",
+    "es": "Para el origen, usamos ser de."
+   }
+  },
+  "llamarse_form": {
+   "verdict": "correct_usage",
+   "skill": "grammar",
+   "message": {
+    "vi": "Giới thiệu tên bằng “Me llamo…” hoặc “Soy…”, không ghép thêm es.",
+    "en": "Say your name with “Me llamo…” or “Soy…”, without an extra es.",
+    "es": "Para tu nombre di “Me llamo…” o “Soy…”, sin es."
+   }
+  },
+  "agreement_gender": {
+   "verdict": "correct_agreement",
+   "skill": "grammar",
+   "message": {
+    "vi": "Mạo từ hoặc tính từ cần hợp giống với danh từ.",
+    "en": "The article or adjective must match the gender of the noun.",
+    "es": "El artículo o el adjetivo concuerda con el género del nombre."
+   }
+  },
+  "agreement_number": {
+   "verdict": "correct_agreement",
+   "skill": "grammar",
+   "message": {
+    "vi": "Mạo từ và danh từ cần cùng số ít hoặc cùng số nhiều.",
+    "en": "The article and noun must both be singular or both plural.",
+    "es": "El artículo y el nombre van los dos en singular o en plural."
+   }
+  },
+  "gustar_number": {
+   "verdict": "correct_agreement",
+   "skill": "grammar",
+   "message": {
+    "vi": "Gustar hợp với thứ mình thích: một thứ dùng gusta, nhiều thứ dùng gustan.",
+    "en": "Gustar agrees with what you like: gusta for one thing, gustan for several.",
+    "es": "Gustar concuerda con lo que gusta: gusta (una cosa), gustan (varias)."
+   }
+  },
+  "verb_person": {
+   "verdict": "wrong_person",
+   "skill": "grammar",
+   "message": {
+    "vi": "Đuôi động từ chưa hợp với người làm việc đó.",
+    "en": "The verb ending does not match the person.",
+    "es": "La terminación del verbo no corresponde a la persona."
+   }
+  },
+  "verb_tense": {
+   "verdict": "wrong_form",
+   "skill": "grammar",
+   "message": {
+    "vi": "Đúng động từ nhưng khác thì hoặc khác dạng.",
+    "en": "Right verb, but another tense or form.",
+    "es": "Es el verbo correcto, pero en otro tiempo o forma."
+   }
+  },
+  "accent_mark": {
+   "verdict": "accent_required",
+   "skill": "spelling",
+   "message": {
+    "vi": "Khi viết, từ này cần dấu trọng âm.",
+    "en": "This word needs a written accent.",
+    "es": "Esta palabra lleva tilde."
+   }
+  },
+  "enye": {
+   "verdict": "different_word",
+   "skill": "spelling",
+   "message": {
+    "vi": "ñ là một chữ cái riêng. Viết n sẽ thành từ khác.",
+    "en": "ñ is its own letter. With n it becomes another word.",
+    "es": "La ñ es otra letra. Con n es otra palabra."
+   }
+  },
+  "diaeresis": {
+   "verdict": "diaeresis_required",
+   "skill": "spelling",
+   "message": {
+    "vi": "Từ này cần hai chấm trên chữ u (ü).",
+    "en": "This word needs two dots on the u (ü).",
+    "es": "Esta palabra lleva diéresis (ü)."
+   }
+  },
+  "verb_unknown": {
+   "verdict": "wrong_form",
+   "skill": "grammar",
+   "message": {
+    "vi": "Chưa đúng dạng động từ cần dùng.",
+    "en": "That is not the verb form needed here.",
+    "es": "No es la forma del verbo que hace falta."
+   }
+  },
+  "spelling_other": {
+   "verdict": "different_word",
+   "skill": "spelling",
+   "message": {
+    "vi": "Đây là một từ khác.",
+    "en": "That is a different word.",
+    "es": "Es otra palabra."
+   }
+  },
+  "wrong_choice": {
+   "verdict": "wrong_choice",
+   "skill": "grammar",
+   "message": {
+    "vi": "Lựa chọn này chưa khớp tình huống.",
+    "en": "That choice does not fit the situation.",
+    "es": "Esa opción no encaja en la situación."
+   }
+  }
+ },
+ "texts": {
+  "accept": {
+   "vi": "Đúng rồi.",
+   "en": "That’s right.",
+   "es": "Correcto."
+  },
+  "accept_intent": {
+   "vi": "Người nghe hiểu ý bạn.",
+   "en": "Your message is clear.",
+   "es": "Se entiende lo que quieres decir."
+  },
+  "region": {
+   "vi": "“{found}” tự nhiên và đúng. Ở {region} người ta thường nói “{suggest}”.",
+   "en": "“{found}” is natural and correct. In {region} people usually say “{suggest}”.",
+   "es": "“{found}” es correcto. En {region} es más común “{suggest}”."
+  },
+  "need_context": {
+   "vi": "Câu trả lời này có thể đúng, nhưng cần cả câu mới biết chắc.",
+   "en": "This may be right, but the full sentence is needed to be sure.",
+   "es": "Puede ser correcto, pero falta la frase completa."
+  },
+  "insufficient_audio": {
+   "vi": "Bản chép lời chưa đủ để nhận xét âm này. Hãy nghe và so sánh.",
+   "en": "A transcript is not enough to judge this sound. Listen and compare.",
+   "es": "Una transcripción no basta para valorar este sonido. Escucha y compara."
+  },
+  "low_confidence": {
+   "vi": "Máy nghe chưa rõ. Hãy nói lại hoặc gõ câu trả lời.",
+   "en": "That was not heard clearly. Say it again or type it.",
+   "es": "No se oyó bien. Repítelo o escríbelo."
+  },
+  "empty": {
+   "vi": "Hãy viết hoặc nói câu trả lời.",
+   "en": "Write or say an answer.",
+   "es": "Escribe o di una respuesta."
+  },
+  "unsure": {
+   "vi": "Mình chưa chắc câu này đạt yêu cầu. Hãy so với câu mẫu rồi thử lại.",
+   "en": "I cannot be sure this fits the task. Compare it with the model and try again.",
+   "es": "No puedo confirmar que cumpla la tarea. Compara con el modelo e inténtalo otra vez."
+  },
+  "fix": {
+   "vi": "Thử lại: {fix}",
+   "en": "Try again: {fix}",
+   "es": "Prueba otra vez: {fix}"
+  },
+  "write_as": {
+   "vi": "Viết “{fix}” thay cho “{found}”.",
+   "en": "Write “{fix}” instead of “{found}”.",
+   "es": "Escribe “{fix}” en lugar de “{found}”."
+  }
+ },
+ "minConfidence": 0.6,
+ "verdicts": [
+  "accept",
+  "accept_with_region_note",
+  "correct_usage",
+  "meaning_shift",
+  "correct_agreement",
+  "different_word",
+  "accent_required",
+  "diaeresis_required",
+  "wrong_form",
+  "wrong_person",
+  "need_context",
+  "insufficient_audio",
+  "low_confidence",
+  "empty",
+  "unsure",
+  "wrong_choice"
+ ]
+}

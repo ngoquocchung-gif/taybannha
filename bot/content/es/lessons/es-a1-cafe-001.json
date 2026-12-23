@@ -1,0 +1,442 @@
+{
+ "schemaVersion": 1,
+ "lessonId": "es-a1-cafe-001",
+ "revision": 1,
+ "order": 1,
+ "target": "es",
+ "level": "A1",
+ "icon": "☕",
+ "title": {
+  "vi": "Gọi đồ uống tại quán cà phê",
+  "en": "Order a drink in a café",
+  "es": "Pedir una bebida en una cafetería"
+ },
+ "goal": {
+  "vi": "Gọi đồ uống, trả lời câu hỏi tiếp theo và yêu cầu thanh toán lịch sự.",
+  "en": "Order a drink, answer the follow-up question and ask to pay politely.",
+  "es": "Pedir una bebida, responder a la siguiente pregunta y pagar con cortesía."
+ },
+ "locales": [
+  "es-MX",
+  "es-ES"
+ ],
+ "characters": [
+  {
+   "characterId": "n",
+   "name": "Lily",
+   "gender": "female",
+   "channel": "F",
+   "style": "hướng dẫn ấm áp"
+  },
+  {
+   "characterId": "a",
+   "name": "Ana",
+   "gender": "female",
+   "channel": "F",
+   "style": "niềm nở"
+  },
+  {
+   "characterId": "b",
+   "name": "Bruno",
+   "gender": "male",
+   "channel": "M",
+   "style": "điềm tĩnh"
+  },
+  {
+   "characterId": "c",
+   "name": "Carmen",
+   "gender": "female",
+   "channel": "F",
+   "style": "chậm rãi"
+  },
+  {
+   "characterId": "d",
+   "name": "Diego",
+   "gender": "male",
+   "channel": "M",
+   "style": "thân thiện"
+  },
+  {
+   "characterId": "e",
+   "name": "Elena",
+   "gender": "female",
+   "channel": "F",
+   "style": "nhẹ nhàng"
+  },
+  {
+   "characterId": "f",
+   "name": "Felipe",
+   "gender": "male",
+   "channel": "M",
+   "style": "lịch sự"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "title": {
+    "vi": "Gọi món",
+    "en": "Ordering",
+    "es": "Pedir"
+   },
+   "segmentIds": [
+    "s1-l1",
+    "s1-l2",
+    "s1-l3",
+    "s1-l4"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": {
+    "vi": "Gọi thêm",
+    "en": "Adding something",
+    "es": "Pedir algo más"
+   },
+   "segmentIds": [
+    "s2-l1",
+    "s2-l2",
+    "s2-l3",
+    "s2-l4"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": {
+    "vi": "Thanh toán",
+    "en": "Paying",
+    "es": "Pagar"
+   },
+   "segmentIds": [
+    "s3-l1",
+    "s3-l2",
+    "s3-l3",
+    "s3-l4"
+   ]
+  }
+ ],
+ "segments": [
+  {
+   "id": "s1-l1",
+   "characterId": "n",
+   "kind": "guide",
+   "text": {
+    "vi": "Hãy nghe cách khách gọi đồ uống.",
+    "en": "Notice how the customer orders a drink.",
+    "es": "Fíjate en cómo pide el cliente."
+   }
+  },
+  {
+   "id": "s1-l2",
+   "characterId": "a",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Buenos días. ¿Qué le sirvo?",
+    "es-ES": "Buenos días. ¿Qué le pongo?"
+   },
+   "gloss": {
+    "vi": "Chào anh. Anh dùng gì ạ?",
+    "en": "Good morning. What can I get you?"
+   }
+  },
+  {
+   "id": "s1-l3",
+   "characterId": "b",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Un café con leche, por favor.",
+    "es-ES": "Un café con leche, por favor."
+   },
+   "gloss": {
+    "vi": "Cho tôi một cà phê sữa.",
+    "en": "A coffee with milk, please."
+   }
+  },
+  {
+   "id": "s1-l4",
+   "characterId": "a",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Claro. Enseguida.",
+    "es-ES": "Claro. Ahora mismo."
+   },
+   "gloss": {
+    "vi": "Vâng, có ngay ạ.",
+    "en": "Of course. Right away."
+   }
+  },
+  {
+   "id": "s2-l1",
+   "characterId": "n",
+   "kind": "guide",
+   "text": {
+    "vi": "Bây giờ, em thử gọi thêm một món nhé.",
+    "en": "Now see how to add one more thing.",
+    "es": "Ahora mira cómo pedir algo más."
+   }
+  },
+  {
+   "id": "s2-l2",
+   "characterId": "d",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "¿Algo más?",
+    "es-ES": "¿Algo más?"
+   },
+   "gloss": {
+    "vi": "Chị dùng thêm gì không ạ?",
+    "en": "Anything else?"
+   }
+  },
+  {
+   "id": "s2-l3",
+   "characterId": "c",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Sí, un jugo de naranja, por favor.",
+    "es-ES": "Sí, un zumo de naranja, por favor."
+   },
+   "gloss": {
+    "vi": "Có, cho tôi thêm một nước cam.",
+    "en": "Yes, an orange juice, please."
+   }
+  },
+  {
+   "id": "s2-l4",
+   "characterId": "d",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Con gusto.",
+    "es-ES": "Muy bien."
+   },
+   "gloss": {
+    "vi": "Vâng ạ.",
+    "en": "My pleasure."
+   }
+  },
+  {
+   "id": "s3-l1",
+   "characterId": "n",
+   "kind": "guide",
+   "text": {
+    "vi": "Cuối cùng, hãy chú ý cách hỏi xem có thể trả bằng thẻ hay không.",
+    "en": "Finally, notice how to ask whether you can pay by card.",
+    "es": "Por último, fíjate en cómo preguntar si puedes pagar con tarjeta."
+   }
+  },
+  {
+   "id": "s3-l2",
+   "characterId": "e",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "La cuenta, por favor.",
+    "es-ES": "La cuenta, por favor."
+   },
+   "gloss": {
+    "vi": "Cho tôi xin hóa đơn.",
+    "en": "The bill, please."
+   }
+  },
+  {
+   "id": "s3-l3",
+   "characterId": "f",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Son ochenta pesos.",
+    "es-ES": "Son cuatro euros con cincuenta."
+   },
+   "gloss": {
+    "vi": "Tổng cộng là tám mươi peso ạ.",
+    "en": "That’s eighty pesos."
+   }
+  },
+  {
+   "id": "s3-l4",
+   "characterId": "e",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "¿Puedo pagar con tarjeta?",
+    "es-ES": "¿Puedo pagar con tarjeta?"
+   },
+   "gloss": {
+    "vi": "Tôi có thể trả bằng thẻ không?",
+    "en": "Can I pay by card?"
+   }
+  }
+ ],
+ "glossary": [
+  {
+   "id": "w-cafe",
+   "text": {
+    "es-MX": "un café con leche",
+    "es-ES": "un café con leche"
+   },
+   "gloss": {
+    "vi": "một cà phê sữa",
+    "en": "a coffee with milk",
+    "es": "café con un poco de leche"
+   }
+  },
+  {
+   "id": "w-juice",
+   "text": {
+    "es-MX": "un jugo de naranja",
+    "es-ES": "un zumo de naranja"
+   },
+   "gloss": {
+    "vi": "một nước cam",
+    "en": "an orange juice",
+    "es": "bebida de naranja"
+   },
+   "note": {
+    "vi": "Jugo ở Mexico, zumo ở Tây Ban Nha.",
+    "en": "Jugo in Mexico, zumo in Spain.",
+    "es": "Jugo en México, zumo en España."
+   }
+  },
+  {
+   "id": "w-more",
+   "text": {
+    "es-MX": "¿Algo más?",
+    "es-ES": "¿Algo más?"
+   },
+   "gloss": {
+    "vi": "Còn gì nữa không?",
+    "en": "Anything else?",
+    "es": "pregunta para saber si quieres otra cosa"
+   }
+  },
+  {
+   "id": "w-bill",
+   "text": {
+    "es-MX": "la cuenta",
+    "es-ES": "la cuenta"
+   },
+   "gloss": {
+    "vi": "hóa đơn",
+    "en": "the bill",
+    "es": "papel con el total"
+   }
+  },
+  {
+   "id": "w-card",
+   "text": {
+    "es-MX": "con tarjeta",
+    "es-ES": "con tarjeta"
+   },
+   "gloss": {
+    "vi": "bằng thẻ",
+    "en": "by card",
+    "es": "sin billetes ni monedas"
+   }
+  },
+  {
+   "id": "w-please",
+   "text": {
+    "es-MX": "por favor",
+    "es-ES": "por favor"
+   },
+   "gloss": {
+    "vi": "làm ơn",
+    "en": "please",
+    "es": "palabras de cortesía"
+   }
+  }
+ ],
+ "activities": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "item": "ch_cafe_what"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "item": "ch_cafe_bill"
+  },
+  {
+   "id": "w1",
+   "type": "open",
+   "item": "order_coffee"
+  },
+  {
+   "id": "t1",
+   "type": "transfer",
+   "item": "order_tea_bakery"
+  },
+  {
+   "id": "t2",
+   "type": "transfer",
+   "item": "ask_card_bookshop"
+  }
+ ],
+ "roleplay": {
+  "title": {
+   "vi": "Đóng vai khách",
+   "en": "You are the customer",
+   "es": "Eres el cliente"
+  },
+  "start": "order",
+  "nodes": {
+   "order": {
+    "character": "a",
+    "say": {
+     "es-MX": "Buenos días. ¿Qué le sirvo?",
+     "es-ES": "Buenos días. ¿Qué le pongo?"
+    },
+    "item": "order_any",
+    "next": "more"
+   },
+   "more": {
+    "character": "d",
+    "say": {
+     "es-MX": "¿Algo más?",
+     "es-ES": "¿Algo más?"
+    },
+    "item": "more_or_finish",
+    "branches": {
+     "add": "added",
+     "finish": "bill"
+    }
+   },
+   "added": {
+    "character": "d",
+    "say": {
+     "es-MX": "Con gusto. ¿Algo más?",
+     "es-ES": "Muy bien. ¿Algo más?"
+    },
+    "item": "more_or_finish",
+    "branches": {
+     "add": "added",
+     "finish": "bill"
+    }
+   },
+   "bill": {
+    "character": "f",
+    "say": {
+     "es-MX": "Muy bien. Son ochenta pesos.",
+     "es-ES": "Muy bien. Son cuatro euros con cincuenta."
+    },
+    "item": "ask_card_cafe",
+    "next": "end"
+   },
+   "end": {
+    "character": "f",
+    "say": {
+     "es-MX": "Sí, claro. ¡Gracias!",
+     "es-ES": "Sí, claro. ¡Gracias!"
+    },
+    "end": true
+   }
+  }
+ },
+ "topics": [
+  "es-a1-querer-order",
+  "es-a1-gender-number"
+ ],
+ "audio": {
+  "state": "pending",
+  "file": null,
+  "timeline": []
+ }
+}

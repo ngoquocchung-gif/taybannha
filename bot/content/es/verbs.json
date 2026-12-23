@@ -1,0 +1,244 @@
+{
+ "schemaVersion": 1,
+ "persons": [
+  "yo",
+  "tú",
+  "él/ella/usted",
+  "nosotros/nosotras",
+  "vosotros/vosotras",
+  "ellos/ellas/ustedes"
+ ],
+ "tenses": {
+  "present": {
+   "vi": "Hiện tại",
+   "en": "Present",
+   "es": "Presente"
+  },
+  "preterite": {
+   "vi": "Quá khứ (indefinido)",
+   "en": "Preterite",
+   "es": "Pretérito indefinido"
+  },
+  "imperfect": {
+   "vi": "Quá khứ (imperfecto)",
+   "en": "Imperfect",
+   "es": "Pretérito imperfecto"
+  },
+  "subjunctive": {
+   "vi": "Giả định (subjuntivo) hiện tại",
+   "en": "Present subjunctive",
+   "es": "Presente de subjuntivo"
+  }
+ },
+ "featured": [
+  "ser",
+  "estar",
+  "tener",
+  "ir",
+  "querer",
+  "hablar",
+  "comer",
+  "vivir"
+ ],
+ "verbs": {
+  "ser": {
+   "gloss": {
+    "vi": "là (danh tính, nguồn gốc, nơi diễn ra sự kiện)",
+    "en": "to be (identity, origin, where an event takes place)",
+    "es": "identidad, origen, lugar de un evento"
+   },
+   "present": [
+    "soy",
+    "eres",
+    "es",
+    "somos",
+    "sois",
+    "son"
+   ],
+   "preterite": [
+    "fui",
+    "fuiste",
+    "fue",
+    "fuimos",
+    "fuisteis",
+    "fueron"
+   ],
+   "imperfect": [
+    "era",
+    "eras",
+    "era",
+    "éramos",
+    "erais",
+    "eran"
+   ]
+  },
+  "estar": {
+   "gloss": {
+    "vi": "đang ở trạng thái nào đó, ở đâu",
+    "en": "to be (state, location)",
+    "es": "estado, ubicación"
+   },
+   "present": [
+    "estoy",
+    "estás",
+    "está",
+    "estamos",
+    "estáis",
+    "están"
+   ],
+   "preterite": [
+    "estuve",
+    "estuviste",
+    "estuvo",
+    "estuvimos",
+    "estuvisteis",
+    "estuvieron"
+   ],
+   "imperfect": [
+    "estaba",
+    "estabas",
+    "estaba",
+    "estábamos",
+    "estabais",
+    "estaban"
+   ]
+  },
+  "tener": {
+   "gloss": {
+    "vi": "có; dùng để nói tuổi",
+    "en": "to have; used for age",
+    "es": "posesión; edad"
+   },
+   "present": [
+    "tengo",
+    "tienes",
+    "tiene",
+    "tenemos",
+    "tenéis",
+    "tienen"
+   ]
+  },
+  "ir": {
+   "gloss": {
+    "vi": "đi",
+    "en": "to go",
+    "es": "moverse a un lugar"
+   },
+   "present": [
+    "voy",
+    "vas",
+    "va",
+    "vamos",
+    "vais",
+    "van"
+   ],
+   "preterite": [
+    "fui",
+    "fuiste",
+    "fue",
+    "fuimos",
+    "fuisteis",
+    "fueron"
+   ],
+   "imperfect": [
+    "iba",
+    "ibas",
+    "iba",
+    "íbamos",
+    "ibais",
+    "iban"
+   ]
+  },
+  "querer": {
+   "gloss": {
+    "vi": "muốn",
+    "en": "to want",
+    "es": "deseo"
+   },
+   "present": [
+    "quiero",
+    "quieres",
+    "quiere",
+    "queremos",
+    "queréis",
+    "quieren"
+   ]
+  },
+  "hablar": {
+   "gloss": {
+    "vi": "nói",
+    "en": "to speak",
+    "es": "comunicarse con palabras"
+   },
+   "present": [
+    "hablo",
+    "hablas",
+    "habla",
+    "hablamos",
+    "habláis",
+    "hablan"
+   ],
+   "preterite": [
+    "hablé",
+    "hablaste",
+    "habló",
+    "hablamos",
+    "hablasteis",
+    "hablaron"
+   ]
+  },
+  "comer": {
+   "gloss": {
+    "vi": "ăn",
+    "en": "to eat",
+    "es": "tomar alimentos"
+   },
+   "present": [
+    "como",
+    "comes",
+    "come",
+    "comemos",
+    "coméis",
+    "comen"
+   ]
+  },
+  "vivir": {
+   "gloss": {
+    "vi": "sống",
+    "en": "to live",
+    "es": "tener casa en un lugar"
+   },
+   "present": [
+    "vivo",
+    "vives",
+    "vive",
+    "vivimos",
+    "vivís",
+    "viven"
+   ]
+  },
+  "venir": {
+   "gloss": {
+    "vi": "đến",
+    "en": "to come",
+    "es": "llegar aquí"
+   },
+   "present": [
+    "vengo",
+    "vienes",
+    "viene",
+    "venimos",
+    "venís",
+    "vienen"
+   ],
+   "subjunctive": [
+    "venga",
+    "vengas",
+    "venga",
+    "vengamos",
+    "vengáis",
+    "vengan"
+   ]
+  }
+ }
+}

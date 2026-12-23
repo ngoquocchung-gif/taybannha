@@ -1,0 +1,32 @@
+{
+ "code": "pt-BR",
+ "version": 2,
+ "language_en": "Portuguese (Brazil)",
+ "register": "Friendly Brazilian Portuguese with \"você\".",
+ "persona": "",
+ "grammar": [
+  "Ser and estar are familiar; focus on places of events and on gustar without \"de\".",
+  "Object pronoun position differs from spoken Brazilian Portuguese (\"Me llamo\", \"Quiero verte\").",
+  "Articles differ with some nouns: a viagem / el viaje, o leite / la leche.",
+  "Contractions such as \"no\", \"na\" do not exist; Spanish only has al and del."
+ ],
+ "pronunciation": [
+  "Spanish unstressed vowels keep their full value.",
+  "b and v sound the same in Spanish.",
+  "Final -e is not pronounced as \"i\"."
+ ],
+ "vocabulary": [
+  "False friends: exquisito is \"delicioso\", not \"esquisito\"; apellido is \"sobrenome\"."
+ ],
+ "teaching": [
+  "Move quickly through shared vocabulary and spend time on contrasts.",
+  "Check false friends in a full sentence."
+ ],
+ "causes": {
+  "interference": "a form carried over from Portuguese",
+  "tense": "the compound past has another value in Portuguese",
+  "article": "the noun has another gender in Portuguese",
+  "pronunciation": "Brazilian Portuguese reduces unstressed vowels"
+ },
+ "level_examples": {}
+}

@@ -1,0 +1,713 @@
+{
+ "schemaVersion": 1,
+ "levels": [
+  {
+   "code": "A1",
+   "title": {
+    "vi": "Bắt đầu",
+    "en": "Beginner",
+    "es": "Inicial"
+   },
+   "color": "#9d2449"
+  }
+ ],
+ "topics": [
+  {
+   "id": "es-a1-ser-intro",
+   "level": "A1",
+   "icon": "👋",
+   "verb": "ser",
+   "title": {
+    "vi": "Giới thiệu với ser",
+    "en": "Introduce yourself with ser",
+    "es": "Presentarte con ser"
+   },
+   "goal": {
+    "vi": "Nói tên, quê quán, nghề nghiệp và nơi diễn ra một sự kiện.",
+    "en": "Give your name, origin and job, and say where an event is.",
+    "es": "Decir tu nombre, origen, trabajo y dónde es un evento."
+   },
+   "explain": [
+    {
+     "vi": "Dùng ser để cho biết ai hoặc cái gì là gì: tên, quê quán, nghề nghiệp.",
+     "en": "Use ser to say who or what something is: name, origin, job.",
+     "es": "Usamos ser para decir quién o qué es algo: nombre, origen, trabajo."
+    },
+    {
+     "vi": "Nơi một sự kiện diễn ra cũng dùng ser: La fiesta es en mi casa.",
+     "en": "Use ser for where an event takes place: La fiesta es en mi casa.",
+     "es": "El lugar de un evento también va con ser: La fiesta es en mi casa."
+    },
+    {
+     "vi": "Thường bỏ được yo, tú vì đuôi động từ đã cho biết ai nói.",
+     "en": "You can usually drop yo and tú because the verb ending shows the person.",
+     "es": "Yo y tú se omiten muchas veces porque el verbo ya indica la persona."
+    }
+   ],
+   "pattern": [
+    "ser + nombre",
+    "ser de + lugar",
+    "ser + profesión"
+   ],
+   "examples": [
+    {
+     "id": "ser-1",
+     "es": "Soy Lan.",
+     "gloss": {
+      "vi": "Tôi là Lan.",
+      "en": "I’m Lan."
+     }
+    },
+    {
+     "id": "ser-2",
+     "es": "Soy de Vietnam.",
+     "gloss": {
+      "vi": "Tôi đến từ Việt Nam.",
+      "en": "I’m from Vietnam."
+     }
+    },
+    {
+     "id": "ser-3",
+     "es": "Ana es profesora.",
+     "gloss": {
+      "vi": "Ana là giáo viên.",
+      "en": "Ana is a teacher."
+     }
+    },
+    {
+     "id": "ser-4",
+     "es": "La reunión es en la sala dos.",
+     "gloss": {
+      "vi": "Cuộc họp diễn ra ở phòng hai.",
+      "en": "The meeting is in room two."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Me llamo es Lan.",
+     "right": "Me llamo Lan.",
+     "situation": {
+      "vi": "Bạn giới thiệu tên.",
+      "en": "You introduce yourself.",
+      "es": "Te presentas."
+     },
+     "why": {
+      "vi": "Me llamo đã đủ nghĩa “tên tôi là”.",
+      "en": "Me llamo already means “my name is”.",
+      "es": "Me llamo ya es suficiente."
+     }
+    },
+    {
+     "wrong": "La fiesta está en casa de Ana.",
+     "right": "La fiesta es en casa de Ana.",
+     "situation": {
+      "vi": "Bạn mời bạn bè đến bữa tiệc.",
+      "en": "You invite friends to a party.",
+      "es": "Invitas a una fiesta."
+     },
+     "why": {
+      "vi": "Sự kiện diễn ra ở đâu dùng ser.",
+      "en": "Events take ser for their location.",
+      "es": "El lugar de un evento va con ser."
+     }
+    }
+   ],
+   "drills": [
+    "ch_ser_place",
+    "intro_name",
+    "origin_self",
+    "conj_ser_tu",
+    "conj_ser_usted",
+    "conj_ser_ustedes",
+    "event_meeting",
+    "boring_person"
+   ]
+  },
+  {
+   "id": "es-a1-estar-state",
+   "level": "A1",
+   "icon": "🙂",
+   "verb": "estar",
+   "title": {
+    "vi": "Trạng thái và vị trí với estar",
+    "en": "State and location with estar",
+    "es": "Estado y lugar con estar"
+   },
+   "goal": {
+    "vi": "Nói bạn cảm thấy thế nào và một nơi nằm ở đâu.",
+    "en": "Say how you feel and where a place is.",
+    "es": "Decir cómo te sientes y dónde está un lugar."
+   },
+   "explain": [
+    {
+     "vi": "Dùng estar khi nói cảm giác hoặc tình trạng tại một thời điểm.",
+     "en": "Use estar for how someone or something is at a given moment.",
+     "es": "Usamos estar para cómo se siente alguien o cómo está algo en un momento."
+    },
+    {
+     "vi": "Dùng estar cho vị trí của người, đồ vật và địa điểm: El banco está en la plaza.",
+     "en": "Use estar for the position of people, objects and places: El banco está en la plaza.",
+     "es": "Usamos estar para la posición de personas, objetos y lugares: El banco está en la plaza."
+    },
+    {
+     "vi": "Đừng chọn theo “lâu dài” hay “tạm thời”. Một ngân hàng ở yên một chỗ nhiều năm vẫn dùng estar.",
+     "en": "Do not choose by “permanent” or “temporary”. A bank that never moves still takes estar.",
+     "es": "No elijas por “permanente” o “temporal”. Un banco que no se mueve también va con estar."
+    }
+   ],
+   "pattern": [
+    "estar + adjetivo",
+    "estar en + lugar"
+   ],
+   "examples": [
+    {
+     "id": "estar-1",
+     "es": "Estoy cansada.",
+     "gloss": {
+      "vi": "Tôi mệt.",
+      "en": "I’m tired."
+     }
+    },
+    {
+     "id": "estar-2",
+     "es": "El café está caliente.",
+     "gloss": {
+      "vi": "Cà phê đang nóng.",
+      "en": "The coffee is hot."
+     }
+    },
+    {
+     "id": "estar-3",
+     "es": "La farmacia está en la esquina.",
+     "gloss": {
+      "vi": "Hiệu thuốc ở góc phố.",
+      "en": "The pharmacy is on the corner."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Soy cansado.",
+     "right": "Estoy cansado.",
+     "situation": {
+      "vi": "Bạn vừa đi làm về.",
+      "en": "You have just finished work.",
+      "es": "Acabas de trabajar."
+     },
+     "why": {
+      "vi": "Cảm giác lúc này dùng estar.",
+      "en": "A feeling right now takes estar.",
+      "es": "Lo que sientes ahora va con estar."
+     }
+    },
+    {
+     "wrong": "¿Dónde es el baño?",
+     "right": "¿Dónde está el baño?",
+     "situation": {
+      "vi": "Bạn hỏi đường trong nhà hàng.",
+      "en": "You ask for directions in a restaurant.",
+      "es": "Preguntas en un restaurante."
+     },
+     "why": {
+      "vi": "Vị trí của một nơi dùng estar.",
+      "en": "The position of a place takes estar.",
+      "es": "La posición de un lugar va con estar."
+     }
+    }
+   ],
+   "drills": [
+    "ch_estar_place",
+    "tired_now",
+    "conj_estar_yo",
+    "where_bathroom",
+    "bored_now"
+   ]
+  },
+  {
+   "id": "es-a1-hay-estar",
+   "level": "A1",
+   "icon": "🗺️",
+   "verb": "estar",
+   "title": {
+    "vi": "Có gì ở đây? Hay và estar",
+    "en": "What is there? Hay and estar",
+    "es": "¿Qué hay? Hay y estar"
+   },
+   "goal": {
+    "vi": "Hỏi có một nơi nào đó gần đây không, rồi hỏi nó ở đâu.",
+    "en": "Ask whether something is nearby, then where it is.",
+    "es": "Preguntar si hay algo cerca y luego dónde está."
+   },
+   "explain": [
+    {
+     "vi": "Hay cho biết có hay không. Đi với un, una, số lượng hoặc danh từ không mạo từ.",
+     "en": "Hay says whether something exists. It goes with un, una, numbers or a bare noun.",
+     "es": "Hay dice si algo existe. Va con un, una, números o sin artículo."
+    },
+    {
+     "vi": "Estar cho biết nơi của thứ cả hai đã xác định: el, la, mi…",
+     "en": "Estar locates something both people have identified: el, la, mi…",
+     "es": "Estar sitúa algo ya identificado: el, la, mi…"
+    },
+    {
+     "vi": "Hay giữ nguyên một dạng cho cả số ít và số nhiều.",
+     "en": "Hay keeps one form for singular and plural.",
+     "es": "Hay no cambia en singular ni en plural."
+    }
+   ],
+   "pattern": [
+    "hay + un / una + nombre",
+    "el / la + nombre + está"
+   ],
+   "examples": [
+    {
+     "id": "hay-1",
+     "es": "¿Hay un cajero cerca?",
+     "gloss": {
+      "vi": "Gần đây có máy rút tiền không?",
+      "en": "Is there an ATM nearby?"
+     }
+    },
+    {
+     "id": "hay-2",
+     "es": "Hay dos bancos en la plaza.",
+     "gloss": {
+      "vi": "Có hai ngân hàng ở quảng trường.",
+      "en": "There are two banks in the square."
+     }
+    },
+    {
+     "id": "hay-3",
+     "es": "El banco está al lado del hotel.",
+     "gloss": {
+      "vi": "Ngân hàng ở cạnh khách sạn.",
+      "en": "The bank is next to the hotel."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "¿Está un cajero cerca?",
+     "right": "¿Hay un cajero cerca?",
+     "situation": {
+      "vi": "Bạn chưa biết ở đây có máy rút tiền không.",
+      "en": "You do not know whether there is an ATM.",
+      "es": "No sabes si existe un cajero."
+     },
+     "why": {
+      "vi": "Hỏi có hay không thì dùng hay.",
+      "en": "Use hay to ask whether it exists.",
+      "es": "Para saber si existe, usamos hay."
+     }
+    },
+    {
+     "wrong": "¿Dónde hay la farmacia?",
+     "right": "¿Dónde está la farmacia?",
+     "situation": {
+      "vi": "Bạn tìm hiệu thuốc mà cả hai đều biết.",
+      "en": "You are looking for the pharmacy you both know.",
+      "es": "Buscas la farmacia que los dos conocen."
+     },
+     "why": {
+      "vi": "Đi với la thì dùng estar.",
+      "en": "With la, use estar.",
+      "es": "Con la usamos estar."
+     }
+    }
+   ],
+   "drills": [
+    "ch_hay_one",
+    "exist_atm",
+    "where_pharmacy",
+    "exist_supermarket",
+    "where_station"
+   ]
+  },
+  {
+   "id": "es-a1-tener-age",
+   "level": "A1",
+   "icon": "🎂",
+   "verb": "tener",
+   "title": {
+    "vi": "Nói tuổi với tener",
+    "en": "Say your age with tener",
+    "es": "Decir la edad con tener"
+   },
+   "goal": {
+    "vi": "Hỏi và nói tuổi của mình và người khác.",
+    "en": "Ask and say your age and other people’s.",
+    "es": "Preguntar y decir la edad."
+   },
+   "explain": [
+    {
+     "vi": "Tuổi trong tiếng Tây Ban Nha là thứ mình “có”: tener + số + años.",
+     "en": "In Spanish you “have” years: tener + number + años.",
+     "es": "La edad se dice con tener + número + años."
+    },
+    {
+     "vi": "Đổi người thì đổi động từ: tengo, tienes, tiene.",
+     "en": "Change the verb with the person: tengo, tienes, tiene.",
+     "es": "El verbo cambia con la persona: tengo, tienes, tiene."
+    }
+   ],
+   "pattern": [
+    "tener + número + años"
+   ],
+   "examples": [
+    {
+     "id": "tener-1",
+     "es": "Tengo veinte años.",
+     "gloss": {
+      "vi": "Tôi hai mươi tuổi.",
+      "en": "I’m twenty."
+     }
+    },
+    {
+     "id": "tener-2",
+     "es": "¿Cuántos años tienes?",
+     "gloss": {
+      "vi": "Bạn bao nhiêu tuổi?",
+      "en": "How old are you?"
+     }
+    },
+    {
+     "id": "tener-3",
+     "es": "Mi hermano tiene doce años.",
+     "gloss": {
+      "vi": "Em trai tôi mười hai tuổi.",
+      "en": "My brother is twelve."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Soy veinte años.",
+     "right": "Tengo veinte años.",
+     "situation": {
+      "vi": "Ai đó hỏi tuổi bạn.",
+      "en": "Someone asks your age.",
+      "es": "Te preguntan la edad."
+     },
+     "why": {
+      "vi": "Tuổi dùng tener.",
+      "en": "Age takes tener.",
+      "es": "La edad va con tener."
+     }
+    },
+    {
+     "wrong": "Mi hermana es ocho años.",
+     "right": "Mi hermana tiene ocho años.",
+     "situation": {
+      "vi": "Bạn kể về em gái.",
+      "en": "You talk about your sister.",
+      "es": "Hablas de tu hermana."
+     },
+     "why": {
+      "vi": "Với ella, dùng tiene.",
+      "en": "With ella, use tiene.",
+      "es": "Con ella usamos tiene."
+     }
+    }
+   ],
+   "drills": [
+    "ch_tener_age",
+    "age_self",
+    "conj_tener_tu",
+    "age_friend",
+    "age_brother"
+   ]
+  },
+  {
+   "id": "es-a1-gender-number",
+   "level": "A1",
+   "icon": "🧩",
+   "verb": null,
+   "title": {
+    "vi": "Giống và số",
+    "en": "Gender and number",
+    "es": "Género y número"
+   },
+   "goal": {
+    "vi": "Chọn mạo từ và tính từ hợp với danh từ.",
+    "en": "Match articles and adjectives with the noun.",
+    "es": "Elegir artículo y adjetivo según el nombre."
+   },
+   "explain": [
+    {
+     "vi": "Mỗi danh từ có giống đực hoặc giống cái. Học danh từ cùng mạo từ: el café, la cuenta.",
+     "en": "Every noun is masculine or feminine. Learn it with its article: el café, la cuenta.",
+     "es": "Cada nombre es masculino o femenino. Apréndelo con su artículo: el café, la cuenta."
+    },
+    {
+     "vi": "Mạo từ và tính từ đổi theo giống và số: el libro rojo, las mesas rojas.",
+     "en": "Articles and adjectives change with gender and number: el libro rojo, las mesas rojas.",
+     "es": "Artículos y adjetivos cambian: el libro rojo, las mesas rojas."
+    },
+    {
+     "vi": "Có ngoại lệ hay gặp: la mano, el problema, el agua fría.",
+     "en": "Common exceptions: la mano, el problema, el agua fría.",
+     "es": "Hay excepciones frecuentes: la mano, el problema, el agua fría."
+    }
+   ],
+   "pattern": [
+    "un / el + masculino",
+    "una / la + femenino",
+    "unos / los · unas / las + plural"
+   ],
+   "examples": [
+    {
+     "id": "gen-1",
+     "es": "Un café y una botella de agua.",
+     "gloss": {
+      "vi": "Một cà phê và một chai nước.",
+      "en": "A coffee and a bottle of water."
+     }
+    },
+    {
+     "id": "gen-2",
+     "es": "Me gustan los libros.",
+     "gloss": {
+      "vi": "Tôi thích sách.",
+      "en": "I like books."
+     }
+    },
+    {
+     "id": "gen-3",
+     "es": "El agua está fría.",
+     "gloss": {
+      "vi": "Nước lạnh.",
+      "en": "The water is cold."
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Una café, por favor.",
+     "right": "Un café, por favor.",
+     "situation": {
+      "vi": "Bạn gọi đồ uống.",
+      "en": "You order a drink.",
+      "es": "Pides una bebida."
+     },
+     "why": {
+      "vi": "Café là giống đực.",
+      "en": "Café is masculine.",
+      "es": "Café es masculino."
+     }
+    },
+    {
+     "wrong": "Me gusta los perros.",
+     "right": "Me gustan los perros.",
+     "situation": {
+      "vi": "Bạn nói về sở thích.",
+      "en": "You talk about what you like.",
+      "es": "Hablas de tus gustos."
+     },
+     "why": {
+      "vi": "Los perros là số nhiều nên dùng gustan.",
+      "en": "Los perros is plural, so use gustan.",
+      "es": "Los perros es plural: gustan."
+     }
+    }
+   ],
+   "drills": [
+    "ch_gender_hand",
+    "cold_water",
+    "ch_plural_water",
+    "like_dogs",
+    "red_a_problem",
+    "like_books"
+   ]
+  },
+  {
+   "id": "es-a1-querer-order",
+   "level": "A1",
+   "icon": "☕",
+   "verb": "querer",
+   "title": {
+    "vi": "Gọi món với querer",
+    "en": "Order with querer",
+    "es": "Pedir con querer"
+   },
+   "goal": {
+    "vi": "Gọi món lịch sự và trả lời câu hỏi tiếp theo.",
+    "en": "Order politely and answer the follow-up question.",
+    "es": "Pedir con cortesía y responder a la siguiente pregunta."
+   },
+   "explain": [
+    {
+     "vi": "Quiero… por favor là cách gọi món rõ ràng và lịch sự.",
+     "en": "Quiero… por favor is a clear and polite way to order.",
+     "es": "Quiero… por favor es una forma clara y amable de pedir."
+    },
+    {
+     "vi": "Có thể chỉ nói tên món: Un café, por favor.",
+     "en": "You can simply name the item: Un café, por favor.",
+     "es": "También puedes decir solo el producto: Un café, por favor."
+    },
+    {
+     "vi": "Hỏi nhóm bạn: ở Tây Ban Nha dùng ¿Queréis…?, ở Mexico dùng ¿Quieren…?",
+     "en": "To ask a group of friends: ¿Queréis…? in Spain, ¿Quieren…? in Mexico.",
+     "es": "A un grupo de amigos: ¿Queréis…? en España, ¿Quieren…? en México."
+    }
+   ],
+   "pattern": [
+    "quiero + un / una + producto",
+    "¿Me da…? / ¿Me pone…?"
+   ],
+   "examples": [
+    {
+     "id": "querer-1",
+     "es": "Quiero un café con leche, por favor.",
+     "gloss": {
+      "vi": "Cho tôi một cà phê sữa.",
+      "en": "I’d like a coffee with milk, please."
+     }
+    },
+    {
+     "id": "querer-2",
+     "es": {
+      "es-MX": "¿Quieres un jugo?",
+      "es-ES": "¿Quieres un zumo?"
+     },
+     "gloss": {
+      "vi": "Bạn muốn uống nước ép không?",
+      "en": "Would you like a juice?"
+     }
+    },
+    {
+     "id": "querer-3",
+     "es": {
+      "es-MX": "¿Quieren algo más?",
+      "es-ES": "¿Queréis algo más?"
+     },
+     "gloss": {
+      "vi": "Các bạn muốn thêm gì không?",
+      "en": "Would you all like anything else?"
+     }
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Yo quiere un té.",
+     "right": "Quiero un té.",
+     "situation": {
+      "vi": "Bạn gọi đồ uống cho mình.",
+      "en": "You order for yourself.",
+      "es": "Pides para ti."
+     },
+     "why": {
+      "vi": "Với yo, dùng quiero.",
+      "en": "With yo, use quiero.",
+      "es": "Con yo usamos quiero."
+     }
+    },
+    {
+     "wrong": "Quiero una té.",
+     "right": "Quiero un té.",
+     "situation": {
+      "vi": "Bạn gọi trà.",
+      "en": "You order tea.",
+      "es": "Pides té."
+     },
+     "why": {
+      "vi": "Té là giống đực.",
+      "en": "Té is masculine.",
+      "es": "Té es masculino."
+     }
+    }
+   ],
+   "drills": [
+    "ch_querer_polite",
+    "order_coffee",
+    "conj_querer_nosotros",
+    "order_tea_bakery",
+    "group_coffee",
+    "conj_querer_vosotros",
+    "more_or_finish"
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "id": "es-c-aburrido",
+   "title": {
+    "vi": "Soy aburrido / Estoy aburrido",
+    "en": "Soy aburrido / Estoy aburrido",
+    "es": "Soy aburrido / Estoy aburrido"
+   },
+   "topics": [
+    "es-a1-ser-intro",
+    "es-a1-estar-state"
+   ],
+   "options": [
+    {
+     "es": "Soy aburrido.",
+     "meaning": {
+      "vi": "Tôi là người tẻ nhạt.",
+      "en": "I’m a boring person.",
+      "es": "Mi carácter es poco divertido."
+     },
+     "situation": {
+      "vi": "Bạn đùa rằng mình hiếm khi kể chuyện vui.",
+      "en": "You joke that you never tell funny stories.",
+      "es": "Dices en broma que nunca cuentas chistes."
+     }
+    },
+    {
+     "es": "Estoy aburrido.",
+     "meaning": {
+      "vi": "Tôi đang chán.",
+      "en": "I’m bored.",
+      "es": "Siento aburrimiento."
+     },
+     "situation": {
+      "vi": "Bạn chờ xe buýt đã một giờ và không có gì làm.",
+      "en": "You have waited an hour for the bus with nothing to do.",
+      "es": "Llevas una hora esperando el autobús sin nada que hacer."
+     }
+    }
+   ]
+  },
+  {
+   "id": "es-c-fui-iba",
+   "title": {
+    "vi": "Fui / Iba",
+    "en": "Fui / Iba",
+    "es": "Fui / Iba"
+   },
+   "topics": [
+    "es-a1-ser-intro"
+   ],
+   "options": [
+    {
+     "es": "Ayer fui a la playa.",
+     "meaning": {
+      "vi": "Hôm qua tôi đã đi biển. Một lần, đã xong.",
+      "en": "Yesterday I went to the beach. One completed trip.",
+      "es": "Un viaje terminado."
+     },
+     "situation": {
+      "vi": "Bạn kể hôm qua đã làm gì.",
+      "en": "You say what you did yesterday.",
+      "es": "Cuentas qué hiciste ayer."
+     }
+    },
+    {
+     "es": "De niño, iba a la playa.",
+     "meaning": {
+      "vi": "Hồi nhỏ tôi hay đi biển. Một thói quen.",
+      "en": "As a child I used to go to the beach. A habit.",
+      "es": "Una costumbre en el pasado."
+     },
+     "situation": {
+      "vi": "Bạn kể mùa hè hồi nhỏ thường làm gì.",
+      "en": "You describe your childhood summers.",
+      "es": "Describes los veranos de tu infancia."
+     }
+    }
+   ]
+  }
+ ]
+}

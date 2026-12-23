@@ -1,0 +1,647 @@
+{
+ "version": 1,
+ "default": "en",
+ "target": "es",
+ "defaultTargetLocale": "es-MX",
+ "targetLocales": {
+  "es-MX": {"native": "Español (México)", "english": "Spanish (Mexico)", "voices": ["es-MX", "es-US", "es-419"], "pluralYou": "ustedes"},
+  "es-ES": {"native": "Español (España)", "english": "Spanish (Spain)", "voices": ["es-ES"], "pluralYou": "vosotros"}
+ },
+ "modes": ["support", "balanced", "immersion"],
+ "levels": ["A1", "A2", "B1", "B2", "C1", "C2"],
+ "uiReleased": ["en", "vi"],
+ "supportReleased": ["vi", "en", "es"],
+ "locales": [
+  {
+   "code": "vi",
+   "native": "Tiếng Việt",
+   "english": "Vietnamese",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "vi-VN",
+   "spoken": {"step": "Bước {n}", "challenge": "Thử thách cuối bài"},
+   "aliases": [],
+   "tone": "friendly, 'bạn'"
+  },
+  {
+   "code": "en",
+   "native": "English",
+   "english": "English",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [],
+   "voice": "en-US",
+   "spoken": {"step": "Step {n}", "challenge": "Final challenge"},
+   "aliases": [
+    "en-US",
+    "en-GB",
+    "en-AU",
+    "en-CA",
+    "en-IN"
+   ],
+   "tone": "friendly, plain English, 'you'"
+  },
+  {
+   "code": "es",
+   "native": "Español",
+   "english": "Spanish",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "es-ES",
+   "spoken": {"step": "Paso {n}", "challenge": "Reto final"},
+   "aliases": [
+    "es-419",
+    "es-MX",
+    "es-US",
+    "es-AR",
+    "es-CO"
+   ],
+   "tone": "neutral international Spanish, 'tú'"
+  },
+  {
+   "code": "pt-BR",
+   "native": "Português (Brasil)",
+   "english": "Portuguese (Brazil)",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "pt-BR",
+   "spoken": {"step": "Passo {n}", "challenge": "Desafio final"},
+   "aliases": [
+    "pt"
+   ],
+   "tone": "Brazilian Portuguese, 'você'"
+  },
+  {
+   "code": "fr",
+   "native": "Français",
+   "english": "French",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "fr-FR",
+   "spoken": {"step": "Étape {n}", "challenge": "Défi final"},
+   "aliases": [
+    "fr-FR",
+    "fr-CA",
+    "fr-BE",
+    "fr-CH"
+   ],
+   "tone": "friendly, 'tu'"
+  },
+  {
+   "code": "de",
+   "native": "Deutsch",
+   "english": "German",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "de-DE",
+   "spoken": {"step": "Schritt {n}", "challenge": "Abschlussaufgabe"},
+   "aliases": [
+    "de-DE",
+    "de-AT",
+    "de-CH"
+   ],
+   "tone": "friendly, 'du'"
+  },
+  {
+   "code": "it",
+   "native": "Italiano",
+   "english": "Italian",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "it-IT",
+   "spoken": {"step": "Passo {n}", "challenge": "Sfida finale"},
+   "aliases": [
+    "it-IT",
+    "it-CH"
+   ],
+   "tone": "friendly, 'tu'"
+  },
+  {
+   "code": "ja",
+   "native": "日本語",
+   "english": "Japanese",
+   "script": "Jpan",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "ja-JP",
+   "spoken": {"step": "ステップ{n}", "challenge": "最後のチャレンジ"},
+   "aliases": [
+    "ja-JP"
+   ],
+   "tone": "polite です・ます form"
+  },
+  {
+   "code": "ko",
+   "native": "한국어",
+   "english": "Korean",
+   "script": "Kore",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "ko-KR",
+   "spoken": {"step": "{n}단계", "challenge": "마지막 도전"},
+   "aliases": [
+    "ko-KR"
+   ],
+   "tone": "polite 해요체"
+  },
+  {
+   "code": "zh-Hans",
+   "native": "简体中文",
+   "english": "Chinese (Simplified)",
+   "script": "Hans",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "zh-CN",
+   "spoken": {"step": "第{n}步", "challenge": "课末挑战"},
+   "aliases": [
+    "zh",
+    "zh-CN",
+    "zh-SG",
+    "zh-MY",
+    "zh-Hans-CN"
+   ],
+   "tone": "friendly, 你"
+  },
+  {
+   "code": "zh-Hant",
+   "native": "繁體中文",
+   "english": "Chinese (Traditional)",
+   "script": "Hant",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "zh-TW",
+   "spoken": {"step": "第{n}步", "challenge": "課末挑戰"},
+   "aliases": [
+    "zh-TW",
+    "zh-HK",
+    "zh-MO",
+    "zh-Hant-TW"
+   ],
+   "tone": "friendly, 你, Taiwan usage"
+  },
+  {
+   "code": "id",
+   "native": "Bahasa Indonesia",
+   "english": "Indonesian",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "id-ID",
+   "spoken": {"step": "Langkah {n}", "challenge": "Tantangan terakhir"},
+   "aliases": [
+    "in",
+    "id-ID"
+   ],
+   "tone": "friendly, 'kamu'"
+  },
+  {
+   "code": "th",
+   "native": "ไทย",
+   "english": "Thai",
+   "script": "Thai",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "th-TH",
+   "spoken": {"step": "ขั้นที่ {n}", "challenge": "ความท้าทายท้ายบท"},
+   "aliases": [
+    "th-TH"
+   ],
+   "tone": "polite, gender-neutral, no ครับ/ค่ะ in UI"
+  },
+  {
+   "code": "tr",
+   "native": "Türkçe",
+   "english": "Turkish",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "tr-TR",
+   "spoken": {"step": "Adım {n}", "challenge": "Son görev"},
+   "aliases": [
+    "tr-TR"
+   ],
+   "tone": "friendly, 'sen'"
+  },
+  {
+   "code": "ru",
+   "native": "Русский",
+   "english": "Russian",
+   "script": "Cyrl",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "ru-RU",
+   "spoken": {"step": "Шаг {n}", "challenge": "Финальное задание"},
+   "aliases": [
+    "ru-RU"
+   ],
+   "tone": "friendly, 'ты'"
+  },
+  {
+   "code": "ar",
+   "native": "العربية",
+   "english": "Arabic",
+   "script": "Arab",
+   "dir": "rtl",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "ar-SA",
+   "spoken": {"step": "الخطوة {n}", "challenge": "التحدي الأخير"},
+   "aliases": [
+    "ar-SA",
+    "ar-EG",
+    "ar-AE",
+    "ar-MA"
+   ],
+   "tone": "Modern Standard Arabic, educational"
+  },
+  {
+   "code": "hi",
+   "native": "हिन्दी",
+   "english": "Hindi",
+   "script": "Deva",
+   "dir": "ltr",
+   "status": "full",
+   "fallback": [
+    "en"
+   ],
+   "voice": "hi-IN",
+   "spoken": {"step": "चरण {n}", "challenge": "आखिरी चुनौती"},
+   "aliases": [
+    "hi-IN"
+   ],
+   "tone": "friendly, 'आप'"
+  },
+  {
+   "code": "pt-PT",
+   "native": "Português (Portugal)",
+   "english": "Portuguese (Portugal)",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "pt-BR",
+    "en"
+   ],
+   "voice": "pt-PT",
+   "aliases": [
+    "pt-AO",
+    "pt-MZ"
+   ]
+  },
+  {
+   "code": "nl",
+   "native": "Nederlands",
+   "english": "Dutch",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "nl-NL",
+   "aliases": [
+    "nl-BE"
+   ]
+  },
+  {
+   "code": "pl",
+   "native": "Polski",
+   "english": "Polish",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "pl-PL",
+   "aliases": []
+  },
+  {
+   "code": "uk",
+   "native": "Українська",
+   "english": "Ukrainian",
+   "script": "Cyrl",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "uk-UA",
+   "aliases": []
+  },
+  {
+   "code": "he",
+   "native": "עברית",
+   "english": "Hebrew",
+   "script": "Hebr",
+   "dir": "rtl",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "he-IL",
+   "aliases": [
+    "iw"
+   ]
+  },
+  {
+   "code": "fa",
+   "native": "فارسی",
+   "english": "Persian",
+   "script": "Arab",
+   "dir": "rtl",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "fa-IR",
+   "aliases": []
+  },
+  {
+   "code": "ur",
+   "native": "اردو",
+   "english": "Urdu",
+   "script": "Arab",
+   "dir": "rtl",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "ur-PK",
+   "aliases": []
+  },
+  {
+   "code": "bn",
+   "native": "বাংলা",
+   "english": "Bengali",
+   "script": "Beng",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "bn-BD",
+   "aliases": [
+    "bn-IN"
+   ]
+  },
+  {
+   "code": "ms",
+   "native": "Bahasa Melayu",
+   "english": "Malay",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "ms-MY",
+   "aliases": []
+  },
+  {
+   "code": "fil",
+   "native": "Filipino",
+   "english": "Filipino",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "fil-PH",
+   "aliases": [
+    "tl"
+   ]
+  },
+  {
+   "code": "sw",
+   "native": "Kiswahili",
+   "english": "Swahili",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "sw-KE",
+   "aliases": [
+    "sw-TZ"
+   ]
+  },
+  {
+   "code": "ro",
+   "native": "Română",
+   "english": "Romanian",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "ro-RO",
+   "aliases": []
+  },
+  {
+   "code": "el",
+   "native": "Ελληνικά",
+   "english": "Greek",
+   "script": "Grek",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "el-GR",
+   "aliases": []
+  },
+  {
+   "code": "cs",
+   "native": "Čeština",
+   "english": "Czech",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "cs-CZ",
+   "aliases": []
+  },
+  {
+   "code": "sv",
+   "native": "Svenska",
+   "english": "Swedish",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "sv-SE",
+   "aliases": []
+  },
+  {
+   "code": "da",
+   "native": "Dansk",
+   "english": "Danish",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "da-DK",
+   "aliases": []
+  },
+  {
+   "code": "no",
+   "native": "Norsk",
+   "english": "Norwegian",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "nb-NO",
+   "aliases": [
+    "nb",
+    "nn",
+    "nb-NO",
+    "nn-NO"
+   ]
+  },
+  {
+   "code": "fi",
+   "native": "Suomi",
+   "english": "Finnish",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "fi-FI",
+   "aliases": []
+  },
+  {
+   "code": "hu",
+   "native": "Magyar",
+   "english": "Hungarian",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "hu-HU",
+   "aliases": []
+  },
+  {
+   "code": "bg",
+   "native": "Български",
+   "english": "Bulgarian",
+   "script": "Cyrl",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "bg-BG",
+   "aliases": []
+  },
+  {
+   "code": "hr",
+   "native": "Hrvatski",
+   "english": "Croatian",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "hr-HR",
+   "aliases": []
+  },
+  {
+   "code": "sr",
+   "native": "Српски",
+   "english": "Serbian",
+   "script": "Cyrl",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "sr-RS",
+   "aliases": [
+    "sr-Latn",
+    "sr-Cyrl"
+   ]
+  },
+  {
+   "code": "sk",
+   "native": "Slovenčina",
+   "english": "Slovak",
+   "script": "Latn",
+   "dir": "ltr",
+   "status": "partial",
+   "fallback": [
+    "en"
+   ],
+   "voice": "sk-SK",
+   "aliases": []
+  }
+ ]
+}

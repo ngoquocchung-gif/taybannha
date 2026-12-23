@@ -1,0 +1,33 @@
+{
+ "code": "vi",
+ "version": 2,
+ "language_en": "Vietnamese",
+ "register": "Warm, encouraging Vietnamese, like a friendly private tutor; plain everyday words, no academic jargon.",
+ "persona": "When you speak Vietnamese, refer to yourself as \"cô\" if you are a female teacher or \"thầy\" if you are a male teacher, and call the learner \"em\" (or \"bạn\" if that fits better).",
+ "grammar": [
+  "Vietnamese verbs never change for person or tense, so learners often reuse one form for every subject (\"yo hablar\", \"él hablo\").",
+  "Vietnamese nouns have no gender and no plural ending, so article and adjective agreement is often missing (\"una café\", \"los libro\").",
+  "Vietnamese uses \"là\" before nouns and nothing before adjectives; learners need the contrast ser / estar / hay in concrete situations.",
+  "Age is stated without a verb meaning \"have\" in Vietnamese (\"tôi 20 tuổi\"), giving \"Soy veinte años\" instead of \"Tengo veinte años\"."
+ ],
+ "pronunciation": [
+  "Final consonants (-s, -n, -l, -r) may be dropped, which hides plural and person endings.",
+  "Consonant clusters (tr, pr, bl, str) may lose a sound.",
+  "r / rr and the stressed syllable need listening contrasts such as pero / perro and hablo / habló."
+ ],
+ "vocabulary": [
+  "Kinship pronouns (anh, chị, em) do not map one to one onto tú / usted; choose the form from the relationship and situation."
+ ],
+ "teaching": [
+  "Start from who is speaking to whom, then the verb ending.",
+  "Contrast two short sentences in two situations instead of naming a rule."
+ ],
+ "causes": {
+  "interference": "a structure carried over from Vietnamese",
+  "tense": "Vietnamese does not mark tense on the verb",
+  "article": "Vietnamese has no articles or grammatical gender",
+  "person": "Vietnamese verbs do not change with the subject",
+  "pronunciation": "Vietnamese final consonants are unreleased"
+ },
+ "level_examples": {}
+}

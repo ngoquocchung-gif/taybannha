@@ -1,0 +1,456 @@
+{
+ "schemaVersion": 1,
+ "lessonId": "es-a1-direcciones-001",
+ "revision": 1,
+ "order": 3,
+ "target": "es",
+ "level": "A1",
+ "icon": "🗺️",
+ "title": {
+  "vi": "Hỏi đường trong thành phố",
+  "en": "Ask for directions in town",
+  "es": "Preguntar por un lugar"
+ },
+ "goal": {
+  "vi": "Hỏi một nơi ở đâu, có gì gần đây và hiểu chỉ dẫn ngắn.",
+  "en": "Ask where a place is, what is nearby, and follow short directions.",
+  "es": "Preguntar dónde está un lugar, qué hay cerca y entender indicaciones cortas."
+ },
+ "locales": [
+  "es-MX",
+  "es-ES"
+ ],
+ "characters": [
+  {
+   "characterId": "n",
+   "name": "Lily",
+   "gender": "female",
+   "channel": "F",
+   "style": "hướng dẫn ấm áp"
+  },
+  {
+   "characterId": "a",
+   "name": "Ana",
+   "gender": "female",
+   "channel": "F",
+   "style": "niềm nở"
+  },
+  {
+   "characterId": "b",
+   "name": "Bruno",
+   "gender": "male",
+   "channel": "M",
+   "style": "điềm tĩnh"
+  },
+  {
+   "characterId": "c",
+   "name": "Carmen",
+   "gender": "female",
+   "channel": "F",
+   "style": "chậm rãi"
+  },
+  {
+   "characterId": "d",
+   "name": "Diego",
+   "gender": "male",
+   "channel": "M",
+   "style": "thân thiện"
+  },
+  {
+   "characterId": "e",
+   "name": "Elena",
+   "gender": "female",
+   "channel": "F",
+   "style": "nhẹ nhàng"
+  },
+  {
+   "characterId": "f",
+   "name": "Felipe",
+   "gender": "male",
+   "channel": "M",
+   "style": "lịch sự"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "title": {
+    "vi": "Tìm hiệu thuốc",
+    "en": "Finding the pharmacy",
+    "es": "Buscar la farmacia"
+   },
+   "segmentIds": [
+    "s1-l1",
+    "s1-l2",
+    "s1-l3",
+    "s1-l4"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": {
+    "vi": "Có gì gần đây?",
+    "en": "What is nearby?",
+    "es": "¿Qué hay cerca?"
+   },
+   "segmentIds": [
+    "s2-l1",
+    "s2-l2",
+    "s2-l3",
+    "s2-l4",
+    "s2-l5"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": {
+    "vi": "Đến nhà ga",
+    "en": "Getting to the station",
+    "es": "Llegar a la estación"
+   },
+   "segmentIds": [
+    "s3-l1",
+    "s3-l2",
+    "s3-l3",
+    "s3-l4"
+   ]
+  }
+ ],
+ "segments": [
+  {
+   "id": "s1-l1",
+   "characterId": "n",
+   "kind": "guide",
+   "text": {
+    "vi": "Nơi đã xác định đi với estar.",
+    "en": "A specific place goes with estar.",
+    "es": "Un lugar concreto va con estar."
+   }
+  },
+  {
+   "id": "s1-l2",
+   "characterId": "b",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Disculpe, ¿dónde está la farmacia?",
+    "es-ES": "Perdone, ¿dónde está la farmacia?"
+   },
+   "gloss": {
+    "vi": "Xin lỗi, hiệu thuốc ở đâu ạ?",
+    "en": "Excuse me, where is the pharmacy?"
+   }
+  },
+  {
+   "id": "s1-l3",
+   "characterId": "a",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Está en la esquina, al lado del banco.",
+    "es-ES": "Está en la esquina, al lado del banco."
+   },
+   "gloss": {
+    "vi": "Ở góc phố, cạnh ngân hàng.",
+    "en": "It’s on the corner, next to the bank."
+   }
+  },
+  {
+   "id": "s1-l4",
+   "characterId": "b",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Muchas gracias.",
+    "es-ES": "Muchas gracias."
+   },
+   "gloss": {
+    "vi": "Cảm ơn nhiều.",
+    "en": "Thank you very much."
+   }
+  },
+  {
+   "id": "s2-l1",
+   "characterId": "n",
+   "kind": "guide",
+   "text": {
+    "vi": "Chưa biết có hay không thì hỏi bằng hay.",
+    "en": "Use hay when you do not know whether there is one.",
+    "es": "Si no sabes si existe, pregunta con hay."
+   }
+  },
+  {
+   "id": "s2-l2",
+   "characterId": "c",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "¿Hay un cajero cerca?",
+    "es-ES": "¿Hay un cajero cerca?"
+   },
+   "gloss": {
+    "vi": "Gần đây có máy rút tiền không?",
+    "en": "Is there an ATM nearby?"
+   }
+  },
+  {
+   "id": "s2-l3",
+   "characterId": "d",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Sí, hay uno en la plaza.",
+    "es-ES": "Sí, hay uno en la plaza."
+   },
+   "gloss": {
+    "vi": "Có, có một cái ở quảng trường.",
+    "en": "Yes, there’s one in the square."
+   }
+  },
+  {
+   "id": "s2-l4",
+   "characterId": "c",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "¿Está lejos?",
+    "es-ES": "¿Está lejos?"
+   },
+   "gloss": {
+    "vi": "Có xa không?",
+    "en": "Is it far?"
+   }
+  },
+  {
+   "id": "s2-l5",
+   "characterId": "d",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "No, está a dos cuadras.",
+    "es-ES": "No, está a dos calles."
+   },
+   "gloss": {
+    "vi": "Không, cách hai dãy phố.",
+    "en": "No, it’s two blocks away."
+   }
+  },
+  {
+   "id": "s3-l1",
+   "characterId": "n",
+   "kind": "guide",
+   "text": {
+    "vi": "Nghe hai hướng: thẳng và trái.",
+    "en": "Notice two directions: straight on and left.",
+    "es": "Fíjate en dos indicaciones: recto e izquierda."
+   }
+  },
+  {
+   "id": "s3-l2",
+   "characterId": "e",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "¿Cómo llego a la estación?",
+    "es-ES": "¿Cómo llego a la estación?"
+   },
+   "gloss": {
+    "vi": "Tôi đến nhà ga bằng cách nào?",
+    "en": "How do I get to the station?"
+   }
+  },
+  {
+   "id": "s3-l3",
+   "characterId": "f",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Siga derecho y dé vuelta a la izquierda.",
+    "es-ES": "Siga recto y gire a la izquierda."
+   },
+   "gloss": {
+    "vi": "Đi thẳng rồi rẽ trái.",
+    "en": "Go straight on and turn left."
+   }
+  },
+  {
+   "id": "s3-l4",
+   "characterId": "e",
+   "kind": "dialogue",
+   "text": {
+    "es-MX": "Perfecto, gracias.",
+    "es-ES": "Perfecto, gracias."
+   },
+   "gloss": {
+    "vi": "Tốt quá, cảm ơn.",
+    "en": "Perfect, thank you."
+   }
+  }
+ ],
+ "glossary": [
+  {
+   "id": "w-where",
+   "text": {
+    "es-MX": "¿dónde está…?",
+    "es-ES": "¿dónde está…?"
+   },
+   "gloss": {
+    "vi": "… ở đâu?",
+    "en": "where is…?",
+    "es": "para preguntar por un lugar"
+   }
+  },
+  {
+   "id": "w-is-there",
+   "text": {
+    "es-MX": "¿hay…?",
+    "es-ES": "¿hay…?"
+   },
+   "gloss": {
+    "vi": "có … không?",
+    "en": "is there…?",
+    "es": "para saber si algo existe"
+   }
+  },
+  {
+   "id": "w-corner",
+   "text": {
+    "es-MX": "en la esquina",
+    "es-ES": "en la esquina"
+   },
+   "gloss": {
+    "vi": "ở góc phố",
+    "en": "on the corner",
+    "es": "donde se unen dos calles"
+   }
+  },
+  {
+   "id": "w-next",
+   "text": {
+    "es-MX": "al lado de",
+    "es-ES": "al lado de"
+   },
+   "gloss": {
+    "vi": "bên cạnh",
+    "en": "next to",
+    "es": "muy cerca, junto a"
+   }
+  },
+  {
+   "id": "w-block",
+   "text": {
+    "es-MX": "a dos cuadras",
+    "es-ES": "a dos calles"
+   },
+   "gloss": {
+    "vi": "cách hai dãy phố",
+    "en": "two blocks away",
+    "es": "distancia corta"
+   },
+   "note": {
+    "vi": "Cuadra dùng ở Mexico. Ở Tây Ban Nha hay nói calle.",
+    "en": "Cuadra is used in Mexico. In Spain people usually say calle.",
+    "es": "Cuadra en México. En España es más común calle."
+   }
+  },
+  {
+   "id": "w-straight",
+   "text": {
+    "es-MX": "derecho",
+    "es-ES": "recto"
+   },
+   "gloss": {
+    "vi": "thẳng",
+    "en": "straight on",
+    "es": "sin girar"
+   }
+  },
+  {
+   "id": "w-left",
+   "text": {
+    "es-MX": "a la izquierda",
+    "es-ES": "a la izquierda"
+   },
+   "gloss": {
+    "vi": "bên trái",
+    "en": "on the left",
+    "es": "lado contrario a la derecha"
+   }
+  }
+ ],
+ "activities": [
+  {
+   "id": "c1",
+   "type": "choice",
+   "item": "ch_dir_where"
+  },
+  {
+   "id": "c2",
+   "type": "choice",
+   "item": "ch_dir_hay"
+  },
+  {
+   "id": "w1",
+   "type": "open",
+   "item": "where_pharmacy"
+  },
+  {
+   "id": "t1",
+   "type": "transfer",
+   "item": "where_station"
+  },
+  {
+   "id": "t2",
+   "type": "transfer",
+   "item": "exist_supermarket"
+  }
+ ],
+ "roleplay": {
+  "title": {
+   "vi": "Bạn hỏi một người trên phố",
+   "en": "You stop someone in the street",
+   "es": "Preguntas a alguien en la calle"
+  },
+  "start": "ask",
+  "nodes": {
+   "ask": {
+    "character": "c",
+    "say": {
+     "es-MX": "Hola, ¿necesita ayuda?",
+     "es-ES": "Hola, ¿necesita ayuda?"
+    },
+    "item": "where_bathroom_street",
+    "next": "atm"
+   },
+   "atm": {
+    "character": "c",
+    "say": {
+     "es-MX": "Está en la esquina, al lado del banco. ¿Algo más?",
+     "es-ES": "Está en la esquina, al lado del banco. ¿Algo más?"
+    },
+    "item": "exist_atm_or_finish",
+    "branches": {
+     "ask": "atm_yes",
+     "finish": "end"
+    }
+   },
+   "atm_yes": {
+    "character": "c",
+    "say": {
+     "es-MX": "Sí, hay uno en la plaza, a dos cuadras.",
+     "es-ES": "Sí, hay uno en la plaza, a dos calles."
+    },
+    "item": "thanks",
+    "next": "end"
+   },
+   "end": {
+    "character": "c",
+    "say": {
+     "es-MX": "De nada. ¡Hasta luego!",
+     "es-ES": "De nada. ¡Hasta luego!"
+    },
+    "end": true
+   }
+  }
+ },
+ "topics": [
+  "es-a1-hay-estar",
+  "es-a1-estar-state"
+ ],
+ "audio": {
+  "state": "pending",
+  "file": null,
+  "timeline": []
+ }
+}

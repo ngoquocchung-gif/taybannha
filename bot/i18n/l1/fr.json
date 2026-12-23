@@ -1,0 +1,32 @@
+{
+ "code": "fr",
+ "version": 2,
+ "language_en": "French",
+ "register": "Friendly French with \"tu\".",
+ "persona": "",
+ "grammar": [
+  "Gender often matches French but not always: la voiture / el coche, la couleur / el color.",
+  "French requires a subject pronoun; Spanish usually drops it.",
+  "The passé composé does not map directly onto indefinido and perfecto compuesto.",
+  "French uses être for location; Spanish uses estar, and ser for where an event takes place."
+ ],
+ "pronunciation": [
+  "Final consonants are pronounced in Spanish.",
+  "Stress is not always on the last syllable.",
+  "r / rr and j differ from the French r."
+ ],
+ "vocabulary": [
+  "False friends: constipado is \"enrhumé\", salir is \"sortir\"."
+ ],
+ "teaching": [
+  "Use the shared structure when it helps (avoir vingt ans / tener veinte años).",
+  "Point out gender only when the noun differs."
+ ],
+ "causes": {
+  "interference": "a structure carried over from French",
+  "tense": "French past tenses divide time differently",
+  "article": "the noun has another gender in French",
+  "pronunciation": "French drops many final consonants"
+ },
+ "level_examples": {}
+}

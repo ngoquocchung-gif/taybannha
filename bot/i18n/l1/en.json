@@ -1,0 +1,33 @@
+{
+ "code": "en",
+ "version": 2,
+ "language_en": "English",
+ "register": "Friendly, plain English with short sentences.",
+ "persona": "",
+ "grammar": [
+  "English has one verb \"to be\"; learners need ser / estar / hay in contrasting situations.",
+  "English says \"I like it\"; gustar agrees with the thing that is liked (\"Me gustan los libros\").",
+  "English requires a subject pronoun; Spanish usually drops it when the ending is clear.",
+  "English uses \"to be\" for age, hunger and thirst; Spanish uses tener."
+ ],
+ "pronunciation": [
+  "Spanish vowels stay short and steady; English speakers may glide them (\"no\" as \"nou\").",
+  "r / rr need listening contrasts such as pero / perro.",
+  "Written accents mark stress and can change meaning (hablo / habló)."
+ ],
+ "vocabulary": [
+  "False friends: embarazada is \"pregnant\", actualmente is \"currently\"."
+ ],
+ "teaching": [
+  "Do not translate word for word; compare what each sentence achieves.",
+  "Use pairs of situations for ser / estar instead of permanent versus temporary."
+ ],
+ "causes": {
+  "interference": "a structure carried over from English",
+  "tense": "English uses one past form where Spanish has two viewpoints",
+  "article": "English articles do not show gender",
+  "person": "English verbs barely change with the subject",
+  "pronunciation": "English vowels tend to glide"
+ },
+ "level_examples": {}
+}
