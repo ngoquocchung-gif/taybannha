@@ -1,76 +1,103 @@
-# Vozneli – học tiếng Tây Ban Nha trên Android
+# Sudmio
 
-Bản thử nội bộ. Ứng dụng chạy trên điện thoại, không cần tài khoản, máy chủ hay API key để học các bài có sẵn. Ngôn ngữ học là tiếng Tây Ban Nha (Mexico hoặc Tây Ban Nha), giao diện và lời giải thích có tiếng Việt và tiếng Anh.
+Trò chơi Sudoku viết bằng Flutter cho Android: 6 độ khó xếp theo kỹ thuật giải, thử thách hằng ngày, hành trình 300 màn, sự kiện tuần, gợi ý có giải thích, 36 thành tích, 9 chủ đề, 15 ngôn ngữ. Chơi ngoại tuyến hoàn toàn, không cần đăng nhập, không có máy chủ.
 
-Mã nguồn tách từ app Engmio của cùng chủ dự án. Hai app có ID, vùng dữ liệu và bản sao lưu riêng, cài cạnh nhau và không đọc dữ liệu của nhau.
+> **Trạng thái:** bộ test đạt trên Flutter 3.41.9; APK đã build trên GitHub Actions và chạy trên điện thoại thật. Xem `TEST_REPORT.md` để biết phần nào đã kiểm tra và phần nào chưa. Kết quả GitHub Actions là căn cứ chính.
 
-## Đang có
+## Build bằng GitHub Actions
 
-- Ba bài ngoại tuyến A1: gọi đồ uống, giới thiệu, hỏi đường. Mỗi bài có hội thoại, giải nghĩa, chọn đáp án, tự viết, đóng vai và xem lại lỗi.
-- Ngữ pháp A1: sáu chủ điểm, bảng chia tám động từ, tra ngược dạng động từ, hai cặp tương phản.
-- Ôn lỗi theo lịch 1, 3, 7 ngày, thử thách nói, luyện nhanh.
-- Tạo bài theo chủ đề bằng AI với API key của người học. Bài và giọng đọc lưu trên máy, học lại không cần mạng.
-- Nghe, nói, đọc ngoại tuyến: tám bài luyện âm, nhại lại, bài đọc. Luyện nói, nghe, viết, trắc nghiệm với AI theo vùng Mexico hoặc Tây Ban Nha.
-- Gọi giáo viên trực tiếp (Lily, Leo), 25 chủ đề A1 đến C1, tối đa 4 phút mỗi cuộc, không giới hạn số cuộc.
-- Phiên dịch hai chiều giữa ngôn ngữ người học và tiếng Tây Ban Nha, nhắc hỏi lại khi giờ hoặc con số không khớp. Lịch sử mặc định tắt, xóa được.
-- Tiến độ theo ngữ pháp, nghe, phản xạ, chính tả. Sao lưu và khôi phục.
+Đẩy mã lên nhánh `main`. Workflow `.github/workflows/android.yml` tự tạo thư mục `android/`, chạy các tệp `tool/prepare*.mjs`, phân tích, kiểm thử, build APK và AAB rồi đưa vào Releases.
 
-Từ vựng, nghề nghiệp, cộng đồng, PRO và quảng cáo đang tắt trong `bot/product.json`. Gọi giáo viên và phiên dịch chỉ mở ở bản thử nội bộ (`stage: internal`); bản phát hành phải nối video thưởng trước mỗi cuộc gọi (S19), nếu không `tools/build.py` dừng.
+- Chưa có khóa ký: lỗi analyze/test chỉ cảnh báo, bản build có đuôi `-thu-nghiem`.
+- Đã có khóa ký: lỗi analyze, test hoặc cấu hình quảng cáo sai sẽ **chặn** bản phát hành.
 
-## Kiến trúc
+Đầu phần Summary có mục `ket-qua`: `analyze` và `test` phải ghi `DAT`. Bản thử nghiệm vẫn build khi test lỗi, nên chỉ nhìn dấu xanh là chưa đủ.
 
-```
-Android (Capacitor WebView)
-  index.html + app.js        5 tab, khung trang con, cài đặt, sao lưu
-  bot/webapp/*.html          bài học, ngữ pháp, luyện tập (iframe)
-  worker.js                  Pyodide + SQLite, lưu bền bằng IDBFS
-    pyshims/app_runtime.py   nối app với mã Python trong bot/
-```
+### Tên app
 
-| Thư mục | Vai trò |
-|---|---|
-| `bot/content/es/` | Bài học, ngữ pháp, động từ, ca chấm |
-| `bot/system/`, `bot/commands/` | Nghiệp vụ Python |
-| `bot/webapp/` | Trang con |
-| `bot/i18n/` | Danh sách ngôn ngữ và bản dịch |
-| `bot/product.json` | Tên, ID, cờ tính năng |
-| `src/` | Vỏ app |
-| `pyshims/`, `vendor/pyodide/` | Runtime Python trong WebView |
-| `tools/` | Build và kiểm thử; `tools/pending/` là test của tính năng đang tắt |
-| `android/` | Dự án Android |
-| `context/`, `CLAUDE.md` | Tài liệu cho AI viết mã |
+Tên, nhãn dưới biểu tượng và tên tệp khai báo ở một nơi: `config/brand.json`. `tool/prepare_branding.mjs` áp dụng vào Android và sinh `lib/core/brand.dart`. `site` và `email` trong cùng tệp là địa chỉ trang chính sách, điều khoản và thư hỗ trợ. Đổi xong, chạy lại script này rồi mới chạy test. Tên gói Dart `sudoku_app`, các khóa lưu trữ `sudoku.*` và `APP_ID` không đổi theo tên.
 
-## Tạo APK debug
+### Variables và Secrets
 
-Trên GitHub: đẩy thư mục này lên một repository riêng tư, vào **Actions → Vozneli - build APK debug (chạy tay) → Run workflow**, tải APK ở mục **Releases** (bản pre-release `debug-<số lần chạy>`). Workflow không tự chạy và không dùng secret. APK ký bằng khóa debug, không phải bản phát hành.
+| Loại | Tên | Bắt buộc | Ý nghĩa |
+| --- | --- | --- | --- |
+| Variable | `APP_ID` | Trước khi lên Play | applicationId, không đổi sau khi phát hành |
+| Variable | `APP_FILE` | Không | Ghi đè tên tệp APK/AAB trong `config/brand.json` |
+| Variable | `ADMOB_APP_ID` | Không | Ghi đè App ID trong `config/admob.json` |
+| Secret | `GOOGLE_SERVICES_JSON` | Khi có quảng cáo | Nội dung `google-services.json`, dùng cho công tắc `ads_enabled` |
+| Secret | `DART_DEFINES_JSON` | Khi bán Premium | JSON chứa các khóa dưới đây |
+| Secret | `UPLOAD_KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` | Để ký bản phát hành | Đủ cả 4 hoặc không có cái nào |
 
-Mỗi máy chạy của GitHub tự sinh khóa debug khác nhau, nên có thể phải gỡ bản debug cũ trước khi cài bản mới. Hãy xuất bản sao lưu trước khi gỡ.
+Mã quảng cáo thật khai báo trong `config/admob.json`. Khóa trong `DART_DEFINES_JSON` (đều tùy chọn):
 
-Trên máy tính có Node 22, JDK 21, Android SDK:
+| Khóa | Dùng cho |
+| --- | --- |
+| `ADMOB_BANNER_ID`, `ADMOB_REWARDED_ID`, `ADMOB_INTERSTITIAL_ID` | Mã chung theo định dạng |
+| `ADMOB_BANNER_SHELL_ID`, `ADMOB_BANNER_RESULT_ID`, `ADMOB_BANNER_GAME_ID` | Mã riêng từng banner |
+| `ADMOB_REWARDED_HINT_ID`, `ADMOB_REWARDED_CONTINUE_ID`, `ADMOB_REWARDED_DAILY_ID`, `ADMOB_REWARDED_THEME_ID`, `ADMOB_REWARDED_DOUBLE_ID`, `ADMOB_REWARDED_STREAK_ID` | Mã riêng từng phần thưởng |
+| `ADMOB_INTERSTITIAL_COMPLETE_ID` | Xen kẽ sau khi giải xong |
+| `ADMOB_APP_OPEN_ID` | Quảng cáo mở app, đang tắt |
+| `ADS_DEFAULT_ENABLED` | `"true"` để có quảng cáo cả khi chưa từng nhận cấu hình Firebase, mặc định `"false"` |
+| `REMOVE_ADS_PRODUCT_ID` | Sản phẩm Premium mua một lần |
+| `GAME_BANNER_ENABLED` | `"true"` để thử banner trên bàn chơi, mặc định tắt |
 
-```bash
-npm ci
-STRICT_PATCHES=1 python3 tools/build.py bot
-npx cap sync android
-cd android && bash gradlew assembleDebug
-```
+Hướng dẫn chi tiết: [ADMOB_SETUP.md](ADMOB_SETUP.md), [BILLING_SETUP.md](BILLING_SETUP.md), [FIREBASE_SETUP.md](FIREBASE_SETUP.md), [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md), [STORE_LISTING.md](STORE_LISTING.md), [METRICS.md](METRICS.md), [EXPERIMENTS.md](EXPERIMENTS.md).
 
-## Kiểm thử
+## Chạy trên máy
 
-```bash
-bash tools/test_all.sh
-python3 tools/e2e_vozneli.py
-python3 tools/e2e_ai_lesson.py
+Cần Flutter 3.41 trở lên.
+
+```sh
+flutter create --platforms=android --project-name sudoku_app --org com.example .
+rm -f test/widget_test.dart
+node tool/prepare_branding.mjs
+flutter pub get
+flutter gen-l10n
+flutter analyze
+flutter test
+flutter run
 ```
 
-Lệnh đầu cần `requests` và `pillow`. Hai lệnh sau cần Playwright, Chromium và `www/` đã build.
+Thêm AdMob App ID thử nghiệm vào `android/app/src/main/AndroidManifest.xml` trước khi mở app, nếu không SDK quảng cáo sẽ đóng app ngay khi khởi động (workflow tự làm bước này):
 
-## Tài liệu
+```xml
+<meta-data
+    android:name="com.google.android.gms.ads.APPLICATION_ID"
+    android:value="ca-app-pub-3940256099942544~3347511713"/>
+```
 
-`context/AI_CONTEXT_CORE.md` mục 0 và `context/APP_CODE_MAP.md` mục 0A mô tả phần đang chạy. `docs/CHANGELOG.md` ghi thay đổi và việc chưa xác minh.
+Bản debug luôn dùng mã quảng cáo thử nghiệm của Google, bất kể cấu hình.
 
-## Dữ liệu và thư viện bên thứ ba
+## Cấu trúc
 
-Pyodide, CPython, SQLite, Pillow, requests và Capacitor giữ giấy phép gốc của từng dự án. Bài học và ngữ pháp tiếng Tây Ban Nha được biên soạn cho dự án, chưa có giáo viên bản ngữ duyệt.
+| Thư mục | Nội dung |
+| --- | --- |
+| `lib/app` | Khởi tạo dịch vụ, MaterialApp, chọn ngôn ngữ |
+| `lib/core` | Chủ đề, ngày tháng, ghép chuỗi dịch |
+| `lib/game` | Thuần Dart: luật chơi, bộ giải, sinh đề, gợi ý, bộ đề đóng gói |
+| `lib/data` | Lưu trữ, migration, thống kê, thành tích |
+| `lib/services` | Quảng cáo, mua hàng, phân tích, cấu hình từ xa, âm thanh |
+| `lib/features` | Từng màn hình |
+| `branding` | Biểu tượng nguồn SVG, icon Google Play 512, tài nguyên Android |
 
-Kho từ tiếng Anh trong `bot/webapp/vocab6000/` là dữ liệu chờ thay ở S16, không đóng vào APK. Kho này gồm CEFR-J Wordlist 1.5 (CC BY-SA 4.0, Tono Lab, TUFS), Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0), Britfone 3.0.1 (MIT), CMU Pronouncing Dictionary (BSD), WikiPron (CC BY-SA), wordfreq (CC BY-SA 4.0). Phát hành lại dữ liệu cần giữ ghi công và cùng giấy phép.
+`AdGateway`, `StoreGateway`, `AnalyticsService`, `RemoteConfigSource` và `SoundPlayer` là các giao diện; test thay bằng bản giả trong `test/fakes.dart`.
+
+## Độ khó
+
+Bộ giải trong `sudoku_solver.dart` giải đề bằng kỹ thuật dễ nhất có thể ở mỗi bước. Kỹ thuật khó nhất phải dùng quyết định mức:
+
+| Mức | Kỹ thuật khó nhất |
+| --- | --- |
+| Nhập môn, Dễ | Naked/Hidden Single (Nhập môn có từ 41 ô cho sẵn) |
+| Trung bình | Locked Candidates |
+| Khó | Naked Pair, Hidden Pair, Naked Triple |
+| Chuyên gia | X-Wing |
+| Bậc thầy | XY-Wing, Swordfish |
+
+## Bản dịch
+
+Chuỗi nằm ở `lib/l10n/app_*.arb`, tệp mẫu là `app_en.arb`. Mã `app_localizations*.dart` được sinh tự động, không sửa tay. Thêm ngôn ngữ: tạo tệp ARB đủ khóa và thêm tên vào `languageNames` trong `lib/core/l10n_ext.dart`.
+
+## Giấy phép tài nguyên
+
+Xem [ASSET_LICENSES.md](ASSET_LICENSES.md). Đổi biểu tượng: sửa `branding/icons/icons.json` hoặc `DOTS` trong `branding/tools/build_assets.py` rồi chạy script đó.
