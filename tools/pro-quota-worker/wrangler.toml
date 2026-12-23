@@ -1,0 +1,14 @@
+name = "vozneli-pro-quota-dev"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+FREE_LIMIT = "5"
+FREE_INTERP = "2"
+CYCLE_DAYS = "30"
+MAX_REFUNDS = "3"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vozneli-pro-quota-dev"
+database_id = "CHUA_TAO"
