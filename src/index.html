@@ -119,7 +119,7 @@
       <button class="tile" data-webapp="/webapp/practica?mode=quick" data-feature="practice" style="--k:var(--k-quiz)"><i><svg class="ic"><use href="#i-quiz"/></svg></i><span data-i18n="vz.home.t_quick"></span></button>
       <button class="tile" data-webapp="/webapp/leccion" data-feature="lessons" style="--k:var(--k-listen)"><i><svg class="ic"><use href="#i-learn"/></svg></i><span data-i18n="vz.home.t_lessons"></span></button>
       <button class="tile" data-webapp="/webapp/grammar" data-feature="grammar" style="--k:var(--k-grammar)"><i><svg class="ic"><use href="#i-grammar"/></svg></i><span data-i18n="vz.home.t_grammar"></span></button>
-      <button class="tile" data-webapp="/webapp/grammar#/verbs" data-feature="grammar" style="--k:var(--k-write)"><i><svg class="ic"><use href="#i-target"/></svg></i><span data-i18n="vz.home.t_verbs"></span></button>
+      <button class="tile" data-webapp="/webapp/palabras" data-feature="vocab" style="--k:var(--k-vocab)"><i><svg class="ic"><use href="#i-brain"/></svg></i><span data-i18n="vz.w.title"></span></button>
     </div>
 
     <template data-feature="ads"><div id="nativeSlot" class="native-slot" hidden><div class="native-lbl" data-i18n="app.html.home.quang_cao"></div><div class="native-box"></div></div></template>
@@ -135,6 +135,12 @@
       <button class="ai-tile" data-webapp="/webapp/leccion" style="--k:var(--k-listen)"><span class="ri"><svg class="ic"><use href="#i-archive"/></svg></span><b data-i18n="vz.l.mine"></b><small data-i18n="vz.learn.mine_sub"></small></button>
       <button class="ai-tile accent" data-webapp="/webapp/crear" style="--k:var(--k-write)"><span class="ri"><svg class="ic"><use href="#i-sparkle"/></svg></span><b data-i18n="vz.c.title"></b><small data-i18n="vz.learn.create_sub"></small></button>
     </div></template>
+    <div data-feature="vocab">
+      <button class="exam-card" data-webapp="/webapp/palabras"><span class="ri lg" style="--k:var(--k-vocab)"><svg class="ic"><use href="#i-brain"/></svg></span><span class="rt"><b data-i18n="vz.w.title"></b><small data-i18n="vz.learn.words_sub"></small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+    </div>
+    <div data-feature="career">
+      <button class="exam-card" data-webapp="/webapp/trabajo"><span class="ri lg" style="--k:var(--k-write)"><svg class="ic"><use href="#i-people"/></svg></span><span class="rt"><b><span data-i18n="pro.title_career"></span> <span class="tagx">PRO</span></b><small data-i18n="pro.b_career_sub"></small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+    </div>
     <div data-feature="practice">
       <button class="exam-card" data-webapp="/webapp/sonidos"><span class="ri lg" style="--k:var(--k-listen)"><svg class="ic"><use href="#i-headphones"/></svg></span><span class="rt"><b data-i18n="vz.s.title"></b><small data-i18n="vz.learn.sounds_sub"></small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
     </div>
@@ -214,6 +220,8 @@
 <script src="backup_pack.js"></script>
 <script src="persist.js"></script>
 <script src="community.js" data-feature="community"></script>
+<script src="wav.js"></script>
+<script src="tts_queue.js"></script>
 <script src="word_audio.js" data-feature="vocab"></script>
 <script src="premium.js" data-feature="pro"></script>
 <script src="webapp/es_content.js" data-feature="grammar"></script>

@@ -146,41 +146,6 @@
       "profile": "lite",
       "where": "Chấm nói từ audio (ai.transcribe_and_feedback)"
     },
-    "vocab6000_enrich": {
-      "category": "text",
-      "profile": "lite",
-      "where": "Enrich 6000 từ (vocab6000_ai.py, vocab6000.py)"
-    },
-    "career_course": {
-      "category": "text",
-      "profile": "newest",
-      "where": "Career English: lộ trình/outline khóa học, nhận diện nghề tự nhập (career_english.py)"
-    },
-    "career_lesson": {
-      "category": "text",
-      "profile": "newest",
-      "where": "Career English: nội dung một bài học chuyên ngành, chỉ tạo khi mở bài (career_english.py)"
-    },
-    "career_grade": {
-      "category": "text",
-      "profile": "newest",
-      "where": "Career English: chấm viết/nói theo 9 tiêu chí, kèm âm thanh khi chấm nói (career_english.py)"
-    },
-    "career_l10n": {
-      "category": "text",
-      "profile": "lite",
-      "where": "Career English: lớp bản địa hóa ngôn ngữ hỗ trợ, có cache (career_english.py)"
-    },
-    "career_test": {
-      "category": "text",
-      "profile": "lite",
-      "where": "Career English: bài kiểm tra đầu vào (career_english.py)"
-    },
-    "career_roleplay": {
-      "category": "text",
-      "profile": "lite",
-      "where": "Career English: nhập vai công việc từng lượt (career_english.py)"
-    },
     "transcript_analysis": {
       "category": "text",
       "profile": "lite",

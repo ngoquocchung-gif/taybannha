@@ -77,13 +77,13 @@ check(idx && !idx['script-src'].includes("'unsafe-inline'") && !idx['script-src'
 check(idx && idx['connect-src'].filter((h) => /^(https|wss):/.test(h)).every((h) => h.endsWith('//generativelanguage.googleapis.com')), 'index.html: ngoài app chỉ được gọi Google Gemini');
 const maker = csp(fs.readFileSync(path.join(ROOT, 'bot', 'webapp', 'crear.html'), 'utf8'));
 check(maker && maker['connect-src'].join(' ') === "'self' https://generativelanguage.googleapis.com" && maker['script-src'].join(' ') === "'self'", 'crear.html: chỉ gọi app và Google Gemini, không có script inline');
-for (const f of ['leccion.html', 'practica.html', 'grammar.html', 'sonidos.html']) {
+for (const f of ['leccion.html', 'practica.html', 'grammar.html', 'sonidos.html', 'palabras.html']) {
   const c = csp(fs.readFileSync(path.join(ROOT, 'bot', 'webapp', f), 'utf8'));
   check(c && c['connect-src'].join(' ') === "'self'" && c['script-src'].join(' ') === "'self'", `${f}: học ngoại tuyến, không được gọi mạng ngoài, không có script inline`);
 }
 const indexHtml = fs.readFileSync(path.join(ROOT, 'src', 'index.html'), 'utf8');
 check(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(indexHtml) && !/\son[a-z]+="/i.test(indexHtml), 'index.html: không có script inline / thuộc tính onclick (CSP không cần unsafe-inline cho script)');
-for (const f of ['api-key.html', 'vocab6000/index.html']) {
+for (const f of ['api-key.html']) {
   const c = csp(fs.readFileSync(path.join(ROOT, 'bot', 'webapp', f), 'utf8'));
   check(c && c['object-src'][0] === "'none'" && c['connect-src'].includes("'self'") && c['connect-src'].includes('wss://generativelanguage.googleapis.com') && !c['script-src'],
     `WebApp ${f}: CSP giới hạn connect-src/object-src (không đụng script inline)`);

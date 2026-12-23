@@ -168,54 +168,6 @@
   const isChoice = (b) => /^[A-F]$/.test(b.text.trim()) || /^[A-F][.)]\s+\S/.test(b.text.trim());
   function splitBtn(t) { const m = String(t).match(LEAD); return m ? { ic: m[0].trim(), label: t.slice(m[0].length).trim() || t } : { ic: '', label: t.trim() }; }
 
-  function wordList(words, pl, voice, accent) {
-    const box = el('div', 'v6words');
-    const timed = !!(pl && pl.playRange) && words.every((w) => Number.isFinite(w.s) && Number.isFinite(w.e) && w.e > w.s);
-    const live = !pl && !!voice && words.every((w) => w.id);
-    const tap = timed || live;
-    if (tap) box.appendChild(el('div', 'v6tip', esc(Lx('pretty.full.bam_tu_de_nghe'))));
-    const grid = el('div', 'v6grid');
-    const chips = words.map((w, i) => {
-      const c = el(tap ? 'button' : 'span', 'v6w', `<i>${i + 1}</i>${esc(w.w)}`);
-      if (tap) c.type = 'button';
-      if (timed) c.onclick = () => pl.playRange(w.s, w.e);
-      if (live) c.onclick = () => voice.play([w], accent, (k) => c.classList.toggle('on', k === 0));
-      grid.appendChild(c);
-      return c;
-    });
-    box.appendChild(grid);
-    if (timed) {
-      let on = -1;
-      const mark = () => {
-        const t = pl.audio.currentTime * 1000;
-        const k = pl.audio.paused ? -1 : words.findIndex((w) => t >= w.s - 40 && t <= w.e + 80);
-        if (k === on) return;
-        if (on >= 0) chips[on].classList.remove('on');
-        if (k >= 0) chips[k].classList.add('on');
-        on = k;
-      };
-      pl.audio.addEventListener('timeupdate', mark);
-      pl.audio.addEventListener('pause', mark);
-    }
-    if (live) {
-      const all = el('button', 'pbtn primary v6play', `<span class="bi">▶</span><span>${esc(Lx('pretty.full.nghe_bai'))}</span>`);
-      all.type = 'button';
-      let on = false;
-      all.onclick = () => {
-        if (on) { voice.stop(); return; }
-        on = true;
-        voice.play(words, accent, (k) => {
-          chips.forEach((c, i) => c.classList.toggle('on', i === k));
-          if (k < 0) on = false;
-          all.querySelector('.bi').textContent = on ? '❚❚' : '▶';
-          return all.isConnected && all.offsetParent !== null;
-        });
-      };
-      box.insertBefore(all, box.firstChild);
-    }
-    return box;
-  }
-
   function full(m, ctx) {
     const raw = m.kind === 'text' ? m.text : m.caption;
     const html = raw ? ctx.format(raw, m.parse_mode) : '';
@@ -259,9 +211,7 @@
     if (m.blob && m.kind === 'document') { const a = el('a', 'pdoc', `📎 ${esc(m.filename || Lx('pretty.full.tep_dinh_kem'))}`); a.href = URL.createObjectURL(m.blob); a.download = m.filename || 'file'; wrap.appendChild(a); }
 
     const body = el('div', 'pbody');
-    const list = m.meta && m.meta.v6list;
-    if (list && Array.isArray(list.words) && list.words.length) body.appendChild(wordList(list.words, pl, ctx.words, list.accent));
-    else if (hasPre) body.appendChild(el('div', 'prose pre', html));
+    if (hasPre) body.appendChild(el('div', 'prose pre', html));
     else renderGroups(P.groups, body);
     body.querySelectorAll('.spoiler').forEach((s) => { s.onclick = () => s.classList.toggle('open'); });
     wrap.appendChild(body);

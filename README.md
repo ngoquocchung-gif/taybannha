@@ -14,8 +14,11 @@ Mã nguồn tách từ app Engmio của cùng chủ dự án. Hai app có ID, v�
 - Gọi giáo viên trực tiếp (Lily, Leo), 25 chủ đề A1 đến C1, tối đa 4 phút mỗi cuộc, không giới hạn số cuộc.
 - Phiên dịch hai chiều giữa ngôn ngữ người học và tiếng Tây Ban Nha, nhắc hỏi lại khi giờ hoặc con số không khớp. Lịch sử mặc định tắt, xóa được.
 - Tiến độ theo ngữ pháp, nghe, phản xạ, chính tả. Sao lưu và khôi phục.
+- Từ vựng: 200 từ trong 20 ngày, ôn theo lịch, bản đồ từ, luyện nghe và viết.
+- Thư viện cộng đồng: chia sẻ và lấy bài học, audio từ vựng. Chỉ hiện khi build có `COMMUNITY_LIBRARY_URL`.
+- PRO: chín tình huống tiếng Tây Ban Nha cho khách sạn, nhà hàng, chăm sóc khách hàng.
 
-Từ vựng, nghề nghiệp, cộng đồng, PRO và quảng cáo đang tắt trong `bot/product.json`. Gọi giáo viên và phiên dịch chỉ mở ở bản thử nội bộ (`stage: internal`); bản phát hành phải nối video thưởng trước mỗi cuộc gọi (S19), nếu không `tools/build.py` dừng.
+Bản thử nội bộ (`stage: internal`) dùng video giả lập trước mỗi cuộc gọi và có công tắc Dùng thử PRO ở Cá nhân; không có quảng cáo hay thanh toán thật. Bản phát hành cần `ADMOB_REWARDED_ID` riêng, nếu thiếu `tools/build.py` dừng. Tính năng `chat` đang tắt trong `bot/product.json`.
 
 ## Kiến trúc
 
@@ -59,11 +62,10 @@ cd android && bash gradlew assembleDebug
 
 ```bash
 bash tools/test_all.sh
-python3 tools/e2e_vozneli.py
-python3 tools/e2e_ai_lesson.py
+RUN_E2E=1 bash tools/test_all.sh
 ```
 
-Lệnh đầu cần `requests` và `pillow`. Hai lệnh sau cần Playwright, Chromium và `www/` đã build.
+Lệnh đầu cần `requests` và `pillow`. Lệnh sau cần Playwright, Chromium và `www/` đã build.
 
 ## Tài liệu
 
@@ -71,6 +73,4 @@ Lệnh đầu cần `requests` và `pillow`. Hai lệnh sau cần Playwright, Ch
 
 ## Dữ liệu và thư viện bên thứ ba
 
-Pyodide, CPython, SQLite, Pillow, requests và Capacitor giữ giấy phép gốc của từng dự án. Bài học và ngữ pháp tiếng Tây Ban Nha được biên soạn cho dự án, chưa có giáo viên bản ngữ duyệt.
-
-Kho từ tiếng Anh trong `bot/webapp/vocab6000/` là dữ liệu chờ thay ở S16, không đóng vào APK. Kho này gồm CEFR-J Wordlist 1.5 (CC BY-SA 4.0, Tono Lab, TUFS), Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0), Britfone 3.0.1 (MIT), CMU Pronouncing Dictionary (BSD), WikiPron (CC BY-SA), wordfreq (CC BY-SA 4.0). Phát hành lại dữ liệu cần giữ ghi công và cùng giấy phép.
+Pyodide, CPython, SQLite, Pillow, requests và Capacitor giữ giấy phép gốc của từng dự án. Bài học và ngữ pháp tiếng Tây Ban Nha được biên soạn cho dự án, chưa có giáo viên bản ngữ duyệt. Danh sách từ vựng do dự án tự chọn và viết.

@@ -13,7 +13,7 @@ async function bootQuiet(opts) { console.log = quiet; try { return await boot({ 
   check(info.ok && info.routes > 10, `app_runtime.boot() chạy được với CSDL tạm (${info.routes} route)`);
   check(String(info.version).includes('20261205.0000-test'), `APP_VERSION lấy mã build từ boot → ${info.version}`);
   const d = JSON.parse(rt.dashboard());
-  check(d.level && d.v6 && !d.error, 'dashboard() đọc CSDL mới tạo');
+  check(d.level && d.words && !d.error, 'dashboard() đọc CSDL mới tạo');
   const tables = py.runPython("from system import learner\nc=learner.db()\nr=[x[0] for x in c.execute(\"SELECT name FROM sqlite_master WHERE type='table'\")]\nc.close()\n','.join(r)").split(',');
   check(['students', 'app_messages', 'vocab'].every((t) => tables.includes(t)), `bảng cốt lõi có mặt (${tables.length} bảng)`);
   const snap = JSON.parse(rt.models_snapshot());
@@ -112,36 +112,13 @@ app_runtime._run_schema_init = _boom`);
 }
 
 {
-  const fsN = await import('node:fs'); const pathN = await import('node:path');
-  const V6 = pathN.join(new URL('../bot/webapp/vocab6000/data', import.meta.url).pathname);
-  const urls = [];
-  const { py, rt, info } = await bootQuiet({
-    copyVocabData: false,
-    bootMeta: { www: 'https://localhost/' },
-    beforeBoot: async (pyo) => {
-      pyo.registerJsModule('nodefs', { read: (rel) => { urls.push(rel); return fsN.readFileSync(pathN.join(V6, rel), 'utf8'); } });
-      pyo.runPython(`import io, pyodide.http, nodefs
-def _fake_open_url(url):
-    assert url.startswith('https://localhost/webapp/vocab6000/data/'), url
-    return io.StringIO(nodefs.read(url.split('/webapp/vocab6000/data/', 1)[1]))
-pyodide.http.open_url = _fake_open_url`);
-    },
-  });
-  check(info.ok, 'boot được khi bot.zip không còn dữ liệu 6000 từ');
+  const { py, rt, info } = await bootQuiet({});
+  check(info.ok, 'khởi động được');
   const noPil = py.runPython("import sys\n'PIL' not in sys.modules");
   let pilImportable = true; try { py.runPython('import PIL'); } catch (e) { pilImportable = false; }
   check(noPil && !pilImportable, 'Pillow KHÔNG nạp lúc boot (worker chỉ nạp sqlite3/ssl/requests)');
-  const n = Number(py.runPython("from system import vocab6000 as v\nlen(v.index())"));
-  check(n >= 5000 && urls.includes('index.json'), `vocab6000.index() đọc lười qua HTTP từ www (${n} từ; URL đã đọc: ${urls.slice(0, 3).join(', ')})`);
-  const before = urls.length;
-  py.runPython("from system import vocab6000 as v\nv.index.cache_clear()\nv.index()");
-  check(urls.length === before, 'đọc lại cùng file → dùng cache trong bộ nhớ, không tải lại');
-  const tw = Number(py.runPython("from system import vocab6000 as v\nlen(v.topic_words(1))"));
-  check(tw > 0 && urls.some((u) => u.startsWith('vocabulary/topic-01')), `topic_words(1) đọc vocabulary/topic-01.json qua HTTP (${tw} từ)`);
-  py.runPython("from system import vocab6000_smart as s\ntry:\n    s._smart('relations.json')\nexcept Exception:\n    pass");
-  check(urls.some((u) => u.startsWith('smart/')), 'vocab6000_smart đọc dữ liệu smart/ qua cùng hàm _json');
   const d = JSON.parse(rt.dashboard());
-  check(d.v6 && !d.v6.error, 'dashboard() (phần 6000 từ) chạy khi dữ liệu đọc qua HTTP');
+  check(d.words && !d.words.error && d.words.total === 200 && d.words.days === 10, 'dashboard() có phần từ vựng', JSON.stringify(d.words));
   const okPil = await rt.ensure_pillow();
   let pilNow = true; try { py.runPython('from PIL import Image'); } catch (e) { pilNow = false; }
   check(okPil === true && pilNow, 'ensure_pillow() nạp Pillow khi cần, sau đó import PIL được');
@@ -184,10 +161,10 @@ tts.API_BASE = '${base}'`);
   const slow = py.runPythonAsync("import asyncio\nfrom system import ai\nawait asyncio.to_thread(ai.generate_json, 'SLOW5 hãy trả JSON', 30)");
   await new Promise((r) => setTimeout(r, 300));
   const t1 = Date.now();
-  const out = await rt.handle_http(JSON.stringify({ method: 'GET', url: '/api/v6/state', headers: {} }), null);
+  const out = await rt.handle_http(JSON.stringify({ method: 'GET', url: '/api/words/state', headers: {} }), null);
   const apiMs = Date.now() - t1;
   const meta = JSON.parse((out.toJs ? out.toJs() : out)[0]);
-  check(meta.status === 200 && apiMs < 1000, `trong lúc Gemini chậm 5 s, GET /api/v6/state trả ${meta.status} sau ${apiMs} ms (< 1 s)`);
+  check(meta.status === 200 && apiMs < 1000, `trong lúc Gemini chậm 5 s, GET /api/words/state trả ${meta.status} sau ${apiMs} ms (< 1 s)`);
   const res = (await slow).toJs({ dict_converter: Object.fromEntries });
   const total = Date.now() - t0;
   check(res.ok === true && total >= 4900 && hits.some((h) => h.key === 'AIzaFAKE_ASYNC_KEY_0123456789'), `generate_json (async) trả kết quả đúng sau ${total} ms, gửi key qua header x-goog-api-key`);
@@ -306,7 +283,7 @@ lt.build_system_instruction(1, ${JSON.stringify(channel)}, first_name='Chung', c
   check(ov.status === 200 && ov.json.activity.by_module.grammar >= 2 && rp.status === 200 && rp.json.days === 30, 'overview + báo cáo 30 ngày trả về số liệu thật');
   const d = JSON.parse(rt.dashboard());
   const ins = JSON.parse(rt.insights());
-  check(['name', 'level', 'target_level', 'streak', 'due', 'v6'].every((k) => k in d) && typeof d.due.total === 'number',
+  check(['name', 'level', 'target_level', 'streak', 'due', 'words'].every((k) => k in d) && typeof d.due.total === 'number',
     'dashboard(): giữ nguyên các field cũ');
   check(['profile', 'week', 'weak', 'today_lesson'].every((k) => k in ins) && ins.learning && typeof ins.learning.review_due === 'number',
     'insights(): field cũ giữ nguyên + field mới "learning"');
@@ -319,10 +296,10 @@ lt.build_system_instruction(1, ${JSON.stringify(channel)}, first_name='Chung', c
 }
 
 {
-  const { py, rt, info } = await bootQuiet({ allFeatures: false, copyVocabData: false });
-  check(info.ok, 'bản nội bộ khởi động được khi không có kho từ cũ');
+  const { py, rt, info } = await bootQuiet({ allFeatures: false });
+  check(info.ok, 'bản nội bộ khởi động được khi không có kho từ tiếng Anh');
   const http = async (method, url, body) => { const r = await rt.handle_http(JSON.stringify({ method, url, headers: { 'content-type': 'application/json', 'x-vz-lang': '{"ui":"en","support":"en","native":"","targetLocale":"es-ES"}', 'x-vz-tz': '420' } }), body ? new TextEncoder().encode(JSON.stringify(body)) : null); return { status: JSON.parse(r[0]).status, json: () => JSON.parse(new TextDecoder().decode(r[1])) }; };
-  const hidden = ['/api/v6/state', '/api/vip/teacher/context', '/api/career/profile', '/api/community/state', '/api/practice/speaking/home', '/webapp/exam', '/webapp/exam?exam=thpt'];
+  const hidden = ['/api/v6/state', '/webapp/tu6000/', '/api/vip/teacher/context', '/api/career/profile', '/api/career/x', '/api/practice/speaking/home', '/webapp/exam', '/webapp/exam?exam=thpt'];
   const codes = [];
   for (const u of hidden) codes.push((await http('GET', u)).status);
   check(codes.every((x) => x === 404), 'đường dẫn của phần đang ẩn và đề thi cũ trả 404', codes.join());
@@ -331,7 +308,7 @@ lt.build_system_instruction(1, ${JSON.stringify(channel)}, first_name='Chung', c
   check(a.saved && b.duplicate && q.items.length === 1 && q.items[0].item_id === 'error:age:ser_tener_age', 'lỗi vào lịch ôn, gửi lại không nhân đôi', JSON.stringify(q.items));
   check(!/[ạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữự]/.test(q.items[0].title + q.items[0].subtitle), 'chữ theo ngôn ngữ của yêu cầu', q.items[0].subtitle);
   const d = JSON.parse(rt.dashboard());
-  check(d.streak === 1 && !d.v6 && d.due.total === 1, 'trang chủ đếm ngày học và mục ôn từ dữ liệu mới', JSON.stringify([d.streak, d.v6, d.due]));
+  check(d.streak === 1 && d.words.total === 200 && d.words.started === 0 && d.due.total === 1, 'trang chủ đếm ngày học và mục ôn từ dữ liệu mới', JSON.stringify([d.streak, d.words, d.due]));
   const make = (kv) => { const x = py.runPython(`import sqlite3, os
 p='/tmp/other.db'
 os.path.exists(p) and os.remove(p)

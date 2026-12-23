@@ -6,7 +6,7 @@ const check = (ok, msg, detail) => { if (ok) passed++; else failed++; console.lo
 const flush = async (n = 30) => { for (let i = 0; i < n; i++) await new Promise((r) => setImmediate(r)); };
 
 function world(o = {}) {
-  const w = { now: 1e12, timers: [], sockets: [], tracks: [], calls: [], gates: 0, locks: 0, id: 0 };
+  const w = { now: 1e12, timers: [], sockets: [], tracks: [], calls: [], gates: 0, used: [], back: [], locks: 0, id: 0 };
   const later = (fn, ms, every) => { const x = { id: ++w.id, at: w.now + (ms || 0), fn, every: every ? ms : 0 }; w.timers.push(x); return x.id; };
   const clear = (id) => { w.timers = w.timers.filter((x) => x.id !== id); };
   w.pass = async (ms) => {
@@ -32,10 +32,10 @@ function world(o = {}) {
     Date: { now: () => w.now }, Math, JSON, Promise, Set, Map, Object, Array, Number, String, Error, Uint8Array, Int16Array, Float32Array, TextEncoder, TextDecoder, AbortController, ArrayBuffer, atob, btoa, encodeURIComponent,
     WebSocket: Sock, AudioContext: Ctx, addEventListener() {}, document: { addEventListener() {}, visibilityState: 'visible' },
     navigator: { wakeLock: { request: async () => { w.locks++; return { addEventListener() {}, release: async () => { w.locks--; } }; } }, mediaDevices: { getUserMedia: async () => { if (o.noMic) throw Object.assign(new Error('x'), { name: 'NotAllowedError' }); const t = { live: true, stop() { this.live = false; } }; w.tracks.push(t); return { getTracks: () => [t] }; } } },
-    localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, AppI18n: { t: (k) => k, support: () => 'vi' }, AppProduct: { live: { freeMinutes: 4 } },
+    localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, AppI18n: { t: (k) => k, support: () => 'vi' }, AppProduct: { free: { freeTeacherMin: 4, freeSessionMin: 4, freeInterpMin: 4 } },
     fetch: async (url, init) => { const body = JSON.parse(init.body); w.calls.push([url, body]); if (o.setupFail && /setup/.test(url)) throw new Error('net');
       return { ok: true, json: async () => (/setup/.test(url) ? { ok: true, session_id: body.client_context && body.client_context.save === false ? null : 7, setup: { model: 'models/m' }, model_candidates: ['m'], opening_text: 'OPEN', ending_text: 'END', tool_policy: {} } : { ok: true, session: { summary: null }, analysis: 'none' }) }; } };
-  box.window = box; box.parent = box; box.AppWebView = { session: { ensure: async () => { w.gates++; return o.gate !== false; } } };
+  box.window = box; box.parent = box; box.AppWebView = { session: { admit: async () => { w.gates++; return o.gate === false ? null : { ticket: 'tk' + w.gates }; }, commit: (id) => w.used.push(id), release: (id) => w.back.push(id) } };
   vm.createContext(box); vm.runInContext(read('bot/webapp/live_call.js'), box); vm.runInContext(read('bot/webapp/live_teacher.js'), box);
   w.box = box; w.log = []; w.clock = [];
   w.dial = async (extra) => {
@@ -52,6 +52,7 @@ function world(o = {}) {
 
 let w = world();
 await w.dial();
+check(w.used.join() === 'tk1' && !w.back.length, 'vé chỉ bị trừ khi đã kết nối');
 check(w.client.state === 'live' && w.call.used() === 0 && w.gates === 1, 'đồng hồ chỉ bắt đầu khi đã kết nối');
 check(w.calls[0][1].client_context.call_minutes === 4, 'máy chủ biết cuộc gọi dài tối đa 4 phút');
 await w.pass(60000);
@@ -64,7 +65,10 @@ check(w.client.state === 'live' && w.sockets.length === 2 && w.sock().sent[0].se
 check(w.call.left() <= before && before - w.call.left() < 600 && w.gates === 1 && w.calls.filter((c) => /setup/.test(c[0])).length === 1, 'nối lại không đặt lại đồng hồ, không xem video lần hai, không tạo cuộc gọi mới');
 await w.pass(156000);
 check(w.client.state === 'ending' && w.sock().sent.some((m) => JSON.stringify(m).includes('END')), 'gần hết giờ: giáo viên tổng kết', w.client.state);
-await w.pass(30000);
+w.sock().say({ serverContent: { outputTranscription: { text: 'Hasta luego.' }, turnComplete: true } });
+await w.pass(239000 - w.call.used());
+check(w.client.active && w.call.used() >= 238500 && w.call.used() < 240000, 'giây 239: cuộc gọi còn hoạt động', [w.client.state, w.call.used()]);
+await w.pass(1500);
 check(w.client.state === 'ended' && w.micOff() && w.locks === 0 && w.call.closed && w.call.used() <= 240500, 'hết 4 phút: kết thúc, tắt micro, bỏ giữ sáng màn hình', [w.client.state, w.call.used()]);
 check(w.calls.filter((c) => /live\/end/.test(c[0])).length === 1 && w.calls.at(-1)[1].duration_sec <= 240, 'chỉ báo kết thúc một lần, đúng thời lượng');
 const oldId = w.call.id; await w.dial();
@@ -95,7 +99,8 @@ w.client.stop('user');
 w = world({ setupFail: true }); await w.dial();
 check(w.client.state === 'ended' && !w.call.closed && w.call.used() === 0 && w.micOff(), 'xem video xong mà gọi không được: không mất lượt, không tính giờ');
 const same = w.call.id; await w.dial();
-check(w.call.id === same && w.gates === 1, 'gọi lại sau lỗi: không phải xem video lần hai');
+check(w.call.id === same && w.gates === 1 && w.used.length === 0, 'gọi lại sau lỗi: không phải xem video lần hai, vé chưa bị trừ');
+w.call.close(); check(w.back.join() === 'tk1', 'rời đi khi chưa kết nối: vé được trả lại');
 
 w = world({ gate: false }); check((await w.dial()) === null && w.sockets.length === 0 && w.tracks.length === 0 && w.calls.length === 0, 'không qua bước video: không gọi, không mở micro');
 w = world({ noMic: true }); await w.dial(); check(w.client.state === 'ended' && w.error === 'wp.mic_denied' && w.sockets.length === 0, 'từ chối micro: dừng, không kết nối');
@@ -105,6 +110,15 @@ w.sock().say({ serverContent: { interrupted: true } }); await flush(); check(w.c
 w.client.pause(); const sent = w.sock().sent.length; w.client.onMic({ inputBuffer: { getChannelData: () => new Float32Array(1024) } }); check(w.sock().sent.length === sent, 'tắt micro: không gửi tiếng'); w.client.stop('user');
 w = world(); await w.dial({ save: () => false }); await w.talk(); await w.talk(); w.client.stop('user'); await flush();
 check(w.calls.length === 1 && w.calls[0][1].client_context.save === false && w.ended && w.ended.session === null, 'không đồng ý lưu: không gửi bản ghi về đâu cả');
+
+for (const kind of ['voice', 'interp']) {
+  w = world(); const c = w.box.LiveCall.begin(kind); let ended = 0;
+  c.onUp = (l) => { if (l <= 0 && !ended) { ended = c.used(); c.close(); } };
+  await c.admit(); await w.pass(5000); c.run(true); await w.pass(239000);
+  const alive = !c.closed; await w.pass(1000);
+  check(alive && c.closed && ended >= 240000 && ended < 240300, `${kind}: giây 239 còn, giây 240 kết thúc, chỉ tính từ lúc kết nối`, ended);
+  const n = w.box.LiveCall.begin(kind); check(await n.admit() && n.left() === 240000, `${kind}: gọi lại được ngay`);
+}
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

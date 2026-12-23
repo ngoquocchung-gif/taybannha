@@ -76,7 +76,6 @@ pw.add_routes(app)
 paths = {(m, p) for m, p, _ in app.router.routes}
 for m, p in [('GET', '/api/practice/overview'), ('POST', '/api/practice/tts'), ('POST', '/api/practice/speaking/new'), ('POST', '/api/practice/speaking/evaluate'),
              ('POST', '/api/practice/listening/new'), ('POST', '/api/practice/listening/answer'), ('GET', '/api/practice/listening/history'),
-             ('GET', '/api/practice/listening/cloud'), ('POST', '/api/practice/listening/import'),
              ('POST', '/api/practice/writing/new'), ('POST', '/api/practice/writing/submit'), ('POST', '/api/practice/quiz/start'), ('POST', '/api/practice/quiz/finish'),
              ('POST', '/api/practice/quiz/progress'), ('GET', '/api/practice/library'), ('POST', '/api/practice/open'), ('GET', '/api/practice/review')]:
     check((m, p) in paths, f'route {m} {p}')
@@ -276,55 +275,8 @@ check(st == 502 and d['error'] == 'generate_failed' and 'giọng đọc' in d['m
 st, d = call(pw.listening_history_api)
 check(st == 200 and d['stats']['completed'] == 1 and d['stats']['recent'][0]['title'] == 'At the station', 'listening/history: lịch sử bài đã làm')
 
-print('== Luyện nghe: lấy bài từ thư viện cộng đồng theo ngôn ngữ ==')
-from system import i18n, community_library as cl
-i18n.STATE['support'] = 'vi'
-CT = {'title': 'Tour bus', 'topic': 'travel', 'situation': 'On a city tour', 'transcript': 'Good morning everyone and welcome aboard the city tour bus today. ' * 4,
-      'questions': [{'question': f'Q{i}?', 'options': ['alpha', 'beta', 'gamma', 'delta'], 'answer': 'BCDA'[i], 'explanation': f'Vì {i}.'} for i in range(4)],
-      'vocabulary': [{'word': 'aboard', 'meaning': 'trên xe'}]}
-MP3 = b'ID3' + bytes(5000)
-st, d = call(pw.listening_cloud_api, query={'level': 'A2'})
-check(st == 200 and d['locale'] == 'vi' and d['level'] == 'A2' and isinstance(d['exclude'], list), 'listening/cloud: trả ngôn ngữ thư viện + danh sách bài đã có trên máy')
-st, d = call(pw.listening_import_api, {'level': 'A2', 'master': {'master_lesson_id': 'master_a2_travel_000501', 'cefr': 'A2', 'title': 'Tour bus'}, 'content': CT,
-                                        'audio': {'data': base64.b64encode(MP3).decode(), 'mime': 'audio/mpeg', 'audio_id': 'au_501', 'duration_ms': 30000, 'voice': 'Kore'}})
-check(st == 200 and d['source'] == 'community' and d['mime'] == 'audio/mpeg' and base64.b64decode(d['audio_data']) == MP3 and len(d['questions']) == 4 and 'transcript' not in d,
-      'listening/import: bài cộng đồng + audio mp3 được lưu vào máy và mở để luyện (không tạo lại giọng đọc)')
-imp = learner.get_listening_attempt(d['attempt_id'])
-les = learner.get_listening_lesson(imp['lesson_id'])
-check(imp['status'] == 'active' and les['cloud_master_id'] == 'master_a2_travel_000501' and les['support_lang'] == 'vi@es-MX' and les['audio_path'] and Path(les['audio_path']).read_bytes() == MP3,
-      'listening/import: bài lưu trên máy kèm id cộng đồng, nhãn ngôn ngữ, file audio')
-st, d = call(pw.listening_cloud_api, query={'level': 'A2'})
-check('master_a2_travel_000501' in d['exclude'], 'listening/cloud: bài đã lấy về nằm trong danh sách loại trừ (không lấy trùng lần sau)')
-ci = [x for x in cl.items('downloaded') if x['cloud_master_id'] == 'master_a2_travel_000501']
-check(ci and ci[0]['audio_status'] == 'published' and ci[0]['local_ref'] == f"practice:listening:L{les['id']}", 'listening/import: ghi nhận bài tải từ cộng đồng, audio đã có → không gửi lại')
-tts_calls = []
-orig = (cmd_listening._speak, cmd_listening._slow_or_adjust_audio, cmd_listening._to_mp3)
-
-
-async def fake_speak(text, level):
-    tts_calls.append(level)
-    return b'RIFF' + bytes(4000), 'Puck'
-
-
-cmd_listening._speak = fake_speak
-cmd_listening._slow_or_adjust_audio = lambda wav, level: wav
-cmd_listening._to_mp3 = lambda wav: b'ID3' + bytes(3000)
-CT2 = dict(CT, title='Museum guide', transcript='Welcome to the city museum, please follow me to the first room on the left. ' * 4)
-st, d = call(pw.listening_import_api, {'level': 'A2', 'master': {'master_lesson_id': 'master_a2_travel_000502', 'title': 'Museum guide'}, 'content': CT2, 'audio': None})
-les2 = learner.get_listening_lesson(learner.get_listening_attempt(d['attempt_id'])['lesson_id'])
-ci2 = [x for x in cl.items('downloaded') if x['cloud_master_id'] == 'master_a2_travel_000502']
-check(st == 200 and tts_calls == ['A2'] and les2['audio_path'] and ci2 and ci2[0]['audio_status'] == '' and [x['master_id'] for x in cl.audio_due()] == ['master_a2_travel_000502'],
-      'listening/import: bài cộng đồng chưa có audio → máy tạo giọng đọc rồi góp audio lên thư viện')
-cmd_listening._speak, cmd_listening._slow_or_adjust_audio, cmd_listening._to_mp3 = orig
-st, d = call(pw.listening_import_api, {'level': 'A2', 'master': {'master_lesson_id': '../x'}, 'content': CT})
-check(st == 400, 'listening/import: id cộng đồng sai → 400')
-st, d = call(pw.listening_import_api, {'level': 'A2', 'master': {'master_lesson_id': 'master_a2_travel_000503'}, 'content': {'title': 'x', 'transcript': 'too short'}})
-check(st == 422, 'listening/import: nội dung hỏng → 422 (app chuyển sang AI tạo bài)')
-i18n.STATE['support'] = 'en'
-st, d = call(pw.listening_cloud_api, query={'level': 'A2'})
-check(st == 200 and d['locale'] == 'en' and 'master_a2_travel_000501' not in d['exclude'], 'đổi ngôn ngữ giải thích → thư viện và danh sách loại trừ riêng của ngôn ngữ đó')
-check(learner.claim_unseen_listening_lesson(4242, 'A2', 'vi@es-ES') is None and learner.claim_unseen_listening_lesson(4242, 'A2', 'vi@es-MX') is not None, 'bài nghe trên máy không dùng chung giữa các ngôn ngữ và vùng')
-i18n.STATE.pop('support', None)
+learner.create_listening_lesson('B1', 'Museum', 'travel', 'tour', 'Welcome to the museum. ' * 6, QS, VOC, '', support_lang='vi@es-MX')
+check(learner.claim_unseen_listening_lesson(4242, 'B1', 'vi@es-ES') is None and learner.claim_unseen_listening_lesson(4242, 'B1', 'vi@es-MX') is not None, 'bài nghe trên máy không dùng chung giữa các vùng')
 
 print('== Luyện viết ==')
 wc = {'title': 'A letter to a friend', 'prompt_en': 'Write a short email to a friend about your new job and invite them to visit.', 'prompt_vi': 'Viết email cho bạn.',

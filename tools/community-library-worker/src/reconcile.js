@@ -1,56 +1,24 @@
 import { configFor, release, settingStmt } from './db.js';
-import { finalizeMaster } from './worker.js';
+import { finalizeLesson } from './worker.js';
 
 const DAY = 86400000;
 
-function classify(key) {
-  let m = key.match(/^global\/masters\/(master_[a-z0-9_]+)\/v(\d+)\/content\.json$/);
-  if (m) return { t: 'master', id: m[1], v: Number(m[2]) };
-  if (/^global\/assets\//.test(key)) return { t: 'asset' };
-  if (/^locales\/[^/]+\/lessons\//.test(key)) return { t: 'l10n' };
-  if (/^locales\/[^/]+\/audio\/.+\/timeline\.json$/.test(key)) return { t: 'timeline' };
-  if (/^locales\/[^/]+\/audio\//.test(key)) return { t: 'audio' };
-  if (/^locales\/[^/]+\/vocab\//.test(key)) return { t: 'vocab' };
-  if (/^shared\/word-audio\//.test(key)) return { t: 'wordaudio' };
-  return { t: 'unknown' };
-}
-
-const TABLE = {
-  asset: ["SELECT object_key AS k FROM master_assets WHERE status = 'published' AND object_key IN ", 'object_key'],
-  l10n: ["SELECT localized_content_key AS k FROM localized_lessons WHERE status <> 'removed' AND localized_content_key IN ", 'k'],
-  audio: ["SELECT object_key AS k FROM localized_audio WHERE status = 'published' AND object_key IN ", 'k'],
-  timeline: ["SELECT timeline_key AS k FROM localized_audio WHERE status = 'published' AND timeline_key IN ", 'k'],
-  vocab: ["SELECT object_key AS k FROM localized_vocab WHERE status = 'published' AND object_key IN ", 'k'],
-  wordaudio: ["SELECT object_key AS k FROM word_audio WHERE status = 'published' AND object_key IN ", 'k'],
-};
+const SOURCES = [
+  "SELECT object_key AS k FROM master_lessons WHERE status <> 'removed' AND object_key IN ",
+  "SELECT localized_content_key AS k FROM localized_lessons WHERE status = 'published' AND localized_content_key IN ",
+  "SELECT object_key AS k FROM master_assets WHERE status = 'published' AND object_key IN ",
+  "SELECT object_key AS k FROM localized_audio WHERE status = 'published' AND object_key IN ",
+  "SELECT timeline_key AS k FROM localized_audio WHERE status = 'published' AND timeline_key IN ",
+  "SELECT object_key AS k FROM word_audio WHERE status = 'published' AND object_key IN ",
+];
 
 async function referenced(env, keys) {
   const refs = new Set();
   const active = await env.DB.prepare("SELECT object_key, extra_key FROM library_reservations WHERE state IN ('reserved', 'uploading', 'uploaded')").all();
-  for (const r of active.results || []) { if (r.object_key) refs.add(r.object_key); if (r.extra_key) refs.add(r.extra_key); }
-  const groups = {};
-  const masters = {};
-  for (const k of keys) {
-    const c = classify(k);
-    if (c.t === 'master') { (masters[c.id] = masters[c.id] || []).push([k, c.v]); continue; }
-    (groups[c.t] = groups[c.t] || []).push(k);
-  }
-  const ids = Object.keys(masters);
-  for (let i = 0; i < ids.length; i += 90) {
-    const part = ids.slice(i, i + 90);
-    const r = await env.DB.prepare(`SELECT master_lesson_id, content_version, status FROM master_lessons WHERE master_lesson_id IN (${part.map(() => '?').join(',')})`).bind(...part).all();
-    for (const row of r.results || []) {
-      if (row.status === 'removed') continue;
-      for (const [k, v] of masters[row.master_lesson_id] || []) if (v <= row.content_version) refs.add(k);
-    }
-  }
-  for (const [t, list] of Object.entries(groups)) {
-    if (!TABLE[t]) continue;
-    for (let i = 0; i < list.length; i += 90) {
-      const part = list.slice(i, i + 90);
-      const r = await env.DB.prepare(TABLE[t][0] + `(${part.map(() => '?').join(',')})`).bind(...part).all();
-      for (const row of r.results || []) refs.add(row.k);
-    }
+  for (const r of active.results || []) { refs.add(r.object_key); refs.add(r.extra_key); }
+  for (let i = 0; i < keys.length; i += 90) {
+    const part = keys.slice(i, i + 90);
+    for (const q of SOURCES) for (const row of (await env.DB.prepare(q + `(${part.map(() => '?').join(',')})`).bind(...part).all()).results || []) refs.add(row.k);
   }
   return refs;
 }
@@ -72,7 +40,7 @@ async function accountR2Usage(env, now) {
     const b = g.dimensions && g.dimensions.bucketName;
     if (b && !latest[b]) latest[b] = (Number(g.max && g.max.payloadSize) || 0) + (Number(g.max && g.max.metadataSize) || 0);
   }
-  const mine = String(env.BUCKET_NAME || 'eat-community-library');
+  const mine = String(env.BUCKET_NAME || 'vozneli-community-library');
   const other = Object.entries(latest).filter(([b]) => b !== mine).reduce((s, [, v]) => s + v, 0);
   return { other, buckets: latest };
 }
@@ -84,9 +52,9 @@ export async function reconcile(env, now, opts = {}) {
   const due = await env.DB.prepare("SELECT * FROM library_reservations WHERE state IN ('reserved', 'uploading', 'uploaded') AND expires_at < ? ORDER BY expires_at LIMIT 40").bind(now).all();
   for (const res of due.results || []) {
     if (res.state === 'uploaded' && res.kind === 'master' && res.object_key) {
-      const head = await env.BUCKET.head(res.object_key);
-      if (head) {
-        const r = await finalizeMaster(env, cfg, res, now);
+      const both = (await env.BUCKET.head(res.object_key)) && (await env.BUCKET.head(res.extra_key));
+      if (both) {
+        const r = await finalizeLesson(env, cfg, res, now);
         if (r.status === 200) { out.finalized++; continue; }
       }
     }

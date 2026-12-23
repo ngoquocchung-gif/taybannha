@@ -12,16 +12,11 @@
   const DEFAULTS = Lx.map({
     enabled: true, testing: false, banner: '', interstitial: '', rewarded: '', appOpen: '', native: '',
     interstitialMinGapSec: 480, firstInterstitialAfterSec: 300, maxInterstitialsPerDay: 10,
-    quizEvery: 15, webappMinSec: 180, bannerDelaySec: 20, rewardLoadWaitSec: 15, rewardMaxShowSec: 600,
+    webappMinSec: 180, bannerDelaySec: 20, rewardLoadWaitSec: 15, rewardMaxShowSec: 600,
     appOpenAwaySec: 600, appOpenMaxPerDay: 1, appOpenMinGapSec: 600, appOpenMinSessions: 2, externalGraceSec: 900,
     paywallQuietSec: 120,
     nativeHome: true,
     maxAdContentRating: 'ParentalGuidance', childDirected: false, underAgeOfConsent: false,
-    breakMarkers: [
-      ['listening', '@@ads.defaults.hoan_thanh_bai_nghe'], ['writing', '@@ads.defaults.ket_qua_bai_viet'], ['speaking', '@@ads.defaults.phan_hoi_noi'],
-      ['review', '@@ads.defaults.xong_phien_on_tap'], ['v6_goal', '@@ads.defaults.hoan_thanh_muc_tieu_hom_nay'], ['v6_done', '@@ads.defaults.ban_da_hoc_du_tu_moi'],
-      ['weekly', '@@ads.defaults.bao_cao_tuan'], ['quiz', '@@ads.defaults.diem_hien_tai'],
-    ],
   });
   const LS = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (_) { return d; } },
@@ -73,12 +68,10 @@
     cfg: { ...DEFAULTS }, remote: false, P: null, ready: false, canRequest: false, premium: false, started: false, native: false,
     privacyRequired: false, bannerOn: false, bannerShown: false, bannerBlock: new Set(), bannerQ: Promise.resolve(),
     interReady: false, interShowing: false, rewardReady: false, rewardLoading: null, rewardBusy: false, rewardFailedAt: 0, rewardTokens: new Set(), sessionStart: now(), quietUntil: 0,
-    pendingBreak: null, quizSeen: 0, webappOpenedAt: 0, nativeFilled: false, nativeFailed: false,
+    pendingBreak: null, webappOpenedAt: 0, nativeFilled: false, nativeFailed: false,
 
-    async start(host) {
-      if (this.started) return;
-      this.started = true;
-      this.host = host;
+    configured() { if (!this.configuring) this.configuring = this.loadConfig(); return this.configuring; },
+    async loadConfig() {
       try {
         const r = await fetch('ads.config.json', { cache: 'no-cache' });
         if (r.ok) { const c = await r.json(); this.cfg = { ...DEFAULTS, ...(c.testing ? TEST_IDS : {}), ...c }; }
@@ -89,8 +82,14 @@
       }
       const Cap = window.Capacitor;
       this.native = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
-      try { localStorage.removeItem('vz_ads_free_until'); } catch (_) {}
       await this.readSwitch(Cap);
+    },
+    async start(host) {
+      if (this.started) return;
+      this.started = true;
+      this.host = host;
+      try { localStorage.removeItem('vz_ads_free_until'); } catch (_) {}
+      await this.configured();
       const Pro = window.AppPro;
       this.premium = Pro && Pro.ready ? !!Pro.isPro() : !!LS.get('vz_ads_premium', false);
       LS.set('vz_ads_premium', this.premium);
@@ -105,7 +104,6 @@
       else if (this.native) {
         try {
           const S = (Cap.Plugins && Cap.Plugins.AdsSwitch) || Cap.registerPlugin('AdsSwitch');
-          S.addListener('change', (s) => this.setRemote(!!(s && s.enabled === true)));
           st = await S.getState();
         } catch (e) { console.warn('[ads] switch', e); }
       }
@@ -114,16 +112,9 @@
         this.cfg.testing = true;
         for (const k of Object.keys(TEST_IDS)) if (this.cfg[k]) this.cfg[k] = TEST_IDS[k];
       }
-      this.switchRead = true;
       this.remote = st.enabled === true;
     },
-    setRemote(on) {
-      if (!this.switchRead || on === this.remote) return;
-      this.remote = on;
-      if (!on) { this.teardown(); return; }
-      if (this.adFree()) return;
-      if (this.ready) this.activate(); else this.boot();
-    },
+    simulated() { return !!this.cfg.simulateReward && !this.switchedOn() && (this.native || !!window.__ADS_SIM__); },
 
     boot() {
       if (!this.switchedOn()) return Promise.resolve(false);
@@ -376,47 +367,27 @@
       else if (!want) this.pauseNative();
     },
 
-    observe(msg) {
-      if (!msg || msg.from === 'me') return;
-      const text = String((msg.kind === 'text' ? msg.text : msg.caption) || '');
-      for (const [reason, marker] of this.cfg.breakMarkers) {
-        const at = text.indexOf(marker);
-        if (at < 0) continue;
-        if (reason !== 'quiz') { this.markBreak(reason); return; }
-        const q = /^\D{0,16}(\d+)\s*\/\s*(\d+)/.exec(text.slice(at + marker.length));
-        if (!q) return;
-        const answered = Number(q[2]);
-        if (answered > this.quizSeen && answered > 0 && answered % this.cfg.quizEvery === 0) this.markBreak('quiz');
-        this.quizSeen = answered;
-        return;
-      }
-    },
     markBreak(reason) { this.pendingBreak = { reason, at: now() }; },
     onWebApp(open) {
       this.block('webapp', open);
       if (open) this.webappOpenedAt = now();
       else if (this.webappOpenedAt && now() - this.webappOpenedAt >= this.cfg.webappMinSec * 1000) this.markBreak('webapp');
     },
-    capsOk(inWebApp) {
+    capsOk() {
       if (!this.ready || !this.interReady || this.fsBusy() || this.adFree() || this.quiet()) return false;
       if (now() - this.sessionStart < this.cfg.firstInterstitialAfterSec * 1000) return false;
       if (now() - this.lastFsAt() < this.cfg.interstitialMinGapSec * 1000) return false;
       const d = LS.get('vz_ads_day', { day: '', n: 0 });
       if (d.day === today() && d.n >= this.cfg.maxInterstitialsPerDay) return false;
-      if ((!inWebApp && this.bannerBlock.has('webapp')) || this.bannerBlock.has('recording') || document.querySelector('.mic.rec')) return false;
+      if (this.bannerBlock.has('webapp') || this.bannerBlock.has('recording') || document.querySelector('.mic.rec')) return false;
       const audio = Array.from(document.querySelectorAll('audio')).some((a) => !a.paused);
       return !audio;
     },
-    async beforeAction(kind) {
+    async beforeAction() {
       const br = this.pendingBreak;
-      if (!br || kind === 'answer') return false;
+      if (!br) return false;
       if (now() - br.at > 30 * 60 * 1000) { this.pendingBreak = null; return false; }
       if (!this.capsOk()) return false;
-      return this.playInterstitial();
-    },
-    async lessonBreak(studiedMs) {
-      if (!(studiedMs >= this.cfg.webappMinSec * 1000) || !this.capsOk(true)) return false;
-      this.webappOpenedAt = now();
       return this.playInterstitial();
     },
     async playInterstitial() {
@@ -442,7 +413,7 @@
       return true;
     },
 
-    rewardSupported() { const Cap = window.Capacitor; return !!(this.switchedOn() && this.cfg.rewarded && (window.__ADS_MOCK__ || (Cap && Cap.isNativePlatform && Cap.isNativePlatform()))); },
+rewardSupported() { return this.simulated() || !!(this.switchedOn() && this.cfg.rewarded && (window.__ADS_MOCK__ || this.native)); },
     async waitRewardLoaded() {
       if (this.rewardReady) return true;
       const ms = Math.max(3, Number(this.cfg.rewardLoadWaitSec) || 15) * 1000;
@@ -453,12 +424,25 @@
       if (this.rewardBusy || this.fsBusy()) return { status: 'busy' };
       this.rewardBusy = true;
       try {
+        if (this.simulated()) return await this.playSimulated(purpose);
         if (!this.ready) { try { await this.boot(); } catch (_) {} }
         if (!this.ready || !this.P || !this.cfg.rewarded || !this.canRequest || !this.switchedOn()) return this.noVideo('unavailable', purpose);
         if (!(await this.waitRewardLoaded())) return this.noVideo(this.rewardFailedAt && now() - this.rewardFailedAt < 60000 ? 'nofill' : 'timeout', purpose);
         if (this.fsBusy()) return { status: 'busy' };
         return await this.playRewarded(purpose);
       } finally { this.rewardBusy = false; }
+    },
+    playSimulated(purpose) {
+      this.fullscreen = true;
+      return new Promise((done) => {
+        const box = document.createElement('div'); box.className = 'mock-ad full'; box.dataset.kind = 'rewarded';
+        box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+        const text = document.createElement('p'), skip = document.createElement('button'), ok = document.createElement('button');
+        text.textContent = Lx('rw.sim_text'); skip.type = ok.type = 'button'; skip.className = 'mock-skip'; ok.className = 'btn primary'; skip.textContent = '✕'; skip.setAttribute('aria-label', Lx('rw.sim_skip')); ok.textContent = Lx('rw.sim_done');
+        const end = (earned) => { box.remove(); this.fullscreen = false; this.noteFsEnd(); done(earned ? { status: 'rewarded', token: this.issueToken('rw_'), purpose } : { status: 'dismissed', purpose }); };
+        skip.onclick = () => end(false); ok.onclick = () => end(true);
+        box.append(skip, text, ok); document.body.append(box); ok.focus();
+      });
     },
     async playRewarded(purpose) {
       const P = this.P;

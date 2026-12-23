@@ -22,5 +22,5 @@ http.createServer(async (req, res) => {
   const r = await handle(request, env, Date.now());
   res.writeHead(r.status, Object.fromEntries(r.headers));
   res.end(r.body ? Buffer.from(await r.arrayBuffer()) : undefined);
-}).listen(port, '127.0.0.1', () => console.log(`eat-community-library dev: http://127.0.0.1:${port}/v1/library`));
+}).listen(port, '127.0.0.1', () => console.log(`vozneli-community-library dev: http://127.0.0.1:${port}/v1/library`));
 setInterval(() => reconcile(env, Date.now(), {}).catch(() => {}), 60000).unref();

@@ -1,0 +1,345 @@
+# Vozneli tự soạn 12/2026. Chưa có người bản ngữ duyệt.
+@ work-hotel-checkin | hotel | A2 | 🛎️ | Khách hỏi giờ nhận phòng | A guest asks about check-in | El huésped pregunta por la entrada
+goal | Bạn trả lời giờ nhận phòng, xin thông tin đặt phòng và mời khách gửi hành lý. | You give the check-in time, ask for the booking and offer to keep the luggage. | Informas de la hora de entrada, pides la reserva y ofreces guardar el equipaje.
+char | a | Elena | female | recepcionista | warm, professional
+char | b | Javier | male | huésped | tired, polite
+scene | Khách đến sớm | The guest arrives early | El huésped llega temprano
+guide | Hãy để ý cách Elena dùng usted với khách. | Notice how Elena uses usted with the guest. | Fíjate en que Elena trata de usted al huésped.
+b | Buenos días. ¿A qué hora puedo entrar en la habitación? | Chào chị. Mấy giờ tôi được vào phòng? | Good morning. What time can I get into the room?
+a | Buenos días, señor. La entrada es a partir de las tres. | Chào anh. Khách nhận phòng từ ba giờ chiều. | Good morning, sir. Check-in is from three o'clock.
+b | Son las once. ¿Puedo dejar las maletas aquí? | Bây giờ mới mười một giờ. Tôi gửi vali ở đây được không? | It is eleven. Can I leave my suitcases here?
+a | Por supuesto. Las guardamos sin costo. | Tất nhiên ạ. Bên em giữ miễn phí. | Of course. We keep them free of charge.
+scene | Tìm đặt phòng | Finding the booking | Buscar la reserva
+guide | Nghe câu hỏi lịch sự để xin tên. | Listen to the polite way to ask for a name. | Escucha cómo pide el nombre con cortesía.
+a | ¿A nombre de quién está la reserva? | Phòng đặt tên ai ạ? | What name is the booking under?
+b | A nombre de Javier Molina. | Tên Javier Molina. | Under Javier Molina.
+a | Gracias. ¿Me permite su pasaporte, por favor? | Cảm ơn anh. Anh cho em xem hộ chiếu ạ. | Thank you. May I have your passport, please?
+b | Sí, aquí tiene. | Vâng, đây. | Yes, here you are.
+word | la entrada | giờ nhận phòng | check-in
+word | a partir de las tres | từ ba giờ trở đi | from three o'clock
+word | el equipaje | hành lý | luggage
+word | la reserva | đặt phòng | booking
+word | ¿Me permite…? | Cho phép tôi xem… ạ? | May I have…?
+word | aquí tiene | đây ạ | here you are
+choice | Khách được vào phòng từ mấy giờ? | From what time can the guest get into the room? | ¿Desde qué hora puede entrar el huésped? | Desde las tres | Desde las once | Desde las nueve | Elena nói a partir de las tres. | Elena says a partir de las tres. | Elena dice a partir de las tres.
+choice | Khách để gì ở quầy? | What does the guest leave at the desk? | ¿Qué deja el huésped en la recepción? | Las maletas | El pasaporte | La llave | Khách hỏi ¿Puedo dejar las maletas aquí? | The guest asks ¿Puedo dejar las maletas aquí? | El huésped pregunta por las maletas.
+open | Nói với khách rằng nhận phòng từ ba giờ. | Tell the guest that check-in is from three o'clock. | Informa de que la entrada es desde las tres. | la entrada es (a partir de|desde) las (tres|quince) [de la tarde] [horas] [señor|señora] ;; (puede|podrá) entrar (a partir de|desde) las tres [de la tarde] [señor|señora] ;; el check in es (a partir de|desde) las tres [de la tarde] | La entrada es a partir de las tres. | Bắt đầu bằng La entrada es… | Start with La entrada es… | Empieza con La entrada es…
+open | Hỏi khách xem đặt phòng tên ai. | Ask the guest what name the booking is under. | Pregunta a nombre de quién está la reserva. | [disculpe|perdone] a nombre de quién (está|tiene) la reserva [por favor] ;; [me] (dice|da) su nombre por favor ;; (cuál es su nombre|cómo se llama usted|cómo se llama) [por favor] | ¿A nombre de quién está la reserva? | Dùng A nombre de quién… | Use A nombre de quién… | Usa A nombre de quién…
+usted | Đổi sang cách nói lịch sự với khách: “¿Me das tu pasaporte?” | Make it polite for a guest: “¿Me das tu pasaporte?” | Cámbialo a usted: “¿Me das tu pasaporte?” | me (da|permite|deja) su pasaporte [por favor] ;; podría (darme|dejarme|mostrarme) su pasaporte [por favor] | ¿Me da su pasaporte, por favor? | das thành da, tu thành su. | das becomes da, tu becomes su. | das pasa a da y tu pasa a su.
+usted | Đổi sang usted: “¿Quieres dejar tus maletas?” | Change it to usted: “¿Quieres dejar tus maletas?” | Cámbialo a usted: “¿Quieres dejar tus maletas?” | (quiere|desea) [usted] dejar (sus|las) maletas [aquí] ;; (quiere|desea) [usted] dejar su equipaje [aquí] | ¿Quiere dejar sus maletas? | quieres thành quiere, tus thành sus. | quieres becomes quiere, tus becomes sus. | quieres pasa a quiere y tus pasa a sus.
+transfer | Một vị khách khác hỏi giờ trả phòng. Hãy nói trước mười hai giờ. | Another guest asks about check-out. Say it is before twelve. | Otra persona pregunta por la salida. Di que es antes de las doce. | la salida es (antes de|a) las doce [del mediodía] [señora|señor] ;; (debe|tiene que|puede) salir antes de las doce [del mediodía] | La salida es antes de las doce. | Trả phòng là la salida. | Check-out is la salida. | Se dice la salida.
+role | Bạn là lễ tân | You are the receptionist | Trabajas en la recepción
+step | b | Buenas tardes. ¿A qué hora es la entrada? | Trả lời: từ ba giờ. | Answer: from three o'clock. | Responde: desde las tres. | [buenas tardes] [señor] (la entrada es|es) (a partir de|desde) las tres [de la tarde] [señor] ;; (puede|podrá) entrar (a partir de|desde) las tres [de la tarde] | La entrada es a partir de las tres. | La entrada es… | La entrada es… | La entrada es…
+step | b | ¿Y qué hago con el equipaje? | Mời khách để hành lý ở đây. | Offer to keep the luggage here. | Ofrece guardar el equipaje aquí. | (puede|si quiere puede) dejar[lo] [el equipaje|su equipaje|las maletas|sus maletas] aquí [sin costo|gratis] ;; (se lo|lo) (guardamos|puedo guardar|podemos guardar) [aquí] [sin costo|gratis] ;; (guardamos|podemos guardar) (el|su) equipaje [aquí] [sin costo|gratis] ;; puede dejarlo aquí [sin costo|gratis] | Puede dejar el equipaje aquí. | Puede dejar… aquí. | Puede dejar… aquí. | Puede dejar… aquí.
+step | b | Perfecto, muchas gracias. | Đáp lại lời cảm ơn và chúc khách ở vui. | Reply to the thanks and wish the guest a good stay. | Responde al agradecimiento y desea una buena estancia. | (de nada|con gusto|a la orden|es un placer|no hay de qué) [señor] [que tenga (una|) (buena|feliz) (estancia|estadía)] [que disfrute su (estancia|estadía)] ;; que tenga una (buena|feliz) (estancia|estadía) [señor] ;; que disfrute (su|de su) (estancia|estadía) | Con gusto. Que tenga una buena estancia. | Con gusto. Que tenga… | Con gusto. Que tenga… | Con gusto. Que tenga…
+close | b | Gracias, muy amable.
+case | b | Llegué a las tres y mi habitación todavía no está lista. Estoy muy cansado. | Phòng của khách chưa dọn xong lúc ba giờ. Hãy xin lỗi, xác nhận vấn đề và đề xuất cách giải quyết. | The room is still not ready at three. Apologise, confirm the problem and suggest a solution. | La habitación no está lista a las tres. Discúlpate, confirma el problema y ofrece una solución.
+model | Lo siento mucho, señor. Entiendo que su habitación todavía no está lista. Mientras tanto, puedo ofrecerle un café en el bar.
+need | confirm | habitacion todavia no ; habitacion no esta ; habitacion aun no ; entiendo que ; entiendo su ; comprendo que
+need | offer | puedo ofrecer ; le ofrezco ; podemos ofrecer ; mientras tanto ; si quiere ; si prefiere ; si lo desea ; otra habitacion ; puede esperar
+
+@ work-hotel-cambio | hotel | B1 | 🔑 | Khách muốn đổi phòng | A guest wants to change rooms | El huésped quiere cambiar de habitación
+goal | Bạn nghe lý do, xác nhận yêu cầu và đưa ra hai lựa chọn. | You listen to the reason, confirm the request and give two options. | Escuchas el motivo, confirmas la petición y das dos opciones.
+char | a | Rosa | female | recepcionista | calm, helpful
+char | b | Andrés | male | huésped | worried, polite
+scene | Phòng quá ồn | The room is too noisy | La habitación es muy ruidosa
+guide | Hãy để ý cách Rosa nhắc lại yêu cầu của khách. | Notice how Rosa repeats what the guest wants. | Fíjate en cómo Rosa repite lo que quiere el huésped.
+b | Disculpe, no pude dormir. Mi habitación da a la calle y hay mucho ruido. | Xin lỗi, tôi không ngủ được. Phòng tôi hướng ra đường và ồn lắm. | Excuse me, I could not sleep. My room faces the street and it is very noisy.
+a | Lo siento mucho, señor. ¿Quiere cambiar de habitación? | Em rất xin lỗi. Anh muốn đổi phòng phải không ạ? | I am very sorry, sir. Would you like to change rooms?
+b | Sí, por favor. Necesito una más tranquila. | Vâng. Tôi cần phòng yên tĩnh hơn. | Yes, please. I need a quieter one.
+scene | Hai lựa chọn | Two options | Dos opciones
+guide | Nghe Rosa đưa ra hai lựa chọn và xác nhận giá. | Listen to Rosa give two options and confirm the price. | Escucha las dos opciones de Rosa y la confirmación del precio.
+a | Tengo dos opciones. Una habitación interior en el segundo piso o una más grande en el quinto. | Em có hai phòng. Một phòng phía trong ở tầng hai hoặc phòng rộng hơn ở tầng năm. | I have two options. An inside room on the second floor or a larger one on the fifth.
+b | ¿La grande cuesta más? | Phòng rộng có đắt hơn không? | Does the larger one cost more?
+a | No, señor. El precio es el mismo. | Không ạ. Giá như nhau. | No, sir. The price is the same.
+b | Entonces prefiero la grande. | Vậy tôi chọn phòng rộng. | Then I prefer the larger one.
+word | cambiar de habitación | đổi phòng | change rooms
+word | dar a la calle | hướng ra đường | face the street
+word | el ruido | tiếng ồn | noise
+word | tranquila | yên tĩnh | quiet
+word | una habitación interior | phòng phía trong | an inside room
+word | el mismo precio | cùng giá | the same price
+choice | Vì sao khách không ngủ được? | Why could the guest not sleep? | ¿Por qué no pudo dormir el huésped? | Hay mucho ruido | La cama es pequeña | Hace mucho frío | Khách nói hay mucho ruido. | The guest says hay mucho ruido. | El huésped dice que hay mucho ruido.
+choice | Khách chọn phòng nào? | Which room does the guest choose? | ¿Qué habitación elige el huésped? | La del quinto piso | La del segundo piso | La misma habitación | Khách chọn la grande, ở tầng năm. | The guest chooses la grande, on the fifth floor. | Elige la grande, en el quinto piso.
+open | Hỏi khách có muốn đổi phòng không. | Ask the guest whether they want to change rooms. | Pregunta si quiere cambiar de habitación. | (quiere|desea|le gustaría) [usted] cambiar de habitación [señor|señora] ;; (quiere|desea|prefiere) [usted] otra habitación | ¿Quiere cambiar de habitación? | Dùng quiere, không dùng quieres. | Use quiere, not quieres. | Usa quiere, no quieres.
+open | Nói rằng giá như nhau. | Say that the price is the same. | Di que el precio no cambia. | [no] [señor|señora] el precio es el mismo ;; (cuesta|cuestan) lo mismo ;; tienen el mismo precio ;; es el mismo precio | El precio es el mismo. | El precio es… | El precio es… | El precio es…
+usted | Đổi sang usted: “Lo siento, ¿prefieres otra habitación?” | Change it to usted: “Lo siento, ¿prefieres otra habitación?” | Cámbialo a usted: “Lo siento, ¿prefieres otra habitación?” | lo siento [mucho] prefiere [usted] otra habitación ;; prefiere [usted] otra habitación | Lo siento, ¿prefiere otra habitación? | prefieres thành prefiere. | prefieres becomes prefiere. | prefieres pasa a prefiere.
+usted | Đổi sang usted: “Te doy la llave nueva.” | Change it to usted: “Te doy la llave nueva.” | Cámbialo a usted: “Te doy la llave nueva.” | le doy la llave nueva ;; aquí tiene la llave nueva ;; le doy la nueva llave ;; aquí tiene la nueva llave | Le doy la llave nueva. | te thành le. | te becomes le. | te pasa a le.
+transfer | Khách nói phòng quá nóng. Hãy đề xuất một phòng khác. | A guest says the room is too hot. Offer another room. | Un huésped dice que hace calor. Ofrece otra habitación. | [lo siento] [mucho] (puedo|podemos) (ofrecerle|darle) otra habitación [más fresca] ;; [lo siento] [mucho] (le ofrezco|le doy|tenemos|tengo) otra habitación [más fresca] ;; [lo siento] [mucho] (quiere|prefiere|desea) otra habitación [más fresca] | Puedo ofrecerle otra habitación. | Puedo ofrecerle… | Puedo ofrecerle… | Puedo ofrecerle…
+role | Bạn là lễ tân | You are the receptionist | Trabajas en la recepción
+step | b | Disculpe, mi habitación es muy ruidosa. | Xin lỗi và hỏi khách có muốn đổi phòng không. | Apologise and ask if the guest wants to change rooms. | Discúlpate y pregunta si quiere cambiar. | (lo siento [mucho]|disculpe|le pido disculpas) [señor] (quiere|desea|le gustaría) cambiar de habitación [señor] ;; (lo siento [mucho]|disculpe) [señor] (quiere|prefiere|desea) otra habitación [señor] | Lo siento mucho. ¿Quiere cambiar de habitación? | Lo siento… ¿Quiere…? | Lo siento… ¿Quiere…? | Lo siento… ¿Quiere…?
+step | b | Sí, una más tranquila, por favor. | Nói bạn có một phòng ở tầng năm. | Say you have a room on the fifth floor. | Di que tienes una habitación en el quinto piso. | [claro] [sí] (tengo|tenemos|hay) una [habitación] [más tranquila] [interior] [tranquila] en el quinto [piso] | Tengo una en el quinto piso. | Tengo una en… | Tengo una en… | Tengo una en…
+step | b | ¿Cuesta más? | Nói giá như nhau. | Say the price is the same. | Di que el precio es igual. | [no] [señor] [no] el precio es (el mismo|igual) ;; [no] [señor] [no] cuesta lo mismo ;; no [señor] no cuesta más ;; [no] [señor] es el mismo precio | No, el precio es el mismo. | No, el precio es… | No, el precio es… | No, el precio es…
+close | b | Perfecto. Muchas gracias por su ayuda.
+case | b | En mi habitación hay mucho ruido y quiero cambiarme ahora mismo. | Khách muốn đổi phòng ngay nhưng phòng yên tĩnh chỉ trống từ hai giờ chiều. Hãy xác nhận yêu cầu và đưa ra lựa chọn. | The guest wants to change right now, but the quiet room is free only from two. Confirm the request and give options. | El huésped quiere cambiar ya, pero la habitación tranquila está libre desde las dos. Confirma y da opciones.
+model | Lo siento mucho. Entiendo que quiere cambiar de habitación por el ruido. Tengo una más tranquila a partir de las dos o, si prefiere, una más pequeña ahora.
+need | confirm | cambiar de habitacion ; entiendo que ; comprendo que ; por el ruido ; otra habitacion ; quiere cambiarse
+need | offer | tengo una ; tenemos una ; puedo ofrecer ; le ofrezco ; si prefiere ; si quiere ; a partir de las dos ; desde las dos ; hay una
+
+@ work-hotel-reserva | hotel | A2 | 📞 | Nhận đặt phòng qua điện thoại | Taking a booking by phone | Una reserva por teléfono
+goal | Bạn hỏi ngày, số người, báo giá và xác nhận lại. | You ask for the dates and number of people, give the price and confirm. | Preguntas fechas y personas, das el precio y confirmas.
+char | a | Tomás | male | recepcionista | clear, friendly
+char | b | Lucía | female | clienta | relaxed, clear
+scene | Ngày và số người | Dates and people | Fechas y personas
+guide | Hãy để ý các câu hỏi ngắn và lịch sự. | Notice the short, polite questions. | Fíjate en las preguntas cortas y corteses.
+a | Hotel Sol, buenas tardes. ¿En qué puedo ayudarle? | Khách sạn Sol xin chào. Em giúp gì được chị ạ? | Hotel Sol, good afternoon. How can I help you?
+b | Buenas tardes. Quisiera reservar una habitación doble. | Chào anh. Tôi muốn đặt một phòng đôi. | Good afternoon. I would like to book a double room.
+a | Claro. ¿Para qué fechas? | Vâng. Chị đặt cho ngày nào ạ? | Of course. For what dates?
+b | Del diez al doce de mayo, para dos personas. | Từ mùng mười đến mười hai tháng năm, hai người. | From the tenth to the twelfth of May, for two people.
+scene | Giá và xác nhận | Price and confirmation | Precio y confirmación
+guide | Nghe cách nhắc lại thông tin trước khi kết thúc. | Listen to how the details are repeated at the end. | Escucha cómo repite los datos al final.
+a | Son ochenta por noche, con desayuno. | Tám mươi một đêm, có bữa sáng. | It is eighty per night, with breakfast.
+b | Muy bien. A nombre de Lucía Vega. | Được. Đặt tên Lucía Vega. | Very good. Under the name Lucía Vega.
+a | Le confirmo: habitación doble, dos noches, a nombre de Lucía Vega. | Em xác nhận: phòng đôi, hai đêm, tên Lucía Vega. | To confirm: a double room, two nights, under the name Lucía Vega.
+b | Perfecto. Muchas gracias. | Tuyệt. Cảm ơn anh. | Perfect. Thank you very much.
+word | una habitación doble | phòng đôi | a double room
+word | la fecha | ngày | date
+word | por noche | mỗi đêm | per night
+word | con desayuno | có bữa sáng | with breakfast
+word | le confirmo | tôi xác nhận với anh/chị | I confirm
+word | ¿En qué puedo ayudarle? | Tôi giúp gì được ạ? | How can I help you?
+choice | Khách ở mấy đêm? | How many nights will the guest stay? | ¿Cuántas noches se queda la clienta? | Dos noches | Tres noches | Una noche | Tomás xác nhận dos noches. | Tomás confirms dos noches. | Tomás confirma dos noches.
+choice | Giá phòng có gồm gì? | What does the price include? | ¿Qué incluye el precio? | El desayuno | La cena | El estacionamiento | Tomás nói con desayuno. | Tomás says con desayuno. | Tomás dice con desayuno.
+open | Hỏi khách đặt phòng cho ngày nào. | Ask what dates the booking is for. | Pregunta las fechas de la reserva. | [claro] para qué (fechas|fecha|días|día) [es|sería] [la reserva] [por favor] ;; qué (fechas|días) (desea|quiere|necesita|prefiere) | ¿Para qué fechas? | Bắt đầu bằng ¿Para qué…? | Start with ¿Para qué…? | Empieza con ¿Para qué…?
+open | Báo giá tám mươi một đêm, có bữa sáng. | Give the price: eighty per night, with breakfast. | Da el precio: ochenta por noche, con desayuno. | (son|cuesta|es|el precio es [de]) ochenta [euros|pesos|dólares] (por|la|cada) noche [con|e incluye|incluye] [el] [desayuno] [incluido] ;; ochenta [euros|pesos|dólares] por noche con desayuno | Son ochenta por noche, con desayuno. | Son… por noche. | Son… por noche. | Son… por noche.
+usted | Đổi sang usted: “¿En qué puedo ayudarte?” | Change it to usted: “¿En qué puedo ayudarte?” | Cámbialo a usted: “¿En qué puedo ayudarte?” | en qué (puedo ayudarle|le puedo ayudar|puedo servirle|le puedo servir) | ¿En qué puedo ayudarle? | ayudarte thành ayudarle. | ayudarte becomes ayudarle. | ayudarte pasa a ayudarle.
+usted | Đổi sang usted: “¿Cuántas noches te quedas?” | Change it to usted: “¿Cuántas noches te quedas?” | Cámbialo a usted: “¿Cuántas noches te quedas?” | cuántas noches se (queda|va a quedar|quedará) [usted] | ¿Cuántas noches se queda? | te quedas thành se queda. | te quedas becomes se queda. | te quedas pasa a se queda.
+transfer | Khách đặt phòng đơn một đêm. Hãy xác nhận lại. | The guest books a single room for one night. Confirm it. | Reservan una individual por una noche. Confírmalo. | (le confirmo|confirmo|entonces es|entonces) [una] habitación (individual|sencilla) (por|para|) una noche ;; [una] habitación (individual|sencilla) (por|para|) una noche [es] correcto | Le confirmo: habitación individual, una noche. | Le confirmo: … | Le confirmo: … | Le confirmo: …
+role | Bạn nghe điện thoại ở khách sạn | You answer the hotel phone | Contestas el teléfono del hotel
+step | b | Buenas tardes. Quisiera reservar una habitación. | Hỏi đặt cho ngày nào. | Ask for the dates. | Pregunta las fechas. | [buenas tardes] [claro] [por supuesto] [con gusto] para qué (fechas|fecha|días|día) [por favor] ;; [buenas tardes] [claro] qué (fechas|días) (desea|quiere|necesita) | Claro. ¿Para qué fechas? | ¿Para qué…? | ¿Para qué…? | ¿Para qué…?
+step | b | Para el diez de mayo, dos noches. | Hỏi cho mấy người. | Ask for how many people. | Pregunta para cuántas personas. | [muy bien] [perfecto] [y] para cuántas personas [es] [por favor] ;; [muy bien] [perfecto] cuántas personas son | ¿Para cuántas personas? | ¿Para cuántas…? | ¿Para cuántas…? | ¿Para cuántas…?
+step | b | Para dos. ¿Qué precio tiene? | Báo giá tám mươi một đêm. | Give the price: eighty per night. | Di que son ochenta por noche. | (son|cuesta|es) ochenta [euros|pesos|dólares] (por|la|cada) noche [con desayuno] ;; ochenta [euros|pesos|dólares] por noche [con desayuno] | Son ochenta por noche. | Son… por noche. | Son… por noche. | Son… por noche.
+close | b | Muy bien, la reservo. Gracias.
+case | b | Reservé una habitación doble, pero en su sistema no aparece mi nombre. | Không thấy tên khách trong hệ thống. Hãy xin lỗi, xác nhận thông tin và đề xuất cách giải quyết. | The guest's name is not in the system. Apologise, confirm the details and suggest a solution. | El nombre no aparece en el sistema. Discúlpate, confirma los datos y ofrece una solución.
+model | Disculpe la molestia. Le confirmo: usted reservó una habitación doble. Voy a revisar los datos y, si quiere, puedo ofrecerle una habitación disponible ahora.
+need | confirm | le confirmo ; habitacion doble ; su reserva ; reservo una ; entiendo que ; a nombre de
+need | offer | puedo ofrecer ; le ofrezco ; voy a revisar ; voy a buscar ; si quiere ; si prefiere ; tenemos una ; puedo buscar ; habitacion disponible
+
+@ work-rest-mesa | restaurante | A2 | 🍽️ | Đón khách và xếp bàn | Welcoming guests and finding a table | Recibir a los clientes
+goal | Bạn chào khách, hỏi số người và mời khách chờ hoặc chọn bàn khác. | You welcome guests, ask how many they are and offer to wait or take another table. | Recibes a los clientes, preguntas cuántos son y ofreces esperar u otra mesa.
+char | a | Nora | female | camarera | lively, polite
+char | b | Pablo | male | cliente | friendly, hungry
+scene | Ở cửa | At the door | En la entrada
+guide | Hãy để ý câu hỏi về số người. | Notice how Nora asks how many people there are. | Fíjate en cómo sabe Nora cuántos son.
+a | Buenas noches. Bienvenidos. ¿Tienen reserva? | Chào anh chị. Mình có đặt bàn không ạ? | Good evening. Welcome. Do you have a booking?
+b | No, no tenemos. Somos cuatro. | Không, chúng tôi chưa đặt. Chúng tôi có bốn người. | No, we don't. There are four of us.
+a | Un momento, por favor. | Xin anh chị chờ một chút. | One moment, please.
+scene | Chờ hay ngồi ngoài | Wait or sit outside | Esperar o sentarse fuera
+guide | Nghe hai lựa chọn Nora đưa ra. | Listen to the two options Nora gives. | Escucha las dos opciones de Nora.
+a | Dentro hay que esperar veinte minutos. ¿Prefieren una mesa en la terraza? | Bên trong phải chờ hai mươi phút. Anh chị có muốn ngồi ngoài hiên không? | Inside there is a twenty-minute wait. Would you prefer a table on the terrace?
+b | Sí, la terraza está bien. | Được, ngoài hiên cũng được. | Yes, the terrace is fine.
+a | Perfecto. Síganme, por favor. | Tuyệt. Mời anh chị theo em. | Perfect. Follow me, please.
+word | ¿Tienen reserva? | Mình có đặt bàn không ạ? | Do you have a booking?
+word | la mesa | bàn | table
+word | esperar | chờ | wait
+word | la terraza | ngoài hiên, sân ngoài | terrace
+word | dentro | bên trong | inside
+word | Síganme, por favor | Mời theo tôi | Follow me, please
+choice | Nhóm khách có mấy người? | How many people are in the group? | ¿Cuántas personas son? | Cuatro | Dos | Veinte | Khách nói somos cuatro. | The guest says somos cuatro. | El cliente dice somos cuatro.
+choice | Khách ngồi ở đâu? | Where do the guests sit? | ¿Dónde se sientan? | En la terraza | Dentro | En la barra | Khách nói la terraza está bien. | The guest says la terraza está bien. | El cliente dice la terraza está bien.
+open | Hỏi khách có đặt bàn không. | Ask whether they have a booking. | Pregunta si tienen reserva. | [buenas noches] [buenas tardes] [bienvenidos] (tienen|tiene) [una] reserva [ustedes|usted] ;; [buenas noches] (han|ha) reservado | ¿Tienen reserva? | Với nhiều người, dùng tienen. | For several people, use tienen. | Para varias personas, usa tienen.
+open | Hỏi khách đi mấy người. | Ask how many people there are. | Pregunta cuántas personas son. | cuántos son [ustedes] ;; cuántas personas son ;; para cuántas personas [por favor] ;; para cuántos [por favor] | ¿Cuántos son? | Bắt đầu bằng ¿Cuántos…? | Start with ¿Cuántos…? | Empieza con ¿Cuántos…?
+usted | Đổi sang ustedes: “Seguidme, por favor.” | Change it to ustedes: “Seguidme, por favor.” | Cámbialo a ustedes: “Seguidme, por favor.” | síganme [por favor] | Síganme, por favor. | Với ustedes, seguidme thành síganme. | With ustedes, seguidme becomes síganme. | Con ustedes, seguidme pasa a síganme.
+usted | Đổi sang usted: “¿Quieres esperar o prefieres la terraza?” | Change it to usted: “¿Quieres esperar o prefieres la terraza?” | Cámbialo a usted: “¿Quieres esperar o prefieres la terraza?” | (quiere|quieren|desea|desean) [usted|ustedes] esperar o (prefiere|prefieren) la terraza | ¿Quiere esperar o prefiere la terraza? | quieres thành quiere, prefieres thành prefiere. | quieres becomes quiere, prefieres becomes prefiere. | quieres pasa a quiere y prefieres a prefiere.
+transfer | Quán hết bàn cạnh cửa sổ. Hãy mời khách một bàn ở trong. | There is no table by the window. Offer one inside. | No hay mesa junto a la ventana. Ofrece una dentro. | [lo siento] (tenemos|hay|tengo|puedo ofrecerle[s]) una mesa [libre] dentro ;; [lo siento] (prefieren|prefiere|quieren|quiere) una mesa dentro | Tenemos una mesa dentro. | Tenemos una mesa… | Tenemos una mesa… | Tenemos una mesa…
+role | Bạn đón khách ở cửa | You welcome guests at the door | Recibes a los clientes
+step | b | Buenas noches. | Chào lại và hỏi khách có đặt bàn không. | Greet back and ask if they have a booking. | Saluda y pregunta si tienen reserva. | [buenas noches] [bienvenidos|bienvenido] (tienen|tiene) [una] reserva | Buenas noches. ¿Tienen reserva? | Buenas noches. ¿Tienen…? | Buenas noches. ¿Tienen…? | Buenas noches. ¿Tienen…?
+step | b | No, somos tres. | Mời khách chờ một chút. | Ask them to wait a moment. | Pide que esperen un momento. | [muy bien] [claro] un (momento|momentito) [por favor] ;; (esperen|espere) un (momento|momentito) [por favor] | Un momento, por favor. | Un momento… | Un momento… | Un momento…
+step | b | ¿Hay mesa dentro? | Nói phải chờ hai mươi phút. | Say there is a twenty-minute wait. | Di que hay que esperar veinte minutos. | [sí] [pero] (hay|tienen|tiene) que esperar veinte minutos [dentro] ;; [sí] [pero] la espera es de veinte minutos ;; [dentro] hay que esperar veinte minutos ;; en veinte minutos | Hay que esperar veinte minutos. | Hay que esperar… | Hay que esperar… | Hay que esperar…
+close | b | Está bien, esperamos.
+case | b | Reservamos una mesa para las ocho y llevamos media hora esperando. | Khách đã đặt bàn tám giờ nhưng phải chờ nửa tiếng. Hãy xin lỗi, xác nhận việc đặt bàn và đề xuất cách giải quyết. | The guests booked for eight and have waited half an hour. Apologise, confirm the booking and suggest a solution. | Reservaron a las ocho y llevan media hora esperando. Discúlpate, confirma la reserva y ofrece una solución.
+model | Les pido disculpas. Tienen razón, su mesa era para las ocho. Puedo ofrecerles una mesa en la terraza ahora o unas bebidas mientras esperan.
+need | confirm | tienen razon ; tiene razon ; su reserva ; su mesa ; para las ocho ; media hora ; entiendo que
+need | offer | puedo ofrecer ; les ofrezco ; le ofrezco ; en la terraza ; si quieren ; si prefieren ; otra mesa ; mientras esperan ; unas bebidas
+
+@ work-rest-pedido | restaurante | A2 | 📝 | Ghi món khi món đã hết | Taking an order when a dish is sold out | Un plato se ha terminado
+goal | Bạn ghi món, báo món đã hết và gợi ý món khác. | You take the order, say a dish is sold out and suggest another. | Tomas nota, avisas de que un plato se terminó y recomiendas otro.
+char | a | Iván | male | camarero | cheerful, attentive
+char | b | Carla | female | clienta | curious, kind
+scene | Gọi món | Ordering | Pedir la comida
+guide | Hãy để ý cách Iván hỏi khách đã chọn món chưa. | Notice how Iván asks whether the guest is ready. | Fíjate en cómo pregunta Iván si ya puede tomar nota.
+a | Buenas tardes. ¿Ya sabe qué va a pedir? | Chào chị. Chị chọn được món chưa ạ? | Good afternoon. Do you know what you would like?
+b | Sí. Quisiera la sopa de verduras. | Rồi. Cho tôi súp rau. | Yes. I would like the vegetable soup.
+a | Lo siento, la sopa se terminó. | Xin lỗi chị, súp hết rồi ạ. | I am sorry, the soup is sold out.
+scene | Gợi ý món khác | Suggesting something else | Recomendar otro plato
+guide | Nghe câu gợi ý lịch sự. | Listen to the polite suggestion. | Escucha la recomendación cortés.
+b | ¿Qué me recomienda? | Anh gợi ý món gì? | What do you recommend?
+a | Le recomiendo la crema de tomate. Es muy suave. | Em gợi ý súp kem cà chua. Vị rất nhẹ. | I recommend the cream of tomato. It is very mild.
+b | Perfecto, esa. | Được, cho tôi món đó. | Perfect, that one.
+a | Muy bien. ¿Y para beber? | Vâng. Chị uống gì ạ? | Very good. And to drink?
+word | pedir | gọi món | order
+word | se terminó | đã hết | it is sold out
+word | recomendar | gợi ý | recommend
+word | le recomiendo | tôi gợi ý anh/chị | I recommend
+word | suave | nhẹ, dịu | mild
+word | ¿Y para beber? | Còn đồ uống ạ? | And to drink?
+choice | Món nào đã hết? | Which dish is sold out? | ¿Qué plato se terminó? | La sopa de verduras | La crema de tomate | La ensalada | Iván nói la sopa se terminó. | Iván says la sopa se terminó. | Iván dice que la sopa se terminó.
+choice | Iván gợi ý món gì? | What does Iván recommend? | ¿Qué recomienda Iván? | La crema de tomate | El pescado | La sopa | Iván nói le recomiendo la crema de tomate. | Iván says le recomiendo la crema de tomate. | Dice le recomiendo la crema de tomate.
+open | Xin lỗi và nói súp đã hết. | Apologise and say the soup is sold out. | Discúlpate y di que la sopa se terminó. | lo siento [mucho] [pero] (la|) sopa (se terminó|se acabó|se ha terminado|se ha acabado) ;; lo siento [mucho] [pero] (no queda|no tenemos|no hay|ya no hay|ya no tenemos) [más] sopa | Lo siento, la sopa se terminó. | Lo siento, … se terminó. | Lo siento, … se terminó. | Lo siento, … se terminó.
+open | Gợi ý khách món gà. | Recommend the chicken. | Recomienda el pollo. | le (recomiendo|sugiero) el pollo ;; le puedo recomendar el pollo ;; puedo recomendarle el pollo | Le recomiendo el pollo. | Với usted, dùng le. | With usted, use le. | Con usted, usa le.
+usted | Đổi sang usted: “¿Qué vas a tomar?” | Change it to usted: “¿Qué vas a tomar?” | Cámbialo a usted: “¿Qué vas a tomar?” | qué va a (tomar|beber|pedir) [usted] | ¿Qué va a tomar? | vas thành va. | vas becomes va. | vas pasa a va.
+usted | Đổi sang usted: “Te recomiendo el pescado.” | Change it to usted: “Te recomiendo el pescado.” | Cámbialo a usted: “Te recomiendo el pescado.” | le recomiendo el pescado | Le recomiendo el pescado. | te thành le. | te becomes le. | te pasa a le.
+transfer | Quán hết cá. Hãy xin lỗi và gợi ý món gà. | There is no fish left. Apologise and recommend the chicken. | No queda pescado. Discúlpate y recomienda el pollo. | lo siento [mucho] [pero] [el pescado se terminó|no hay pescado|no queda pescado|no tenemos pescado] [pero] le (recomiendo|sugiero) el pollo | Lo siento, no queda pescado. Le recomiendo el pollo. | Lo siento… Le recomiendo… | Lo siento… Le recomiendo… | Lo siento… Le recomiendo…
+role | Bạn là phục vụ bàn | You are the waiter | Trabajas de camarero
+step | b | Quisiera el pescado, por favor. | Xin lỗi và nói cá đã hết. | Apologise and say the fish is sold out. | Discúlpate y di que se terminó. | lo siento [mucho] [pero] [el pescado] (se terminó|se acabó|ya no hay|no queda|no hay|no tenemos) [pescado|más] | Lo siento, el pescado se terminó. | Lo siento, … | Lo siento, … | Lo siento, …
+step | b | ¿Qué me recomienda? | Gợi ý món gà. | Recommend the chicken. | Recomienda el pollo. | le (recomiendo|sugiero) el pollo [es muy bueno] ;; el pollo [es muy bueno|está muy bueno] | Le recomiendo el pollo. | Le recomiendo… | Le recomiendo… | Le recomiendo…
+step | b | Muy bien, el pollo. | Hỏi khách uống gì. | Ask what the guest would like to drink. | Pregunta por la bebida. | [muy bien] [perfecto] [y] para beber [qué desea] ;; [muy bien] [perfecto] [y] qué (va a|quiere|desea) (beber|tomar) ;; [muy bien] [y] de beber | ¿Y para beber? | ¿Y para…? | ¿Y para…? | ¿Y para…?
+close | b | Agua, por favor. Gracias.
+case | b | Pedí pollo y me trajeron pescado. | Khách nhận nhầm món. Hãy xin lỗi, xác nhận món đúng và nói bạn sẽ làm gì. | The guest got the wrong dish. Apologise, confirm the right dish and say what you will do. | Trajeron el plato equivocado. Discúlpate, confirma el pedido y ofrece una solución.
+model | Disculpe, es un error nuestro. Usted pidió el pollo. Se lo cambio enseguida y, si quiere, le ofrezco una bebida.
+need | confirm | pidio ; pollo ; tiene razon ; su pedido ; entiendo que
+need | offer | se lo cambio ; lo cambio ; le traigo ; enseguida ; ahora mismo ; le ofrezco ; puedo ofrecer ; si quiere
+
+@ work-rest-cuenta | restaurante | A2 | 🧾 | Tính tiền và giải thích hóa đơn | The bill | La cuenta
+goal | Bạn đưa hóa đơn, xác nhận số tiền và hỏi cách trả. | You bring the bill, confirm the total and ask how the guest will pay. | Llevas la cuenta, confirmas el total y preguntas cómo van a pagar.
+char | a | Marta | female | camarera | friendly, precise
+char | b | Raúl | male | cliente | attentive, polite
+scene | Xin hóa đơn | Asking for the bill | Pedir la cuenta
+guide | Hãy để ý cách xác nhận số tiền. | Notice how the total is confirmed. | Fíjate en cómo se confirma el total.
+b | La cuenta, por favor. | Cho tôi xin hóa đơn. | The bill, please.
+a | Enseguida. Aquí tiene. Son cuarenta y cinco. | Có ngay ạ. Đây ạ. Tổng cộng bốn mươi lăm. | Right away. Here you are. That is forty-five.
+b | Perdone, ¿qué es esto? | Xin lỗi, khoản này là gì? | Excuse me, what is this?
+a | Son dos cafés, señor. | Là hai cà phê ạ. | It is two coffees, sir.
+scene | Trả tiền | Paying | Pagar
+guide | Nghe câu hỏi về cách trả tiền. | Listen to the question about how to pay. | Escucha la pregunta sobre la forma de pago.
+b | Ah, sí. Tiene razón. | À vâng. Chị nói đúng. | Ah, yes. You are right.
+a | ¿Paga en efectivo o con tarjeta? | Anh trả tiền mặt hay thẻ ạ? | Are you paying in cash or by card?
+b | Con tarjeta. | Bằng thẻ. | By card.
+a | Muy bien. Gracias por su visita. | Vâng. Cảm ơn anh đã ghé. | Very good. Thank you for coming.
+word | la cuenta | hóa đơn | the bill
+word | enseguida | ngay | right away
+word | en efectivo | bằng tiền mặt | in cash
+word | con tarjeta | bằng thẻ | by card
+word | tiene razón | anh/chị nói đúng | you are right
+word | Gracias por su visita | Cảm ơn đã ghé | Thank you for coming
+choice | Khách trả bằng gì? | How does the guest pay? | ¿Cómo paga el cliente? | Con tarjeta | En efectivo | Con el teléfono | Khách nói con tarjeta. | The guest says con tarjeta. | El cliente dice con tarjeta.
+choice | Khoản khách hỏi là gì? | What does the guest ask about? | ¿Por qué pregunta el cliente? | Dos cafés | Dos postres | El pan | Marta nói son dos cafés. | Marta says son dos cafés. | Marta dice son dos cafés.
+open | Hỏi khách trả tiền mặt hay thẻ. | Ask if the guest is paying in cash or by card. | Pregunta si paga en efectivo o con tarjeta. | (paga|pagan|va a pagar|van a pagar|desea pagar|quiere pagar) [usted] (en efectivo o con tarjeta|con tarjeta o en efectivo) ;; (en efectivo o con tarjeta|con tarjeta o en efectivo) | ¿Paga en efectivo o con tarjeta? | ¿Paga en… o con…? | ¿Paga en… o con…? | ¿Paga en… o con…?
+open | Đưa hóa đơn và nói tổng cộng ba mươi. | Hand over the bill and say it is thirty. | Entrega la cuenta y di que son treinta. | aquí (tiene|tienen) [la cuenta|su cuenta] son treinta [euros|pesos|dólares] ;; son treinta [euros|pesos|dólares] [por favor] [en total] | Aquí tiene. Son treinta. | Aquí tiene. Son… | Aquí tiene. Son… | Aquí tiene. Son…
+usted | Đổi sang usted: “Tienes razón, perdona.” | Change it to usted: “Tienes razón, perdona.” | Cámbialo a usted: “Tienes razón, perdona.” | tiene [usted] razón (perdone|disculpe) ;; (perdone|disculpe) tiene [usted] razón | Tiene razón, perdone. | tienes thành tiene, perdona thành perdone. | tienes becomes tiene, perdona becomes perdone. | tienes pasa a tiene y perdona a perdone.
+usted | Đổi sang usted: “Gracias por tu visita.” | Change it to usted: “Gracias por tu visita.” | Cámbialo a usted: “Gracias por tu visita.” | [muchas] gracias por su visita [señor|señora] | Gracias por su visita. | tu thành su. | tu becomes su. | tu pasa a su.
+transfer | Khách mua hai chai nước. Hãy nói tổng cộng năm. | A customer buys two bottles of water. Say the total is five. | Compran dos botellas de agua. Di que son cinco. | [en total] son cinco [euros|pesos|dólares] [en total] [por favor] | Son cinco, por favor. | Son… | Son… | Son…
+role | Bạn là phục vụ bàn | You are the waiter | Trabajas de camarera
+step | b | ¿Me trae la cuenta, por favor? | Nói bạn mang ra ngay. | Say you will bring it right away. | Di que la traes enseguida. | [sí] [claro] [por supuesto] (enseguida|ahora mismo) [se la traigo] [señor] ;; [sí] [claro] se la traigo [enseguida|ahora mismo] | Claro, enseguida. | Claro, … | Claro, … | Claro, …
+step | b | ¿Cuánto es? | Nói tổng cộng bốn mươi lăm. | Say it is forty-five. | Di que son cuarenta y cinco. | [aquí tiene] [en total] son cuarenta y cinco [euros|pesos|dólares] [en total] | Son cuarenta y cinco. | Son… | Son… | Son…
+step | b | Muy bien. | Hỏi khách trả tiền mặt hay thẻ. | Ask how the guest will pay. | Pregunta cómo va a pagar. | (paga|va a pagar|desea pagar) (en efectivo o con tarjeta|con tarjeta o en efectivo) ;; (en efectivo o con tarjeta|con tarjeta o en efectivo) ;; cómo (va a|desea|quiere) pagar | ¿Paga en efectivo o con tarjeta? | ¿Paga…? | ¿Paga…? | ¿Paga…?
+close | b | Con tarjeta. Aquí tiene.
+case | b | Perdone, en la cuenta hay tres cafés y solo tomamos dos. | Hóa đơn tính thừa một cà phê. Hãy xin lỗi, xác nhận và nói cách sửa. | The bill has one coffee too many. Apologise, confirm and say how you will fix it. | Cobraron un café de más. Discúlpate, confirma y ofrece una solución.
+model | Disculpe, tiene razón. Fueron dos cafés, no tres. Le traigo la cuenta correcta enseguida.
+need | confirm | tiene razon ; dos cafes ; entiendo que ; no tres
+need | offer | le traigo ; la cambio ; lo corrijo ; corrijo la cuenta ; voy a corregir ; voy a cambiar ; enseguida ; ahora mismo ; cuenta correcta
+
+@ work-cli-cita | clientes | A2 | 🗓️ | Đặt và đổi lịch hẹn | Booking and moving an appointment | Dar y cambiar una cita
+goal | Bạn đề xuất giờ hẹn, đổi lịch và xác nhận lại. | You suggest a time, move the appointment and confirm it. | Propones una hora, cambias la cita y la confirmas.
+char | a | Sara | female | asistente | organized, kind
+char | b | Miguel | male | cliente | busy, polite
+scene | Đổi lịch | Moving the appointment | Cambiar la cita
+guide | Hãy để ý cách Sara nhắc lại ngày giờ. | Notice how Sara repeats the day and time. | Fíjate en cómo Sara repite el día y la hora.
+b | Buenos días. Tengo una cita el lunes, pero no puedo ir. | Chào chị. Tôi có hẹn thứ hai nhưng không đến được. | Good morning. I have an appointment on Monday, but I can't go.
+a | No hay problema. ¿Qué día le conviene? | Không sao ạ. Hôm nào tiện cho anh? | No problem. What day suits you?
+b | El miércoles por la tarde. | Chiều thứ tư. | Wednesday afternoon.
+scene | Xác nhận | Confirming | Confirmar
+guide | Nghe hai giờ hẹn và câu xác nhận. | Listen to the two times and the confirmation. | Escucha las dos horas y la confirmación.
+a | Tengo libre a las cuatro o a las cinco y media. | Em còn trống bốn giờ hoặc năm rưỡi. | I have four o'clock or half past five.
+b | A las cuatro, por favor. | Bốn giờ nhé. | Four o'clock, please.
+a | Perfecto. Su cita es el miércoles a las cuatro. | Vâng. Lịch của anh là thứ tư lúc bốn giờ. | Perfect. Your appointment is on Wednesday at four.
+b | Muchas gracias por el cambio. | Cảm ơn chị đã đổi giúp. | Thank you very much for the change.
+word | la cita | lịch hẹn | appointment
+word | ¿Qué día le conviene? | Hôm nào tiện cho anh/chị? | What day suits you?
+word | por la tarde | buổi chiều | in the afternoon
+word | libre | còn trống | free
+word | cambiar la cita | đổi lịch hẹn | move the appointment
+word | el cambio | sự thay đổi | the change
+choice | Lịch mới là khi nào? | When is the new appointment? | ¿Cuándo es la nueva cita? | El miércoles a las cuatro | El lunes a las cuatro | El miércoles a las cinco y media | Sara xác nhận el miércoles a las cuatro. | Sara confirms el miércoles a las cuatro. | Sara confirma el miércoles a las cuatro.
+choice | Vì sao khách gọi? | Why does the client call? | ¿Por qué llama el cliente? | No puede ir el lunes | No sabe la dirección | Quiere otra cosa | Khách nói no puedo ir. | The client says no puedo ir. | El cliente dice que no puede ir el lunes.
+open | Hỏi khách hôm nào tiện. | Ask what day suits the client. | Pregunta qué día prefiere. | qué día le (conviene|viene bien|queda bien|va bien) ;; qué día (prefiere|puede|quiere) [usted] [venir] | ¿Qué día le conviene? | ¿Qué día le…? | ¿Qué día le…? | ¿Qué día le…?
+open | Xác nhận lịch hẹn thứ sáu lúc mười giờ. | Confirm the appointment for Friday at ten. | Confirma la cita del viernes a las diez. | [perfecto] [entonces] [le confirmo] su cita es el viernes a las diez [de la mañana] ;; [perfecto] [entonces] (le confirmo|confirmo) (la|su) cita (el|para el) viernes a las diez [de la mañana] ;; [entonces] nos vemos el viernes a las diez [de la mañana] | Su cita es el viernes a las diez. | Su cita es… | Su cita es… | Su cita es…
+usted | Đổi sang usted: “¿Te viene bien el martes?” | Change it to usted: “¿Te viene bien el martes?” | Cámbialo a usted: “¿Te viene bien el martes?” | le (viene|va|queda) bien el martes ;; le conviene el martes | ¿Le viene bien el martes? | te thành le. | te becomes le. | te pasa a le.
+usted | Đổi sang usted: “Tu cita es mañana.” | Change it to usted: “Tu cita es mañana.” | Cámbialo a usted: “Tu cita es mañana.” | su cita es mañana ;; [usted] tiene [una|la] cita mañana | Su cita es mañana. | tu thành su. | tu becomes su. | tu pasa a su.
+transfer | Khách muốn đến sáng thứ ba. Hãy đề xuất chín giờ. | The client wants Tuesday morning. Suggest nine o'clock. | Quiere venir el martes por la mañana. Propón las nueve. | [el martes] (tengo libre|hay|tenemos|tengo) [un hueco|un espacio] [el martes] a las nueve [de la mañana] ;; (le viene bien|le conviene|le va bien|le queda bien|puede) [el martes] a las nueve [de la mañana] | ¿Le viene bien a las nueve? | ¿Le viene bien…? | ¿Le viene bien…? | ¿Le viene bien…?
+role | Bạn sắp lịch cho khách | You arrange appointments | Organizas las citas
+step | b | Buenos días. Quisiera cambiar mi cita. | Nói không sao và hỏi hôm nào tiện. | Say it is no problem and ask what day suits. | Di que no hay problema y pregunta el día. | [buenos días] [claro] [no hay problema] [por supuesto] qué día (le conviene|le viene bien|le queda bien|le va bien|prefiere|puede) | No hay problema. ¿Qué día le conviene? | ¿Qué día le…? | ¿Qué día le…? | ¿Qué día le…?
+step | b | El jueves por la mañana. | Đề xuất mười giờ. | Suggest ten o'clock. | Propón las diez. | [muy bien] (le viene bien|le conviene|le va bien|le queda bien|puede) a las diez [de la mañana] ;; [muy bien] (tengo libre|tengo|hay|tenemos) [un hueco|un espacio] a las diez [de la mañana] | ¿Le viene bien a las diez? | ¿Le viene bien…? | ¿Le viene bien…? | ¿Le viene bien…?
+step | b | Sí, perfecto. | Xác nhận thứ năm lúc mười giờ. | Confirm Thursday at ten. | Confirma el jueves a las diez. | [perfecto] [muy bien] [entonces] [le confirmo] su cita es el jueves a las diez [de la mañana] ;; [perfecto] [entonces] (le espero|lo espero|la espero|nos vemos|le esperamos|le confirmo) el jueves a las diez [de la mañana] | Su cita es el jueves a las diez. | Su cita es… | Su cita es… | Su cita es…
+close | b | Muchas gracias. Hasta el jueves.
+case | b | Vine a mi cita de las cuatro y me dicen que es mañana. | Khách đến nhầm ngày do lỗi xác nhận. Hãy xin lỗi, xác nhận lại và đề xuất giờ khác. | The client came on the wrong day because of a mix-up. Apologise, confirm and suggest another time. | Hubo un error con el día. Discúlpate, confirma y propón otra hora.
+model | Lo siento mucho por la confusión. Su cita está para mañana a las cuatro. Si prefiere, puedo atenderle hoy a las cinco.
+need | confirm | su cita ; a las cuatro ; entiendo que ; manana a las
+need | offer | si prefiere ; si quiere ; puedo atender ; podemos atender ; hoy a las ; otra hora ; le viene bien ; le conviene ; puedo ofrecer
+
+@ work-cli-precio | clientes | A2 | 🏷️ | Báo giá và xác nhận đơn | Giving a price and confirming an order | Precio y pedido
+goal | Bạn báo giá, nói điều gì đã gồm và xác nhận đơn hàng. | You give a price, say what it includes and confirm the order. | Das un precio, explicas qué incluye y confirmas el pedido.
+char | a | Diego | male | vendedor | clear, patient
+char | b | Beatriz | female | clienta | careful, polite
+scene | Hỏi giá | Asking the price | Preguntar el precio
+guide | Hãy để ý cách nói giá đã gồm gì. | Notice how the price and what it includes are explained. | Fíjate en cómo explica el precio y lo que incluye.
+b | ¿Cuánto cuesta el envío? | Phí giao hàng bao nhiêu? | How much is delivery?
+a | Cuesta cinco. Si compra más de cincuenta, es gratis. | Năm ạ. Nếu mua trên năm mươi thì miễn phí. | It is five. If you spend more than fifty, it is free.
+b | ¿Y el precio incluye los impuestos? | Giá đã gồm thuế chưa? | And does the price include tax?
+a | Sí, señora, todo está incluido. | Vâng, đã gồm hết ạ. | Yes, madam, everything is included.
+scene | Xác nhận đơn | Confirming the order | Confirmar el pedido
+guide | Nghe Diego nhắc lại đơn hàng. | Listen to Diego repeat the order. | Escucha cómo Diego repite el pedido.
+b | Entonces quiero dos camisas azules. | Vậy tôi lấy hai áo sơ mi xanh. | Then I want two blue shirts.
+a | Le confirmo: dos camisas azules, sesenta en total. | Em xác nhận: hai áo xanh, tổng cộng sáu mươi. | To confirm: two blue shirts, sixty in total.
+b | Sí, es correcto. | Vâng, đúng rồi. | Yes, that's right.
+a | Las recibirá el viernes. | Chị sẽ nhận hàng thứ sáu. | You will receive them on Friday.
+word | el envío | giao hàng | delivery
+word | gratis | miễn phí | free
+word | los impuestos | thuế | tax
+word | incluido | đã bao gồm | included
+word | el pedido | đơn hàng | order
+word | en total | tổng cộng | in total
+choice | Khi nào giao hàng miễn phí? | When is delivery free? | ¿Cuándo es gratis el envío? | Con más de cincuenta | Con más de cinco | Los viernes | Diego nói más de cincuenta. | Diego says más de cincuenta. | Diego dice más de cincuenta.
+choice | Khách mua gì? | What does the customer buy? | ¿Qué compra la clienta? | Dos camisas azules | Dos camisas rojas | Una camisa azul | Diego xác nhận dos camisas azules. | Diego confirms dos camisas azules. | Diego confirma dos camisas azules.
+open | Nói phí giao hàng là năm. | Say delivery is five. | Di que el envío cuesta cinco. | el envío (cuesta|es|vale|son) cinco [euros|pesos|dólares] ;; (cuesta|vale|son) cinco [euros|pesos|dólares] | El envío cuesta cinco. | El envío cuesta… | El envío cuesta… | El envío cuesta…
+open | Xác nhận tổng cộng sáu mươi, đã gồm thuế. | Confirm it is sixty in total, tax included. | Confirma que son sesenta en total con impuestos incluidos. | [le confirmo] (son|es) sesenta [euros|pesos|dólares] [en total] [con] [los] impuestos incluidos ;; [le confirmo] [el total es] sesenta [en total] [con] [los] impuestos incluidos | Son sesenta en total, impuestos incluidos. | Son… en total, … | Son… en total, … | Son… en total, …
+usted | Đổi sang usted: “¿Necesitas algo más?” | Change it to usted: “¿Necesitas algo más?” | Cámbialo a usted: “¿Necesitas algo más?” | (necesita|desea|quiere) [usted] algo más ;; (necesita|desea) [usted] alguna otra cosa | ¿Necesita algo más? | necesitas thành necesita. | necesitas becomes necesita. | necesitas pasa a necesita.
+usted | Đổi sang usted: “Te confirmo el pedido.” | Change it to usted: “Te confirmo el pedido.” | Cámbialo a usted: “Te confirmo el pedido.” | le confirmo (el|su) pedido | Le confirmo el pedido. | te thành le. | te becomes le. | te pasa a le.
+transfer | Khách mua ba quyển sách, tổng cộng ba mươi. Hãy xác nhận. | The customer buys three books, thirty in total. Confirm it. | Compra tres libros por treinta. Confírmalo. | (le confirmo|confirmo|entonces|entonces son) tres libros [son] treinta [euros|pesos|dólares] [en total] ;; son tres libros [por] treinta [euros|pesos|dólares] [en total] | Le confirmo: tres libros, treinta en total. | Le confirmo: … | Le confirmo: … | Le confirmo: …
+role | Bạn trả lời khách hàng | You help a customer | Atiendes a una clienta
+step | b | ¿Cuánto cuesta esta camisa? | Nói giá ba mươi. | Say it costs thirty. | Di que cuesta treinta. | [esta camisa] (cuesta|vale|son) treinta [euros|pesos|dólares] [señora] | Cuesta treinta. | Cuesta… | Cuesta… | Cuesta…
+step | b | ¿Con impuestos? | Nói đã gồm hết. | Say everything is included. | Di que todo está incluido. | sí [señora] [todo está incluido|están incluidos|impuestos incluidos|todo incluido|con impuestos] ;; todo está incluido ;; [sí] los impuestos están incluidos | Sí, todo está incluido. | Sí, todo… | Sí, todo… | Sí, todo…
+step | b | Bien, quiero dos. | Xác nhận hai áo, sáu mươi. | Confirm two shirts for sixty. | Confirma dos camisas por sesenta. | [perfecto] [muy bien] [entonces] [le confirmo] [son] dos camisas [son] [por] sesenta [euros|pesos|dólares] [en total] | Le confirmo: dos camisas, sesenta en total. | Le confirmo: … | Le confirmo: … | Le confirmo: …
+close | b | Sí, es correcto. Gracias.
+case | b | En la página dice cincuenta y ustedes me cobran sesenta. | Giá trên trang và giá tính tiền khác nhau. Hãy xin lỗi, xác nhận giá đúng và đề xuất cách giải quyết. | The website price and the charge differ. Apologise, confirm the right price and suggest a solution. | El precio de la página y el cobro son distintos. Discúlpate, confirma el precio y ofrece una solución.
+model | Disculpe el error. Tiene razón, el precio correcto es cincuenta. Le devuelvo la diferencia ahora mismo.
+need | confirm | tiene razon ; el precio ; cincuenta ; entiendo que ; el correcto
+need | offer | le devuelvo ; le devolvemos ; puedo devolver ; podemos devolver ; la diferencia ; le cobro ; ahora mismo ; enseguida ; le ofrezco ; puedo ofrecer
+
+@ work-cli-queja | clientes | B1 | 🎧 | Xử lý phàn nàn về đơn giao trễ | A complaint about a late order | Una queja por un pedido tardío
+goal | Bạn xin lỗi, hỏi số đơn và cho khách hai cách giải quyết. | You apologise, ask for the order number and give two solutions. | Te disculpas, pides el número de pedido y das dos soluciones.
+char | a | Paula | female | agente | patient, sincere
+char | b | Óscar | male | cliente | annoyed but polite
+scene | Nghe phàn nàn | Listening to the complaint | Escuchar la queja
+guide | Hãy để ý Paula xin lỗi trước, rồi mới hỏi thông tin. | Notice that Paula apologises first, then asks for details. | Fíjate en que Paula primero se disculpa y después pide datos.
+b | Buenas tardes. Mi pedido debía llegar el lunes y hoy es jueves. | Chào chị. Đơn của tôi phải tới hôm thứ hai mà hôm nay đã thứ năm. | Good afternoon. My order was due on Monday and today is Thursday.
+a | Siento mucho el retraso, señor. ¿Me da el número de pedido? | Em rất xin lỗi vì giao trễ. Anh cho em số đơn hàng ạ. | I am very sorry for the delay, sir. Could you give me the order number?
+b | Sí, es el cuatro dos siete. | Vâng, bốn hai bảy. | Yes, it is four two seven.
+scene | Hai cách giải quyết | Two solutions | Dos soluciones
+guide | Nghe hai cách giải quyết và câu cảm ơn. | Listen to the two solutions and the thanks. | Escucha las dos soluciones y el agradecimiento.
+a | Gracias. El paquete llega mañana. También puede cancelar el pedido. | Cảm ơn anh. Hàng sẽ tới ngày mai. Anh cũng có thể hủy đơn. | Thank you. The parcel arrives tomorrow. You can also cancel the order.
+b | No, prefiero esperar hasta mañana. | Thôi, tôi chờ tới mai. | No, I prefer to wait until tomorrow.
+a | De acuerdo. No le cobramos el envío. | Vâng. Bên em không tính phí giao hàng. | All right. We will not charge you for delivery.
+b | Se lo agradezco. | Cảm ơn chị. | I appreciate it.
+word | el retraso | sự chậm trễ | delay
+word | el número de pedido | số đơn hàng | order number
+word | el paquete | gói hàng | parcel
+word | cancelar | hủy | cancel
+word | cobrar | tính tiền | charge
+word | se lo agradezco | tôi xin cảm ơn | I appreciate it
+choice | Khách chọn cách nào? | Which solution does the customer choose? | ¿Qué solución elige el cliente? | Esperar hasta mañana | Cancelar el pedido | Hablar con otra persona | Khách nói prefiero esperar. | The customer says prefiero esperar. | El cliente dice prefiero esperar.
+choice | Khách không phải trả khoản nào? | What does the customer not have to pay? | ¿Qué no paga el cliente? | El envío | El paquete | Los impuestos | Paula nói no le cobramos el envío. | Paula says no le cobramos el envío. | Paula dice no le cobramos el envío.
+open | Xin lỗi khách vì giao trễ. | Apologise for the delay. | Discúlpate por el retraso. | (siento|lamento) [mucho] el retraso [señor|señora] ;; lo siento [mucho] por el retraso [señor|señora] ;; (le pido disculpas|disculpe|disculpas) por el retraso ;; disculpe el retraso | Siento mucho el retraso. | Siento mucho… | Siento mucho… | Siento mucho…
+open | Hỏi số đơn hàng một cách lịch sự. | Politely ask for the order number. | Pide el número de pedido con cortesía. | (me da|me dice|me puede dar|me puede decir|puede darme|puede decirme|podría darme|podría decirme) (el|su) número de [su] pedido [por favor] ;; cuál es (el|su) número de pedido [por favor] | ¿Me da el número de pedido, por favor? | ¿Me da…? | ¿Me da…? | ¿Me da…?
+usted | Đổi sang usted: “¿Puedes esperar un momento?” | Change it to usted: “¿Puedes esperar un momento?” | Cámbialo a usted: “¿Puedes esperar un momento?” | (puede|podría) [usted] esperar un momento [por favor] | ¿Puede esperar un momento? | puedes thành puede. | puedes becomes puede. | puedes pasa a puede.
+usted | Đổi sang usted: “Te llamo mañana.” | Change it to usted: “Te llamo mañana.” | Cámbialo a usted: “Te llamo mañana.” | (le|lo|la) llamo mañana ;; mañana (le|lo|la) llamo | Le llamo mañana. | te thành le (hoặc lo, la). | te becomes le (or lo, la). | te pasa a le (o lo, la).
+transfer | Gói hàng bị hỏng. Hãy xin lỗi và đề xuất gửi gói khác. | The parcel is damaged. Apologise and offer to send another. | El paquete llegó roto. Discúlpate y ofrece enviar otro. | (lo siento [mucho]|disculpe|le pido disculpas) (le (enviamos|envío|mandamos|mando)|podemos enviarle|puedo enviarle|le podemos enviar|le puedo enviar) otro [paquete] [mañana|hoy] | Lo siento mucho. Le enviamos otro. | Lo siento… Le enviamos… | Lo siento… Le enviamos… | Lo siento… Le enviamos…
+role | Bạn chăm sóc khách hàng | You work in customer service | Trabajas en atención al cliente
+step | b | Mi pedido no ha llegado. | Xin lỗi và hỏi số đơn hàng. | Apologise and ask for the order number. | Discúlpate y pide el número de pedido. | (lo siento [mucho]|siento [mucho] el retraso|disculpe|lamento el retraso) [señor] (me da|me dice|me puede dar|puede darme|podría darme|cuál es) (el|su) número de pedido [por favor] | Lo siento mucho. ¿Me da el número de pedido? | Lo siento… ¿Me da…? | Lo siento… ¿Me da…? | Lo siento… ¿Me da…?
+step | b | Es el cuatro dos siete. | Cảm ơn và nói hàng tới ngày mai. | Thank him and say it arrives tomorrow. | Da las gracias y di que llega mañana. | [muchas] [gracias] [señor] (llega|llegará|va a llegar) mañana ;; [muchas] [gracias] [señor] (el paquete|su paquete|el pedido|su pedido) (llega|llegará|va a llegar) mañana | Gracias. El paquete llega mañana. | Gracias. … llega… | Gracias. … llega… | Gracias. … llega…
+step | b | ¿Y si ya no lo quiero? | Nói khách có thể hủy đơn. | Say the customer can cancel the order. | Di que puede cancelar el pedido. | [entonces] [si quiere] [también] [usted] puede cancelar[lo] [el pedido|su pedido] ;; [entonces] [si quiere] (lo cancelamos|cancelamos el pedido) ;; puede cancelarlo | Puede cancelar el pedido. | Puede cancelar… | Puede cancelar… | Puede cancelar…
+close | b | De acuerdo, prefiero esperar. Gracias.
+case | b | Es la segunda vez que llega tarde. Quiero hablar con su jefe. | Khách bực vì trễ lần thứ hai và muốn gặp quản lý. Hãy xin lỗi, xác nhận vấn đề và đề xuất bước tiếp theo. | The customer is upset about a second delay and wants the manager. Apologise, confirm the problem and suggest the next step. | Es el segundo retraso y quiere hablar con el jefe. Discúlpate, confirma el problema y propón el siguiente paso.
+model | Le pido disculpas, señor. Entiendo que es la segunda vez y que está molesto. Puedo pasarle con mi jefa ahora o, si prefiere, ella le llama hoy.
+need | confirm | segunda vez ; entiendo que ; comprendo que ; el retraso ; tiene razon
+need | offer | puedo pasar ; le paso ; si prefiere ; si quiere ; le llama ; le llamamos ; puedo ofrecer ; le ofrezco ; podemos

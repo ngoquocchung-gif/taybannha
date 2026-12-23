@@ -20,7 +20,7 @@ def styles(path):
 
 def main():
     bad = []
-    files = sorted(WEB.glob('*.css')) + sorted(WEB.glob('*.html')) + sorted((WEB / 'vocab6000' / 'assets' / 'css').glob('*.css'))
+    files = sorted(WEB.glob('*.css')) + sorted(WEB.glob('*.html'))
     for path in files:
         css = styles(path)
         bad += [f'{path.name}: {m.group(0)}' for m in PHYSICAL.finditer(css)]

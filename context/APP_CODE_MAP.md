@@ -17,6 +17,10 @@
 | Luyện nói, nghe, viết, trắc nghiệm với AI | `bot/webapp/{speaking,listening,writing,quiz}.js`, `bot/webapp/practice_core.js`, `bot/system/practice_web.py` | `test_practice_web.py`, `e2e_skills.py` |
 | Gọi giáo viên | Mục 5.2 | `test_live_teacher.py`, `test_live_call.mjs`, `e2e_live.py` |
 | Phiên dịch | Mục 5.3 | `test_live_interpreter.mjs`, `test_interpreter_calls.mjs`, `test_interpreter_history.py`, `e2e_live.py` |
+| Từ vựng | `bot/content/es/vocab.json`, `tools/gen_vocab.py`, `tools/vocab_src/`, `bot/system/words.py`, `words_audio.py`, `words_web.py`, `bot/webapp/palabras*`, `src/word_audio.js`, `src/tts_queue.js`, `src/wav.js` | `test_words.py`, `test_word_client.mjs`, `e2e_words.py` |
+| Thư viện cộng đồng | `src/community.js`, `bot/webapp/community_lib.js`, `bot/webapp/comunidad.html`, `comunidad.js`, `bot/system/community_library.py`, `community_web.py`, `tools/community-library-worker/` | `test_community_library.py`, `test_community_worker.mjs`, `e2e_community.py` |
+| Free, PRO, video thưởng | `bot/product.json` (`free`), `src/premium.js`, `src/ads.js`, `SessionGate` trong `src/app.js`, `bot/webapp/live_call.js`, `android/app/src/main/java/vn/vozneli/spanish/AdsSwitchPlugin.java` | `test_rewarded_sessions.mjs`, `test_pro_billing.mjs`, `test_ads_switch.mjs`, `e2e_pro.py` |
+| Tiếng Tây Ban Nha cho công việc | `tools/career_src/`, `tools/gen_career.py`, `bot/content/es/career.json`, `bot/system/career.py`, `career_web.py`, `bot/webapp/trabajo.html`, `trabajo.js`, `trabajo_api.js`, `leccion.js` | `test_career.py`, `e2e_pro.py` |
 | Ô bài tập dùng chung | `bot/webapp/es_ui.js`, `bot/webapp/es_ui.css` | `e2e_vozneli.py` |
 | Chấm câu | `bot/content/es/grading.json`, `bot/content/es/bank.json`, `bot/webapp/es_grader.js`, `bot/system/es_grader.py`, `tools/es_grade_cli.cjs` | `test_es_grader.py`, `test_error_taxonomy.py` |
 | Ôn lỗi, thử thách nói, luyện nhanh | `bot/webapp/practica.html`, `bot/webapp/practice_es.js`, `bot/system/error_review.py`, `bot/system/clock.py` | `test_error_review.py` |
@@ -26,7 +30,7 @@
 | Hướng dẫn, quyền riêng tư, điều khoản | `src/guide.js`, `src/privacy.html`, `src/terms.html` | `test_i18n.py` |
 | Build APK debug | `.github/workflows/android.yml`, `tools/build.py`, `android/` | `test_packaging.py` |
 
-Route đang mở: `/webapp/profesor` (thêm `?topic=`), `/webapp/interprete`, `/webapp/sonidos`, `/webapp/speaking`, `/webapp/listening`, `/webapp/writing`, `/webapp/quiz`, `/webapp/leccion?id=…`, `/webapp/crear` (thêm `?localize=<id bài>`), `/webapp/grammar`, `/webapp/practica?mode=review|speak|quick` (thêm `&goal=`, `&skill=`).
+Route đang mở: `/webapp/palabras`, `/webapp/comunidad`, `/webapp/trabajo` (thêm `?mode=review`), `/webapp/profesor` (thêm `?topic=`), `/webapp/interprete`, `/webapp/sonidos`, `/webapp/speaking`, `/webapp/listening`, `/webapp/writing`, `/webapp/quiz`, `/webapp/leccion?id=…`, `/webapp/crear` (thêm `?localize=<id bài>`), `/webapp/grammar`, `/webapp/practica?mode=review|speak|quick` (thêm `&goal=`, `&skill=`).
 
 ### Kiểm thử
 
@@ -38,10 +42,12 @@ python3 tools/e2e_vozneli.py
 python3 tools/e2e_ai_lesson.py
 python3 tools/e2e_skills.py
 python3 tools/e2e_live.py
+python3 tools/e2e_words.py
+python3 tools/e2e_community.py
+python3 tools/e2e_pro.py
 ```
 
 `test_all.sh` không cần trình duyệt, mạng hay key. `e2e_vozneli.py` cần Playwright và Chromium, chặn mọi địa chỉ ngoài máy. Test của tính năng đang tắt nằm ở `tools/pending/`, không chạy trong CI; bảng bước mở lại ở `tools/pending/README.md`.
-
 
 > **Vai trò của tài liệu:** Bản đồ điều hướng mã nguồn để AI xác định đúng khu vực, đúng luồng phụ thuộc và yêu cầu người dùng cung cấp đúng các file cần thiết trước khi sửa. Tài liệu này không thay thế source code, không phải đặc tả bất biến, và không cho phép AI sửa dựa trên suy đoán.
 >
@@ -112,9 +118,9 @@ ANDROID APP (Capacitor)
     ├── models.json                 Hạt giống bộ chọn model Gemini (chép từ bot/models.json)
     └── src/worker.js               Worker quản lý Pyodide, HTTP/API, lưu bền
         ├── vendor/pyodide/*        Pyodide/WASM và wheel (chỉ các file trong PYODIDE_FILES)
-        └── bot.zip                 Được tạo bởi tools/build.py (không còn dữ liệu 6000 từ)
+        └── bot.zip                 Được tạo bởi tools/build.py
             ├── bot/commands/*      Router/handler các tính năng học
-            ├── bot/system/*        Nghiệp vụ, AI, SQLite, TTS, Live, 6000 từ
+            ├── bot/system/*        Nghiệp vụ, AI, SQLite, TTS, Live
             ├── bot/webapp/*        HTML/JS/CSS và dữ liệu WebApp
             └── shims/*             pyshims: app_runtime + compatibility layers
 ```
@@ -132,10 +138,9 @@ src/app.js
             ├─ giải nén bot.zip vào /app (sau khi dữ liệu đã nạp)
             ├─ registerJsModule('appbridge')
             ├─ import app_runtime
-            ├─ app_runtime.boot(meta)  meta: tz_offset, build, www (gốc URL để đọc dữ liệu 6000 từ qua HTTP)
             │    ├─ nạp biến môi trường và sys.path
             │    ├─ apply patches cho môi trường app (gồm _v6_reader, bản AI async)
-            │    ├─ khởi tạo schema của learner/billing/teacher_memory/vocab6000
+            │    ├─ khởi tạo schema của learner/billing/teacher_memory
             │    ├─ nạp cache model registry + apply_to_config (không chặn boot)
             │    ├─ tạo Transport, Dispatcher và API routes
             │    └─ đánh dấu runtime ready
@@ -176,7 +181,6 @@ src/app.js WebApp.open(url)
   → Worker message type='http'
   → app_runtime.handle_http() / _handle_http()
   → route được đăng ký từ system.live_webapp.add_routes(app)
-  → handler trong live_webapp.py / vocab6000_web.py / vocab6000_smart_web.py
   → dữ liệu SQLite hoặc file dữ liệu tĩnh
   → response trả về iframe
 ```
@@ -185,14 +189,12 @@ src/app.js WebApp.open(url)
 
 | Nơi lưu | Dùng cho | File/điểm cần đọc khi thay đổi |
 |---|---|---|
-| SQLite `/app/bot/data/` (IDBFS) | Hồ sơ học, tiến độ, từ vựng, bài học, session, lịch sử, 6000 từ, job tạo bài và các bảng service | `src/worker.js`, `pyshims/app_runtime.py`, `bot/system/learner.py` và module sở hữu bảng cụ thể |
+| SQLite `/app/bot/data/` (IDBFS) | Hồ sơ học, tiến độ, từ vựng, bài học, session, lịch sử, job tạo bài và các bảng service | `src/worker.js`, `pyshims/app_runtime.py`, `bot/system/learner.py` và module sở hữu bảng cụ thể |
 | IndexedDB `vozneli_chat` (v1, store `msgs`) | Lưu kho bài/chat UI phía app | `src/app.js` (`Store`) |
-| IndexedDB `vozneli_vocab` (v1, store `kv`) | Dữ liệu 6000 từ phía WebApp | `bot/webapp/vocab6000/*`, `src/backup_pack.js` |
 | SQLite bảng `learning_*` | Learning Hub: `learning_activity_events` (event học chung, chống trùng), `learning_module_state` (ảnh chụp tiến độ Ngữ pháp WebApp), `learning_plans`/`learning_plan_tasks`/`learning_plan_settings` (Kế hoạch hôm nay) | `bot/system/learning_hub.py` (schema tạo trong `learner.init_db()`) |
 | `localStorage` | Gemini keys, Cloudflare settings, tên, trạng thái màn hình/onboarding và một số tuỳ chọn app; `vz_models_snapshot` (bản sao bộ chọn model, không chứa key), `vz_ai_usage_js` (đếm lượt gọi AI từ WebApp, 14 ngày); `vz_learning_events_pending_v1` (hàng chờ gửi lại event học của WebApp) | `src/app.js` (khối `LS`, `appKeys`, `renderSettings`, `onboarding`, `Models`, `AIUsageJS`) |
 | Thư mục `vz_persist/` trong thư mục dữ liệu app (`Filesystem` `DATA` = `getFilesDir()`): `keys.json`, `quota.json`, `content.vozbackup` (không audio, ≤ 18 MB) | Bản chụp để Google Android Auto Backup giữ qua gỡ/cài lại; app tự khôi phục khi mở lần đầu (`restorePersisted()`) | `src/persist.js`, `src/app.js` (`pushKeys`, `persistContent`, `restorePersisted`, `applyBackup`), `src/premium.js` (`saveQuota`, `adoptQuota`), `android/app/src/main/res/xml/backup_rules.xml`, `data_extraction_rules.xml` |
 | Tệp `.vozbackup` (ZIP do người dùng xuất) | Sao lưu đầy đủ: `manifest.json`, `vozneli.db`, `idb/*.json` + `blobs/…`, `localStorage.json` (trừ key/token) | `src/backup_pack.js`, `src/app.js` (`exportFull`, import), `pyshims/app_runtime.py` (`import_db` an toàn) |
-| JSON files trong `bot/webapp/vocab6000/data/` | Từ vựng, topic, plan, dialogues, expressions, quiz và smart data của 6000 từ | Các module `bot/webapp/vocab6000/modules/*` và API 6000 từ |
 | File assets/job | WAV/ảnh/bài AI được lưu trên thiết bị | `bot/system/lesson_factory.py`, `bot/system/vip_lesson.py`, `bot/system/backup.py` |
 
 **Cảnh báo tương thích:** README ghi rõ một số tên cột/nguồn có chữ `telegram` là tên cũ nhưng phải giữ để tương thích dữ liệu/backup; không tự ý đổi tên.
@@ -207,7 +209,7 @@ src/app.js WebApp.open(url)
 |---|---|---|
 | `src/` | App shell, UI, worker, bridge, ads, token màu `tokens.css` | Đọc khi sửa giao diện chính, luồng WebView, bridge, native integration |
 | `bot/commands/` | Các Router/handler cho chức năng học kiểu chat | Đọc module command tương ứng với feature |
-| `bot/system/` | Nghiệp vụ dùng chung, AI, DB, TTS, giáo viên Live, lesson, 6000 từ | Đọc module chịu trách nhiệm dữ liệu/logic liên quan |
+| `bot/system/` | Nghiệp vụ dùng chung, AI, DB, TTS, giáo viên Live, lesson | Đọc module chịu trách nhiệm dữ liệu/logic liên quan |
 | `bot/webapp/` | Các WebApp HTML/JS/CSS và dữ liệu | Đọc trang đang chạy và các script trực tiếp được trang nạp |
 | `pyshims/` | Runtime app, appchat, aiohttp shim và compatibility modules cho Pyodide | Đọc khi sửa lớp tích hợp Python/Pyodide, router, dispatcher hoặc transport |
 | `tools/` | Build, kiểm tra, test E2E, sinh icon/assets | Đọc đúng script build/test liên quan |
@@ -230,9 +232,6 @@ src/app.js WebApp.open(url)
 | `src/inpage.js` | Bridge và fetch API cho WebApp iframe, `window.AppWebView` (gồm `models`, `usage`, `friendlyError`, `showAlert/showConfirm/showPopup` dùng sheet của app qua `AppHost.dialog`, `session.status/ensure(feature)` → `AppHost.sessionStatus/ensureSession` (video thưởng), `openKeyVideo()` → `AppHost.openKeyVideo`); shim `speechSynthesis` → plugin `TextToSpeech`, tiếng Anh chọn giọng nữ/nam theo `utterance.gender`, không có thì luân phiên | Sửa WebApp API, session/headers, fetch, file/blob/audio bridge, giọng đọc máy |
 | `src/persist.js` | `window.AppPersist` (key/bộ đếm ghi thêm vào Block Store qua plugin `PersistStore`, đăng ký ở `MainActivity`; repo GitHub phải có `PersistStorePlugin.java`, thiếu thì build lỗi): ghi/đọc `vz_persist/{keys.json,quota.json,content.vozbackup}` bằng `Filesystem` (ghi file tạm rồi đổi tên), chỉ ghi sau `arm()` (chờ bước khôi phục xong để không đè bản cũ bằng dữ liệu rỗng), chặn gói > 18 MB, tối thiểu 20 phút/lần; chỉ chạy trong app Android | Sửa việc giữ dữ liệu sau gỡ/cài lại, thêm dữ liệu cần giữ |
 | `src/backup_pack.js` | `window.EatBackup`: ZIP/CRC32 thuần JS, `pack/unpack` `.vozbackup`, `dumpDb/restoreDb` IndexedDB, lọc key bí mật; `idbUsage`, `previewPruneAudio`, `pruneAudio` (chỉ store `audio`) | Sửa sao lưu/khôi phục, đo dung lượng, dọn audio bài cũ |
-| `src/word_audio.js` | `window.AppWordAudio`: audio 200 từ/chủ đề của 6000 từ – IndexedDB `vozneli_word_audio`, tải mọi file có sẵn khi vào mục Từ vựng, tạo bằng một lượt TTS khi học chủ đề (chia đôi nếu đọc sót), nén Ogg Opus, gửi kho chung, cắt đoạn của một từ để phát |
-| `src/premium.js` | `window.AppPro`: gói PRO – bản miễn phí không giới hạn số buổi khi `freeLimit`/`freeInterp` = 0 (`unlimited()`, mặc định), mỗi buổi `free*Min` = 4 phút; đếm lượt (`vz_pro_quota_v1`) chỉ khi đặt > 0, trạng thái gói (`vz_pro_state_v1`), `beforeApi/afterApi` (gọi từ `AppHost.apiFetch`), trang PRO toàn màn hình `#proWall` (`.pw*`), huy hiệu `[data-pro-badge]`/dải `[data-pro-strip]` (`paintBadges`), thanh toán Google Play qua plugin RevenueCat `Purchases` (chỉ khi có plugin + `app.config.json → pro.rcKey`; gói `m12`/`m3`), hẹn giờ hết hạn `scheduleExpiry`/`recheck`, `Ads.setPremium`; ticket video thưởng `Tickets` (`vz_pro_tickets_v1`, loại `teacher`/`voice`, `ready→reserved→used`, đặt chỗ ở `beforeApi`, dùng/hoàn ở `afterApi`/`/end`), API `AppPro.tickets.{required,available,grant}` | Sửa gói PRO, lượt miễn phí, trang trả phí, thanh toán |
-| `src/premium.js`, `src/app.js`, `src/inpage.js`, `src/index.html` (phần **Career English**) | `premium.js`: `LOCKED.career_english`, `const CAREER = 'career_english'`, `careerApi(url)` (so khớp theo đoạn đường dẫn sau khi giải mã), `jsonCareerLocked()`, cổng trong `beforeApi` đặt TRƯỚC `if (method !== 'POST') return null;`, `status().careerLocked`. `app.js`: `careerBlocked(path)` (`WebApp.open`/`onLoad`/`mapWebAppUrl`), `LH_MODULE.career_english`, `ROUTES`, lớp dự phòng 402 trong `AppHost.apiFetch`. `inpage.js`: banner thiếu API key cho `career_english.html`. `index.html`: thẻ `data-webapp="/webapp/career-english"` + `data-pro-badge="career_english"` ở tab Học (không thêm tab thứ 6) | Sửa khóa PRO Career English, thẻ ở tab Học, chặn mở trang/API (Mục 7.27) |
 | `src/i18n.js` | `window.AppI18n`: registry 40 ngôn ngữ, nạp catalog `i18n/<locale>/app.json` theo chuỗi fallback, `t()`/`fmt`/`plural`, lưu `vz_lang` (một **ngôn ngữ sử dụng**: `lang()`, `setLang()`; `ui()`/`support()`/`native()` luôn trả cùng mã; `migrate()` gộp dữ liệu cũ ba ngôn ngữ một lần), `apply()` cho `data-i18n`, `lang/dir` RTL | Thêm/sửa chuỗi giao diện, đổi ngôn ngữ, RTL, định dạng ngày/số |
 | `src/worker.js` | Protocol Worker, Pyodide boot, IDBFS persistence, HTTP, calls, native bridge, Live one-shot | Sửa runtime, lưu DB, call worker, HTTP, voice one-shot |
 | `src/privacy.html` | Mẫu chính sách quyền riêng tư; chữ lấy từ khóa `priv.*` (`data-i18n`, `data-i18n-html`); build điền chỗ trống → `www/privacy.html`. Cá nhân hiện nội dung trong bảng trượt `DocSheet` (đọc file này), file vẫn là trang công khai | Sửa nội dung/chính sách hiển thị trong app |
@@ -242,7 +241,6 @@ src/app.js WebApp.open(url)
 | File | Vai trò | Cần đọc khi |
 |---|---|---|
 | `pyshims/app_runtime.py` | Cầu nối chính; patch môi trường; Transport; Dispatcher; boot; API router; handle_update; handle_http; background loops (gồm `model-registry`); dashboard/insights; import/export DB (`import_db` kiểm tra + bản `preimport` + khôi phục khi lỗi); API key và Cloudflare test; `ensure_pillow`; bản AI async (`_install_async_ai`, `pyfetch`); `models_snapshot/models_refresh/models_report`, `ai_usage`, `storage_info`, `profile_settings`/`set_profile` (Cá nhân đổi hồ sơ học, `PROFILE_CHOICES`) | Sửa bất kỳ hợp đồng UI ↔ Python, Worker ↔ Python, routing, message transport, boot, background |
-| `pyshims/app_runtime.py` (phần `_install_async_ai`, **Career English**) | `synthesize_lesson(plan, language=None, _skip=())` bản async của `tts.synthesize_lesson` (đăng ký trong `table`): một request TTS mỗi nhóm lượt thoại, thất bại không tự gửi lại (`tts.TTSOnceError`), tự bỏ model không có gói miễn phí tối đa 4 lần. Trong Pyodide, AI/TTS chỉ chạy khi gọi qua `await asyncio.to_thread(...)` | Audio bài Career English không phát được trong app, lỗi TTS trên Pyodide (Mục 7.27) |
 | `pyshims/appchat/` | Mô phỏng thư viện hội thoại: Bot/Dispatcher/Router/filters/types/exceptions | Sửa loại message, markup, filter, callback, command dispatch |
 | `pyshims/aiohttp/web.py` | Tập con `aiohttp.web` cho route/API handler chạy trong Pyodide | Sửa cách đăng ký/dispatch HTTP, request/response/file response |
 | `pyshims/dotenv/` | Đọc `.env` trong runtime | Chỉ khi lỗi config/environment |
@@ -256,9 +254,7 @@ src/app.js WebApp.open(url)
 
 | Màn | DOM / route | Bố cục (trên → dưới) | Logic chính |
 |---|---|---|---|
-| Trang chủ | `#vHome`, `data-view="home"` | Khối gradient `.hero` (lời chào `#hello`/`#today`, `#levelBadge`; không còn chip chuỗi ngày/từ đã học và nút `#ctaToday`) → `#keyWarn` (`.keyban[data-keyban=home]`, chỉ hiện khi chưa có key) → (chỉ khi có) `#ctaReview`/`#inbox` (không còn thẻ "Tiếp tục học" – đã bỏ 17/12/2026, đừng thêm lại) → **Luyện nhanh** `.quick .tile` (4: Từ vựng `[data-vhub]` · Luyện nói · **Luyện nghe** · Bài học AI; ô Từ vựng mở bảng Từ vựng) → `.teacher-card` (nền đêm, có huy hiệu PRO `[data-pro-badge=teacher]`) → `#nativeSlot`; 6000 từ vào từ ô Từ vựng ở Luyện nhanh | `Home` trong `src/app.js`; dữ liệu qua `Data` và `Server.call('dashboard'/'insights')`. `#ctaReview` hiện tổng mục đến hạn mọi module và mở sheet Ôn tập tổng hợp (`data-lp=review`, bỏ `data-cmd`) |
 | Học tập | `#vLearn`, `data-view="learn"` | Thanh tab `nav#learnTabs.jump` (2 nút `data-slide="lSkills|lAi"`) → `#learnKeyWarn` (khi chưa có key) → vùng vuốt NGANG (không còn thẻ "Đang học dở") `#learnPager.hpager` (CSS scroll-snap, mỗi trang `.hpage` rộng 100%): trang **Luyện kỹ năng** `#lSkills` (`.skills.five`, lưới 6 cột: 3 ô trên + 2 ô rộng dưới: Ngữ pháp `data-webapp="/webapp/grammar"`, Luyện nghe, Luyện nói, Luyện viết, Kiểm tra – 4 ô `data-tile="menu:*"` mở TRANG RIÊNG qua `SKILL_PAGES`, không còn menu chat; không có ô `menu:vocab`) → trang **Bài học AI** `#lAi` (`.ai-grid` 2 ô: Bài học của tôi `?tab=mine`, Tạo bài mới `?tab=create`). Không còn mục Kho bài `#lLib`, ô Thư viện bài và ô Xưởng tạo bài. | `Hubs.refreshLearn()` (chỉ còn `AppPro.paintBadges()`); `Hubs.vocabSheet()` + `Hubs.vocabStat()` (bảng Từ vựng `.vh-*`: 3 số liệu, 3 bước Ôn từ đến hạn `#/review` · Học từ mới `#/learn` · Dùng từ cùng gia sư `Chat.tile('menu:vocab')`, công cụ Mindmap `#/mindmap` · 30 chủ đề `#/topics` · Công cụ luyện `#/more` · Từ hôm nay `Chat.command('/tumoi')`) mở từ ô `[data-vhub]` ở Trang chủ; dữ liệu `Data.dash.v6` |
-| Tiến độ | `#vProgress`, `data-view="progress"` | `Progress.render()` vẽ: `.pg-card.pg-hero` **Tổng quan** (3 KPI + trình độ → mục tiêu) → thẻ chỉ số phụ → `#pgHub` (`LearnHub.fillProgress`: **Kế hoạch hôm nay**, **Ôn tập tổng hợp**, **Hồ sơ năng lực (theo bằng chứng)** + nút Báo cáo tuần/tháng; lỗi API chỉ hiện thẻ "Thử lại", phần cũ vẫn đúng) → **7 ngày qua** → **Năng lực theo kỹ năng** → **Điểm cần cải thiện** → **Lộ trình 6000 từ** | `Progress`, `LearnHub` trong `src/app.js`; `dashboard()` và `insights()` trong `app_runtime.py`; `/api/learning/overview|plan|review|report` |
 | Cá nhân | `#vSettings`, `data-view="settings"` | `renderSettings()` vẽ thanh tab `nav#setTabs.jump[role=tablist]` (6 nút `data-slide="sProfile|sLearn|sLook|sAi|sData|sHelp"`, đứng yên ở đầu màn, nút đang xem tự cuộn vào giữa) → vùng vuốt NGANG `#setPager.hpager.spager` (CSS scroll-snap; mỗi trang `section.hpage.spage` rộng 100% và tự cuộn DỌC riêng; `#vSettings` không còn tự cuộn dọc, từ 15/12/2026): trang **Hồ sơ** `#sProfile` = `.prof-head` (gradient) → thẻ PRO `.pro-card#fPro[data-pro]` (`proCardHtml()`) → Hồ sơ (`#fName` + `#fSave`, danh sách `.pf-row` chạm-để-đổi `#pfLevel #pfTarget #pfGoal #pfTeacher #pfCorrection #pfSupport` → `pickProfile()` mở sheet → `Prof.set()` → RPC `set_profile`; không còn mở màn chat `menu:settings`) → trang **Học tập & nhắc học** `#sLearn` (`#fV6Set`, `#pfDaily`, `#fRemind`, công tắc `#fReviewRemind #fAutoAudio #fShowTrans` → `set_profile`, `#fNotif`) → trang **Giao diện** `#sLook` (`#fLang` **Ngôn ngữ sử dụng** – một lựa chọn cho toàn app, mở thẳng danh sách ngôn ngữ `LangSheet.open`; `#fTheme` sáng/tối) → trang **Dịch vụ AI** `#sAi` (`.ai-status`, `#fKeys`, `.btn2` `#fKeyCheck #fKeyHow`, dòng gợi ý `.key-tip` nạp nhiều key, `#fKeyRes`, `div#fCfBox.subcard.cf-box` (luôn mở, đầu khung `.sc-head`; từ 17/12/2026 không còn gập) chứa `#fCfTok #fCfAcc #fCfTest #fCfSave #fCfHow #fCfRes` (`#fCfHow` mở mục Hướng dẫn `image`), `details#fUsageBox`; không còn hiện tên model Gemini; mục Quảng cáo `#fAdFree #fPrivacy`, khi bật, nằm cuối trang này) → trang **Dữ liệu** `#sData` (`#fStorageBox #fExport #fImport #fFile #fReport #fPolicy #fClearChat`) → trang **Trợ giúp** `#sHelp` (`.help-grid` `#fStart #fGuide #fKeyGuide #fFaq` + `.app-info`) | `renderSettings()`, `Prof`, `PF`, `pickProfile()` trong `src/app.js`; `profile_settings`/`set_profile` trong `pyshims/app_runtime.py` + `src/worker.js`; mở lại tab → `Prof.load()` đọc lại CSDL (đổi trong chat cũng hiện đúng). `AppHost.cloudflareHelp('settings')` chuyển sang trang `#sAi` (`renderSettings.go`), mở `#fCfBox` rồi cuộn tới `#fCfTok`. Mỗi lần vẽ lại, `renderSettings()` giữ trang đang xem và vị trí cuộn từng trang; vào lại tab Cá nhân (`UI.show` đặt `renderSettings.reset`) thì về trang Hồ sơ |
 | Bài học đang học | `#vLesson` | `#lessonKeyWarn` (khi chưa có key) → `#screen` | `Chat`/`Lesson` trong `src/app.js`; `src/pretty.js` render message |
 | Kho bài đã học | `#vLibrary` | `.lib-top` dính trên cùng (`#libSearch #libChips #libDays`) → `#libList` | `Library`/`Store` trong `src/app.js`; IndexedDB |
@@ -266,7 +262,7 @@ src/app.js WebApp.open(url)
 
 **Thông báo chưa có API key:** mọi phần tử `[data-keyban="home|learn|tutor|lesson"]` được `renderKeyBanners()` (`src/app.js`, gần `appKeys()`) vẽ bằng `keyBannerHtml()`: dòng tiêu đề bấm được `.kb-head` (`data-kb="toggle"`), mặc định thu gọn; mở rộng (`.keyban.open`) mới hiện `.kb-body` gồm 1 câu lý do, 2 nút cạnh nhau `data-kb="enter|studio"` (`KeySheet.open()` / mở `AISTUDIO_URL` bằng `openExternal`) và nút `data-kb="video"` chiếm cả hàng bên dưới (`KeyVideo.open()`); hướng dẫn chi tiết nằm ở trang hướng dẫn mục `key` (Cá nhân → Lấy API key). Thẻ lỗi key của Gia sư AI (`app.lesson.nhap_api_key_cach_lay_key`, `.pe-studio`) và Cá nhân → Dịch vụ AI (`#fKeyStudio`) cũng dùng nút mở Google AI Studio. Gọi lại ở `UI.show()`, `Home.refresh()`, `pushKeys()` và sự kiện `storage`; có key → `hidden`. CSS `.keyban` trong `src/app.css` (cạnh `.notice`). Popup `KeySheet` chỉ có ô dán/nhập key (`.ks-form`: nút Dán, `#ksInput`, nút Lưu key) + thanh tiến độ 0/3; khi đã có key thì thêm danh sách key.
 
-**Design System:** `src/tokens.css` giữ nguyên mọi giá trị cũ (6000 từ và WebApp dùng chung), chỉ **thêm** biến: `--k-streak`, `--r-2xl`, `--sh-soft`, `--sh-lift`, `--g-hero` (gradient indigo → tím cho khối nổi bật), `--g-night` (nền đêm cho giáo viên/Live), `--c-on-hero*`, `--c-hero-*`. `src/app.css` viết lại phần 1–4 (thành phần, khung app, từng màn) và mục 10 (màn hình lớn/nhỏ); phần 5–9 (màn học `pretty.js`, trả lời/ghi âm, lớp phủ, Hướng dẫn, báo cáo/quảng cáo) giữ nguyên class, chỉ chỉnh bo góc/bóng.
+**Design System:** `src/tokens.css` giữ nguyên mọi giá trị cũ (WebApp dùng chung), chỉ **thêm** biến: `--k-streak`, `--r-2xl`, `--sh-soft`, `--sh-lift`, `--g-hero` (gradient indigo → tím cho khối nổi bật), `--g-night` (nền đêm cho giáo viên/Live), `--c-on-hero*`, `--c-hero-*`. `src/app.css` viết lại phần 1–4 (thành phần, khung app, từng màn) và mục 10 (màn hình lớn/nhỏ); phần 5–9 (màn học `pretty.js`, trả lời/ghi âm, lớp phủ, Hướng dẫn, báo cáo/quảng cáo) giữ nguyên class, chỉ chỉnh bo góc/bóng.
 
 ### 3.2. Điều hướng
 
@@ -279,7 +275,6 @@ src/app.js WebApp.open(url)
 - Trang vuốt ngang dùng chung `wirePager(pager, bar)` (`src/app.js`): nút `[data-slide]` của thanh tab → `scrollTo` theo `clientWidth` (đảo chiều khi `direction:rtl`), tab đang sáng đồng bộ theo vị trí cuộn (tạm khóa đến khi cuộn tới đúng trang khi bấm tab), thanh tab dài tự cuộn nút đang xem vào giữa; trả về `{go, goId}`. Dùng cho Học tập (`#learnTabs`/`#learnPager`, gắn một lần trong `setupNav()`) và Cá nhân (`#setTabs`/`#setPager`, gắn lại sau mỗi lần `renderSettings()` vì DOM được vẽ lại). CSS `.hpager/.hpage` (và `.spager/.spage` cho Cá nhân) trong `src/app.css`. Không còn thanh nhảy mục `data-jump` / `syncJump` cuộn dọc.
 - Vuốt ngang giữa 5 tab gốc: `setupSwipeNav()` (`src/app.js`, gọi cuối `setupNav()`) nghe `touchstart/touchmove/touchend/touchcancel` (passive) trên `#views`. Chỉ chạy khi đang ở tab gốc (`ROOTS`) và không có `#sheet`, WebApp, ảnh phóng to (`.zoom`) hay `body.typing`; bỏ qua cử chỉ bắt đầu trong 20 px sát mép màn hình (cử chỉ Back của hệ thống), trong `input/textarea/select/[contenteditable]`, thanh `.jump` và phần tử `[data-noswipe]`. Ý định ngang: |dx| > 1,5·|dy|; chốt khi |dx| ≥ 64 px hoặc vuốt nhanh (≥ 36 px, ≥ 0,5 px/ms). Vùng cuộn ngang bên trong (`.hpager`…) được ưu tiên: chỉ khi nó đang ở đầu/cuối theo hướng vuốt (đọc lúc chạm) thì cử chỉ mới sang tab kề (Học tập trang cuối → Gia sư AI, Cá nhân trang đầu → Tiến độ…). RTL đảo chiều theo `direction`. Lúc kéo, trang gốc dịch theo ngón tay (hệ số 0,35, tối đa 90 px) và hoàn về nếu không chốt; chốt thì `UI.show(view, dir)` (tham số `dir` tùy chọn) chạy hoạt ảnh `.sw-fwd`/`.sw-back` (tắt khi `prefers-reduced-motion`). Màn con (`lesson`, `library`, `guide`) không vuốt.
 - `src/index.html` chứa `data-*` và ID; `src/app.js` là nơi bind/catch events.
-- Bảng trượt (`#sheet`/`#sheetCard`, `sheet()`/`closeSheet()`): một bảng tại một thời điểm; bảng mở bảng khác thì bảng cũ gọi `onClose` (RemindSheet mở từ V6Sheet → đóng thì mở lại V6Sheet). Nút Back Android đóng bảng trước (`hardwareBack()`).
 
 **Khi sửa nút không hoạt động:** đọc cả `src/index.html` và vùng event delegation trong `src/app.js`; kiểm tra đúng thuộc tính `data-*`, không chỉ thay CSS/HTML.
 
@@ -316,7 +311,6 @@ src/app.js WebApp.open(url)
 | `bot/commands/review.py` | Ôn tập đến hạn, đánh giá Again/Hard/Good/Easy, nhắc ôn | `review_coach.py`, `srs.py`, `learner.py` |
 | `bot/commands/chat.py` | Hội thoại tự do, session/chat memory, prompt/TTS | `learner.py`, `ai.py`, `teacher.py`, `teacher_memory.py`, `language.py` |
 | `bot/commands/settings.py` | Hồ sơ, level, goal, sửa lỗi, language, teacher, audio, notification preferences | `learner.py`, `language.py`, `review_coach.py`, `menu.py` |
-| `bot/commands/vocab6000.py` | Entry/menu và gửi danh sách từ 6000 từ hàng ngày/tuần, archive, scheduled push; TTS lỗi chỉ báo bằng `c.answer(show_alert=True)` (không gửi tin chat; shim chỉ nhận lần `answer` đầu nên không trả lời callback trước khi tạo audio) | `vocab6000.py`, `tts.py`, `config.py`, `app_runtime.py` |
 
 ### 4.2. `bot/system/` — dịch vụ nghiệp vụ
 
@@ -349,26 +343,12 @@ src/app.js WebApp.open(url)
 | `live_teacher.py` | Prompt và cấu hình giáo viên Live, tool declarations/policy, session setup, handle tool/end | Gặp giáo viên, Live teacher, tool call |
 | `transcript_analysis.py` | Queue/phân tích transcript, validate, cập nhật lỗi và process loop | Phân tích phiên nói, lưu lỗi/đề xuất |
 | `translator_history.py` | Lưu/lấy lịch sử phiên dịch và cặp ngôn ngữ | Lịch sử phiên dịch |
-| `live_webapp.py` | Trang WebApp Live + API handlers cho teacher, translator, lesson AI, access/config | Hầu hết API WebApp không thuộc 6000 từ |
+| `live_webapp.py` | Trang WebApp Live + API handlers cho teacher, translator, lesson AI, access/config | Hầu hết API WebApp |
 | `vip_lesson.py` | Job tạo bài AI, validate/reuse, save image/asset, list/delete/cleanup | Tạo bài AI, kho bài AI, trạng thái job/ảnh |
 | `image.py` | Prompt/credential rotation/Cloudflare image generation | Tạo ảnh minh họa |
 | `backup.py` | Backup SQLite, prune, startup/run loop | Sao lưu và phục hồi |
 | `error_taxonomy.py` | Phân loại/chuẩn hóa lỗi ngôn ngữ | Tính năng phân tích lỗi, error insights |
 | `situations.py` | Danh mục tình huống và địa điểm roleplay; `group_name()`, `situation_title()` dịch nhãn theo `bot.situations.*` | Tình huống/địa điểm đóng vai |
-| `vocab6000.py` | Dataset access, state/progress, SM-2, favorites, quota và settings 6000 từ | Học/ôn tập/tiến độ 6000 từ và API state |
-| `vocab6000_ai.py` | AI enrichment, word forms, sentence validation, conversation chat | AI cho 6000 từ, ví dụ/đối thoại/chấm câu |
-| `vocab6000_l10n.py` | Nghĩa/ví dụ/tên chủ đề theo ngôn ngữ giải thích: tạo bằng AI khi cần, cache bảng `v6_l10n`, xóa cache, âm khó theo hồ sơ L1 | Nghĩa 6000 từ ngoài tiếng Việt (WebApp + chat) |
-| `vocab6000_pron.py` | Phoneme/pronunciation metadata | Phát âm và phân tích âm vị 6000 từ |
-| `vocab6000_smart.py` | Smart learning DB, FSRS, event/error intelligence, placement/palace/sentence logic | Các công cụ thông minh và tiến độ nâng cao 6000 từ |
-| `vocab6000_web.py` | Static handler và API `/api/v6/*` cơ bản | API state/review/favorite/settings/quiz/skill/time/backup |
-| `vocab6000_audio.py` | Audio 200 từ theo chủ đề: khóa file, catalog 30 chủ đề, yêu cầu đọc cả 200 từ trong một lượt (giọng + kiểu đọc Anh-Mỹ/Anh-Anh), căn từng từ theo khoảng lặng, dữ liệu tin "Nghe cả danh sách", dọn audio 20 từ/ngày cũ | `src/word_audio.js`, `bot/commands/vocab6000.py` |
-| `vocab6000_audio_web.py` | API `/api/v6/topic_audio/{catalog,part,word/{word_id}}` | `src/word_audio.js`, `src/app.js` (`WordVoice`) |
-| `vocab6000_smart_web.py` | API `/api/v6/s/*` cho smart tools | AI chat, events, settings, errors, placement, analytics, palace, sentence, pronunciation |
-| `career_catalog.py` | Danh mục Career English: 16 ngành + `custom` (chuyên môn, vai trò, tình huống, loại tài liệu, cặp vai nhập vai), `scope` an toàn (`medical`/`financial`/`legal`/`safety`/`aviation`), `CATALOG_VERSION`, mở rộng bằng `DATA_DIR/career_catalog_extra.json` | Thêm/sửa ngành, vai trò, tình huống |
-| `career_english_ai.py` | Prompt, validator, vòng gọi AI sửa lỗi tối đa 2 lần (`ask`, async), `ai_usage`, `CRITERIA` (9 tiêu chí), `ERROR_TYPES`, `SCOPE_RULES`/`SCOPE_FORBIDDEN`, `TEACHER_PERSONA` | Chất lượng/validate nội dung, chấm bài, an toàn lĩnh vực |
-| `career_english.py` | Lưu trữ và nghiệp vụ Career English: bảng `career_english_*`, hồ sơ nghề, outline lộ trình, tạo bài khi mở, chấm, hoàn thành, từ vựng + ôn, lớp phủ `l10n`, kiểm tra đầu vào, nhập vai, báo cáo, ghi Learning Hub (`_hub`) | Dữ liệu/luồng học Career English |
-| `career_english_audio.py` | Chọn giọng theo giới tính nhân vật, nhóm ≤ 2 người nói/request, nối WAV, `audioTimeline`, cache `DATA_DIR/career_audio/` | Audio bài Career English |
-| `career_english_web.py` | Route `GET /webapp/career-english` và `/api/career-english/*`; lỗi trả `{ok:false, error, message}` dịch qua `ce.err.*`; người dùng từ `_current_user()` | API Career English |
 
 ### 4.3. `learner.py` — lưu ý database
 
@@ -400,12 +380,8 @@ Không tự suy luận toàn bộ schema từ tên hàm; đọc câu lệnh SQL 
 | `/webapp/listening` | `bot/webapp/listening.html` | như trên + `listening.js` | `/api/practice/listening/*` |
 | `/webapp/writing` | `bot/webapp/writing.html` | như trên + `writing.js` | `/api/practice/writing/*` |
 | `/webapp/quiz` | `bot/webapp/quiz.html` | như trên + `quiz.js` | `/api/practice/quiz/*` |
-| `/webapp/career-english` | `bot/webapp/career_english.html` | `exam_core.js`, `practice_core.js`, `career_english.js`, `career_english_lesson.js`, `exam.css`, `practice.css`, `career_english.css` (Mục 5.7) | `/api/career-english/*` (`career_english_web.py`); chỉ PRO (khóa ở vỏ app) |
-| `/webapp/tu6000/` | `bot/webapp/vocab6000/index.html` | Module ES trong `bot/webapp/vocab6000/modules/` (vỏ: `app.js`), CSS `assets/css/app.css` + `skin.css`, token `src/tokens.css` | API: `vocab6000_web.py`, `vocab6000_smart_web.py`, các service vocab6000 |
 
 **Thu gọn/mở rộng hộp báo thiếu key:** vỏ app, `inpage.js` và `PX.keyBanner()` dùng chung `localStorage vz_keyban_open` (`1` = mở; mặc định thu gọn). Thêm hộp báo mới thì theo cùng khóa này, không để khung cao cố định chiếm vùng nội dung.
-
-
 
 ### 5.2. Trang gọi giáo viên
 
@@ -429,12 +405,6 @@ Không tự suy luận toàn bộ schema từ tên hàm; đọc câu lệnh SQL 
   - **Frontend**: `practice_core.js` thêm `PX.libLoad/libOpen/libReview/libMeta/libResume/libList/libBind` (thẻ "Tiếp tục bài đang làm" + danh sách + bảng chọn Tiếp tục/Làm lại/Xem lại); CSS `.px-lib/.px-lr/.px-resume/.px-lib-acts/.px-turn` trong `practice.css`. Mỗi trang có `openItem(it, mode)` + `review(it)` và màn xem lại riêng (không hỏi xác nhận khi Back: tự lưu + toast). Luyện viết: bản nháp theo từng đề trong `localStorage` (`px_writing_draft_v2`, khóa `draft_key`).
   - Test: `tools/test_practice_web.py` (165, có 4 mục "Kho bài").
 
-### 5.7. Trang Career English (Tiếng Anh chuyên ngành, chỉ PRO)
-
-- `career_english.html` nạp `exam_core.js` (EX), `practice_core.js` (PX), `career_english.js`, `career_english_lesson.js` và CSS `exam.css`/`practice.css`/`career_english.css`. `career_english.js`: khởi động + kiểm tra `AppWebView.pro` (`CE.proState`, khóa khi `onChange` báo hết hạn), màn Home / Ngành / Chuyên môn / Nghề tự nhập / Hồ sơ / Tạo lộ trình / Kiểm tra đầu vào / Lộ trình / Ôn từ / Báo cáo. `career_english_lesson.js`: một bài (tab Tổng quan, Từ vựng, Mẫu câu, Hội thoại, Nghe, Đọc, Nói, Viết, Nhập vai, Kiểm tra, Hoàn thành), phát audio gộp và từng đoạn theo `audioTimeline`.
-- Mọi chuỗi giao diện qua `Lx('ce.*')`/`Hx('ce.*')` (đủ 17 ngôn ngữ, không chữ Việt cứng); CSS dùng thuộc tính logic (RTL) và token màu `tokens.css` (sáng/tối/tự động, không có animation riêng); Back Android qua `PX.onBack`; không hiển thị tên model hay lỗi kỹ thuật.
-- Backend: `bot/system/career_english_web.py` → `career_english.py` → `career_english_ai.py` / `career_english_audio.py` / `career_catalog.py`; model `career_*` trong `bot/models.json`.
-
 ### 5.3. Phiên dịch
 
 - `bot/webapp/interprete.js`: giao diện, lịch sử, nghe lại, đồng hồ. Chuỗi `vz.ip.*`; lỗi kết nối `tl.*`.
@@ -454,7 +424,6 @@ Hai giao diện tạo bài khác nhau nhưng dùng chung một số thành phầ
 | Sinh prompt/lesson, lịch tạo lesson | — | `lesson_factory.py`, `ai.py`, `teacher.py`, có thể `image.py` |
 | Tạo ảnh | Frontend gọi API | `image.py` + Cloudflare/native HTTP integration ở `app_runtime.py` |
 
-
 **Không gộp hai kho bài hoặc hai luồng lưu chỉ vì nhãn giao diện tương tự.** Khi sửa, truy vết endpoint và hàm save/load thực tế để biết bài đang lưu ở đâu.
 
 ### 5.5. WebApp API route groups
@@ -473,122 +442,7 @@ API routes được đăng ký bởi `live_webapp.add_routes(app)`, sau đó `ap
 
 **Trang kỹ năng (`bot/system/practice_web.py`, không VIP):** `GET /api/practice/overview[?skill=]`, `POST /api/practice/tts`, `POST /api/practice/speaking/new|evaluate`, `POST /api/practice/listening/new|answer|import`, `GET /api/practice/listening/history|cloud`, `POST /api/practice/writing/new|submit`, `POST /api/practice/quiz/start|progress|finish`, `GET /api/practice/library`, `POST /api/practice/open`, `GET /api/practice/review` (Kho bài; chi tiết mục 5.6).
 
-**Career English (`bot/system/career_english_web.py`, chỉ PRO – khóa ở `AppPro.beforeApi`):** GET `/api/career-english/catalog`, `catalog/l10n`, `home`, `courses`, `courses/{id}`, `lessons/{id}`, `lessons/{id}/audio`, `lessons/{id}/audio/file`, `lessons/{id}/roleplay`, `terms`, `report`; POST `catalog/l10n`, `profiles`, `profiles/{id}`, `profiles/{id}/archive|level|test|course`, `tests/{id}/submit`, `lessons/{id}/progress|submit|practice|complete|l10n|audio|roleplay`, `roleplay/{id}/turn|finish`, `reviews`. Chi tiết: `docs/CAREER_ENGLISH.md` mục 12.
-
-**6000 từ cơ bản (`bot/system/vocab6000_web.py`):**
-
-- `/api/v6/state` (GET), `/api/v6/review` (POST), `/api/v6/favorite` (POST), `/api/v6/settings` (GET/POST), `/api/v6/quiz` (POST), `/api/v6/skill` (POST), `/api/v6/time` (POST), `/api/v6/word/{word_id}/enrich` (GET), `/api/v6/word/{word_id}/cached` (GET), `/api/v6/backup` (GET/POST).
-- Không còn route tĩnh `/webapp/tu6000*` trong Python (`app_runtime._build_routes()` chỉ lấy `/api/*`). Trang 6000 từ là file tĩnh `www/webapp/vocab6000/index.html` do `src/app.js` ROUTES và `tools/build.py` ROUTE_MAP ánh xạ. `_NO_CACHE`, `_err`, `_user` vẫn giữ vì `vocab6000_smart_web.py` import.
-
-**6000 từ smart (`bot/system/vocab6000_smart_web.py`):**
-
-- `/api/v6/l10n` (GET `?lang=` / POST) — cache nghĩa theo ngôn ngữ giải thích (đăng ký ở đây, service `vocab6000_l10n.py`).
-- `/api/v6/s/state`, `/api/v6/s/events`, `/api/v6/s/settings`, `/api/v6/s/errors`, `/api/v6/s/placement`, `/api/v6/s/weekly`, `/api/v6/s/analytics`, `/api/v6/s/palace`, `/api/v6/s/sentence`, `/api/v6/s/elaborate/{word_id}`, `/api/v6/s/chat/start`, `/api/v6/s/chat/turn`, `/api/v6/s/chat/end`, `/api/v6/s/chat/history`, `/api/v6/s/pron`.
-
 Khi sửa API: đọc cả frontend gọi API, file handler đăng ký route, module service được gọi và `src/inpage.js`/`pyshims/app_runtime.py` nếu lỗi nằm trên đường truyền.
-
----
-
-## 6. BẢN ĐỒ 6000 TỪ — MINDMAP / HỌC TỪ / SMART LEARNING
-
-### 6.1. Một nguồn duy nhất
-
-Trang 6000 từ chỉ có **một lớp source**: `bot/webapp/vocab6000/`:
-
-- `bot/webapp/vocab6000/index.html` — entry (nạp `../../tokens.css`, `assets/css/app.css`, `assets/css/skin.css`, rồi `modules/app.js`).
-- `bot/webapp/vocab6000/modules/app.js` — vỏ app (thay bản gốc cũ không còn được dùng).
-- `bot/webapp/vocab6000/modules/home.js`, `modules/learn.js` — Trang Hôm nay và luồng học từng từ.
-- `bot/webapp/vocab6000/assets/css/skin.css` — lớp giao diện phủ trên `app.css`, dùng token của `src/tokens.css`.
-
-`tools/build.py` copy `bot/webapp/` → `www/webapp/`, patch URL/inpage.js, chèn token/theme; **không còn bước chép đè**. Sửa file trong `bot/webapp/` là thay đổi đi thẳng vào APK sau khi build lại.
-
-### 6.2. Router/UI hiện hành
-
-`modules/app.js` điều hướng theo hash (`#/dashboard`, `#/topics`, `#/mindmap`, `#/more`, `#/analytics`, `#/settings` và các trang con/công cụ). Các phần chính:
-
-- `ICON` + `ico(name)`: bộ icon SVG nét mảnh dùng cho thanh trên và thanh tab (back, search, theme, home, book, map, grid, chart).
-- `TABS`: Hôm nay · Chủ đề · Mindmap · Luyện tập · Tiến độ. Thanh tab `.bottom` kiểu thanh tab app chính (bo góc trên 22 px, ô biểu tượng `b` tô nền khi chọn, chừa `--nav-gap` 8 px dưới nhãn).
-- Vuốt ngang giữa 5 tab (giống `setupSwipeNav()` của vỏ app): `setupSwipe()` (gắn một lần ở `boot`, nghe `touchstart/move/end/cancel` passive trên `document`) chỉ chạy ở màn gốc trong `ROOTS`, không chạy khi `body.searching|kb|learning|focus`, có `.modal-bg` hoặc `.gradebar`; bỏ qua cử chỉ bắt đầu trong 20 px sát mép, trong `input/textarea/select/[contenteditable]`, sơ đồ `.mm-wrap` (kéo sơ đồ) và `[data-noswipe]`; vùng cuộn ngang bên trong (`.tabs`, `.mm-tools`) được ưu tiên tới khi chạm đầu/cuối. Ý định ngang |dx| > 1,5·|dy|, chốt khi |dx| ≥ 64 px hoặc vuốt nhanh; lúc kéo `#view` dịch theo ngón tay (0,35, ≤ 90 px). Chốt → `go('#/<tab kề>')` (như bấm tab, có bước lùi) và `swipeIn()` chạy hoạt ảnh `.sw-fwd/.sw-back` (`skin.css`, tắt khi giảm chuyển động, đảo khi RTL). Màn con không vuốt.
-- Chạy trong app (`embedded` = `AppWebView.inApp`, `<html class="in-app">`): không có thanh trên riêng (back/tiêu đề/đổi sáng tối); `.top.top-app` chỉ là nút tìm từ `.top-search` hiện ở màn trong `SEARCH_ON` (dashboard, topics, more – `body.with-search`); tìm kiếm mở `.searchbar` có nút Hủy `.search-x` (`toggleSearch()`); tiêu đề mỗi màn gửi lên khung bằng `setTitle()` → `AppWebView.setTitle`. Ngoài app vẫn dùng `.top` cũ.
-- Lùi màn: `navStack` + `trackNav()` (hash cùng màn – cùng phần trước `?` – thay mục trên cùng, không thêm bước), `navBackStep()` (`location.replace(absHash(...))`, URL tuyệt đối), `goBack()` (= `go.back`: lùi `navStack`, hết thì `AppWebView.back()` để vỏ app đóng khung/về nơi mở, ngoài app về `#/dashboard`), `go.replace(hash)` (thay màn hiện tại, dùng cho "Học tiếp"). Module con thoát bằng `go.back()` (vd. ✕ và "Quay lại" ở `learn.js`), không gọi cứng `#/dashboard`.
-- `renderTopics()`: 30 chủ đề dạng lưới ô `section.tgroup` > `.tgrid` > `a.ttile` (`topicTile()`: biểu tượng `.tt-ic`, số `.tt-no`, tên `.tt-nm`, tên tiếng Anh `.tt-en`, thanh tiến độ + `.tt-pc`), màu nhóm `TOPIC_ACC` (A–E → `--k-*`). `topicRow()` (`home.js`) vẫn dùng ở Hôm nay.
-- `MORE` + `renderMore()`: trang **Luyện tập** dạng lưới ô (bàn cờ). `MORE` là mảng nhóm `[tên nhóm, ghi chú, màu nhấn var(--k-*), [[icon, tên, mô tả, href]]]`, 6 nhóm: Luyện hằng ngày, Ghi nhớ, Nghe & Phát âm, Vận dụng, Kiểm tra & Đánh giá, Cá nhân. Render `section.pgroup` > `.pgroup-head` + `.pgrid` > `a.ptile`. Thêm/bớt công cụ: sửa mảng `MORE`, route tương ứng trong `route()`.
-- `renderSettings()`: **Cài đặt** chia nhóm thẻ với helper `seg()` (nút chọn phân đoạn), `setRow()` (dòng icon + tiêu đề + gợi ý + điều khiển; tùy chọn `stack`/`danger`), `setGroup()`, `pushRow()` (công tắc nhắc học + giờ). Nhóm: Hiển thị & giọng đọc; Mục tiêu học; Ôn tập thông minh; Dữ liệu & sao lưu; mục Giấy phép thu gọn. Vẫn gọi đúng API store cũ (`setPref`, `setSettings`, `setSmart`, `exportBackup`, `importBackup`, `resetLocal`, `setConsent`).
-- `tidyIntro()`: chạy sau mỗi lần render; thẻ `.card` đầu trang có `h2` chữ thường được gắn class `intro`, `h2` thành `eyebrow`, bỏ emoji đầu — làm đầu trang các công cụ con gọn, đồng nhất mà không sửa từng module.
-- Tiến độ (`analytics`): chèn 3 ô điều hướng (Báo cáo tuần, Bản đồ, Chỉ số) trước `renderAnalytics`.
-
-`skin.css` (khối Hôm nay `.hero` dùng `--g-hero`/`--sh-lift`, ô `.tile`/`.ptile`/`.ttile` tô màu nhạt theo `--k`/`--acc` như ô Luyện nhanh của Trang chủ) gồm **Phần 1** – lớp dùng chung cho mọi trang con (card/intro/eyebrow, btn, chip, tabs dạng phân đoạn, select, item, stat, bar, opt, details.more, toast, modal) và **Phần 2** – màn riêng (tiles, hero, minis, wordrow, topicrow, learn, `pgroup/pgrid/ptile`, `set-group/set-row/set-ic/set-ctl/set-btns/set-note`, `.seg`, `.switch`, whero, mindmap) + media ≤520px. Tên class `.stack` đã có nghĩa khác trong `app.css` — dòng cài đặt xếp dọc dùng `.set-row.stacked`.
-
-File chính:
-
-- `bot/webapp/vocab6000/index.html`: entry.
-- `bot/webapp/vocab6000/modules/app.js`: vỏ app hiện hành.
-- `bot/webapp/vocab6000/modules/home.js`: Trang Hôm nay.
-- `bot/webapp/vocab6000/modules/learn.js`: luồng học từng từ, grade Again/Hard/Good/Easy.
-- `bot/webapp/vocab6000/modules/l10n.js`: nghĩa/ví dụ/tên theo ngôn ngữ giải thích (`L10n`); module nào hiện nghĩa phải đi qua đây, không đọc thẳng `meaning_vi`. Chuỗi giao diện dùng `Lx('v6.…')` (`util.js`).
-- `bot/webapp/vocab6000/modules/*`: module chức năng.
-- `bot/webapp/vocab6000/assets/css/app.css`: style gốc.
-- `bot/webapp/vocab6000/assets/css/skin.css`: lớp giao diện mới.
-- `bot/webapp/app-theme-light.css`, `app-ui.css`: style phủ cho nhóm WebApp khác của app (theo chế độ Sáng/Tối của app).
-
-### 6.3. Bản đồ module 6000 từ
-
-| Module | Vai trò theo code/import/cách sử dụng | Khi cần mở |
-|---|---|---|
-| `modules/app.js` (vỏ app) | Router, shell, tabs/nav, điều hướng, mount các màn | Sửa điều hướng/tab/layout gốc |
-| `modules/home.js` | Dashboard hôm nay, tiến độ nhanh, từ và topic gợi ý | Sửa Trang Hôm nay |
-| `modules/learn.js` | Học từ mới/ôn tập theo phiên, phát âm, chấm nhớ | Sửa màn học từng từ |
-| `modules/vocabulary.js` | Nạp index/topic/word và tra cứu từ | Sửa lookup/dataset contract |
-| `modules/storage.js` | Local/API state, record/review/favorite/settings/persistence | Sửa lưu tiến độ, đồng bộ, backup hoặc cache |
-| `modules/engine.js` | Logic lập phiên/engine chọn từ hoặc state học | Sửa thứ tự/chọn từ/plan; đọc call sites |
-| `modules/statistics.js` | Counts, streak, topic stats, daily progress/queues | Sửa dashboard/analytics/quota học |
-| `modules/spaced-repetition.js` | Status/mastery/grade labels và lịch ôn phía frontend | Sửa Again/Hard/Good/Easy, hiển thị trạng thái ôn |
-| `modules/pronunciation.js` | Phát audio/pronunciation frontend | Sửa phát âm trong 6000 từ |
-| `modules/audio.js` | Audio utilities | Sửa xử lý/điều khiển audio |
-| `modules/search.js` | Search UI và results | Sửa tìm từ/toàn cục |
-| `modules/mindmap.js` | Render/interaction Mindmap | Sửa sơ đồ tư duy/zoom/pan/layout |
-| `modules/flashcards.js` | Flashcards và daily review card pools | Sửa thẻ từ/ôn tập |
-| `modules/quiz.js` | Quiz/testing UI | Sửa quiz |
-| `modules/listening.js` | Listening lab | Sửa bài nghe 6000 từ |
-| `modules/speaking.js` | Speaking lab | Sửa luyện nói 6000 từ |
-| `modules/conversation.js` | Communication practice | Sửa thực hành giao tiếp/đối thoại |
-| `modules/dashboard.js` | `renderAnalytics`, `renderFavorites` | Sửa Tiến độ/Yêu thích; Trang Hôm nay nằm ở `home.js` |
-| `modules/enrich.js` | Gọi/đọc dữ liệu enrichment cho từ | Sửa ví dụ/cụm bổ sung/AI enrichment |
-| `modules/recall.js` | Active recall | Sửa tự nhớ lại |
-| `modules/reverse.js` | Reverse mindmap | Sửa bản đồ ngược |
-| `modules/semantic.js` | Semantic network | Sửa mạng ngữ nghĩa |
-| `modules/palace.js` | Memory palace | Sửa cung điện trí nhớ |
-| `modules/knowledge.js` | My Knowledge Map | Sửa bản đồ kiến thức cá nhân |
-| `modules/contrast.js` | Contrast learning | Sửa học phân biệt/cặp dễ nhầm |
-| `modules/errors.js` | Error intelligence UI | Sửa hệ thống lỗi |
-| `modules/examples.js` | User's own examples | Sửa ví dụ do người học tạo |
-| `modules/pronlab.js` | Pronunciation lab | Sửa phòng lab phát âm |
-| `modules/plisten.js` | Progressive listening | Sửa nghe tăng dần |
-| `modules/chat.js` | AI conversation UI | Sửa hội thoại AI 6000 từ |
-| `modules/placement.js` | Placement test | Sửa kiểm tra đầu vào |
-| `modules/session.js` | Today's session và weekly review UI | Sửa buổi học và tổng kết tuần |
-| `modules/smartdash.js` | `renderInsights`, `renderChallenge` | Sửa Chỉ số thông minh/Thử thách |
-| `modules/wordsmart.js` | Smart word card | Sửa thẻ từ thông minh |
-| `modules/util.js` | DOM/render/helper functions dùng chung | Sửa UI helper dùng chung |
-| `modules/errors.js` | Error handling/UI for learning data | Lỗi trong công cụ học thông minh |
-
-> Bảng trên là bản đồ điều hướng theo module, không phải phân tích từng hàm. Trước khi sửa, xem import/export và API call thực tế trong module tương ứng.
-
-### 6.4. Dữ liệu 6000 từ
-
-`bot/webapp/vocab6000/data/` chứa JSON data, không phải source logic. Dữ liệu này **không** nằm trong `bot.zip`: build chỉ chép sang `www/webapp/vocab6000/data/`; trong app, `vocab6000._json` được thay bằng `_v6_reader` (file local nếu có, không thì `pyodide.http.open_url(<www>/webapp/vocab6000/data/<tên>)`, cache theo tên). Các nhóm chính:
-
-- `index.json`: chỉ mục/lookup tổng.
-- `topics.json`: cấu trúc chủ đề.
-- `plan.json`: kế hoạch học.
-- `vocabulary/topic-01.json` … `topic-30.json`: dữ liệu từ theo topic.
-- `dialogues/topic-01.json` … `topic-30.json`: dữ liệu hội thoại.
-- `expressions/topic-01.json` … `topic-30.json`: cụm/tổ hợp diễn đạt.
-- `quizzes/topic-01.json` … `topic-30.json`: câu hỏi/quiz theo topic.
-- `smart/contrast.json`, `pron.json`, `relations.json`, `visuals.json`, `smart_report.json`: dữ liệu hỗ trợ smart/phoneme/semantic/visual.
-- `build_report.json`, `packs_report.json`: báo cáo build/dataset.
-
-Khi sửa nội dung từ hoặc dữ liệu: yêu cầu các JSON topic cụ thể liên quan và `index.json`/`topics.json` khi cần; không cần upload toàn bộ 120 file data. Khi sửa engine, ưu tiên module JS/Python/API, không yêu cầu data hàng loạt.
 
 ---
 
@@ -689,11 +543,9 @@ Chọn đúng nhóm theo yêu cầu:
 - `src/worker.js`
 - `pyshims/app_runtime.py`
 
-**Nếu 6000 từ:**
-- `bot/webapp/vocab6000/modules/pronunciation.js`
-- `bot/webapp/vocab6000/modules/audio.js`
-- `bot/webapp/vocab6000/modules/learn.js` (nếu phát âm ở luồng học)
-- API/Pron service 6000 từ nếu audio được tạo qua backend
+- `bot/webapp/modules/pronunciation.js`
+- `bot/webapp/modules/audio.js`
+- `bot/webapp/modules/learn.js` (nếu phát âm ở luồng học)
 
 **Nếu Live teacher/translator:** đọc thêm page/script tương ứng trong Mục 5; không gộp TTS thường với Live audio.
 
@@ -727,10 +579,6 @@ Xem Mục 5.3. Bắt buộc: `bot/webapp/interprete.js`, `bot/webapp/live_interp
 
 **Mở rộng:** `bot/system/lesson_factory.py`, `bot/system/ai.py`, `bot/system/image.py`, `pyshims/app_runtime.py` (Cloudflare/native HTTP), `tools/build.py`.
 
-
-
-
-
 ### 7.14. Xưởng tạo bài từng bước
 
 **Bắt buộc:**
@@ -753,42 +601,6 @@ Xem Mục 5.3. Bắt buộc: `bot/webapp/interprete.js`, `bot/webapp/live_interp
 
 **Mở rộng:** `bot/webapp/vip_lesson_core.js`, `bot/webapp/lesson_view.js`, `bot/system/live_webapp.py`, `bot/system/vip_lesson.py`, `tools/pending/e2e_image.py`.
 
-### 7.16. 6000 từ — Home / Mindmap / học từ / review / search
-
-| Yêu cầu | Bắt buộc |
-|---|---|
-| Giao diện Home / tab / routing | `bot/webapp/vocab6000/modules/app.js`, `bot/webapp/vocab6000/modules/home.js`, `bot/webapp/vocab6000/assets/css/skin.css` |
-| Màn Học từ | `bot/webapp/vocab6000/modules/learn.js`, `bot/webapp/vocab6000/modules/app.js`, `bot/webapp/vocab6000/modules/storage.js`, `vocabulary.js`, `flashcards.js`, `pronunciation.js` tùy behavior |
-| Mindmap | `bot/webapp/vocab6000/modules/mindmap.js`, `bot/webapp/vocab6000/assets/css/skin.css`, `src/tokens.css`; thêm router `app.js` |
-| 30 chủ đề / danh sách từ | `modules/vocabulary.js`, `modules/statistics.js`, `modules/storage.js`, data topic JSON liên quan |
-| Flashcards / ôn tập | `modules/flashcards.js`, `modules/spaced-repetition.js`, `modules/storage.js`, `modules/statistics.js` |
-| Phát âm 6000 từ | `modules/pronunciation.js` (`Pron.speak`: từ có audio chủ đề đúng giọng → `Clips.play`, còn lại giọng máy), `src/word_audio.js`, `src/inpage.js` (`AppWebView.wordAudio`, shim giọng máy), `modules/audio.js`; thêm `learn.js` nếu từ màn học; phía Python `bot/system/vocab6000_audio.py`, `vocab6000_audio_web.py` (AI_CONTEXT_CORE 4.21b) |
-| "Nghe cả danh sách" + nút 🔊 thẻ lật (Từ vựng hôm nay) | `bot/commands/vocab6000.py` (`v6:listaudio`), `bot/system/vocab6000_audio.py` (`list_meta`, `spoken`), `pyshims/appchat/types.py` + `pyshims/app_runtime.py` (`meta`), `src/pretty.js` (`wordList`), `src/app.js` (`WordVoice`, `Chat.press`), `src/word_audio.js`, `src/app.css` (`.v6grid/.v6w`) |
-| Tạo / tải / gửi audio 200 từ của chủ đề | `src/word_audio.js`, `bot/system/vocab6000_audio.py`, `vocab6000_audio_web.py`, `bot/system/tts.py` (`synthesize(voice=)`, `voice_map`, `tts_timeout`), `src/community.js`, `bot/webapp/vocab6000/modules/{learn,pronunciation,app}.js`, Worker `wordaudio` |
-| Search | `modules/search.js`, `modules/vocabulary.js`, `modules/util.js` |
-| Dashboard / analytics | `bot/webapp/vocab6000/modules/home.js`, `bot/webapp/vocab6000/modules/app.js` (`renderAnalytics` wrapper: 3 ô Báo cáo tuần/Bản đồ/Chỉ số), `modules/dashboard.js`, `modules/statistics.js`, `modules/smartdash.js`, `modules/storage.js` |
-
-**Khi sửa backend/API của 6000 từ:** thêm `bot/system/vocab6000.py`, `vocab6000_web.py`; nếu smart API thì thêm `vocab6000_smart.py`, `vocab6000_smart_web.py`; nếu AI thì `vocab6000_ai.py`.
-
-### 7.17. 6000 từ — công cụ nâng cao
-
-| Công cụ | Frontend tối thiểu | Backend/API cần đối chiếu khi có dữ liệu server |
-|---|---|---|
-| Active Recall | `modules/recall.js` | `vocab6000_smart_web.py`, `vocab6000_smart.py` |
-| Reverse Mindmap | `modules/reverse.js`, `mindmap.js` nếu dùng layout | `vocab6000_smart_web.py`, `vocab6000_smart.py` |
-| Semantic Network | `modules/semantic.js` | smart API/service và data smart liên quan |
-| Memory Palace | `modules/palace.js` | `vocab6000_smart_web.py`, `vocab6000_smart.py` |
-| My Knowledge Map | `modules/knowledge.js` | smart state/events API/service |
-| Contrast Learning | `modules/contrast.js` | smart errors/relations data/API |
-| Error Intelligence | `modules/errors.js` | `vocab6000_smart_web.py`, `vocab6000_smart.py`, `error_taxonomy.py` nếu dùng chung taxonomy |
-| My Own Examples | `modules/examples.js` | smart sentence API/service nếu persist/AI validation |
-| Pronunciation Lab | `modules/pronlab.js`, `modules/pronunciation.js` | `/api/v6/s/pron`, `vocab6000_smart_web.py`, `vocab6000_pron.py` |
-| Progressive Listening | `modules/plisten.js`, `modules/listening.js`, `modules/audio.js` | AI/audio endpoint nếu feature gọi server |
-| AI Conversation | `modules/chat.js`, `modules/conversation.js` | `/api/v6/s/chat/*`, `vocab6000_ai.py`, `vocab6000_smart_web.py` |
-| Placement | `modules/placement.js` | `/api/v6/s/placement`, smart service |
-| Today's Session / Weekly | `modules/session.js` | `/api/v6/s/weekly`, smart service, statistics/storage |
-| Challenge / Smart dashboard | `modules/smartdash.js`, `modules/wordsmart.js` | `/api/v6/s/state`, `/events`, `/analytics`, smart service |
-
 ### 7.19. Nhắc học / notifications / background tasks
 
 **Bắt buộc:**
@@ -796,7 +608,7 @@ Xem Mục 5.3. Bắt buộc: `bot/webapp/interprete.js`, `bot/webapp/live_interp
 - `src/worker.js`
 - `pyshims/app_runtime.py` (`start_background`, `notification_plan`)
 - `bot/commands/review.py`
-- `bot/commands/vocab6000.py`
+- `bot/commands.py`
 - `bot/system/review_coach.py`
 
 **Mở rộng:** `bot/system/lesson_factory.py`, `bot/system/backup.py`, `android/app/src/main/AndroidManifest.xml`, plugin Local Notifications config trong `capacitor.config.json`, các test reminder nếu có.
@@ -808,14 +620,13 @@ Xem Mục 5.3. Bắt buộc: `bot/webapp/interprete.js`, `bot/webapp/live_interp
 - `pyshims/app_runtime.py` (`dashboard`, `insights`)
 - `bot/system/learner.py`
 
-**Mở rộng:** `bot/system/review_coach.py`, `bot/system/vocab6000.py`, `bot/system/vocab6000_smart.py`, commands `home.py`/`review.py`, `worker.js` (call routing), test E2E.
+**Mở rộng:** `bot/system/review_coach.py`, `bot/system.py`, `bot/system_smart.py`, commands `home.py`/`review.py`, `worker.js` (call routing), test E2E.
 
 ### 7.24. Kế hoạch hôm nay / Ôn tập tổng hợp / Hồ sơ năng lực / báo cáo (AI Learning Brain)
 
 **Bắt buộc:**
 - `bot/system/learning_hub.py`, `bot/system/learning_hub_web.py`
 - `src/app.js` (`LearnHub`, `Progress`, `Home.refresh`, `Hubs.refreshLearn`), `src/index.html` (`#ctaReview`, `#pgHub`), `src/app.css` (`.lp-*` còn lại cho sheet/Tiến độ)
-
 
 ### 7.21. Sao lưu / khôi phục / xóa dữ liệu
 
@@ -825,8 +636,6 @@ Xem Mục 5.3. Bắt buộc: `bot/webapp/interprete.js`, `bot/webapp/live_interp
 - `src/backup_pack.js` (định dạng `.vozbackup`, IndexedDB, `pruneAudio`)
 - `src/worker.js` (call `export_db`/`import_db`/`storage_info`, IDBFS sync)
 - `bot/system/learner.py` (schema/migrations)
-
-**Mở rộng:** `bot/system/backup.py`, API backup 6000 từ (`vocab6000_web.py`), `tools/pending/e2e.py`, `tools/pending/e2e_backup.py`, `tools/pending/e2e_ux.py`, `tools/test_backup_pack.mjs`.
 
 ### 7.22. Giao diện/theme/màu sắc của WebApp
 
@@ -839,8 +648,6 @@ Xem Mục 5.3. Bắt buộc: `bot/webapp/interprete.js`, `bot/webapp/live_interp
 **Mở rộng:** script JS của trang và `src/app.css` nếu trang bị ảnh hưởng bởi container/iframe ngoài.
 
 ### 7.25. Ngôn ngữ giao diện / bản dịch / RTL
-
-
 
 **Bắt buộc:**
 - `bot/i18n/registry.json`, `bot/i18n/vi/{app,bot}.json` (bản gốc) và catalog của ngôn ngữ đang sửa
@@ -857,43 +664,8 @@ Xem Mục 5.3. Bắt buộc: `bot/webapp/interprete.js`, `bot/webapp/live_interp
 - Quy tắc: field JSON `*_vi` giữ tên, nội dung theo ngôn ngữ giải thích; bài mới ghi `support_lang`; câu thoại/ví dụ/bài tập tiếng Anh giữ English; CSDL vẫn lưu `goal`/`correction_mode` tiếng Việt, prompt dùng `goal_en()/correction_en()`. Thêm prompt mới: dùng `language_context()` + `prompt_block()`, không viết tên ngôn ngữ cứng.
 - Test: `tools/test_language_context.py`.
 
-**6000 từ theo ngôn ngữ (GĐ5):**
-
-- Bắt buộc: `bot/webapp/vocab6000/modules/l10n.js`, `bot/system/vocab6000_l10n.py`, module hiển thị đang sửa.
-- Mở rộng: `vocab6000_smart_web.py` (`api_l10n`), `vocab6000_ai.py`, `bot/commands/vocab6000.py` (`_gloss`, `_no_meaning`, `_localize`, `_day_chunks`), hồ sơ `bot/i18n/l1/<code>.json`.
-- Quy tắc: dữ liệu `*_vi` là nguồn, chỉ đọc; không đổi ID/tiến độ; ≤20 mục mỗi lượt AI; không dịch hàng loạt 6000 từ. `tools/build.py` vá đúng chuỗi trong `modules/mindmap.js` (`const k = Math.min(1.1, …)`, `st.k = k;`).
+- Bắt buộc: `bot/webapp/modules/l10n.js`, `bot/system_l10n.py`, module hiển thị đang sửa.
 - Test: `tools/pending/test_v6_l10n.py`.
-
-### 7.26. Thư viện bài học cộng đồng (Cloudflare R2 + D1 + Worker)
-
-**Bắt buộc:**
-- `bot/system/community_library.py` (lọc riêng tư, `master_payload`, hàng chờ `community_items` (cột thêm `audio_status/audio_attempts/audio_next_retry`), backoff, simhash; luôn chia sẻ: `consent()` = `granted`, migration một lần `always_share_v1` đưa mục `local_only` cũ vào hàng chờ; luyện nghe: `record_listening_download`, `audio_due`/`record_audio_result` (hàng chờ audio mp3), `offer_existing_listening` (đưa bài nghe cũ lên một lần, cờ `listening_backfill_v1`), `listening_lesson_id`; `ensure_schema` nhớ theo đường dẫn DB)
-- `bot/system/community_web.py` (API `/api/community/*`: state, outbox(+result), `audio_outbox`(+`/result`), enqueue, retry, downloaded, items, check, vocab/import, image; đăng ký trong `live_webapp.add_routes`; đã bỏ `consent` và `localize`)
-- `src/community.js` (`window.AppCommunity`: client mạng duy nhất tới Worker, mã cài đặt, đồng bộ hàng chờ bài → rồi hàng chờ audio (`publishAudio` mp3, không timeline), `api.random(locale, type, cefr, exclude)`, ảnh bỏ EXIF, WAV 16 kHz mono; không còn `setConsent`/`publishLocalization`)
-- `bot/webapp/community_lib.js` (`window.CommunityLib`: tab Cộng đồng chỉ hiện thư viện của `AppI18n.support()`, tải bài vào IndexedDB `cl_{master_id}_{locale}` (không dịch), `offerLesson` gửi kèm `lesson.support_lang`, `offerMissing` tự đưa bài cũ chưa chia sẻ (tối đa 20/lần), đóng góp ảnh/audio không hỏi, báo cáo)
-- `tools/community-library-worker/` (`src/worker.js` route + `randomPick`, `src/db.js` đặt chỗ + quota `locale:{code}` / `count:{locale}:{type}:{cefr}`, `src/reconcile.js` cron đối soát, `src/config.js` ngân sách từng ngôn ngữ `localeBudget`/`localeTier`, `src/util.js` hash/simhash/riêng tư, `migrations/0001_community_library.sql` + `0002_locale_libraries.sql`, `wrangler.toml`, `README.md`)
-
-**Luyện nghe ↔ thư viện:** `bot/webapp/listening.js` `start()` → `fromCommunity()`: `GET /api/practice/listening/cloud` (ngôn ngữ + id cộng đồng đã có trên máy) → `AppWebView.community.call('random', locale, 'listening', level, exclude)` → tải audio mp3 qua `call('blob')` → `POST /api/practice/listening/import` (`practice_web.listening_import_api` → `commands.listening.import_cloud`: lưu `listening_lessons` với `cloud_master_id` + `support_lang`, ghi mp3 + file `.profile`, tạo lượt) → học ngay. Không còn bài/lỗi mạng/bài hỏng → `POST /api/practice/listening/new` (AI) rồi `community.sync()` (bài + audio lên thư viện). `learner.py`: cột `listening_lessons.support_lang`, `cloud_master_id`; `assign_listening_support`, `link_listening_cloud`, `listening_cloud_ids`, `listening_lessons_without_cloud`; `claim_unseen_listening_lesson`/`find_similar_listening_lesson` lọc theo ngôn ngữ.
-
-
-**Quy tắc:** mỗi bài thuộc đúng một thư viện = `source_support_lang` lúc tạo; không dịch bài sang ngôn ngữ khác; mỗi ngôn ngữ một ngăn dung lượng (vi 1 GB, 16 ngôn ngữ đầy đủ 350 MB, 23 ngôn ngữ một phần 50 MB, tổng ≤ ngân sách 8 GB); nội dung AI luôn được gửi (không hỏi), dữ liệu cá nhân không bao giờ gửi (xem AI_CONTEXT_CORE 4.21); thuật toán simhash/canonical JSON phải giống nhau giữa `util.js` và `community_library.py`; đổi `bot/i18n/registry.json` thì chạy `gen_locales.mjs`; không đưa secret Cloudflare vào app; Worker đang chạy phải chạy migration D1 trước khi deploy mã mới.
-
-**Audio 200 từ theo chủ đề của 6000 từ (kho chung, không theo ngôn ngữ):** `src/word_audio.js`, `bot/system/vocab6000_audio.py`, `vocab6000_audio_web.py`, `src/community.js` (`wordAudioIndex`, `pullWordAudio`, `publishWordAudio`; cuối `syncOnce` gọi `AppWordAudio.upload`), Worker `src/worker.js` (`topicAudioIndex`/`reserveWordAudio`/`publishWordAudio`/`wordAudioDetail`, blob `wordaudio`), `src/db.js` (`WORD_AUDIO_KEY`), `src/config.js` (`WORD_AUDIO_BUDGET_BYTES`, `MAX_WORD_AUDIO_BYTES`, `MAX_TOPIC_AUDIO_BYTES`), `src/reconcile.js` (loại `wordaudio`), `migrations/0003_word_audio.sql`. Chi tiết AI_CONTEXT_CORE 4.21b.
-
-
-### 7.27. Career English / Tiếng Anh chuyên ngành (chỉ PRO)
-
-**Bắt buộc:**
-- `docs/CAREER_ENGLISH.md`, `context/AI_CONTEXT_CORE.md` mục 4.22.
-- Backend: `bot/system/career_english_web.py`, `career_english.py`, `career_english_ai.py`, `career_english_audio.py`, `career_catalog.py`; `bot/models.json` (`career_course/career_lesson/career_grade/career_l10n/career_test/career_roleplay`); `bot/system/learning_hub.py` (`SOURCE_MODULES`, `METADATA_KEYS`).
-- Frontend: `bot/webapp/career_english.html`, `career_english.js`, `career_english_lesson.js`, `career_english.css`.
-- Khóa PRO: `src/premium.js` (`careerApi`, `beforeApi`, `LOCKED`), `src/app.js` (`careerBlocked`, `ROUTES`, `AppHost.apiFetch`), `src/inpage.js`, `src/index.html`.
-- Audio trong Pyodide: `pyshims/app_runtime.py` (`synthesize_lesson` async), `bot/system/tts.py`, `voice_catalog.py`.
-- Chuỗi: `bot/i18n/<locale>/app.json` khóa `ce.*`, `ce.err.*`; `tools/build.py` (`PY_APP_PREFIXES`, `ROUTE_MAP['career-english']`).
-
-**Thêm ngành:** thêm dict vào `INDUSTRIES` của `career_catalog.py` + khóa `ce.ind.<id>` ở 17 `app.json` + tăng `CATALOG_VERSION`; hoặc chỉ dữ liệu: `DATA_DIR/career_catalog_extra.json`.
-
-**Test:** `python3 tools/pending/test_career_english.py`, `node --no-warnings tools/test_career_pro.mjs`, `python3 tools/test_commercial_config.py`, `python3 tools/test_i18n.py`.
 
 ## 8. FILE BUILD, ROUTING VÀ FILE DỄ SỬA NHẦM
 
@@ -902,15 +674,12 @@ Xem Mục 5.3. Bắt buộc: `bot/webapp/interprete.js`, `bot/webapp/live_interp
 Script này:
 
 - Lấy Python source từ `bot/system/`, `bot/commands/` và `pyshims/` để đóng vào `bot.zip`; thêm `bot/models.json` và `shims/app_build.json` (`APP_VERSION_NAME`, `APP_VERSION_CODE`).
-- **Không** đưa data 6000 từ vào `bot.zip`; data chỉ nằm ở `www/webapp/vocab6000/data/` và được đọc lười qua HTTP.
-- `write_app_config()` ghi thêm `community: {url}` từ `COMMUNITY_LIBRARY_URL` (chỉ nhận `https://`); `csp_allow_quota()` thêm tên miền riêng của Worker thư viện vào `connect-src`; `render_privacy()` thêm dòng thư viện cộng đồng khi có URL.
 - Chép `src/backup_pack.js`, `src/premium.js`, `src/community.js`, `src/word_audio.js`, `models.json` và chỉ các file Pyodide trong `PYODIDE_FILES` (không có `ssl`/`libopenssl`) vào `www/`.
 - `apply_patches()`: đoạn gốc không còn → WARN khi chạy tay, `PatchError` (exit 1) khi `CI=true` hoặc `STRICT_PATCHES=1`.
 - Copy WebApp từ `bot/webapp/` sang output `www/webapp/` và patch URL.
 - Chèn `inpage.js` vào trang HTML.
 - Chèn token/theme cho một số trang.
 - Scrub biến bí mật từ `bot/env.example` trước khi đưa vào APK.
-- `write_app_config()` ghi `www/app.config.json` gồm `pro: {rcKey, entitlement, freeLimit, freeInterp, cycleDays, freeTeacherMin, freeSessionMin, freeInterpMin, lockExam}` từ `REVENUECAT_ANDROID_KEY`, `PRO_ENTITLEMENT`, `PRO_FREE_LIMIT`, `PRO_FREE_INTERP`, `PRO_CYCLE_DAYS`.
 
 Khi thêm một WebApp route mới, phải xác minh đồng bộ tối thiểu:
 
@@ -927,13 +696,11 @@ Khi thêm một WebApp route mới, phải xác minh đồng bộ tối thiểu:
 
 - `api-key` → `api-key.html`
 - `interprete` → `interprete.html`
-- `tu6000/` và `tu6000` → `vocab6000/index.html`
 - `live-interpreter.js` → `live_interpreter.js`
 - `live-teacher.js` → `live_teacher.js`
 - `vip-lesson-core.js` → `vip_lesson_core.js`
 - `lesson-view.js` → `lesson_view.js`
 - `lesson-view.css` → `lesson_view.css`
-- `career-english` → `career_english.html`
 
 Không thêm/bớt mapping mà không kiểm tra string URL được sử dụng ở HTML/JS.
 
@@ -943,7 +710,7 @@ Không nạp mặc định:
 
 - `vendor/pyodide/` (WASM, stdlib, wheels, lock file).
 - `node_modules/`, Gradle cache và binary.
-- Toàn bộ `bot/webapp/vocab6000/data/` nếu không sửa dataset.
+- Toàn bộ `bot/webapp/data/` nếu không sửa dataset.
 - Toàn bộ ảnh/icon/splash resources nếu không sửa giao diện native.
 - `package-lock.json` nếu không sửa dependency; khi sửa package thì đọc `package.json` và lockfile đúng phạm vi.
 - `www/` nếu chỉ muốn sửa source; chỉ đọc output `www/` để xác minh kết quả build hoặc debug khác biệt source/output.

@@ -1,8 +1,7 @@
 (function (root) {
   'use strict';
   const DIR = 'vozneli_persist';
-  const NAME = { keys: 'keys.json', quota: 'quota.json', content: 'content.vozbackup' };
-  const QUOTA_LS = 'vz_pro_quota_v1';
+  const NAME = { keys: 'keys.json', content: 'content.vozbackup' };
   const LAST_LS = 'vz_persist_at_v1';
   const MAX_PACK = 18 * 1048576;
   const MIN_GAP = 20 * 60000;
@@ -137,17 +136,6 @@
     return f && b ? (newer ? b : f) : (f || b);
   }
 
-  function saveQuota() {
-    if (!ready()) return Promise.resolve(false);
-    let raw = '';
-    try { raw = localStorage.getItem(QUOTA_LS) || ''; } catch (_) {}
-    if (!raw) return Promise.resolve(false);
-    return serial(async () => { const inBs = await bsSave('quota', raw); return (await writeBytes(NAME.quota, enc.encode(raw))) || inBs; }).catch(() => false);
-  }
-  async function loadQuota() {
-    const [f, b] = await Promise.all([readJson(NAME.quota), bsLoad('quota')]);
-    return f && b ? ((Number(b.lastSeen) || 0) > (Number(f.lastSeen) || 0) ? b : f) : (f || b);
-  }
 
   function due() {
     let at = 0;
@@ -166,6 +154,6 @@
   }
   function loadContent() { return readBytes(NAME.content); }
 
-  root.AppPersist = { DIR, NAME, MAX_PACK, MIN_GAP, available, ready, arm, saveKeys, loadKeys, saveQuota, loadQuota, due, saveContent, loadContent };
+  root.AppPersist = { DIR, NAME, MAX_PACK, MIN_GAP, available, ready, arm, saveKeys, loadKeys, due, saveContent, loadContent };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.AppPersist;
 })(typeof self !== 'undefined' ? self : globalThis);

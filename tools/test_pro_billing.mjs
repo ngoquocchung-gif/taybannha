@@ -47,7 +47,7 @@ const docListeners = {};
 const sandbox = {
   console, setTimeout, clearTimeout, TextEncoder, TextDecoder, crypto: globalThis.crypto, URL, Intl, Date, Math, JSON, Promise,
   localStorage: { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) },
-  fetch: async (u) => ({ ok: true, json: async () => (String(u).startsWith('app.config.json') ? { pro: { rcKey: 'goog_test_key', entitlement: 'pro', freeLimit: 5, freeInterp: 2, cycleDays: 30, freeTeacherMin: 3, freeSessionMin: 3, freeInterpMin: 3, lockExam: true } } : {}) }),
+  fetch: async (u) => ({ ok: true, json: async () => (String(u).startsWith('app.config.json') ? { pro: { rcKey: 'goog_test_key', entitlement: 'pro', x: 3, freeSessionMin: 3, freeInterpMin: 3, lockExam: true } } : {}) }),
   document: {
     readyState: 'complete', hidden: false, body: { appendChild() {} },
     addEventListener: (n, f) => { docListeners[n] = f; }, querySelectorAll: () => [], getElementById: () => null, createElement: makeEl,
@@ -55,6 +55,7 @@ const sandbox = {
   Capacitor: { isNativePlatform: () => true, isPluginAvailable: (n) => n === 'Purchases', Plugins: { Purchases: RC }, registerPlugin: () => RC },
   AppI18n, Ads: ads, AppHost: { toast: (t) => toasts.push(t), openExternal() {}, openWebApp() {} },
 };
+sandbox.AppProduct = { stage: 'public', free: JSON.parse(fs.readFileSync(path.join(ROOT, 'bot/product.json'), 'utf8')).free };
 sandbox.window = sandbox;
 vm.createContext(sandbox);
 vm.runInContext(SRC, sandbox, { filename: 'premium.js' });
@@ -64,9 +65,6 @@ await sleep(150);
 check(P.ready === true, 'AppPro.ready = true sau khi đọc app.config.json');
 check(RC.configured === 'goog_test_key', 'RevenueCat được cấu hình bằng REVENUECAT_ANDROID_KEY');
 check(!P.isPro() && ads.calls.length === 0, 'Mới cài: FREE, không đụng tới quảng cáo');
-const q = P.status();
-check(q.teacher.limit === 5 && q.voice.limit === 5 && q.interp.limit === 2 && q.cycleDays === 30, 'Hạn mức FREE 5/5/2 lượt, chu kỳ 30 ngày', JSON.stringify([q.teacher.limit, q.voice.limit, q.interp.limit]));
-check(P.config.freeTeacherMin === 3 && P.config.freeSessionMin === 3 && P.config.freeInterpMin === 3, 'Mỗi buổi miễn phí tối đa 3 phút cho cả 3 tính năng', JSON.stringify(P.config));
 check(P.PLANS.map((p) => p.id).join(',') === 'm12,m3', 'Paywall chỉ còn 2 gói: 12 tháng → 3 tháng', P.PLANS.map((p) => p.id));
 check(P.PLANS.every((p) => !/\$rc_(monthly|six_month)/.test(p.rcPackage)), 'Không gói 1 tháng / 6 tháng nào bán qua Paywall mới');
 check(P.PLANS.find((p) => p.id === 'm12').price === 599000 && P.PLANS.find((p) => p.id === 'm3').price === 199000, 'Giá chốt: 599.000đ / 199.000đ');
@@ -74,7 +72,7 @@ check(P.PLANS.find((p) => p.id === 'm12').price === 599000 && P.PLANS.find((p) =
 let el = null;
 const realCreate = sandbox.document.createElement;
 sandbox.document.createElement = () => (el = realCreate());
-P.openPaywall({ feature: 'teacher', reason: 'limit' });
+P.openPaywall({ source: 'settings' });
 await sleep(100);
 const html = () => el.innerHTML;
 const click = async (sel) => { await el.handlers.click({ target: { closest: (s) => (s === '[data-plan]' ? (sel.plan ? { dataset: { plan: sel.plan } } : null) : s === '[data-pw]' ? (sel.pw ? { dataset: { pw: sel.pw } } : null) : null) } }); await sleep(60); };
@@ -87,36 +85,16 @@ check(h.includes('≈ 49.900đ/tháng') && h.includes('≈ 66.300đ/tháng'), '1
 check(h.includes('−25%') && h.includes('Tiết kiệm 25% so với gia hạn gói 3 tháng'), '12 tháng: tiết kiệm 25% so với mua 3 tháng liên tiếp');
 check(!h.includes('data-plan="life"') && !h.includes('Trọn đời') && !h.includes('1.490.000'), 'Offering còn gói $rc_lifetime trên RevenueCat thì app cũng không bán, không hiện chữ Trọn đời');
 check(!h.includes('ngày dùng thử'), 'Không hiện ưu đãi dùng thử khi Google Play không cấu hình ưu đãi');
-check(h.includes('5 lượt × 3 phút') && h.includes('2 lượt × 3 phút'), 'Bảng so sánh: 5 lượt × 3 phút (giáo viên, Live), 2 lượt × 3 phút (Phiên dịch)');
-check(h.includes('Trình độ CEFR A1–C2') && (h.match(/Đầy đủ/g) || []).length >= 2, 'Bảng so sánh: CEFR A1–C2 đầy đủ cho cả Free và PRO');
-check(h.includes('Không giới hạn thời gian cuộc gọi') && !h.includes('AI không giới hạn') && h.includes('PRO không bao gồm API key'), 'Cột PRO: "Không giới hạn thời gian cuộc gọi" (không quảng cáo "AI không giới hạn") + PRO không gồm API key');
-check(h.includes('Bạn đã sử dụng hết 5 cuộc gọi miễn phí với giáo viên trong chu kỳ này') && h.includes('cô Lily/thầy Leo'), 'Hết lượt giáo viên: lời mời nâng cấp đúng ngữ cảnh');
+const row = (name) => (new RegExp('<td>' + name + '</td><td>(.*?)</td><td><b>(.*?)</b>').exec(h) || []).slice(1).map((x) => x.replace(/<[^>]+>/g, ' ').trim());
+for (const name of ['Số cuộc gọi nói chuyện với giáo viên', 'Số cuộc gọi Hội thoại Live', 'Số cuộc gọi Phiên dịch Live']) check(row(name)[0] === 'Không giới hạn Tối đa 4 phút' && row(name)[1] === 'Không giới hạn', `Bảng quyền lợi: ${name} – Không giới hạn – Tối đa 4 phút`, row(name));
+check(!/còn \d|\d+ lượt|chu kỳ|làm mới|IELTS|THPT|tiếng Anh/i.test(h), 'Không nhắc số lượt còn lại, ngày đặt lại, luyện thi hay tiếng Anh');
+check(h.includes('Tiếng Tây Ban Nha cho công việc') && h.includes('PRO không bao gồm API key'), 'PRO: có phần cho công việc, nói rõ không gồm API key');
 await click({ plan: 'm3' });
 check(html().includes('mỗi 3 tháng, tự động gia hạn') && html().includes('hủy bất cứ lúc nào trên Google Play'), 'Gói 3 tháng: thuê bao tự gia hạn, có thể hủy qua Google Play');
 P.closePaywall();
-P.openPaywall({ feature: 'interp', reason: 'limit' }); await sleep(30);
-check(html().includes('hết 2 lượt phiên dịch Live miễn phí'), 'Hết lượt Phiên dịch: thông báo riêng');
+check(P.requirePro('career') === false && P.paywallOpen, 'Phần cho công việc: FREE bấm vào thì mở trang gói');
+await sleep(30); check(html().includes('khách sạn, nhà hàng'), 'Trang gói nói đúng phần đang khóa');
 P.closePaywall();
-P.openPaywall({ feature: 'voice', reason: 'time' }); await sleep(30);
-check(html().includes('Cuộc gọi miễn phí của bạn đã kết thúc'), 'Hết 3 phút: thông báo kết thúc cuộc gọi miễn phí');
-P.closePaywall();
-
-const onPlan = (src) => (/pw-plan on" role="radio" aria-checked="true" data-plan="(m\d+)"/.exec(src) || [])[1];
-AppI18n.native = () => 'vi';
-P.openPaywall({ feature: 'exam', reason: 'locked', source: 'thpt' }); await sleep(30);
-const ht = html();
-check(onPlan(ht) === 'm3', 'Bấm Luyện thi THPT (chưa PRO) → gói 3 tháng được chọn sẵn', onPlan(ht));
-check(ht.includes('Luyện thi tốt nghiệp THPT dành riêng cho PRO') && ht.includes('Gợi ý cho một đợt ôn thi tốt nghiệp THPT') && /<li lang="vi">[\s\S]*Luyện thi tốt nghiệp THPT môn Tiếng Anh/.test(ht.split('pw-benefits')[1].split('</li>')[0] + '</li>'), 'Trang gói THPT: lời mời THPT, quyền lợi THPT đứng đầu, gợi ý gói 3 tháng');
-check(/<td lang="vi">Luyện thi tốt nghiệp THPT<\/td><td>Khóa<\/td><td><b>Mở<\/b>/.test(ht), 'Bảng so sánh có dòng Luyện thi tốt nghiệp THPT: Free khóa, PRO mở');
-P.closePaywall();
-P.openPaywall({ feature: 'teacher', reason: 'limit' }); await sleep(30);
-check(onPlan(html()) === 'm12' && html().includes('Luyện thi tốt nghiệp THPT môn Tiếng Anh'), 'Mở trang gói từ chỗ khác → vẫn chọn sẵn 12 tháng; người Việt vẫn thấy quyền lợi THPT', onPlan(html()));
-P.closePaywall();
-AppI18n.native = () => 'en';
-P.openPaywall({ feature: 'exam', reason: 'locked', source: 'thpt' }); await sleep(30);
-check(onPlan(html()) === 'm12' && !html().includes('THPT'), 'Ngôn ngữ sử dụng khác Tiếng Việt → không có THPT, gói 12 tháng như cũ');
-P.closePaywall();
-delete AppI18n.native;
 P.openPaywall({}); await sleep(30);
 await click({ plan: 'm12' }); await click({ pw: 'buy' }); await sleep(50);
 check(RC.purchases.at(-1) === '$rc_annual' && P.isPro() && ads.calls.at(-1) === true, 'Mua PRO 12 tháng → PRO, quảng cáo tắt');

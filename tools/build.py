@@ -24,12 +24,12 @@ PYODIDE_FILES = [
 PRODUCT = json.loads((APP / 'bot' / 'product.json').read_text(encoding='utf-8'))
 FEATURES = PRODUCT['features']
 FEATURE_FILES = {
-    'vocab': ('vocab6000/',),
-    'career': ('career_english',),
+    'vocab': ('palabras',),
+    'career': ('trabajo',),
     'teacher': ('profesor.', 'live_teacher.js', 'leo_', 'lily_'),
     'interpreter': ('interprete.', 'interpreter_facts.js', 'live_interpreter.js'),
     'ai_lessons': ('crear.', 'vip_lesson_core.js'),
-    'community': ('community_lib.js',),
+    'community': ('community_lib.js', 'comunidad.'),
     'speaking': ('speaking.',),
     'listening': ('listening.',),
     'writing': ('writing.',),
@@ -39,21 +39,21 @@ FEATURE_FILES = {
     'practice': ('practica.html', 'practice_es.js', 'sonidos.'),
     'grammar': ('grammar.',),
 }
-SHARED_FILES = {('exam_core.js', 'exam.css', 'practice_core.js', 'practice.css'): ('speaking', 'listening', 'writing', 'quiz', 'career'),
+SHARED_FILES = {('exam_core.js', 'exam.css', 'practice_core.js', 'practice.css'): ('speaking', 'listening', 'writing', 'quiz'),
                 ('live_call.js', 'live.css'): ('teacher', 'interpreter'), ('lesson_view.', 'lesson_files.js', 'lesson_voice.js', 'lesson_player.js'): ('lessons', 'ai_lessons')}
 HIDDEN_FILES = (tuple(prefix for feature, files in FEATURE_FILES.items() if FEATURES.get(feature) is not True for prefix in files)
                 + tuple(prefix for files, users in SHARED_FILES.items() if not any(FEATURES.get(f) is True for f in users) for prefix in files))
 PY_SKIP_DIRS = {'__pycache__', 'tests', 'tools', 'logs', 'temp', '.git', 'data', 'vozneli_data'}
-PY_APP_PREFIXES = ('pw.', 'wp.', 'sp.', 'wr.', 'v6.l10n.', 'cl.', 'ce.err.', 'qz.', 'app.app_keys.ban')
+PY_APP_PREFIXES = ('pw.', 'wp.', 'sp.', 'wr.', 'qz.', 'app.app_keys.ban')
 WEB_BOT_PREFIXES = ('bot.situations.',)
 
 ROUTE_MAP = {
     'api-key': 'api-key.html', 'interprete': 'interprete.html',
-    'crear': 'crear.html', 'tu6000/': 'vocab6000/index.html',
-    'tu6000': 'vocab6000/index.html', 'live-interpreter.js': 'live_interpreter.js',
+    'crear': 'crear.html', 'comunidad': 'comunidad.html', 'palabras': 'palabras.html',
+    'live-interpreter.js': 'live_interpreter.js',
     'live-teacher.js': 'live_teacher.js', 'vip-lesson-core.js': 'vip_lesson_core.js',
     'lesson-view.js': 'lesson_view.js', 'lesson-view.css': 'lesson_view.css',
-    'grammar': 'grammar.html', 'career-english': 'career_english.html',
+    'grammar': 'grammar.html', 'trabajo': 'trabajo.html',
     'speaking': 'speaking.html', 'listening': 'listening.html', 'writing': 'writing.html', 'quiz': 'quiz.html',
 }
 ROUTE_RX = re.compile(r"(['\"`])/webapp/(" + '|'.join(sorted((re.escape(k) for k in ROUTE_MAP), key=len, reverse=True)) + r")(?=['\"`?#])")
@@ -87,14 +87,7 @@ def patch_js(text):
     return ROUTE_RX.sub(lambda m: m.group(1) + '/webapp/' + ROUTE_MAP[m.group(2)], text)
 
 
-JS_PATCHES = {
-    'vocab6000/modules/mindmap.js': [(
-        "const k = Math.min(1.1, Math.max(0.15, Math.min((rect.width - 40) / bb.width, (rect.height - 40) / bb.height)));\n    st.k = k;",
-        "let k = Math.min(1.1, Math.max(0.15, Math.min((rect.width - 40) / bb.width, (rect.height - 40) / bb.height)));\n"
-        "    if (rect.width < 700 && k < 0.8) { k = 0.8; const r0 = st.nodes && st.nodes.get('root'); st.k = k; st.tx = 12 - bb.x * k; st.ty = rect.height / 2 - (r0 ? r0.y : bb.y + bb.height / 2) * k; apply(); return; }\n"
-        "    st.k = k;",
-    )],
-}
+JS_PATCHES = {}
 
 
 THEMED = {'api-key.html': 'light'}
@@ -221,6 +214,9 @@ def build_content():
     if FEATURES.get('ai_lessons') is True:
         data['ideas'] = json.loads((src / 'ideas.json').read_text(encoding='utf-8'))['ideas']
     data['lessons'] = sorted((json.loads(p.read_text(encoding='utf-8')) for p in (src / 'lessons').glob('*.json')), key=lambda x: x['order'])
+    if FEATURES.get('vocab') is True:
+        words = json.loads((src / 'vocab.json').read_text(encoding='utf-8'))
+        (WWW / 'webapp' / 'palabras_data.js').write_text('window.VOCAB=' + json.dumps(words, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
     (WWW / 'webapp' / 'es_content.js').write_text('window.ES_CONTENT=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
     log('nội dung tiếng Tây Ban Nha:', len(data['lessons']), 'bài,', len(data['grammar']['topics']), 'chủ điểm,', len(data['bank']['items']), 'câu')
 
@@ -274,7 +270,6 @@ ADS_FREQ = (
     ('interstitialMinGapSec', 'ADS_INTERSTITIAL_GAP_SEC', int, 480),
     ('firstInterstitialAfterSec', 'ADS_INTERSTITIAL_FIRST_SEC', int, 300),
     ('maxInterstitialsPerDay', 'ADS_MAX_PER_DAY', int, 10),
-    ('quizEvery', 'ADS_QUIZ_EVERY', int, 15),
     ('appOpenAwaySec', 'ADS_APP_OPEN_AWAY_SEC', int, 600),
     ('appOpenMaxPerDay', 'ADS_APP_OPEN_MAX_PER_DAY', int, 1),
     ('appOpenMinGapSec', 'ADS_APP_OPEN_GAP_SEC', int, 600),
@@ -282,9 +277,13 @@ ADS_FREQ = (
 )
 
 
+AD_UNITS = {'banner': 'ADMOB_BANNER_ID', 'interstitial': 'ADMOB_INTERSTITIAL_ID', 'rewarded': 'ADMOB_REWARDED_ID', 'appOpen': 'ADMOB_APP_OPEN_ID', 'native': 'ADMOB_NATIVE_ID'}
+
+
 def write_ads_config():
-    env = os.environ.get
-    cfg = {'enabled': False, 'testing': True, 'banner': '', 'interstitial': '', 'rewarded': '', 'appOpen': '', 'native': ''}
+    env, internal = os.environ.get, PRODUCT['stage'] == 'internal'
+    units = {k: '' if internal else env(name, '').strip() for k, name in AD_UNITS.items()}
+    cfg = {'enabled': bool(units['rewarded']), 'testing': internal, 'simulateReward': internal, **units}
     for key, name, cast, default in ADS_FREQ:
         raw = env(name, '').strip()
         try:
@@ -293,7 +292,7 @@ def write_ads_config():
             log(f'CẢNH BÁO: {name}={raw!r} không hợp lệ → dùng {default}')
             cfg[key] = default
     (WWW / 'ads.config.json').write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding='utf-8')
-    log('ads: TẮT, không có đơn vị quảng cáo')
+    log('quảng cáo:', 'bản nội bộ dùng video giả lập, không gọi AdMob' if internal else 'AdMob' if cfg['enabled'] else 'TẮT')
 
 
 def write_app_config(build):
@@ -302,24 +301,15 @@ def write_app_config(build):
     form_id, entry = env('REPORT_FORM_ID'), env('REPORT_FORM_ENTRY')
     if form_id and entry:
         cfg['reportForm'] = {'id': form_id, 'entry': entry if entry.startswith('entry.') else 'entry.' + entry}
-    def _int(k, d):
-        try:
-            return max(0, int(env(k) or d))
-        except ValueError:
-            return d
-    cfg['pro'] = {'rcKey': env('REVENUECAT_ANDROID_KEY') if FEATURES.get('pro') else '', 'entitlement': env('PRO_ENTITLEMENT') or 'pro',
-                  'freeLimit': _int('PRO_FREE_LIMIT', 0), 'freeInterp': _int('PRO_FREE_INTERP', 0), 'cycleDays': _int('PRO_CYCLE_DAYS', 30) or 30,
-                  'freeSessionMin': _int('PRO_FREE_SESSION_MIN', 4), 'freeTeacherMin': _int('PRO_FREE_TEACHER_MIN', 4), 'freeInterpMin': _int('PRO_FREE_INTERP_MIN', 4),
-                  'quotaUrl': env('PRO_QUOTA_URL').rstrip('/') if FEATURES.get('pro') else '', 'quotaKey': env('PRO_QUOTA_KEY') if FEATURES.get('pro') else ''}
+    cfg['pro'] = {'rcKey': env('REVENUECAT_ANDROID_KEY') if FEATURES.get('pro') and PRODUCT['stage'] != 'internal' else '', 'entitlement': env('PRO_ENTITLEMENT') or 'pro'}
     cl_url = env('COMMUNITY_LIBRARY_URL').rstrip('/') if FEATURES.get('community') else ''
+    if cl_url and not re.match(r'^https://[^\s/]*vozneli', cl_url, re.I):
+        raise SystemExit('COMMUNITY_LIBRARY_URL phải là địa chỉ https của Worker Vozneli (tên miền có chữ "vozneli").')
     cfg['community'] = {'url': cl_url if re.match(r'^https://[^\s/]+', cl_url) else ''}
     (WWW / 'app.config.json').write_text(json.dumps(cfg, ensure_ascii=False), encoding='utf-8')
     (WWW / 'privacy.html').write_text(render_privacy(env('DEVELOPER_NAME'), env('CONTACT_EMAIL'), cfg['pro'], cfg['community']), encoding='utf-8')
     (WWW / 'terms.html').write_text(render_terms(env('DEVELOPER_NAME'), env('CONTACT_EMAIL')), encoding='utf-8')
-    log('gói PRO:', 'thanh toán Google Play qua RevenueCat' if cfg['pro']['rcKey'] else 'CHƯA có REVENUECAT_ANDROID_KEY → chỉ chạy lượt miễn phí',
-        '| số cuộc gọi miễn phí: ' + ', '.join(f"{n} {('không giới hạn' if not v else f'{v} lượt/{cfg['pro']['cycleDays']} ngày')}" for n, v in (('giáo viên', cfg['pro']['freeLimit']), ('Hội thoại Live', cfg['pro']['freeLimit']), ('Phiên dịch Live', cfg['pro']['freeInterp']))),
-        f"| cuộc gọi miễn phí tối đa {cfg['pro']['freeTeacherMin'] or '∞'} phút với giáo viên / {cfg['pro']['freeSessionMin'] or '∞'} phút Hội thoại Live / {cfg['pro']['freeInterpMin'] or '∞'} phút Phiên dịch Live")
-    log('đếm lượt PRO:', ('máy chủ ' + cfg['pro']['quotaUrl']) if cfg['pro']['quotaUrl'] else 'CHỈ trên máy + sao lưu Google (không chặn hẳn gỡ/cài lại khi tắt sao lưu hoặc xóa dữ liệu – nên đặt PRO_QUOTA_URL)')
+    log('gói PRO:', 'thanh toán Google Play qua RevenueCat' if cfg['pro']['rcKey'] else 'chưa mở bán', '| Free:', ', '.join(f'{k}={v}' for k, v in PRODUCT['free'].items()))
     log('thư viện cộng đồng:', ('Cloudflare Worker ' + cfg['community']['url']) if cfg['community']['url'] else 'TẮT (COMMUNITY_LIBRARY_URL trống hoặc không phải https) – bài học chỉ lưu trên máy')
     log('báo cáo AI:', 'gửi vào Google Form' if 'reportForm' in cfg else ('lưu trên máy + email' if cfg['reportEmail'] else 'CHỈ lưu trên máy (nên đặt REPORT_FORM_ID/REPORT_FORM_ENTRY)'))
     if not env('CONTACT_EMAIL'):
@@ -327,9 +317,9 @@ def write_app_config(build):
     return cfg
 
 
-def csp_allow_quota(html, url):
+def csp_allow(html, url):
     m = re.match(r'(https://[^/]+)', url or '')
-    if not m or m.group(1).endswith('.workers.dev') or m.group(1) in html:
+    if not m or m.group(1) in html:
         return html
     return html.replace('connect-src \'self\'', f"connect-src 'self' {m.group(1)}", 1)
 
@@ -345,17 +335,15 @@ def render_privacy(developer='', email='', pro=None, community=None):
     pro = pro or {}
     community = community or {}
     rows = []
-    if FEATURES.get('ads'):
+    if FEATURES.get('ads') and PRODUCT['stage'] != 'internal':
         rows.append('<tr><td>Google AdMob<br><a href="https://policies.google.com/technologies/ads" data-i18n="priv.ads_link"></a></td><td data-i18n="priv.ads_data"></td><td data-i18n="priv.ads_use"></td></tr>')
     if community.get('url'):
         rows.append('<tr><td data-i18n="priv.lib_name"></td><td data-i18n="priv.lib_data"></td><td data-i18n="priv.lib_use"></td></tr>')
     if pro.get('rcKey'):
         rows.append('<tr><td><span data-i18n-html="priv.pro_name"></span><br><a href="https://www.revenuecat.com/privacy" data-i18n="priv.rc_link"></a></td>'
                     '<td data-i18n="priv.pro_data"></td><td data-i18n="priv.pro_use"></td></tr>')
-    if pro.get('quotaUrl'):
-        rows.append('<tr><td data-i18n="priv.quota_name"></td><td data-i18n="priv.quota_data"></td><td data-i18n="priv.quota_use"></td></tr>')
     t = re.sub(r'<!--feature:(\w+)-->(.*?)<!--/feature-->', lambda m: m.group(2) if FEATURES.get(m.group(1)) is True else '', t, flags=re.S)
-    summary = '<span data-i18n="priv.%s"></span>' % ('server' if pro.get('quotaUrl') or community.get('url') else 'noserver')
+    summary = '<span data-i18n="priv.%s"></span>' % ('server' if community.get('url') else 'noserver')
     if community.get('url'):
         summary += ' <span data-i18n="priv.community_note"></span>'
     t = t.replace('__PRO_ROWS__', ''.join(rows)).replace('__SUMMARY__', summary)
@@ -374,18 +362,23 @@ def strip_features(html):
 
 def check_live_gate():
     live = [f for f in ('teacher', 'voice', 'interpreter') if FEATURES.get(f) is True]
-    if live and PRODUCT['stage'] != 'internal' and FEATURES.get('ads') is not True:
-        sys.exit(f'Chưa được bật {live} trong bản công khai khi chưa có video thưởng (S19).')
+    if live and PRODUCT['stage'] != 'internal' and not (FEATURES.get('ads') is True and os.environ.get('ADMOB_REWARDED_ID', '').strip()):
+        sys.exit(f'Chưa được bật {live} trong bản công khai khi chưa có đơn vị video thưởng ADMOB_REWARDED_ID.')
 
 
 def write_product():
-    data = {k: PRODUCT[k] for k in ('productId', 'name', 'stage', 'live', 'titles', 'features')}
+    data = {k: PRODUCT[k] for k in ('productId', 'name', 'stage', 'free', 'tts', 'titles', 'features')}
     (WWW / 'product.js').write_text('window.AppProduct=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 
 
 REMOVED = (
+    'bot/commands/vocab6000.py',
+    'bot/system/career_catalog.py',
+    'bot/system/career_english*.py',
     'bot/system/lesson_engine.py',
+    'bot/system/vocab6000*.py',
     'bot/webapp/app-theme-live.css',
+    'bot/webapp/career_english*',
     'bot/webapp/hoc_homnay.html',
     'bot/webapp/live_translator.js',
     'bot/webapp/taobai.html',
@@ -396,11 +389,31 @@ REMOVED = (
     'bot/webapp/teacher_topics.js',
     'bot/webapp/translator.html',
     'bot/webapp/vip.html',
+    'bot/webapp/vocab6000',
     'bot/webapp/voice.html',
+    'docs/CAREER_ENGLISH.md',
+    'tools/pending/browser_test_listening_cloud.js',
+    'tools/pending/e2e_ads*.py',
+    'tools/pending/e2e_community.py',
+    'tools/pending/e2e_key_video.py',
+    'tools/pending/e2e_live_pro.py',
+    'tools/pending/e2e_pro_exploits.py',
+    'tools/pending/e2e_rewarded_sessions.py',
+    'tools/pending/e2e_v6_list_audio.py',
+    'tools/pending/test_career_english.py',
+    'tools/pending/test_v6_l10n.py',
+    'tools/pending/webcheck.py',
+    'tools/pro-quota-worker',
     'tools/test_audio_l10n.mjs',
+    'tools/test_career_pro.mjs',
+    'tools/test_community_client.mjs',
+    'tools/test_free_tier.js',
     'tools/test_lesson_single_audio.py',
     'tools/test_live_webapp_audio.py',
+    'tools/test_pro_worker.mjs',
+    'tools/test_reminder_defaults.py',
     'tools/test_single_audio.js',
+    'tools/test_v6_list_audio.py',
 )
 
 
@@ -408,10 +421,12 @@ def drop_removed():
     if os.environ.get('CI', '').strip().lower() != 'true':
         return
     for name in REMOVED:
-        path = APP / name
-        if path.is_file():
-            path.unlink()
-            log('bỏ tệp cũ còn sót:', name)
+        for path in APP.glob(name):
+            if path.is_dir():
+                shutil.rmtree(path)
+            else:
+                path.unlink()
+            log('bỏ phần cũ còn sót:', path.relative_to(APP).as_posix())
 
 
 def main():
@@ -432,15 +447,14 @@ def main():
     write_product()
     write_ads_config()
     app_cfg = write_app_config(build)
-    for f in ('index.html', 'tokens.css', 'app.css', 'app.js', 'pretty.js', 'guide.js', 'ads.js', 'worker.js', 'inpage.js', 'backup_pack.js', 'persist.js', 'premium.js', 'community.js', 'word_audio.js', 'theme.js', 'i18n.js'):
+    for f in ('index.html', 'tokens.css', 'app.css', 'app.js', 'pretty.js', 'guide.js', 'ads.js', 'worker.js', 'inpage.js', 'backup_pack.js', 'persist.js', 'premium.js', 'community.js', 'wav.js', 'tts_queue.js', 'word_audio.js', 'theme.js', 'i18n.js'):
         if f in SCRIPT_FEATURES and FEATURES.get(SCRIPT_FEATURES[f]) is not True:
             continue
         t = (APP / 'src' / f).read_text(encoding='utf-8').replace('__BUILD__', build)
         t = brand(t)
         if f == 'index.html':
             t = strip_features(t)
-            t = csp_allow_quota(t, (app_cfg.get('pro') or {}).get('quotaUrl', ''))
-            t = csp_allow_quota(t, (app_cfg.get('community') or {}).get('url', ''))
+            t = csp_allow(t, (app_cfg.get('community') or {}).get('url', ''))
         (WWW / f).write_text(t, encoding='utf-8')
     build_i18n()
     if (SRC / 'models.json').exists():

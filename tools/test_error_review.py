@@ -160,7 +160,7 @@ learner.get_student(U)
 with at(START) as now:
     p = hub.build_daily_plan(U, now=now)
     links = [t['deep_link'] for t in p['tasks']]
-    check(any(x.startswith('/webapp/leccion?id=es-a1-cafe-001') for x in links) and all(x.startswith(('/webapp/leccion', '/webapp/practica', '/webapp/grammar')) for x in links), 'kế hoạch chỉ gồm phần đang có trong app', links)
+    check(any(x.startswith('/webapp/leccion?id=es-a1-cafe-001') for x in links) and all(x.startswith(('/webapp/leccion', '/webapp/practica', '/webapp/grammar', '/webapp/palabras')) for x in links), 'kế hoạch chỉ gồm phần đang có trong app', links)
     hub.record_activity(U, {'event_id': 'lesson:es-a1-cafe-001:r1:complete', 'source_module': 'lesson', 'source_ref': 'es-a1-cafe-001:r1', 'activity_type': 'lesson_complete', 'skill': 'general', 'target_type': 'lesson', 'target_key': 'es-a1-cafe-001', 'occurred_at': now + 10}, now + 10)
     p = hub.get_daily_plan(U, hub.local_date(now))
     check([t['status'] for t in p['tasks'] if t['task_key'] == 'new:lesson'] == ['completed'], 'hoàn thành bài thì việc trong kế hoạch xong')

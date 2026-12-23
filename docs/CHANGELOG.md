@@ -26,6 +26,14 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 - **Sửa lỗi:** nút micro không chạy sau khi bấm Nói lại; các ô ở Học tập trống chữ khi mở app lần hai; cặp ngôn ngữ gần nhau (Bồ Đào Nha, Tây Ban Nha) bị bỏ nhầm câu dịch.
 - **Bỏ:** `vip.html`, `voice.html`, `translator.html`, `teacher_room.*`, `teacher_topics.js`, `teacher_content.js`, `teacher_grammar.js`, `live_translator.js`, bài học viết với giáo viên và kho bài chia sẻ cũ.
 
+## 23/12/2026 · Từ vựng, cộng đồng, PRO, nghề nghiệp (S16–S20)
+
+- **Từ vựng (S16, S17):** 200 từ theo ngày thay kho 6.000 từ tiếng Anh; học, ôn theo lịch, bản đồ, luyện nghe và viết; audio theo ngày, vùng, giọng, chỉ tạo khi bấm.
+- **Cộng đồng (S18):** chia sẻ bài học và audio từ vựng, mặc định riêng tư, rút lại được; một bản gốc tiếng Tây Ban Nha, lời giảng tách theo ngôn ngữ. Bỏ chia sẻ bài nghe, nói, viết, trắc nghiệm. Ẩn khi chưa có máy chủ.
+- **Free và PRO (S19):** không giới hạn số cuộc gọi, tối đa 4 phút mỗi cuộc, xem video trước mỗi cuộc; bỏ bộ đếm và máy chủ đếm lượt. Bản nội bộ dùng video giả lập và có công tắc Dùng thử PRO.
+- **Nghề nghiệp (S20):** chín tình huống khách sạn, nhà hàng, chăm sóc khách hàng; luyện usted, đóng vai, xử lý sự cố có chấm bốn phần, ôn câu sai, lịch sử đọc được khi hết PRO. Bỏ khóa học tiếng Anh chuyên ngành cũ.
+- **Sửa lỗi:** gọi giáo viên trong vài giây đầu sau khi mở app thì không được mời xem video; app chặn địa chỉ thư viện workers.dev; tạo audio từ vựng trả lỗi máy chủ.
+
 ## Chưa xác minh
 
 - Cài và mở APK, cài cạnh Engmio. GitHub đã build được APK debug 0.1.1, 19 MB, nhưng chưa tải về được do hết dung lượng artifact.
@@ -35,3 +43,6 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 - Tiếng vọng khi dùng loa ngoài, tai nghe Bluetooth, cuộc gọi điện thoại chen ngang trên máy thật.
 - Bài do Gemini thật viết: tỉ lệ đạt kiểm tra, thời gian chờ, chất lượng. Mới thử với câu trả lời giả lập.
 - Nội dung tiếng Tây Ban Nha chưa được người bản ngữ duyệt.
+- Video thưởng thật, mua PRO thật, khôi phục gói: chưa có tài khoản AdMob và RevenueCat riêng của Vozneli. Mới thử với bản giả lập.
+- Máy chủ thư viện cộng đồng chưa triển khai lên Cloudflare; mới chạy trên máy kiểm thử.
+- Audio 10 từ mỗi lượt với Gemini thật: tỉ lệ tách đúng từng từ.

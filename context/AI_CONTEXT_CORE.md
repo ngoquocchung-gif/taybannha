@@ -12,8 +12,8 @@
 
 ### 0.2 Bật tắt tính năng
 
-- `features` trong `bot/product.json`: đang bật `lessons`, `ai_lessons`, `grammar`, `practice`, `speaking`, `listening`, `writing`, `quiz`, `teacher`, `voice`, `interpreter`, `progress`, `guide`, `backup`, `keys`. Mọi tính năng khác đang tắt.
-- `check_live_gate()` trong `tools/build.py` dừng build khi `stage` khác `internal` mà `teacher`, `voice` hoặc `interpreter` bật nhưng `ads` tắt: chưa có video thưởng trước cuộc gọi.
+- `features` trong `bot/product.json`: đang bật `lessons`, `ai_lessons`, `grammar`, `practice`, `speaking`, `listening`, `writing`, `quiz`, `teacher`, `voice`, `interpreter`, `vocab`, `career`, `community`, `ads`, `pro`, `progress`, `guide`, `backup`, `keys`. Chỉ `chat` đang tắt.
+- `check_live_gate()` trong `tools/build.py` dừng build khi `stage` khác `internal` mà có tính năng Live nhưng thiếu `ADMOB_REWARDED_ID`: chưa có video thưởng thật trước cuộc gọi.
 - Tắt một tính năng có tác dụng ở mọi tầng: `FEATURE_FILES`/`SHARED_FILES` trong `tools/build.py` không đóng tệp vào `www/`; `bot/system/product.py` chặn lệnh, liên kết (`link_enabled`) và gợi ý; `src/app.js` ẩn lối vào và từ chối route; khối `<!--feature:x-->…<!--/feature-->` trong `src/privacy.html`, `src/terms.html` bị cắt khi build.
 - Không bật cờ khi nội dung bên trong còn dạy tiếng Anh. Khi bật, chuyển test tương ứng ra khỏi `tools/pending/` (xem `tools/pending/README.md`).
 - Luyện thi IELTS, SAT, THPT đã xóa hẳn. `exam_core.js`, `exam.css` chỉ còn phần tiện ích mà các trang kỹ năng đang tắt dùng chung.
@@ -50,13 +50,40 @@
 
 ### 0.4d Cuộc gọi Live
 
-- `bot/webapp/live_call.js` là cổng duy nhất của mọi cuộc gọi (`teacher`, `voice`, `interp`): `begin(kind)` → `admit()` (gọi `AppWebView.session.ensure`, nơi S19 nối video thưởng) → `run()` đếm giờ khi đang nối → `close()`. Nối lại trong 10 phút dùng tiếp thời gian còn lại, không qua cổng lần hai. Thời lượng ở `live.freeMinutes` của `bot/product.json`.
+- `bot/webapp/live_call.js` là cổng duy nhất của mọi cuộc gọi (`teacher`, `voice`, `interp`): `begin(kind)` → `admit()` (gọi `AppWebView.session.admit`, xem 0.4g) → `run()` đếm giờ khi đang nối → `close()`. Nối lại trong 10 phút dùng tiếp thời gian còn lại, không qua cổng lần hai. Thời lượng ở `free` của `bot/product.json`.
 - Giáo viên: `profesor.html` + `profesor.js` + `live_teacher.js`; lời dặn ở `bot/system/prompts/live_teacher_master.txt` và `bot/system/live_teacher.py`; chủ đề ở `bot/content/es/topics.json`, ngữ pháp lấy từ `grammar.json`. `save:false` thì không tạo phiên, không có công cụ ghi nhớ.
 - Phiên dịch: `interprete.html` + `interprete.js` + `live_interpreter.js`. Model dịch trực tiếp không nhận lời dặn, nên không có prompt; `setup` không được mang `systemInstruction` hay `tools`. Vai A nghe tiếng Tây Ban Nha dịch ra ngôn ngữ người học, vai B ngược lại; hai chiều mở hai phiên. `setMode()` đổi chiều giữa cuộc gọi và giữ lời đang nói.
 - `pause()` đóng hẳn micro, `resume()` mở micro mới. Rời trang hoặc app chuyển nền thì micro đóng.
 - Chống tự nghe: chặn micro lúc máy đọc bằng loa, bỏ câu trùng câu gốc. Cặp ngôn ngữ gần nhau (`RELATED`) dùng ngưỡng chặt hơn vì câu dịch đúng vốn giống câu gốc.
 - `interpreter_facts.js` so giờ và con số giữa hai câu (es, pt, en, vi); lệch thì chỉ nhắc hỏi lại, không tự sửa bản dịch.
 - Lịch sử: `bot/system/translator_history.py`, bảng `translation_sessions`, `translation_segments`; mặc định tắt, chỉ lưu chữ, không phần nào khác được đọc.
+
+### 0.4e Từ vựng
+
+- 200 từ, 20 ngày, ở `bot/content/es/vocab.json`; sinh bằng `tools/gen_vocab.py` từ `tools/vocab_src/`. ID từ không đổi khi sửa nghĩa.
+- Tiến độ, lịch ôn, mục tiêu ngày: `bot/system/words.py` (bảng `words_*`). Trang: `bot/webapp/palabras.html` với `palabras.js`, `palabras_core.js`, `palabras_map.js`.
+- Audio: một gói mỗi ngày, vùng và giọng, lưu ở IndexedDB `vozneli_word_audio` (`src/word_audio.js`). Chỉ tạo khi người học bấm. Mọi lượt tạo giọng, kể cả giọng đọc của bài, đi qua `src/tts_queue.js` để không vượt hạn mức ngày.
+
+### 0.4f Thư viện cộng đồng
+
+- Chỉ chia sẻ bài học (chữ, hình, giọng) và gói audio từ vựng. Mặc định riêng tư; chỉ gửi sau khi người học đồng ý (`vz_cl_share`) hoặc bấm Chia sẻ ở từng bài, rút lại được.
+- Một bản gốc tiếng Tây Ban Nha cho mỗi bài và vùng (`es_mx_…`, `es_es_…`, băm theo nội dung); lời giảng từng ngôn ngữ tách riêng. Giọng khóa theo băm lời thoại, vùng, giọng, phiên bản.
+- `bot/system/community_library.py` lọc thông tin riêng rồi đóng, mở gói; `src/community.js` là nơi duy nhất gọi mạng; máy chủ ở `tools/community-library-worker/`. Không có `COMMUNITY_LIBRARY_URL` thì app ẩn mọi lối vào.
+
+### 0.4g Free, PRO, video thưởng
+
+- `free` trong `bot/product.json` là nguồn duy nhất: không giới hạn số cuộc gọi, tối đa 4 phút mỗi cuộc. Không có bộ đếm số cuộc trên máy hay máy chủ.
+- Trước mỗi cuộc gọi: `SessionGate.admit()` (`src/app.js`) đợi `Ads.configured()`, mời xem video, cấp một vé (`AppPro.tickets`, `vz_pro_tickets_v1`). `live_call.js` dùng vé khi nối được máy lần đầu, trả vé khi chưa nối được.
+- Bản `internal` dùng video giả lập, không nạp AdMob, có công tắc Dùng thử PRO. Bản `public` cần `ADMOB_*_ID` và RevenueCat riêng.
+- PRO mở tiếng Tây Ban Nha cho công việc, bỏ quảng cáo và giới hạn phút. Học, ôn, tạo bài không khóa.
+
+### 0.4h Tiếng Tây Ban Nha cho công việc (PRO)
+
+- Chín tình huống trong `bot/content/es/career.json`, sinh bằng `tools/gen_career.py` từ `tools/career_src/a2_trabajo.txt`. Không sửa JSON bằng tay. Tệp chỉ nằm trong `bot.zip`, không có trong `www/webapp/`.
+- ID bắt đầu bằng `work-`. `leccion.html?id=` và `crear.html?audio=` lấy bài qua `/api/career/lesson`; `trabajo.html` là danh sách, phần ôn và lịch sử.
+- Ba lớp khóa: `careerBlocked()` (`src/app.js`) chặn link có giá trị `work-…`; `AppPro.beforeApi` chặn mọi `/api/career/…`; `bot/system/career_web.py` kiểm tra header `x-vz-pro` do vỏ app gắn. Chỉ `/api/career/history` mở cho Free.
+- Mục `register: "usted"`: câu dùng tú bị báo lỗi `formality`, bảng đổi ở `tuteo` trong `grading.json`. Mục `mode: "reply"` chấm bốn phần bằng từ khóa: xin lỗi, xưng hô, xác nhận, phương án. Bộ chấm này không đánh giá toàn bộ ngữ pháp.
+- Bảng `career_attempts`, `career_progress` không bị xóa khi đổi quyền. Câu sai chờ ôn tới khi trả lời đúng trong phần ôn.
 
 ### 0.5 Chấm câu
 
@@ -74,7 +101,6 @@
 - localStorage tiền tố `vz_`; IndexedDB `vozneli_chat`, `vozneli_lessons`, `vozneli_lesson_files`, `vozneli_vocab`, `vozneli_word_audio`; SQLite `vozneli.db`; thư mục lưu bền `vozneli_persist`.
 - Sao lưu tay: `.vozbackup` có `productId`, `target`, `schemaVersion`. Kiểm tra xong mới ghi, lỗi giữa chừng thì trả lại trạng thái cũ. Từ chối `.eatbackup` và gói thiếu định danh. Không bao giờ chứa API key.
 - API key: `PersistStore` (Block Store, tối đa 4096 byte) và `keys.json` trong `vozneli_persist` (Auto Backup). Quá 4096 byte thì ghi dấu tràn và dùng `keys.json`. Người học xóa key trong app thì bản lưu bền cũng rỗng. Việc khôi phục sau gỡ app còn tùy tài khoản Google và cài đặt sao lưu của máy.
-
 
 > Tài liệu định hướng đọc mã cho AI/Claude Code, phản ánh trạng thái hiện tại của source.
 > Mục tiêu: khi sửa một tính năng, đọc tài liệu này + đúng các file phụ thuộc; không nạp toàn bộ repository vào context.
@@ -116,11 +142,8 @@ Build:
 - SQLite của gia sư: nằm trong `/app/bot/data` bên Pyodide; worker mount IDBFS để lưu qua lần mở app.
 - Lịch sử tin nhắn/kho bài của vỏ app: IndexedDB `vozneli_chat`, object store `msgs` trong `src/app.js`.
 - Learning Hub: bảng SQLite `learning_*` (event học chung, ảnh chụp tiến độ WebApp, kế hoạch hôm nay); hàng chờ gửi lại event của WebApp: localStorage `vz_learning_events_pending_v1` (không chứa key/audio/transcript).
-- Bài học AI của WebApp: IndexedDB `vozneli_lessons` (v3; store `audio` và `lessons`, keyPath `jobId`; audio bài một file `audioBlob` + `audioTimeline`, bài cũ `viBlob/enBlob`). Dữ liệu 6000 từ phía WebApp: IndexedDB `vozneli_vocab` (store `kv`).
 - Giữ qua gỡ/cài lại app: `src/persist.js` (`window.AppPersist`) ghi bản chụp vào `vz_persist/` trong thư mục dữ liệu app: `keys.json` (mọi key Gemini, Groq, Cloudflare – ghi lại mỗi khi `pushKeys()` thấy đổi, xóa key trong app thì ghi danh sách rỗng), `quota.json` (bản sao `vz_pro_quota_v1`), `content.vozbackup` (gói `.vozbackup` KHÔNG audio, dựng bằng `buildFullPack(false)`, tối đa 18 MB, ≥ 20 phút/lần, khi ẩn app và 2 phút sau khi mở). Manifest bật `allowBackup` nhưng `backup_rules.xml`/`data_extraction_rules.xml` chỉ cho phép đúng thư mục `vz_persist` (giới hạn Google 25 MB, chạy ~1 lần/ngày khi máy rảnh + Wi-Fi). Lần mở đầu sau cài lại (chưa `vz_onboarded`) `restorePersisted()` nạp key, `AppPro.adoptQuota()` (lấy số lớn hơn trong cùng chu kỳ) và gói nội dung rồi tải lại; chỉ sau bước này mới `AppPersist.arm()`. Key và bộ đếm còn được ghi vào Google Block Store (plugin native `PersistStore` = `android/app/src/main/java/vn/vozneli/spanish/PersistStorePlugin.java`, đăng ký ở `MainActivity.java`, thư viện `play-services-auth-blockstore` trong `android/app/build.gradle`; mỗi mục ≤ 4 KB) để sống sót khi gỡ rồi cài lại ngay, không phải chờ Auto Backup; `loadKeys()/loadQuota()` lấy bản mới hơn giữa file và Block Store. Không có audio trong bản chụp (tạo lại được). Chưa kiểm thử trên thiết bị thật: CHƯA XÁC MINH restore trên máy thật.
-- Audio phát âm 6000 từ: IndexedDB `vozneli_word_audio` (store `files`, `parts`) do `src/word_audio.js` quản lý; không sao lưu, tải lại từ kho chung (xem 4.21b).
 - Cài đặt và API key trên máy: localStorage do `src/app.js` quản lý (ví dụ các key Gemini, Cloudflare, tên người học; `vz_models_snapshot`, `vz_ai_usage_js`).
-- Dữ liệu 6000 từ: các JSON trong `bot/webapp/vocab6000/data/`; không phải source logic Python. Trong app chúng nằm ở `www/webapp/vocab6000/data/` (không trong bot.zip) và Python đọc qua HTTP.
 - Không phải app chạy backend VPS. Python chạy trên thiết bị qua Pyodide; các dịch vụ AI bên ngoài được gọi qua Internet bằng API key người dùng.
 
 ## 3. File duy nhất cần đọc trong mọi yêu cầu
@@ -142,7 +165,7 @@ Không có source-code file nào vừa phải được đọc cho mọi thay đ�
 
 - `src/app.js` tạo Worker `worker.js` và gửi `boot`.
 - `src/worker.js` tải `bot.zip` song song với `loadPyodide`, nạp package `sqlite3` + `requests` song song với mount IDBFS/`syncfs(true)`, đăng ký module JS `appbridge`, import `app_runtime` và gọi `boot()` (meta: `tz_offset`, `build`, `www`). Pillow nạp lười (`app_runtime.ensure_pillow()`), `ssl`/`libopenssl` không nạp. Vòng nền `start_background()` chạy sau ready + 8 s.
-- `pyshims/app_runtime.py` thiết lập môi trường, khởi tạo database, learner/billing/teacher memory/vocab6000, dựng dispatcher và đăng ký API routes.
+- `pyshims/app_runtime.py` thiết lập môi trường, khởi tạo database, learner/billing/teacher memory, dựng dispatcher và đăng ký API routes.
 - Không tự ý đổi tên message types hoặc payload giữa `app.js` ↔ `worker.js` ↔ `app_runtime.py`; phải kiểm tra cả ba đầu.
 
 ### 4.3 Luồng API của WebApp
@@ -150,7 +173,6 @@ Không có source-code file nào vừa phải được đọc cho mọi thay đ�
 - WebApp được nhúng bằng iframe trong `src/app.js`.
 - `src/inpage.js` cung cấp `window.AppWebView` và chuyển `fetch('/api/...')` từ iframe thành request nội bộ qua host app.
 - `src/app.js` nhận request từ iframe, chuyển thành `Server.http(...)`.
-- Worker gọi `app_runtime.handle_http(...)`; route được dựng từ `live_webapp.add_routes(app)` (trong đó có tích hợp route 6000 từ).
 - Cầu nối có thêm `AppHost.keyCount()` → `AppWebView.keys.count()/has()` (chỉ số lượng key, không bao giờ trả key) – dùng cho banner "Chưa có API key" (`keyBanner()` trong `src/inpage.js`, chọn nội dung theo đường dẫn trang).
 - `AppHost.apiFetch` gọi `AppPro.beforeApi(req, ctx)` trước khi chuyển request: `POST /api/vip/teacher/live/setup` khi hết lượt miễn phí và chưa PRO → trả **402** JSON `{ok:false, pro_required:true, feature, message}` ngay ở vỏ app (không tới Python) và mở trang PRO; sau response 200 có `session_id` → `AppPro.afterApi` trừ một lượt. `POST /api/vip/teacher/live/end` chỉ được đọc (hoàn lượt khi `learner_turns` = 0 và `duration_sec` < 60), vẫn đi tiếp tới Python. Người dùng FREE trên Android có quảng cáo Rewarded: còn lượt nhưng không có ticket video thưởng của đúng kênh → **403** `{ok:false, reward_required:true, feature}`; có ticket → đặt chỗ, `afterApi` (chạy trong `finally`, một lần) dùng ticket khi có `session_id`, trả ticket khi lỗi. Xem 4.16 và 4.16b.
 - `/api/learning/*` (`learning_hub_web.py`) dùng cho mọi người học – KHÔNG qua `billing.is_vip`. Vỏ app gọi trực tiếp bằng `Server.http` (không thêm RPC worker); WebApp gọi bằng `fetch` qua inpage.
@@ -161,7 +183,6 @@ Không có source-code file nào vừa phải được đọc cho mọi thay đ�
 - Vỏ app (`src/app.js`): hàm `hardwareBack()` gắn vào `App.addListener('backButton')` (lộ ra `window.__appHardwareBack` cho test). Khi WebApp đang mở → `WebApp.back()`: (1) hỏi trang `waFrame.contentWindow.AppBack.handle()` – trang tự lùi một bước thì dừng; (2) còn trang trước trong khung (`WebApp.hist`) thì `location.replace` về trang đó; (3) hết mới `WebApp.close()`.
 - `WebApp.hist` ghi mỗi lần khung tải xong một trang (`onLoad`, sự kiện `load` của `#waFrame`): trang mới → thêm; trùng trang ngay trước → coi như quay lại (bỏ mục cuối); tải lại → giữ. So khớp bằng `pathname + search` bỏ tham số `v`; `hashchange` cập nhật `href` để quay lại đúng màn. Tiêu đề `#waTitle` đổi theo trang (`frameTitle()` dò `ROUTES`, kể cả file `.html` đã build). Mở WebApp từ app (đang đóng) → xóa `hist`.
 - Trang (`src/inpage.js`): `window.AppBack = { handle, click, shown }`; trang đăng ký `AppWebView.onBack(fn)` (fn trả `true` nếu đã lùi; đăng ký sau được hỏi trước). `AppWebView.BackButton` kiểu Telegram (`show()` + `onClick(fn)`) cũng được gọi khi đang hiện. Trang không đăng ký → vỏ app lùi trang / đóng như (2)(3).
-- Nút ‹ `#waClose` trên thanh khung WebApp = nút Back Android (`WebApp.back()`): lùi từng màn ở MỌI trang; ⋮ → Đóng trang và `AppWebView.close()` đóng hẳn (`WebApp.exit()`). `WebApp.open(url, label, {onExit})`: khung đóng bằng cách nào cũng gọi `onExit` để mở lại nơi đã mở trang (bảng Từ vựng, Kế hoạch hôm nay, Ôn tập tổng hợp, Lộ trình 6000 từ); mở thêm trang khi khung đang mở thì `onExit` gắn vào mục `hist` của trang đó. Rời trang sang màn của app (`openTile`, `AppGuide`, `cloudflareHelp`, bấm thông báo) dùng `WebApp.suspend()`: đóng khung và trả hàm mở lại đúng trang + `hist` cũ, hàm này đi theo bước lùi. Cầu nối thêm: `AppWebView.inApp`, `setTitle(t)` → `AppHost.webAppTitle` (đổi `#waTitle` + tiêu đề mục `hist` hiện tại), `back()` → `AppHost.webAppBack`. Khung `.webapp` có `padding-bottom: env(safe-area-inset-bottom)` vì trong iframe `env()` luôn = 0. Trong trang, lùi hash phải dùng URL tuyệt đối (`location.href.split('#')[0] + hash`): `location.replace('#/…')` gọi từ chuỗi bắt đầu ở vỏ app được tính theo URL của vỏ app. Thanh: ‹ · tiêu đề (bỏ emoji đầu) · 🚩 `#waReport` (luôn hiện trên trang AI – yêu cầu CH Play) · ⋮ `#waMore` (bảng Tùy chọn: tải lại, báo cáo, đóng). Không còn `#waReload`.
 - **Đợt 24:** Luyện nói / nghe / viết / Kiểm tra là trang WebApp (không còn menu chat); `PX.onBack` (`bot/webapp/practice_core.js`) đăng ký MỘT handler `AppWebView.onBack`: bảng trượt → bận (đang gọi AI) → màn đầu trả `false` (vỏ đóng WebApp về đúng tab, vd. Học tập) → còn lại lùi một bước (`leave()` của từng trang; hỏi xác nhận khi đang ghi âm / làm dở). Test: .
 - Mỗi trang lùi đúng một bước như nút ‹ / ✕ của chính nó: bảng trượt → màn con → màn cha; đang gọi Live (phòng giáo viên, Hội thoại Live) thì hỏi trước khi kết thúc. Phiên dịch đang chạy cũng hỏi trước khi kết thúc; đang chờ AI thì hiện `wp.busy_note` thay vì im lặng. Trang mở thẳng vào một màn con (`?exam=ielts`, `?topic=…`, `#/review`) thì Back về nơi đã mở, không ghé trang danh sách chưa từng xem. Chi tiết từng trang: `context/APP_CODE_MAP.md`. Test: , `tools/pending/e2e_back_steps.py`.
 
@@ -174,9 +195,8 @@ Không có source-code file nào vừa phải được đọc cho mọi thay đ�
 
 ### 4.3c Bảng trượt thay trang web ở Cá nhân
 
-- Quản lý API key (`KeySheet`), Chính sách quyền riêng tư (`DocSheet`), Lộ trình 6000 từ (`V6Sheet`), Giờ nhận từ mới (`RemindSheet`) vẽ bằng `sheet()` của vỏ app, không mở iframe. Nơi lưu dữ liệu KHÔNG đổi: key ở `localStorage['vz_gemini_keys']`; 6000 từ qua `/api/v6/settings`, `/api/v6/s/settings` (gọi `LearnHub.api` = `Server.http`) hoặc IndexedDB `vozneli_vocab` khi `v6_consent === false`; tốc độ đọc `localStorage['v6_prefs']`; giờ nhận từ ở bảng `v6_push`. **Nhắc nhở mặc định bật (từ 15/12/2026):** `vocab6000.ensure_push_default(LOCAL_USER_ID)` chạy ở `boot` và sau khi nhập sao lưu, chỉ tạo dòng `v6_push` (bật, 20:00) khi chưa có dòng nào nên không ghi đè lựa chọn người dùng đã lưu; `get_push` khi chưa có dòng vẫn trả tắt (đường Telegram không đổi). Nhắc ôn tập buổi tối (`user_settings.notifications_enabled`), tự phát audio và hiện bản dịch vốn mặc định 1. `Notify.refresh()` xin quyền thông báo Android khi chưa cấp và nạp `RemindSheet.cache` từ `notification_plan` để dòng cài đặt hiện đúng trạng thái.
 - `sheet(html, onMount, {cls, kind, onClose})`: chỉ một bảng; mở bảng mới gọi `onClose` của bảng cũ. Kiểm tra bảng đang mở bằng `#sheetCard[data-kind]` (`keys|privacy|v6set|remind|wa-more`).
-- Không thêm route/API Python mới. Trang `api-key.html`, `privacy.html`, `vocab6000 #/settings` vẫn giữ (dự phòng, trang công khai, cài đặt nâng cao).
+- Không thêm route/API Python mới. Trang `api-key.html`, `privacy.html` vẫn giữ (dự phòng, trang công khai, cài đặt nâng cao).
 
 ### 4.3d Chế độ Sáng / Tối / Tự động và giao diện đồng nhất
 
@@ -196,7 +216,6 @@ Không có source-code file nào vừa phải được đọc cho mọi thay đ�
 
 ### 4.4 Route WebApp và build
 
-- `bot/system/live_webapp.py` đăng ký các route `/webapp/...` và `/api/...`; file này còn gọi đăng ký route 6000 từ.
 - `tools/build.py` có `ROUTE_MAP` để đổi URL `/webapp/...` sang file tĩnh trong `www/webapp` khi build; đây không phải route API của Python.
 - Thêm WebApp mới thường cần rà `bot/system/live_webapp.py`, `tools/build.py:ROUTE_MAP`, link/điểm mở trong `src/app.js` hoặc nơi gọi, và test tương ứng.
 - `tools/build.py` copy `bot/webapp/` sang `www/webapp/`, chèn `inpage.js`, áp CSS theme (`bot/webapp/app-theme-{dark,light}.css`, `src/tokens.css`) và các patch JS. Không còn bước chép đè: file trong `bot/webapp/` chính là file được đóng vào APK.
@@ -205,7 +224,7 @@ Không có source-code file nào vừa phải được đọc cho mọi thay đ�
 
 - `src/index.html` chứa DOM/shell và các ID mà `src/app.js`, CSS và E2E tests phụ thuộc.
 - `src/app.js` điều khiển điều hướng 5 khu vực (Trang chủ, Học tập, Gia sư AI, Tiến độ, Cá nhân), màn con, kho bài, WebApp iframe, cài đặt và bridge.
-- `src/tokens.css` là Design System tokens; `src/app.css` định nghĩa component/layout vỏ app. Quy ước: **không đổi giá trị token cũ** (6000 từ và WebApp dùng chung) – muốn đổi giao diện app chính thì thêm biến mới (`--g-hero`, `--g-night`, `--sh-soft`…) và dùng trong `app.css`.
+- `src/tokens.css` là Design System tokens; `src/app.css` định nghĩa component/layout vỏ app. Quy ước: **không đổi giá trị token cũ** (WebApp dùng chung) – muốn đổi giao diện app chính thì thêm biến mới (`--g-hero`, `--g-night`, `--sh-soft`…) và dùng trong `app.css`.
 - Học tập: vuốt ngang 2 trang **Luyện kỹ năng `#lSkills` · Bài học AI `#lAi`** (2 tab `[data-slide]`); Bài học AI chỉ còn ô Bài học của tôi + Tạo bài mới; đã bỏ mục Kho bài `#lLib`, Thư viện bài và lối vào Xưởng tạo bài. Đã bỏ "Lộ trình mỗi ngày" `#lPath` (Bài theo trình độ, `#lPlan`/`#lReview`, thẻ **Từ vựng mỗi ngày** `#lVocab`, `.v6card`, `#lv6*`). Bảng Từ vựng (`Hubs.vocabSheet()`) mở từ ô Từ vựng `[data-vhub]` ở Trang chủ; Kế hoạch hôm nay/Ôn tập tổng hợp mở từ Tiến độ (`#pgHub [data-lp]`) và Trang chủ (`#ctaReview`). Luyện kỹ năng còn 5 ô (không còn `menu:vocab`).
 - Chưa có key: phần tử `[data-keyban]` ở Trang chủ/Học tập/Gia sư AI/màn bài học do `renderKeyBanners()` (`src/app.js`) vẽ và tự ẩn khi có key. Mọi hộp báo thiếu key (vỏ app, `inpage.js`, `PX.keyBanner()`) mặc định thu gọn một hàng, trạng thái mở dùng chung `localStorage vz_keyban_open`. Banner của `inpage.js` tự gắn lại khi trang vẽ lại nội dung và ẩn khi `body.in-test`; phần cài đặt chiều dịch/loa của Phiên dịch Live cũng mặc định thu gọn (`vz_tl_setup_open`). Đừng đổi các ID `#keyWarn #learnKeyWarn #tutorKeyWarn #lessonKeyWarn` khi chưa rà `app.js`.
 - `src/pretty.js` hiển thị nội dung tin nhắn/học liệu từ bot; `src/guide.js` là nguồn nội dung hướng dẫn; `src/ads.js` là logic AdMob phía frontend.
@@ -250,7 +269,6 @@ Không có source-code file nào vừa phải được đọc cho mọi thay đ�
 - Văn bản người dùng thấy không được chứa tên model, mã HTTP, số lần thử (`#n`), "lần trước: …", nội dung lỗi thô của Google/máy chủ, hay thuật ngữ nội bộ (TTS, JSON, Transcribe, Files API, WebView/CORS, job, WebSocket). Chi tiết kỹ thuật chỉ ghi `console`/log.
 - Khóa i18n mới cho lỗi kỹ thuật không được dịch riêng: dùng lại câu chung cùng ngôn ngữ (`vc.kind.budget`/`overloaded`/`network`, `wp.error`, `wp.ai_fail`).
 - Phía Python cũng theo quy tắc này: câu trả về WebApp và Luyện nghe nằm trong `bot/i18n/*/bot.json` (`bot.lesson_web.*`, `bot.live_web.*`, `bot.audio.*`, `bot.listening.*`, `check_import_file`/`import_db`) không chứa tên model, mã HTTP, `{e}`/`{msg}`, tên bảng hay thuật ngữ nội bộ; route lỗi bất ngờ của `app_runtime.handle_http` trả `bot.lesson_web.unexpected`, chi tiết ghi `print`/`_log`. Khi thêm câu báo lỗi mới, dùng lại câu chung cùng ngôn ngữ thay vì dịch lại câu kỹ thuật.
-- Hàm dùng chung để đổi lỗi thô thành câu cho người dùng: `errText(e, fallback)`/`uiError(text)` (`src/app.js`), `AppWebView.errorText` (`src/inpage.js`, dùng trong WebApp), `errText` (`vocab6000/modules/util.js`). Lỗi do app tự soạn mới được hiện nguyên câu.
 
 ### 4.7c Mở micro và việc chạy lâu
 
@@ -360,16 +378,6 @@ Không có source-code file nào vừa phải được đọc cho mọi thay đ�
 - `android/app/src/main/AndroidManifest.xml`, `package.json`, `android/app/build.gradle` nếu đổi plugin/quyền native
 - `pyshims/app_runtime.py`, `tools/build.py`, `tools/test_models.py` nếu đổi model/format TTS.
 
-### G. Hệ thống 6000 từ / Mindmap / dữ liệu từ vựng
-
-Đọc theo phạm vi:
-- Python: `bot/system/vocab6000.py`, `vocab6000_smart.py`, `vocab6000_ai.py`, `vocab6000_pron.py`, `vocab6000_web.py` (chỉ API `/api/v6/*`), `vocab6000_smart_web.py`, `bot/commands/vocab6000.py`
-- Audio 200 từ theo chủ đề (từ 21/12/2026): `src/word_audio.js` (`AppWordAudio`), `bot/system/vocab6000_audio.py` + `vocab6000_audio_web.py`, `src/community.js` (`wordAudioIndex`/`pullWordAudio`/`publishWordAudio`), `bot/webapp/vocab6000/modules/pronunciation.js` (`Clips`), `learn.js`, `src/app.js` (`WordVoice`, `openWordAudio`), `src/pretty.js` (`wordList`), `bot/commands/vocab6000.py` (`v6:listaudio`) – xem 4.21b.
-- Frontend: `bot/webapp/vocab6000/` (chỉ các module/page liên quan)
-- Vỏ giao diện: `bot/webapp/vocab6000/modules/app.js` (router, thanh tab, Luyện tập, Cài đặt), `modules/home.js`, `modules/learn.js`, `assets/css/skin.css` (lớp giao diện phủ trên `app.css`)
-- Data: `bot/webapp/vocab6000/data/` (chỉ JSON/topic cụ thể, không nạp toàn bộ data vào context)
-- Integration: `bot/system/live_webapp.py`, `tools/build.py`, `src/inpage.js` nếu API/route/build thay đổi.
-
 ### H. Bài học AI / tạo bài / hình ảnh / thư viện bài VIP
 
 Đọc:
@@ -387,81 +395,23 @@ Không có source-code file nào vừa phải được đọc cho mọi thay đ�
 - resource liên quan trong `android/app/src/main/res/`
 - `.github/workflows/android.yml` và `android/variables.gradle` nếu đổi build.
 
-### M. Career English / Tiếng Anh chuyên ngành
-
-Đọc:
-- `docs/CAREER_ENGLISH.md`, mục 4.22 ở đây.
-- `bot/system/career_english_web.py` → `career_english.py` → `career_english_ai.py` / `career_english_audio.py` / `career_catalog.py`; `bot/models.json` (`career_*`).
-- `bot/webapp/career_english.html`, `career_english.js`, `career_english_lesson.js`, `career_english.css` + `exam_core.js`, `practice_core.js`, `exam.css`, `practice.css`.
-- Khóa PRO: `src/premium.js` (`careerApi`, `beforeApi`, `LOCKED`), `src/app.js` (`careerBlocked`, `ROUTES`, `AppHost.apiFetch`), `src/inpage.js`, `src/index.html`.
-- Audio trong Pyodide: `pyshims/app_runtime.py` (`synthesize_lesson` async), `bot/system/tts.py`, `voice_catalog.py`.
-- Chuỗi giao diện: `bot/i18n/<locale>/app.json` khóa `ce.*`; `tools/build.py` (`PY_APP_PREFIXES`, `ROUTE_MAP`).
-- Test: `tools/pending/test_career_english.py`, `tools/test_career_pro.mjs`.
-
 ## 7. Những file/folder không nên đưa vào context thường xuyên
 
 - `vendor/pyodide/**`: runtime compiled lớn; chỉ đọc metadata/package manifest khi nâng cấp Pyodide hoặc wheel.
-- `bot/webapp/vocab6000/data/**`: dữ liệu lớn; chỉ mở dữ liệu topic/item cần thiết.
+- `bot/webapp/data/**`: dữ liệu lớn; chỉ mở dữ liệu topic/item cần thiết.
 - `android/gradle/wrapper/gradle-wrapper.jar`, binary `.png`, `.wasm`, `.whl`, `.zip`: không hữu ích khi đọc context văn bản.
 - `package-lock.json`: chỉ đọc/đổi khi dependency thay đổi; không cần nạp cho sửa UI/logic.
 - `tools/e2e*.py`: chỉ nạp test tương ứng với khu vực sửa; không cần nạp hết.
 - `docs/play/assets/**`, `src/assets/**`: chỉ mở khi chỉnh hình/branding.
 
-# Build web bundle / bot.zip
-python3 tools/build.py bot
+## 8. Lệnh kiểm tra
 
-# Luồng học, điều hướng, màn chính
-python3 tools/pending/e2e.py
-
-# WebApp + các màn 6000 từ
-python3 tools/pending/webcheck.py
-
-# Tạo bài / ảnh
-python3 tools/pending/e2e_lesson.py
-python3 tools/pending/e2e_image.py
-
-# Ads / tương phản / không cần Telegram auth
-python3 tools/pending/e2e_ads.py
-python3 tools/pending/e2e_ads_open.py
-python3 tools/pending/e2e_contrast.py
-python3 tools/pending/e2e_noauth.py
-
-# Model Gemini/TTS
-python3 tools/test_models.py
-
-# Trang Luyện nói / nghe / viết / Kiểm tra + nút Back (cần `python3 tools/build.py bot` trước)
-python3 tools/pending/e2e_back_steps.py
-python3 tools/pending/e2e_swipe_nav.py
-
-# Bộ test nhanh không cần trình duyệt (py_compile, node --check, runtime Pyodide, registry, quota,
-# timeout RPC, sao lưu, audio, bảo mật, UX, đóng gói) — CI chạy trước Capacitor sync
-npm test            # = bash tools/test_all.sh
-
-# Career English (có trong npm test)
-python3 tools/pending/test_career_english.py
-node --no-warnings tools/test_career_pro.mjs
-
-# Luyện thi tốt nghiệp THPT (test_thpt có trong npm test; e2e cần Playwright)
-node --no-warnings tools/test_thpt.mjs
-python3 tools/e2e_thpt.py
-
-# Thư viện bài học cộng đồng (có trong npm test)
-node --no-warnings tools/test_community_worker.mjs
-node --no-warnings tools/test_community_client.mjs
-python3 tools/test_community_library.py
-node tools/pending/browser_test_listening_cloud.js   # Luyện nghe lấy bài cộng đồng (cần Playwright)
-
-# Trình duyệt (Playwright): sao lưu, audio bài kho, UX
-python3 tools/pending/e2e_backup.py
-python3 tools/pending/e2e_warehouse_audio.py
-python3 tools/pending/e2e_ux.py
-
-# Đồng bộ Capacitor và build Android (môi trường có SDK/JDK)
-npm ci
-npx cap sync android
-cd android && ./gradlew assembleDebug
+```bash
+STRICT_PATCHES=1 python3 tools/build.py bot
+bash tools/test_all.sh              # không cần trình duyệt, mạng hay key
+RUN_E2E=1 bash tools/test_all.sh    # thêm các bộ thử trên Chromium
+npx cap sync android && cd android && ./gradlew assembleDebug
 ```
-
 
 ## 9. Danh sách “đọc nhưng không sửa nếu không có lý do kiến trúc”
 
@@ -490,37 +440,11 @@ Dán nguyên chỉ thị sau vào đầu yêu cầu sửa app:
 
 - Văn bản người dùng nhìn thấy (tiêu đề, thông báo, lỗi tiếng Việt, Hướng dẫn) dùng "API key", "AI", "AI của Google", "giọng đọc AI" thay cho "Gemini".
 
-### 4.16 Gói PRO
-
-- Chỉ ở vỏ app: `src/premium.js` → `window.AppPro` (nạp trước `app.js`). Python/`billing.py`/SQLite **không đổi** (app_runtime vẫn cấp VIP nội bộ).
-- Số buổi: 3 tính năng – `teacher` (kênh Live `teacher_live`), `voice` (`voice_live`, Hội thoại Live) theo `freeLimit`, và `interp` (Phiên dịch Live độc lập, `interprete.html` → `/api/vip/translator/start|end`) theo `freeInterp`. **Mặc định `freeLimit` = `freeInterp` = 0 = không giới hạn số buổi** (`unlimited(feature)`, `allUnlimited()`): `quotaOf` trả `{unlimited: true, left: Infinity, limit: 0, mins}`, `consume` chỉ ghi `sessions` (để hẹn giờ/trả ticket) và báo "tối đa N phút", `refund` không hoàn gì, `beforeApi` không đồng bộ Worker, `afterApi` không gửi `consume`; trang PRO thay thanh đếm bằng dòng `premium.wall.ban_mien_phi_khong_gioi_han`, bảng so sánh ghi `premium.wall.khong_gioi_han_x_phut`, huy hiệu `premium.badge_text.mien_phi_phut`, thẻ Cá nhân `app.pro_card_html.mien_phi_khong_gioi_han`, dòng Hội thoại Live `vl.quota_unl`, hộp thoại video thưởng `rw.free_min`. Đặt > 0 thì trở lại chế độ đếm lượt theo chu kỳ `cycleDays` (30 ngày, từ lượt đầu tiên) như trước. Thêm kênh Live mới → thêm vào `CHANNEL_FEATURE` (kênh lạ bị tính là `teacher`). Phụ đề song ngữ bật trong buổi Hội thoại Live KHÔNG tính là Phiên dịch. Số lượt còn lại: `AppPro.quota(feature)` → `{used, limit, left, resetAt}` (hàm nội bộ `quotaOf`; `limit` theo `limitOf(feature)`) → hiện trên thẻ giáo viên, ô Hội thoại Live, ô Phiên dịch và tab Cá nhân.
-- **Tiếng Anh chuyên ngành (Career English) chỉ dành cho PRO**: `LOCKED.career_english` + `AppPro.isLocked('career_english')` / `requirePro` / `status().careerLocked`; cổng API trong `beforeApi` (`careerApi(url)` so khớp theo đoạn đường dẫn sau khi giải mã, mọi phương thức, đặt TRƯỚC `if (method !== 'POST') return null;`) trả 402 `{ok:false, pro_required:true, feature:'career_english'}`; vỏ app: `src/app.js` `careerBlocked(path)` (`WebApp.open`, `WebApp.onLoad`, `mapWebAppUrl`) và lớp dự phòng ở `AppHost.apiFetch`; trang `career_english.js` tự kiểm tra `AppWebView.pro`. Không có đường FREE; không dùng `billing.is_vip()` làm nguồn PRO. Chi tiết: 4.22.
-- Chống reset khi gỡ/cài lại: có máy chủ → đếm theo Android ID; chưa có máy chủ → bản sao `quota.json` trong `vz_persist/` được Google Auto Backup khôi phục (không chặn hẳn nếu người dùng tắt sao lưu Google hoặc xóa dữ liệu app: cần `PRO_QUOTA_URL`).
-- Lưu: localStorage `vz_pro_quota_v1`, `vz_pro_state_v1`; `backup_pack.js` coi `^app_pro_` như khóa bí mật (không xuất/nhập).
-- Cấu hình: `tools/build.py write_app_config()` → `app.config.json.pro = {rcKey, entitlement, freeLimit, freeInterp, cycleDays, freeTeacherMin, freeSessionMin, freeInterpMin, lockExam}` từ biến build `REVENUECAT_ANDROID_KEY`, `PRO_ENTITLEMENT`, `PRO_FREE_LIMIT` (0 = không giới hạn), `PRO_FREE_INTERP` (0), `PRO_CYCLE_DAYS` (30), `PRO_FREE_TEACHER_MIN` (4), `PRO_FREE_SESSION_MIN` (4), `PRO_FREE_INTERP_MIN` (4), `PRO_LOCK_EXAM` (1) (workflow Android đã khai báo).
-- Máy chủ đếm lượt (`tools/pro-quota-worker`): thêm cột `interp` (DB cũ chạy `ALTER TABLE pro_quota ADD COLUMN interp INTEGER NOT NULL DEFAULT 0;`), `FREE_INTERP=2`, `CYCLE_DAYS=30`; `view` trả `limits`; app gọi `/api/vip/translator/start|end` qua `premium.js` (`TR_START`/`TR_END`) – API cục bộ `translator_start_api`/`translator_end_api` trong `bot/system/live_webapp.py` chỉ trả `{ok:true, session_id}` để vỏ app đếm lượt. Server cũ không biết `interp` → số đếm Phiên dịch trên máy bị reset mỗi lần đồng bộ: nên cập nhật máy chủ cùng lúc.
-- Hết hạn: `scheduleExpiry()` (gọi trong `emit()`) hẹn giờ theo `state.expires` → `onExpiry()` gọi `Billing.refresh()` rồi `emit()`; lỗi mạng vẫn coi là hết hạn (không tự gia hạn). `AppPro.recheck()` khi về foreground (`visibilitychange` và `Ads.watchAppState`), refresh tối đa 1 lần/5 giây. `AppPro.ready` = đã đọc `app.config.json`.
-- `emit()` đồng bộ `Ads.setPremium(isPro())` khi khác. `setPremium(true)` → `Ads.teardown()` (`removeBanner` + `bannerShown=false`, hủy Native); `setPremium(false)` → `Ads.boot()` nếu AdMob chưa khởi tạo (một lần), rồi `Ads.activate()` chuẩn bị lại mọi định dạng. `Ads.start()` lấy `AppPro.isPro()` khi `AppPro.ready`, `ads_premium` chỉ là giá trị tạm khi AppPro chưa sẵn sàng. `AppPro.devGrant/devResetQuota` chỉ chạy ngoài app Android (thử trên trình duyệt).
-- Chống lách: đồng hồ một chiều `clock()` (lastSeen, giờ máy chủ khi vừa đồng bộ), `isPro()` trên Android chỉ tin `source ∈ {refresh,purchase,restore,listener}` + `checkedAt` ≤ 3 ngày + có `rcKey`; hoàn lượt ≤ 3/chu kỳ; `SessionTimer` giới hạn buổi miễn phí `freeMin(feature)` phút (postMessage `{type:'app-pro-timeup'}` tới `#waFrame`, `live_teacher.js` lắng nghe và gọi `end()`, 20 s sau `AppHost.closeWebApp()`); `beforeApi` là **async** (app.js `await`).
-- Máy chủ đếm lượt tùy chọn: `tools/pro-quota-worker/` (Worker + D1, `POST /v1/quota` action status/consume/refund, `X-App-Key`), cấu hình `pro.quotaUrl/quotaKey` từ `PRO_QUOTA_URL`/`PRO_QUOTA_KEY`; mã máy = SHA-256(`eat-pro-v1|vn.vozneli.spanish|` + ANDROID_ID) từ plugin gốc `DeviceIdentity` (`android/.../DeviceIdentityPlugin.java`, đăng ký trong `MainActivity`). Chưa đối chiếu được máy chủ ở lần cài này (hoặc > 2 ngày) → 503 `pro_unverified`. CSP `connect-src` có `https://*.workers.dev`; tên miền khác do `build.py csp_allow_quota()` thêm. `render_privacy()` thêm dòng RevenueCat/máy chủ đếm lượt khi bật. Test: `tools/test_pro_worker.mjs` (trong test_all), `tools/pending/e2e_pro_exploits.py`.
-
-### 4.16b Video thưởng → 1 buổi Gặp giáo viên / Hội thoại Live / Phiên dịch Live (thay "tắt quảng cáo 2 giờ")
-
-- Đã bỏ hẳn video thưởng đổi 2 giờ không quảng cáo: không còn `watchForAdFree`, `adFreeLabel`, `armAdFreeEnd`, `rewardAdFreeHours`/`ADS_REWARD_HOURS`, nút `#fAdFree`; `Ads.adFree()` = PRO; `Ads.start()` xóa `ads_free_until` cũ.
-- Quảng cáo (`src/ads.js`): `showRewarded(purpose)` → `{status, token}`; chỉ `rewarded` khi có xác nhận phần thưởng (sự kiện Reward hoặc Promise có `amount>0`) **và** quảng cáo đã đóng; `redeem(token)` một lần; `rewardSupported()` = `switchedOn()` + có ad unit Rewarded + Android (hoặc `__ADS_MOCK__`). Không tải được video (`nofill`/`timeout`/`unavailable`) cũng trả `token` (`nv_…`, ticket `src: no_video`) để vào học luôn; `dismissed`/`failed` không có token. Dùng khóa toàn màn hình chung (`fullscreen`, `rewardBusy`).
-- Công tắc từ xa `ads_enabled` (Firebase Remote Config, mặc định `false`): plugin gốc `AdsSwitch` (`AdsSwitchPlugin.java`: `getState()` → `{enabled, debug}` sau lần tải đầu, sự kiện `change`) → `Ads.readSwitch`/`setRemote`. Mọi lệnh AdMob chỉ được đi qua `src/ads.js` và phải kiểm tra `adFree()`/`switchedOn()`; đọc lỗi hoặc thiếu Firebase = tắt. `debug: true` (bản debuggable) thay mọi mã bằng `TEST_IDS`: không chỉ dựa vào `isTesting`, vì plugin dùng `adId` gốc trên máy thử đã đăng ký và App Open không đọc cờ này. Test: `tools/test_ads_switch.mjs`.
-- Điểm dừng xen kẽ: `Ads.observe` dò `breakMarkers` (khóa `ads.defaults.*` trong `bot/i18n/*/app.json`) trong tin nhắn bot; mỗi chuỗi phải là đoạn nguyên văn của câu tương ứng trong `bot.json` cùng ngôn ngữ, đổi câu bot thì đổi cả chuỗi này (`tools/test_commercial_config.py` kiểm tra).
-- Quyền (`src/premium.js`): `Tickets` lưu `vz_pro_tickets_v1` (khóa `app_pro_*` – không sao lưu), ba loại độc lập `teacher`/`voice`/`interp` (`interp` thêm 17/12/2026), trạng thái `ready → reserved → used`, tối đa 1 ticket chưa dùng/loại, `reserved` trở về `ready` khi mở lại app, hoàn ticket khi buổi hỏng ngay đầu (cùng điều kiện hoàn lượt). API: `AppPro.tickets.{required, available, grant(feature, token)}` – `grant` chỉ nhận mã do `Ads` phát. Ticket chỉ là điều kiện để bắt đầu một buổi; số buổi (mặc định không giới hạn) và thời lượng (4 phút) do `freeLimit`/`freeInterp`/`free*Min` quyết định (4.16).
-- Cổng (`src/app.js` `SessionGate.ensure(feature)`): PRO/không yêu cầu → qua; hết lượt (chỉ khi `freeLimit` > 0) → trang PRO (không phát quảng cáo); còn ticket → qua; còn lại hộp thoại nêu phần thưởng → `Ads.showRewarded` → `AppPro.tickets.grant`. Bridge cho trang: `AppHost.ensureSession/sessionStatus` → `AppWebView.session.ensure/status`.
-- Điểm kích hoạt video thưởng: `LiveCall.admit()` trong `bot/webapp/live_call.js`, gọi `AppWebView.session.ensure(kind)`.
-- Chưa có Server-Side Verification (dự án không có backend nhận callback AdMob) – ticket là dữ liệu cục bộ, cùng mức tin cậy với bộ đếm lượt trên máy.
-
 ### 4.18 AI Learning Brain – Learning Hub
 
 - Lõi: `bot/system/learning_hub.py` (không import UI, không gọi AI) + `bot/system/learning_hub_web.py` (route `/api/learning/{activity,state,overview,review,report,plan,plan/task,plan/explain,settings}`, đăng ký cuối `live_webapp.add_routes`). Người học luôn là `config.LOCAL_USER_ID`; `chat_id`/`user_id` client gửi bị bỏ qua (trả `ignored_fields`).
 - Event chung (`record_activity`): whitelist `source_module/activity_type/skill/outcome/target_type`, điểm giữ thang gốc (`score` bắt buộc kèm `max_score`), `occurred_at` giây (mili giây tự đổi, chỉ nhận 30 ngày qua), metadata whitelist ≤ 2 KB (bỏ khóa audio/token/transcript…). Trùng `event_id` hoặc `(source_module, source_ref)` → `ok + duplicate`, không ghi thêm. Lỗi dữ liệu → 400 `{ok:false,error,message,field}`.
-- Ôn tập tổng hợp (`get_review_queue`): `review_coach.due_counts` (/ontap), `v6_progress` đến hạn, ảnh chụp Ngữ pháp, lỗi/khái niệm teacher_memory mà /ontap không xử lý (→ Gặp giáo viên), `lesson_review_queue` 14 ngày, kỹ năng yếu (`skill_profile` ≥ 3 lần chấm, < 55), IELTS phần band thấp nhất (đề xuất). Mỗi nguồn cô lập lỗi; không đổi lịch SRS/FSRS; deep link chỉ là route đã xác minh: `/webapp/...`, `cmd:/ontap`, `tile:menu:<x>`.
-- Kế hoạch hôm nay (`build_daily_plan`): xác định, không cần Gemini; `settings_json.lang` lưu ngôn ngữ giao diện, khác ngôn ngữ hiện tại thì soạn lại mục chưa làm; trọng số `PLANNER_WEIGHTS` review 40/weak 30/goal 20/new 10; 3–5 task, dung sai max(2 phút, 10 %); một plan/ngày; gọi lại không trùng; mục mới đến hạn được thêm nếu còn thời lượng, nếu không trả `missing_due`; "Tạo lại" giữ task completed/skipped; task completed không bị đặt lại. Hoàn thành = event của module, bằng chứng adapter (lượt nói/nghe/viết/bài học/ôn 6000 từ/phiên /ontap sau khi tạo task) hoặc người dùng tự đánh dấu (`completed_event_id='manual'`). Mở task chỉ chuyển `in_progress`. Thời lượng/ngày lưu ở `learning_plan_settings` (mặc định đọc `students.daily_minutes` nếu thuộc 10/15/20/30/45/60) – không ghi `students.daily_minutes` hay `user_settings.daily_goal`.
+- Kế hoạch hôm nay (`build_daily_plan`): xác định, không cần Gemini; `settings_json.lang` lưu ngôn ngữ giao diện, khác ngôn ngữ hiện tại thì soạn lại mục chưa làm; trọng số `PLANNER_WEIGHTS` review 40/weak 30/goal 20/new 10; 3–5 task, dung sai max(2 phút, 10 %); một plan/ngày; gọi lại không trùng; mục mới đến hạn được thêm nếu còn thời lượng, nếu không trả `missing_due`; "Tạo lại" giữ task completed/skipped; task completed không bị đặt lại. Hoàn thành = event của module, bằng chứng adapter (lượt nói/nghe/viết/bài học/ôn từ/phiên /ontap sau khi tạo task) hoặc người dùng tự đánh dấu (`completed_event_id='manual'`). Mở task chỉ chuyển `in_progress`. Thời lượng/ngày lưu ở `learning_plan_settings` (mặc định đọc `students.daily_minutes` nếu thuộc 10/15/20/30/45/60) – không ghi `students.daily_minutes` hay `user_settings.daily_goal`.
 - "Vì sao kế hoạch này?" (`POST /api/learning/plan/explain`): tùy chọn, `ai.generate` với dữ liệu kế hoạch; câu trả lời chứa mã CEFR/con số không có trong dữ liệu → bỏ, dùng câu xác định. Thiếu key/hết quota/offline → câu xác định.
 - Hồ sơ năng lực: `skill_profile.score` (0–100, trung bình trượt outcome 85/60/30) – không phải CEFR; confidence `insufficient <2 · low 2–3 · medium ≥4 & ≥2 ngày · high ≥8 & ≥3 ngày`; ẩn điểm khi insufficient; `assessed_level` luôn null (app chưa có placement tổng thể), kết quả kiểm tra ngữ pháp ghi riêng ở `assessments` (phạm vi ngữ pháp).
 - Tương thích: `dashboard()` không đổi; `insights()` thêm field `learning` (chỉ đọc). Vỏ app: `LearnHub` trong `src/app.js` (sheet Kế hoạch/Ôn tập/Báo cáo, `#pgHub` ở Tiến độ (`#lPlan/#lReview` ở Học tập đã bỏ), `#ctaToday` mở hoạt động tiếp theo của kế hoạch – không có kế hoạch thì vẫn `menu:lesson`; `#ctaReview` mở Ôn tập tổng hợp). Listener `data-lp`/`data-lp-task` riêng (capture), không đổi bộ delegation chính.
@@ -545,7 +469,7 @@ Dán nguyên chỉ thị sau vào đầu yêu cầu sửa app:
 - Lần mở đầu: `onboarding()` bắt buộc chọn ngôn ngữ sử dụng trước (`LangSheet.first`, `vz_lang.lang` còn `auto` thì hiện; không đóng được bằng chạm nền/nút Back; nút Tiếp tục chỉ bật sau khi bấm chọn). Màn chào sau đó cũng khóa; lịch thông báo chỉ đặt sau khi vào app. E2E gọi `e2e.pick_language(page)` trước `#oName`.
 - Nâng cấp từ bản cũ: không onboarding lại; chưa có `vz_lang` = chưa chọn → theo điện thoại; `LangSheet.upgradeNotice()` (`src/app.js`) hiện hộp báo một lần khi ngôn ngữ nhận được khác `vi`. Dữ liệu cũ `{ui, support, native}` được `migrate()` gộp một lần: lấy giá trị đã chọn tay đầu tiên theo thứ tự `ui` → `native` → `support` (ưu tiên ngôn ngữ người dùng đang thấy trên màn hình), không có thì `auto`; không đọc được `registry.json` thì không ghi đè. Bản sao lưu cũ khôi phục vào cũng đi qua bước này. Tổng quan cho người bảo trì: `docs/MULTILINGUAL_ARCHITECTURE.md`.
 - WebApp: `src/inpage.js` dùng `window.parent.AppI18n` của vỏ app, đặt `lang/dir` cho trang và phát `app-lang` khi đổi ngôn ngữ.
-- CSS các trang WebApp và 6000 từ dùng thuộc tính logical (`margin-inline`, `inset-inline`, `text-align:start`); riêng phần tử căn giữa bằng `left:50%` giữ nguyên.
+- CSS các trang WebApp dùng thuộc tính logical (`margin-inline`, `inset-inline`, `text-align:start`); riêng phần tử căn giữa bằng `left:50%` giữ nguyên.
 - Python: `bot/system/i18n.py` – `tr(key, **vars)`, `ltr()` (LazyText, dùng cho hằng cấp module, phải `str()` trước khi ghi SQLite/JSON), `set_locale(ui, support)` (vỏ app gọi RPC `set_locale` khi boot và khi đổi), `enum_label/stored_enum` (CSDL vẫn lưu giá trị tiếng Việt cũ của `goal`, `correction_mode` – chỉ dịch khi hiển thị), `packed/unpack` (task kế hoạch lưu khóa + biến trong `target_json['i18n']`, dựng lại theo ngôn ngữ lúc đọc). Không có `set_locale` thì Python mặc định `vi` (giữ tương thích test cũ).
 - Build: `tools/build.py build_i18n()` chép `bot/i18n/**` sang `www/i18n/` và đưa vào `bot.zip` (`bot/i18n/`). `app.json` trong `bot.zip` chỉ giữ các khóa có tiền tố `PY_APP_PREFIXES`: Python dùng khóa `app` mới ngoài các tiền tố này thì phải thêm tiền tố (`test_i18n.py` kiểm tra). Ngược lại, `bot.json` không chép sang `www/i18n/`; riêng các khóa có tiền tố `WEB_BOT_PREFIXES` (hiện chỉ `bot.situations.*` – tên 200 tình huống của danh mục `situations.py`) được **gộp vào `www/i18n/<locale>/app.json` lúc build** để WebApp dịch được (nguồn duy nhất vẫn là `bot.json`, không chép tay sang `app.json`).
 - Khóa gắn bằng `data-i18n` / `data-i18n-attr` hiển thị dạng chữ thuần: không viết `&amp;` hay thẻ HTML trong bản dịch (chỉ `data-i18n-html` hoặc `innerHTML` mới được). `AppI18n.lazy()` dịch cả object tạo trong iframe WebApp (khác realm).
@@ -560,52 +484,7 @@ Dán nguyên chỉ thị sau vào đầu yêu cầu sửa app:
 - Mô tả hình ảnh: 16 cảnh trong `practice_web.PICTURE_SCENES`; `_scene_text()` trả cảnh và nghĩa từ gợi ý theo ngôn ngữ giải thích từ khóa `bot.picture.sNN` / `bot.picture.sNN.wM` (`vi` dùng dữ liệu gốc; ngôn ngữ nhóm 2 lùi về `en`: mô tả và giải nghĩa tiếng Anh). Cảnh không nằm trong danh sách (đề cũ) vẫn hiện tiếng Anh, nghĩa trống.
 - Hồ sơ học viên: CSDL vẫn lưu `goal`/`correction_mode` tiếng Việt (kể cả mặc định `Giao tiếp tiếng Anh`, đã có trong `i18n.LEGACY_ENUMS`). `app_runtime.profile_settings()` trả thêm `keys: {goal, correction}` (mã trung lập); màn Cá nhân (`renderSettings` trong `src/app.js`) hiển thị và chọn theo `keys`, không so chuỗi tiếng Việt với nhãn đã dịch. Thông báo của `learning_hub_web.py` (`bot.hub.*`), lỗi audio bài học (`bot.audio.*`), câu hỏi ôn từ giáo viên Live tạo (`bot.memory.*`, theo ngôn ngữ giải thích) và lỗi thiếu model Live (`bot.live.no_model`) đi qua catalog.
 - Giá PRO: trên máy thật giá lấy từ Google Play (`priceString`, đúng tiền tệ vùng); khi chưa có dữ liệu cửa hàng hiện giá gốc VND định dạng theo ngôn ngữ giao diện (`AppI18n.fmt.number`). Ngày giờ ở `premium.js`, `ads.js` dùng `AppI18n.fmt.date/time`, không còn `'vi-VN'` cứng.
-- **6000 từ theo ngôn ngữ (GĐ5, đã làm):**
-  - Giao diện 6000 từ (WebApp `modules/*` + chat `commands/vocab6000.py` + thông báo của `system/vocab6000*.py`) dùng khóa `v6.*` (`app.json`) và `bot.*` (`bot.json`).
-  - `vi` dùng thẳng dữ liệu sẵn (`meaning_vi`, `example_vi`, `name_vi`…), không gọi AI, không ghi đè. Ngôn ngữ khác: `bot/system/vocab6000_l10n.py` tạo bằng Gemini khi cần, tối đa 20 mục/lượt, cache SQLite bảng `v6_l10n(lang, item, version, data, created_at)`; `item` = mã từ hoặc `t:<sha1>` cho tên chủ đề/câu/ghi chú, `version` = `topics.json.version`. Không đụng `v6_progress`/SRS/ID. Giới hạn `VOCAB6000_L10N_PER_HOUR` (120), tính vào lượt AI của người dùng.
-  - API `/api/v6/l10n` (GET: cache + `sounds` khó theo hồ sơ L1; POST `{words, texts, lang}` tạo thêm; POST `{clear: true, lang}` xóa cache). WebApp `modules/l10n.js` (`L10n.meaning/label/name/line/note/ensure/gloss/clear`).
   - Fallback khi chưa có cache/không có key/offline: tên chủ đề – nhánh hiện tiếng Anh; nghĩa hiện "chưa có nghĩa"; bài tập cần nghĩa đổi sang nghe/chép; không hiện tiếng Việt thay thế. Từ, IPA, ví dụ tiếng Anh giữ nguyên; không phiên âm bằng chữ bản ngữ.
   - Giới hạn: tìm theo nghĩa chỉ quét nghĩa đã cache; chuỗi đã lưu trong lịch sử (tên nhánh ở Tái tạo Mindmap, báo cáo tuần/giải thích lỗi đã lưu) giữ ngôn ngữ lúc tạo.
   - Test: `tools/pending/test_v6_l10n.py` (test 6: fr → ja → fr dùng lại cache, tiến độ không đổi; test 8: offline; `l10n.js` chạy thật qua node).
 - Test: `tools/test_i18n.py` (registry, catalog đủ khóa/placeholder/thẻ, không lẫn tiếng Việt, tr/fallback/enum/LazyText/số nhiều), `tools/test_i18n.mjs` (chạy `src/i18n.js` thật: một ngôn ngữ sử dụng, gộp dữ liệu cũ, nhận ngôn ngữ máy, chọn tay được giữ khi mở lại, fallback, RTL, định dạng số), `tools/pending/e2e_language.py` (Playwright: luồng chọn ngôn ngữ trên app thật). JS test cắt đoạn mã từ `app.js` dùng `tools/i18n_stub.mjs` để có `Lx`/`AppI18n` tiếng Việt.
-
-### 4.21 Thư viện bài học cộng đồng (Cloudflare R2 + D1 + Worker)
-
-- Mục đích: nội dung học do AI tạo được đưa vào thư viện của **đúng ngôn ngữ giải thích** để người học cùng ngôn ngữ dùng lại, không phải tạo lại bằng AI. Tùy chọn: build không có `COMMUNITY_LIBRARY_URL` → `AppCommunity.enabled()` = false, tab Cộng đồng báo "chưa bật", mọi bài chỉ lưu trên máy (local-first, không đổi hành vi cũ).
-- Máy chủ: `tools/community-library-worker/` (Worker riêng, không đụng `tools/pro-quota-worker/`). **Mỗi ngôn ngữ một thư viện riêng (từ 15/12/2026):** mỗi bài (`master_lessons`, ảnh `master_assets`, audio `localized_audio`) thuộc đúng thư viện `source_support_lang` lúc tạo; search/lesson/manifest/audio/`POST /v1/library/{locale}/random` chỉ trả bài của thư viện đó (thư viện khác → `not_found`); không còn bản dịch giữa các ngôn ngữ (API `…/localization` đã bỏ, `localized_lessons` chỉ còn dữ liệu cũ đã gỡ); trùng nội dung (hash/simhash) chỉ xét trong cùng thư viện. Nghĩa 6000 từ `localized_vocab` ≤ 6.000/locale. Locale lấy từ `bot/i18n/registry.json` (`gen_locales.mjs` → `src/locales.js`). Migration `0002_locale_libraries.sql` giữ dữ liệu cũ: bài cũ vào thư viện của người tạo, bản dịch + audio của bản dịch bị gỡ, tính lại quota. Chi tiết, khóa R2, mã lỗi, ngân sách, triển khai: `tools/community-library-worker/README.md`.
-- Ngân sách: `MIN(R2_LIBRARY_BUDGET_BYTES=8 GB, 10 GB − OTHER_R2_USAGE_BYTES − 2 GB)`; chia ngăn theo ngôn ngữ (khóa `locale:{code}`, chứa mọi thứ của thư viện đó): vi 1 GB, 16 ngôn ngữ `full` khác 350 MB, 23 ngôn ngữ `partial` 50 MB (tổng 7,75 GB; `LOCALE_BUDGET_*`, `LOCALE_CAPS` `{locale: bytes}`); quota CEFR tính riêng từng thư viện (`count:{locale}:{type}:{cefr}`, `src/config.js`); D1 dừng ghi ở 350 MB hoặc 80.000 lượt ghi/ngày. Đặt chỗ nguyên tử trong D1 (`library_reservations`, trigger `library_quota_guard`), upload qua `PUT /v1/library/upload/{id}` kiểm SHA-256 + magic bytes; cron 30 phút đối soát (đặt chỗ hết hạn, object mồ côi, số byte đo được). Không retry khi hết quota.
-- Dedup: `content_hash` (SHA-256 JSON chuẩn hóa) + simhash 64-bit trên nội dung tiếng Anh (hamming ≤ 3); thuật toán giống hệt ở `src/util.js` (Worker) và `community_library.py` (`test_community_library.py` so sánh).
-- Bí mật: chỉ trên Cloudflare (`INSTALL_SALT`, `ADMIN_TOKEN`, tùy chọn `CF_ACCOUNT_ID`/`CF_API_TOKEN` chỉ đọc Analytics). App chỉ có URL; nhận diện bằng mã cài đặt ngẫu nhiên `vz_cl_install_v1` (Worker lưu SHA-256 có muối). `/v1/admin/*` chỉ xác thực phía máy chủ bằng `ADMIN_TOKEN`. `backup_pack.isSecretKey` loại `app_cl_*` khỏi bản sao lưu.
-- Không bao giờ gửi: lịch sử chat, Live, ghi âm/giọng/transcript của người học, bài viết của người học, sửa lỗi, điểm, nhận xét, tiến độ, hồ sơ, API key, credentials, dữ liệu nhận dạng. `community_library.strip_personal` (`DROP_KEYS`), `redact_mail` (email trong nội dung AI – thường là email bịa trong bài, ví dụ bài báo cáo sự cố – được thay bằng `contact@example.com` thay vì chặn cả bài), `private_hits` (email thật, key Gemini/OpenAI/Groq, token, tên người học từ CSDL – bỏ qua tên mặc định khi người học chưa đặt tên, lấy từ `app.app_keys.ban` của mọi catalog qua `placeholder_names()`, vì "Bạn"/"You" xuất hiện trong mọi bài; `personal_plan` bị bỏ khỏi bài chia sẻ) và `practice_doc` (chỉ đề bài/câu hỏi AI) chặn ở app; Worker kiểm lại `privateHits`.
-- Python (`bot/system/community_library.py`, `community_web.py`): bảng `community_items` (hàng chờ local-first: `sync_pending`, `published`, `duplicate`, `rejected`, `quota_full`, `failed`, `not_eligible` (`local_only` chỉ còn ở dữ liệu cũ); backoff 1 phút → 1 ngày, tối đa 6 lần; `rate_limited` +1 giờ, `daily_limit` → sang ngày UTC, `paused` +6 giờ; cột `audio_status/audio_attempts/audio_next_retry` cho hàng chờ audio nghe) và `community_meta`; cột `shared_lessons.cloud_master_id/cloud_sync_status/content_version/library_locale/asset_manifest_version` (chỉ thêm). Điểm đưa nội dung vào hàng chờ: `lesson_factory` (bài kho), `practice_web` (nói/nghe/viết/quiz), `vocab6000_l10n.ensure`, WebApp `CommunityLib.offerLesson` (bài học AI, Xưởng tạo bài; gửi kèm `lesson.support_lang` để bài vào đúng thư viện) và `CommunityLib.offerMissing` (bài cũ chưa chia sẻ). API `/api/community/{state,outbox,outbox/result,audio_outbox,audio_outbox/result,enqueue,retry,downloaded,items,check,vocab/import,image}`; thông báo `i18n.tr('cl.*', _ns='app')` (tiền tố `cl.` trong `PY_APP_PREFIXES`). `ensure_schema` nhớ theo đường dẫn DB (đổi DB trong test vẫn tạo bảng).
-- Vỏ app: `src/community.js` → `window.AppCommunity` (client mạng duy nhất tới Worker: `api.search/lesson/manifest/master/publishMaster/random/vocabGet/vocabPublish/report/quota/contributeImage/publishAudio/countDownload/blob`; đồng bộ 25 giây sau khi sẵn sàng rồi 10 phút/lần và khi có mạng lại: hàng chờ bài trước, rồi hàng chờ audio nghe (mp3 base64 từ Python → `publishAudio`); ảnh vẽ lại qua canvas để bỏ EXIF, ≤ 1280 px WebP/JPEG; WAV gọn về 16 kHz mono vì WebView không có bộ mã hóa Opus). `AppHost.community` (`state`, `call(name)` chỉ cho tên trong `AppCommunity.api`, `sync`) ⇄ `src/inpage.js` `AppWebView.community`. `app.config.json → community.url` do `tools/build.py` ghi từ `COMMUNITY_LIBRARY_URL` (chỉ https), CSP tự thêm tên miền riêng, `render_privacy()` thêm dòng thư viện cộng đồng.
-- Luyện nghe ↔ thư viện: bấm "Nghe bài mới" → `GET /api/practice/listening/cloud` (ngôn ngữ giải thích + id cộng đồng đã có trên máy, `learner.listening_cloud_ids`) → Worker `random` (bài chưa luyện của đúng thư viện + trình độ, ưu tiên bài có audio) → tải mp3 → `POST /api/practice/listening/import` lưu vào `listening_lessons` (`cloud_master_id`, `support_lang`, file mp3 + `.profile` để không tạo lại giọng) và mở luyện ngay. Không còn bài/lỗi → AI tạo (`/listening/new`), bài mới vào hàng chờ, audio mp3 gửi sau khi bài được xuất bản (`audio_due`); bài tải về thiếu audio thì máy tạo giọng rồi góp lại. Gửi audio không bao giờ bị bỏ vĩnh viễn vì lỗi tạm: `rate_limited`/`paused`/`daily_limit` chỉ hẹn lại, `pending_review`/`not_found` thử lại theo backoff, chỉ lỗi nội dung/quota mới dừng; migration `audio_retry_v2` đặt lại bài cũ; `syncOnce` chạy bước audio riêng sau hàng chờ bài. Bài nghe trên máy cũng tách theo ngôn ngữ (`claim_unseen_listening_lesson`/`find_similar_listening_lesson` lọc `support_lang`; bài cũ chưa có nhãn được gán ngôn ngữ hiện tại một lần) và bài nghe cũ chưa chia sẻ được đưa lên một lần (`offer_existing_listening`).
-
-
-### 4.21b Audio 200 từ theo chủ đề của 6000 từ (một file/chủ đề/giọng, dùng chung mọi ngôn ngữ, từ 21/12/2026)
-
-- **Đơn vị:** 1 chủ đề (200 từ) + 1 giọng (`us`/`uk`) = **1 file audio duy nhất** + bảng mốc `segs` (ms) đúng thứ tự 200 từ; tối đa 60 file. Khóa `t{chủ đề:02d}{us|uk}{sha256("id1,…,id200")[:12]}` (`vocab6000_audio.key_for`, JS `keyOf`, Worker tự tính lại băm). Không thuộc ngôn ngữ giải thích nào. Thay hẳn audio 20 từ/ngày (18/12/2026, khóa `d…`): `drop_day_audio()` xóa bảng `v6_list_audio`/`v6_word_clip` và thư mục `DATA_DIR/v6_list_audio` ở lần đọc catalog đầu tiên.
-- **Nơi lưu:** vỏ app, IndexedDB `vozneli_word_audio` (store `files` khóa `key`: `ids`, `segs`, `blob`, `voice`, `duration_ms`, `origin` created/downloaded, `cloud` ''/published/lỗi nội dung, `attempts`, `next`; store `parts` khóa `{key}:{start}`: PCM từng đoạn đang tạo dở). KHÔNG lưu trong Pyodide (IDBFS nạp mọi file vào RAM khi mở app). Không nằm trong `.vozbackup` (tải lại được từ kho chung).
-- **Bộ điều phối:** `src/word_audio.js` → `window.AppWordAudio` (`attach/open/learn/upload/has/clip/warm/state/topicState/onChange`); WebApp dùng qua `AppHost.wordAudio` ⇄ `AppWebView.wordAudio` (`src/inpage.js`). Chạy ở vỏ app nên đóng trang 6000 từ vẫn tạo/tải tiếp.
-- **Vào mục Từ vựng** (`Hubs.vocabSheet`, hoặc mở WebApp `vocab6000`): `open()` hỏi 1 lượt `GET /v1/library/wordaudio` (danh sách mọi file đã có, nhớ 30 s) → tải ngay mọi file còn thiếu, cả hai giọng, giọng đang chọn trước, 2 luồng; kiểm SHA-256, danh sách từ, `segs` rồi mới lưu.
-- **Bấm "▶ Học từ mới chủ đề này"** (`learn.js`, `set=new&topic=…`): `learn(topic, giọng đang chọn, ids)` → đã có trên máy thì thôi; có trên kho chung thì tải (tải lỗi hoặc mất mạng thì KHÔNG tạo lại để khỏi tốn lượt); không có và máy có key Gemini → tạo **chỉ giọng đang chọn**. Vào học ngay, không chờ. **Một lượt TTS đọc cả 200 từ** rồi căn mốc: `POST /api/v6/topic_audio/part {key, start, count}` (`makeWordAudioPart` trong `src/app.js`, chờ tối đa 600 s; trả WAV nhị phân + header `X-Word-Audio`) → `tts.synthesize(text, lang, style, voice)` (async trong Pyodide, `tts_timeout` 500 s cho danh sách ≥ 50 khoảng nghỉ) → `split_words`. Trạng thái: `done` / `unsplit` (đọc sót/lặp → chia đôi 100 + 100, tới 12 từ, trần `MAX_REQUESTS` = 5 lượt mỗi lần bấm) / `exhausted` (dừng, giữ `parts` đã có, lần học sau chỉ tạo phần còn thiếu). Mất mạng/hết giờ giữa lượt đọc danh sách → dừng hẳn, không tự gửi lại bằng key/model khác (`_word_list_lost`) vì lượt có thể đã bị tính. Rủi ro đã biết: diễn đàn Google AI báo Gemini 3.8 TTS có thể đổi giọng sau ~500 token đầu vào; giới hạn đầu ra 16.384 token.
-- **Giọng:** `STYLE` theo accent gửi qua `speech_metadata.style` (cả Interactions lẫn generateContent, chỉ model ≥ 3.8); `voice_for(chủ đề)` cố định theo số chủ đề (kể cả khi phải chia đoạn).
-- **Căn từng từ** (`vocab6000_audio.word_bounds`): `tts.voice_map` tìm mọi khoảng lặng ≥ 160 ms, gộp tiếng thở/tiếng động < 80 ms, lấy đúng (số từ − 1) khoảng lặng dài nhất làm ranh giới; chỉ nhận khi khoảng ngắn nhất được chọn ≥ 240 ms, ≥ 0,4 lần trung vị, ≥ 1,15 lần khoảng dài nhất bị bỏ, và độ dài từng từ hợp lý. Đọc sót/lặp/khó phân biệt thì từ chối, không đoán; đệm 100 ms trước, 140 ms sau mỗi từ. Đủ 200 từ → `assemble`: cắt từng từ, cân biên độ, ghép lại với khoảng lặng 300 ms → `encodeOpus` (WebCodecs `AudioEncoder`, 32 kbps, tự đóng gói Ogg; giải mã thử và so mức âm từng từ) ≈ 0,8–0,9 MB; WebView không có bộ mã hóa → WAV 16 kHz mono (~7 MB).
-- **Phát:** `clip(id, accent)` giải mã file (nhớ 3 file gần nhất), cắt đúng đoạn của từ thành WAV nhỏ rồi trả blob URL; từ thuộc đoạn đang tạo dở cũng phát được. WebApp: **mọi** `Pron.speak(text)` có `text` trùng một từ của 6000 từ và có file đúng giọng (`accent` truyền vào hoặc `settings.accent`) → phát đoạn đó (thay quyết định 18/12/2026 chỉ dùng ở màn học); không có, lỗi, quá 4 s hoặc có `onboundary` → `ttsSpeak` giọng máy. Câu ví dụ/hội thoại luôn giọng máy.
-- **20 từ hằng ngày:** không tạo audio riêng. `v6:listaudio` trả tin chữ kèm `meta.v6list = {accent, words:[{id, w}]}` (`send_message(meta=…)`); `src/pretty.js` `wordList` dựng nút phát + lưới từ, `WordVoice` (`src/app.js`) đọc lần lượt bằng `AppWordAudio.clip`, thiếu thì `DeviceTts`. Nút `v6:audio:<id>` của thẻ lật do vỏ app xử lý tại chỗ (`WordVoice.card` + `GET /api/v6/topic_audio/word/{id}`), không gọi Python callback, không gửi thêm tin. Tin cũ có `blob` + mốc `s/e` vẫn phát như trước.
-- **Gửi lên kho:** `AppWordAudio.upload()` ngay khi tạo xong và ở cuối mỗi `syncOnce`; `duplicate` = đã có. Chỉ `invalid_content`/`too_large` là dừng hẳn, lỗi khác thử lại (1 phút → 1 ngày), nên app cài trước khi deploy Worker mới vẫn tự gửi sau.
-- **Worker:** cùng bảng `word_audio` (không cần migration mới sau `0003`; `plan_day` = số chủ đề với khóa `t…`), object `shared/word-audio/{khóa}.{ogg|wav}`, ngăn `shared:word_audio` 250 MB, file chủ đề ≤ 8 MB (`MAX_TOPIC_AUDIO_BYTES`), ≤ 200 từ, ≤ 15 phút. Khóa `d…` cũ vẫn được phục vụ cho bản app cũ. `reconcile.js` nhận diện `shared/word-audio/` (trước 21/12/2026 tác vụ dọn coi là object mồ côi và xóa sau 24 giờ).
-### 4.22 Career English – Tiếng Anh chuyên ngành (chỉ PRO)
-
-- Mục đích: học tiếng Anh theo nghề (16 ngành + nghề tự nhập) bên trong app; không đăng nhập mới, không thanh toán mới, không máy chủ riêng. Tài liệu đầy đủ: `docs/CAREER_ENGLISH.md`.
-- Python (`bot/system/`): `career_catalog.py` (danh mục ngành/chuyên môn/vai trò/tình huống, `CATALOG_VERSION`, mở rộng bằng `DATA_DIR/career_catalog_extra.json`), `career_english_ai.py` (prompt + validator + `ask` có sửa lỗi tối đa 2 lần, `ai_usage`, 9 tiêu chí, `SCOPE_RULES`/`SCOPE_FORBIDDEN`), `career_english.py` (lưu trữ + nghiệp vụ), `career_english_audio.py` (chọn giọng theo giới tính, nhóm ≤ 2 người nói, nối WAV, `audioTimeline`), `career_english_web.py` (route; đăng ký trong `live_webapp.add_routes`; người dùng luôn là `_current_user()`).
-- SQLite chính (`learner.db()`): bảng `career_english_{meta,profiles,courses,modules,lessons,progress,attempts,terms,reviews,localizations,daily,sessions}`, `CREATE … IF NOT EXISTS` idempotent, đi theo sao lưu `.db`/`.vozbackup`; audio bài là cache `DATA_DIR/career_audio/<lesson_id>.wav`. Không lưu API key. Hết hạn PRO không xóa/reset dữ liệu.
-- Luồng: hồ sơ nghề → kiểm tra đầu vào (tùy chọn, `official:false`) → outline lộ trình (chỉ khung module/bài) → nội dung **một bài** chỉ tạo khi mở bài → nói/viết/nhập vai chấm 9 tiêu chí → hoàn thành khi quiz ≥ 60% và có ≥ 1 lượt luyện → từ vựng vào hàng ôn riêng → báo cáo. Tạo dở được nhận lại sau `STALE_SECONDS = 600`; mọi ghi dùng `client_id` chống trùng.
-- AI: tính năng model `career_course/career_lesson/career_grade` (newest) và `career_l10n/career_test/career_roleplay` (lite) trong `bot/models.json`, không khóa tên model. Trong Pyodide mọi hàm gọi AI/TTS là `async` và đi qua `asyncio.to_thread(...)` để trúng `_ASYNC_OVERRIDES`; `tts.synthesize_lesson` có bản async trong `pyshims/app_runtime.py` (`_install_async_ai`).
-- Đa ngôn ngữ: nội dung chuẩn tiếng Anh; lớp phủ `l10n` theo `support`, cache theo ngôn ngữ + `content_version` + `content_hash`; chuỗi `ce.*`/`ce.err.*` đủ 17 ngôn ngữ (`ce.err.` thuộc `PY_APP_PREFIXES` trong `tools/build.py`).
-- Learning Hub: `source_module='career_english'`, metadata `industry` nằm trong whitelist `learning_hub.py`.
-- Web: `bot/webapp/career_english.html` + `career_english.js` (khởi động, màn hình, `CE.*`) + `career_english_lesson.js` (một bài) + `career_english.css`; route `/webapp/career-english` ↔ `ROUTE_MAP['career-english']` (`tools/build.py`) ↔ `ROUTES` (`src/app.js`); thẻ ở tab Học (`src/index.html`, `data-pro-badge="career_english"`). Trang dùng `exam_core.js` (EX) và `practice_core.js` (PX).
-- Giới hạn đã biết: nhập vai là văn bản từng lượt (chưa dùng Gemini Live); khóa PRO nằm ở vỏ app (Python chạy trên thiết bị); nội dung chuyên ngành do AI tạo chưa có chuyên gia thẩm định; chưa chạy trên Android/Gemini thật — CHƯA XÁC MINH.
-- Test: `tools/pending/test_career_english.py`, `tools/test_career_pro.mjs` (có trong `tools/test_all.sh`).
-
----

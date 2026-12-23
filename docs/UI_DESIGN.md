@@ -17,7 +17,7 @@ Màn con (không có tab, nút ← và Back Android quay về tab đã mở nó)
 - Vuốt ngang chuyển giữa 5 tab theo thứ tự trên (`setupSwipeNav()`); trang ngang bên trong (Học tập, Cá nhân) được ưu tiên, chỉ khi tới đầu/cuối mới sang tab kề. Màn con không vuốt, thanh tab dưới vẫn dùng bình thường.
 - Trang Bài học AI (WebApp) cũng vuốt ngang giữa Bài học của tôi → Tạo bài học mới → Cộng đồng; bấm tab ở đầu trang vẫn dùng được.
 - Một event delegation trên `#views` cho `data-tile`, `data-cmd`, `data-webapp`, `data-guide`, `data-view` (nội dung bài học `#screen` được bỏ qua).
-- Bảng trượt của app thay trang web ở Cá nhân: `KeySheet` (API key), `PrivacySheet`, bảng 6000 từ, Giờ nhận từ.
+- Bảng trượt của app thay trang web ở Cá nhân: `KeySheet` (API key), `PrivacySheet`, Giờ nhận từ.
 - Lối mở WebApp: `ROUTES` (`src/app.js`) ↔ `ROUTE_MAP` (`tools/build.py`); thêm trang mới phải sửa cả hai.
 
 ## 2. Nút Back Android (`hardwareBack` trong `src/app.js`)
@@ -26,8 +26,8 @@ Thứ tự đóng: trang PRO → bảng trượt `#sheet` → ghi âm → ô tr�
 
 ## 3. Design System
 
-- `src/tokens.css`: chỉ biến CSS, nạp vào app chính, mọi trang WebApp (build chèn) và 6000 từ. Màu thương hiệu indigo `#4f46e5` / violet, nền `#f5f6fb`, bề mặt trắng; tối có bộ màu thiết kế riêng; bo góc 10/14/18/22/26 px; gradient `--g-hero`, `--g-night`; `color-scheme: light dark`.
-- **Không đổi giá trị token cũ** (6000 từ và WebApp dùng chung); muốn đổi giao diện app chính thì thêm biến mới và dùng trong `src/app.css`.
+- `src/tokens.css`: chỉ biến CSS, nạp vào app chính, mọi trang WebApp (build chèn). Màu thương hiệu indigo `#4f46e5` / violet, nền `#f5f6fb`, bề mặt trắng; tối có bộ màu thiết kế riêng; bo góc 10/14/18/22/26 px; gradient `--g-hero`, `--g-night`; `color-scheme: light dark`.
+- **Không đổi giá trị token cũ** (WebApp dùng chung); muốn đổi giao diện app chính thì thêm biến mới và dùng trong `src/app.css`.
 - `src/theme.js` (nạp trong `<head>` trước CSS): `window.AppTheme` với `mode()` auto|light|dark, `resolved()`, `set(m)`, `onChange(fn)`; lưu `localStorage['vz_theme']`, mặc định `auto`.
 - Nút tối thiểu 48 px; icon SVG nội tuyến nét 1.8 (`<symbol id="i-…">` trong `src/index.html`, không CDN).
 - Kiểm tra tương phản và kích thước nút: `python3 tools/pending/e2e_contrast.py` (sáng/tối).

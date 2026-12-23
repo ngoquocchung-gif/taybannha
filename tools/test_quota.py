@@ -153,9 +153,8 @@ ai.generate_json_audio('chấm bài nói', b'RIFF0000WAVEfmt ', 'audio/wav')
 check(sent and sent[-1][2]['generationConfig']['maxOutputTokens'] <= 4096, f'chấm bài nói: maxOutputTokens = {sent[-1][2]["generationConfig"]["maxOutputTokens"]} (≤ 4096)')
 src_w = (BOT / 'commands' / 'writing.py').read_text(encoding='utf-8')
 src_s = (BOT / 'commands' / 'speaking.py').read_text(encoding='utf-8')
-src_v = (BOT / 'system' / 'vocab6000_ai.py').read_text(encoding='utf-8')
-check('ai.generate_json,prompt,75,None,4096' in src_w and 'ai.generate_json, prompt, 75, None, 4096' in src_s and 'max_output_tokens=4096' in src_v,
-      'đề viết/nói và chấm câu 6000 từ truyền trần 4096 token; chấm bài viết dài giữ mặc định')
+check('ai.generate_json,prompt,75,None,4096' in src_w and 'ai.generate_json, prompt, 75, None, 4096' in src_s,
+      'đề viết/nói truyền trần 4096 token; chấm bài viết dài giữ mặc định')
 
 tmp = Path(tempfile.mkdtemp()) / 'usage.db'
 sqlite3.connect(str(tmp)).close()

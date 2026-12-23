@@ -5,8 +5,15 @@
   "stage": "internal",
   "applicationId": "vn.vozneli.spanish",
   "debugSuffix": ".dev",
-  "live": {
-    "freeMinutes": 4
+  "free": {
+    "freeLimit": 0,
+    "freeInterp": 0,
+    "freeTeacherMin": 4,
+    "freeSessionMin": 4,
+    "freeInterpMin": 4
+  },
+  "tts": {
+    "dailyRequests": 10
   },
   "titles": {
     "en": "Vozneli: Learn Spanish",
@@ -28,11 +35,11 @@
     "listening": true,
     "writing": true,
     "quiz": true,
-    "vocab": false,
-    "career": false,
-    "community": false,
+    "vocab": true,
+    "career": true,
+    "community": true,
     "chat": false,
-    "ads": false,
-    "pro": false
+    "ads": true,
+    "pro": true
   }
 }

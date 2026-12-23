@@ -53,7 +53,7 @@ for (const [label, opts] of [
 ]) {
   const a = makeApp(opts);
   await a.Ads.start({}); await tick();
-  a.Ads.markBreak('quiz'); a.Ads.onView('home'); await a.Ads.beforeAction('nav'); await a.Ads.lessonBreak(1e9); await a.Ads.maybeAppOpen(1e9);
+  a.Ads.markBreak('quiz'); a.Ads.onView('home'); await a.Ads.beforeAction('nav'); await a.Ads.maybeAppOpen(1e9);
   a.Ads.prepareInterstitial(); await a.Ads.prepareReward(); a.Ads.prepareAppOpen(); await a.Ads.showRewarded('teacher'); await tick();
   check(a.calls.length === 0 && a.feeds.length === 0, `${label}: không gọi plugin AdMob lần nào`, a.names().join());
   if (!opts.pro) check(!a.Ads.rewardSupported(), `${label}: không bắt xem video thưởng để mở lượt miễn phí`);
@@ -64,28 +64,8 @@ for (const [label, opts] of [
   await a.Ads.start({}); await tick(60);
   check(a.names().includes('initialize') && a.names().includes('showBanner') && a.feeds.length === 1, 'ads_enabled = true: khởi tạo và tải quảng cáo');
   check(idsOf(a).length >= 5 && idsOf(a).every((x) => x.startsWith(REAL)), 'bản phát hành dùng mã quảng cáo thật', idsOf(a).join());
-  a.change({ enabled: false }); await tick();
-  const n = a.calls.length;
-  check(a.names().includes('removeBanner') && !a.Ads.rewardSupported(), 'tắt từ xa khi đang chạy: gỡ banner, bỏ video thưởng');
-  a.Ads.interReady = false; a.Ads.rewardReady = false; a.Ads.appOpenReady = false;
-  a.Ads.prepareInterstitial(); await a.Ads.prepareReward(); a.Ads.prepareAppOpen(); a.Ads.onView('home'); await a.Ads.maybeAppOpen(1e9); await a.Ads.showRewarded('teacher'); await tick();
-  check(a.calls.length === n, 'sau khi tắt: không còn lệnh AdMob mới', a.names().slice(n).join());
-  a.change({ enabled: true }); await tick(60);
-  check(a.names().filter((x) => x === 'initialize').length === 1 && a.names().filter((x) => x === 'showBanner').length === 2, 'bật lại từ xa: quảng cáo chạy lại, không khởi tạo lần hai');
-}
-
-{
-  const a = makeApp({ state: { enabled: false, debug: false } });
-  await a.Ads.start({}); a.change({ enabled: true }); await tick(60);
-  check(a.names().includes('initialize'), 'bật từ xa khi app đang mở: khởi tạo ngay, không cần mở lại app');
-}
-
-{
-  let release; const gate = new Promise((r) => { release = r; });
-  const a = makeApp({ state: { enabled: true, debug: false }, consent: () => gate });
-  const started = a.Ads.start({}); await tick();
-  a.change({ enabled: false }); release({ canRequestAds: true }); await started; await tick();
-  check(!a.names().includes('initialize'), 'tắt trong lúc đang hỏi đồng ý: không gọi MobileAds.initialize', a.names().join());
+  a.Ads.setPremium(true); await tick();
+  check(a.names().includes('removeBanner') && !a.Ads.switchedOn() === false, 'lên PRO khi đang chạy: gỡ quảng cáo ngay');
 }
 
 {

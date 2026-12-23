@@ -9,8 +9,6 @@ Tài liệu tổng quan cho người bảo trì. Hợp đồng chi tiết từng
 | Ngôn ngữ đích | Luôn là tiếng Tây Ban Nha, vùng `es-MX` hoặc `es-ES` | `bot/i18n/registry.json → target` |
 | Ngôn ngữ giải thích | Tách khỏi ngôn ngữ giao diện: vi, en hoặc es | xem `context/AI_CONTEXT_CORE.md` mục 0.3 |
 
-Ở Vozneli ngôn ngữ giao diện (`ui`), ngôn ngữ giải thích (`support`) và tiếng mẹ đẻ (`native`) là ba trường riêng. Đổi trường nào cũng không đổi nội dung tiếng Tây Ban Nha của bài học. Phần dưới về 6000 từ, Career English, thư viện và phiên dịch mô tả tính năng đang tắt, còn theo app gốc cho tới bước chuyển đổi tương ứng.
-
 ## 2. Ngôn ngữ hỗ trợ
 
 - **17 ngôn ngữ đầy đủ:** vi, en, es, pt-BR, fr, de, it, ja, ko, zh-Hans, zh-Hant, id, th, tr, ru, ar, hi. Có đủ mọi khóa `app.json` + `bot.json` và hồ sơ người học `l1/<code>.json`.
@@ -43,24 +41,10 @@ src/i18n.js ── chọn ngôn ngữ ── Lang.sync() ── Server.call('set
 - Giọng đọc của máy: câu học dùng `es-MX` hoặc `es-ES`, thiếu thì lùi sang `es-US`, giọng `es` khác, không dùng giọng tiếng Anh; lời giải thích đọc theo `support`.
 - Phiên dịch mặc định `{support}` ↔ tiếng Tây Ban Nha theo vùng; nếu `support` là `es`, người học chọn ngôn ngữ còn lại trước khi gọi.
 
-## 5. 6000 từ
+## 5. Nội dung soạn sẵn và thư viện cộng đồng
 
-- `vi` dùng thẳng dữ liệu có sẵn trong `bot/webapp/vocab6000/data/`, không gọi AI. Dữ liệu gốc chỉ đọc.
-- Ngôn ngữ khác: `bot/system/vocab6000_l10n.py` tạo nghĩa/ví dụ/tên chủ đề bằng Gemini khi mở nhóm từ (≤ 20 mục mỗi lượt, `VOCAB6000_L10N_PER_HOUR`), cache SQLite `v6_l10n`. API `/api/v6/l10n`; WebApp `modules/l10n.js`.
-- Không có key hoặc offline: từ, IPA, ví dụ tiếng Anh vẫn dùng được; tên chủ đề hiện tiếng Anh, nghĩa hiện "chưa có nghĩa". Không hiện tiếng Việt thay thế. Tiến độ và SRS không phụ thuộc ngôn ngữ.
-
-## 5b. Thư viện bài học cộng đồng theo ngôn ngữ giải thích
-
-- Thư viện (`tools/community-library-worker/`) lưu **một bản gốc** mỗi bài (nội dung tiếng Anh + phần giải thích theo ngôn ngữ của người đóng góp) và **phân vùng theo `support_lang`**, tức ngôn ngữ sử dụng của người đóng góp: bản bản địa hóa (`locales/{support_lang}/lessons/...`), audio (`locales/{support_lang}/audio/...`) và nghĩa 6000 từ (`locales/{support_lang}/vocab/...`). Danh sách locale lấy từ `bot/i18n/registry.json`; không có bản theo ngôn ngữ của người học thì không lùi về tiếng Việt.
-- Bản bản địa hóa là overlay: chỉ các chuỗi dưới khóa `*_vi` (tên lịch sử của "ngôn ngữ giải thích") được viết lại; nội dung tiếng Anh, đáp án, IPA giữ nguyên (máy chủ từ chối overlay sửa trường khác). AI viết lại như giáo viên bản ngữ của `support_lang`, không dịch từng chữ và không đi qua ngôn ngữ trung gian (`community_library.localize`); bản được kiểm tra đủ chuỗi, đúng hệ chữ, không lẫn tiếng Việt, không chép nguyên bản gốc.
-- Audio được tạo từ bản đã bản địa hóa và dùng lại cho người cùng `support_lang` khi trùng script, cặp giọng và model TTS.
-- Chi tiết: `context/AI_CONTEXT_CORE.md` 4.21.
-
-## 5c. Career English (Tiếng Anh chuyên ngành)
-
-- Giao diện `ce.*` (trang), `ce.err.*` (thông báo lỗi của máy chủ cục bộ, Python đọc qua `i18n.tr(..., _ns='app')` nên `ce.err.` nằm trong `PY_APP_PREFIXES` của `tools/build.py`), `premium.*career_english*`, `app.routes.career_english`, `inpage.common.career_english*`: đủ 17 ngôn ngữ nhóm 1. Nhóm 2 giữ fallback hiện có.
-- Nội dung bài luôn là tiếng Anh. Phần giải thích theo `support` là **lớp phủ** (`l10n`) tạo khi cần, cache theo `ngôn ngữ + content_version + content_hash` (bảng `career_english_localizations`); `support = en` thì không tạo; không lùi về tiếng Việt. Danh mục ngành/chuyên môn/vai trò dịch qua `/api/career-english/catalog/l10n`, cache theo `catalog_version()`; ngành thêm bằng dữ liệu chưa có khóa `ce.ind.*` thì hiện tên tiếng Anh trong danh mục.
-- Chi tiết: `docs/CAREER_ENGLISH.md` mục 8. Kiểm thử: `tools/pending/test_career_english.py` (mọi khóa `ce.*` mà trang dùng, kể cả các họ khóa động, có bản dịch ở 17 ngôn ngữ; JS/HTML/CSS không còn chữ Việt cứng).
+- Từ vựng, bài có sẵn và tình huống nghề nghiệp có sẵn lời giảng vi, en, es trong JSON; không gọi AI để dịch.
+- Thư viện cộng đồng giữ một bản gốc tiếng Tây Ban Nha cho mỗi bài và vùng, lời giảng từng ngôn ngữ là lớp riêng. Thiếu ngôn ngữ thì người học viết lời giảng mới bằng key của mình; hội thoại, đáp án, giọng câu Tây Ban Nha không đổi.
 
 ## 6. Nâng cấp từ bản cũ và sao lưu
 
@@ -85,10 +69,8 @@ Thêm một ngôn ngữ đầy đủ: thêm vào `registry.json` (`status: full`
 | `python3 tools/test_i18n.py` | Catalog đủ khóa, placeholder/thẻ/`[[...]]`/`**` khớp, `tr()`/fallback/enum |
 | `node tools/test_i18n.mjs` | Một ngôn ngữ sử dụng cho toàn app, gộp dữ liệu cũ, nhận ngôn ngữ máy, giữ lựa chọn tay, fallback, RTL |
 | `python3 tools/test_language_context.py` | Prompt AI theo ngôn ngữ giải thích |
-| `python3 tools/pending/test_v6_l10n.py` | Nghĩa 6000 từ theo ngôn ngữ, cache, offline |
-| `python3 tools/pending/test_career_english.py` | Career English: khóa `ce.*` đủ 17 ngôn ngữ, họ khóa động, thông báo lỗi theo ngôn ngữ giao diện, không chữ Việt cứng |
 | `python3 tools/test_rtl.py` | Giọng đọc theo ngôn ngữ; CSS logical cho RTL |
-| `python3 tools/test_community_library.py`, `node --no-warnings tools/test_community_worker.mjs` | Thư viện cộng đồng: overlay theo `support_lang`, kiểm tra hệ chữ/lẫn tiếng Việt, phân vùng locale |
+| `python3 tools/test_community_library.py`, `node --no-warnings tools/test_community_worker.mjs` | Thư viện cộng đồng: một bản gốc, lời giảng tách theo ngôn ngữ, lọc thông tin riêng |
 
 Tải catalog: mỗi `app.json` 380–680 KB, parse 3–5 ms, fetch cục bộ ≤ 17 ms (đo trên Chromium headless, chưa đo trên Android thật).
 

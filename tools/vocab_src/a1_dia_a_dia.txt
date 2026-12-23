@@ -1,0 +1,226 @@
+@ id=dia-a-dia level=A1 icon=💬
+@ title.vi=Giao tiếp hằng ngày
+@ title.en=Everyday talk
+@ title.es=El día a día
+@ source=Vozneli tự soạn 12/2026. Đối chiếu dạng số nhiều, dấu nhấn và giống bằng quy tắc trong gen_vocab.py. Chưa có người bản ngữ duyệt.
+@ rights=Vozneli
+
+# saludos 👋 | Chào hỏi, lịch sự | Greetings and manners | Saludos y cortesía
+hola | phrase | hello, hi | xin chào | Lo que dices al ver a alguien. | *Hola*, soy Ana. | Hi, I'm Ana. | Xin chào, tôi là Ana. | ch=hola a todos
+buenos días | phrase | good morning | chào buổi sáng | Saludo hasta el mediodía. | *Buenos días*, señora Ruiz. | Good morning, Mrs. Ruiz. | Chào buổi sáng, bà Ruiz. |
+buenas tardes | phrase | good afternoon | chào buổi chiều | Saludo después del mediodía. | *Buenas tardes*, ¿tiene una mesa? | Good afternoon, do you have a table? | Chào buổi chiều, ở đây còn bàn không ạ? |
+buenas noches | phrase | good evening, good night | chào buổi tối, chúc ngủ ngon | Saludo o despedida cuando ya es de noche. | *Buenas noches*, hasta mañana. | Good night, see you tomorrow. | Chúc ngủ ngon, mai gặp lại. | n.en=Used both to greet and to say goodbye at night.;n.vi=Dùng được cả khi gặp lẫn khi tạm biệt vào buổi tối.
+adiós | phrase | goodbye | tạm biệt | Lo que dices al irte. | *Adiós*, gracias por todo. | Goodbye, thanks for everything. | Tạm biệt, cảm ơn vì tất cả. |
+hasta luego | phrase | see you later | hẹn gặp lại | Despedida cuando vas a ver a la persona otra vez. | *Hasta luego*, nos vemos a las cinco. | See you later, let's meet at five. | Hẹn gặp lại, năm giờ gặp nhé. |
+por favor | phrase | please | làm ơn | Lo que dices para pedir algo con cortesía. | Un café, *por favor*. | A coffee, please. | Làm ơn cho tôi một cà phê. |
+gracias | phrase | thank you | cảm ơn | Lo que dices cuando alguien te ayuda. | Muchas *gracias* por su ayuda. | Thank you very much for your help. | Cảm ơn anh rất nhiều vì đã giúp. | ch=muchas gracias, gracias por
+de nada | phrase | you're welcome | không có gì | Respuesta a “gracias”. | —Gracias. —*De nada*. | “Thank you.” “You're welcome.” | “Cảm ơn.” “Không có gì.” |
+perdón | phrase | sorry, excuse me | xin lỗi | Lo que dices si cometes un error o quieres hablar con alguien. | *Perdón*, ¿dónde está el baño? | Excuse me, where is the bathroom? | Xin lỗi, nhà vệ sinh ở đâu ạ? |
+con permiso | phrase | excuse me (to pass by) | xin phép (cho tôi đi qua) | Lo que dices para pasar entre la gente. | *Con permiso*, ¿puedo pasar? | Excuse me, may I get through? | Xin phép, cho tôi đi qua được không? |
+mucho gusto | phrase | nice to meet you | rất vui được gặp bạn | Lo que dices al conocer a una persona. | *Mucho gusto*, me llamo Luis. | Nice to meet you, my name is Luis. | Rất vui được gặp bạn, tôi tên là Luis. |
+¿cómo estás? | phrase | how are you? (informal) | bạn khỏe không? (thân mật) | Pregunta para saber si un amigo está bien. | Hola, Marta, *¿cómo estás?* | Hi Marta, how are you? | Chào Marta, bạn khỏe không? | n.en=With someone you address as usted, say ¿cómo está?;n.vi=Với người cần xưng hô lịch sự (usted), nói ¿cómo está?
+sí | adv | yes | vâng, có | Respuesta afirmativa. | *Sí*, quiero otro café. | Yes, I want another coffee. | Vâng, tôi muốn thêm một cà phê. | n.en=With an accent. Si without one means “if”.;n.vi=Có dấu. Si không dấu nghĩa là “nếu”.
+no | adv | no, not | không | Respuesta negativa. | *No* tengo hermanos. | I don't have any siblings. | Tôi không có anh chị em. |
+bien | adv | well, fine | khỏe, tốt | De buena manera o sin problemas. | Estoy muy *bien*, gracias. | I'm very well, thank you. | Tôi rất khỏe, cảm ơn. |
+el nombre | noun | first name, name | tên | Palabra para llamar a una persona o cosa. | ¿Cuál es su *nombre*? | What is your name? | Tên anh là gì? | ch=nombre completo
+el apellido | noun | last name | họ | Nombre de tu familia. | Mi *apellido* es García. | My last name is García. | Họ của tôi là García. |
+el señor | noun | gentleman, sir, Mr. | ông, quý ông | Forma cortés de hablar a un hombre o de él. | El *señor* López está en la oficina. | Mr. López is in the office. | Ông López đang ở văn phòng. |
+la señora | noun | lady, madam, Mrs. | bà, quý bà | Forma cortés de hablar a una mujer o de ella. | La *señora* quiere pagar. | The lady wants to pay. | Bà ấy muốn thanh toán. |
+
+# personas 👨‍👩‍👧 | Gia đình và mọi người | Family and people | La familia y la gente
+la persona | noun | person | người | Un hombre, una mujer o un niño. | Es una *persona* muy amable. | He is a very kind person. | Anh ấy là một người rất tử tế. | n.en=Always feminine, even for a man.;n.vi=Luôn là giống cái, kể cả khi nói về đàn ông.
+la mujer | noun | woman | phụ nữ | Persona adulta de sexo femenino. | Esa *mujer* es mi profesora. | That woman is my teacher. | Người phụ nữ đó là cô giáo của tôi. | pl=mujeres
+el hombre | noun | man | đàn ông | Persona adulta de sexo masculino. | El *hombre* de la puerta es mi tío. | The man at the door is my uncle. | Người đàn ông ở cửa là chú tôi. |
+la madre | noun | mother | mẹ | Mujer que tiene hijos. | Mi *madre* vive en Puebla. | My mother lives in Puebla. | Mẹ tôi sống ở Puebla. |
+el padre | noun | father | bố | Hombre que tiene hijos. | Mi *padre* cocina muy bien. | My father cooks very well. | Bố tôi nấu ăn rất ngon. | n.en=Los padres means “parents”.;n.vi=Los padres nghĩa là “bố mẹ”.
+el hijo | noun | son | con trai | Niño de unos padres. | Tengo un *hijo* de tres años. | I have a three-year-old son. | Tôi có một con trai ba tuổi. | fem=la hija:daughter:con gái
+el hermano | noun | brother | anh trai, em trai | Persona con los mismos padres que tú. | Mi *hermano* trabaja en un banco. | My brother works in a bank. | Anh trai tôi làm ở ngân hàng. | fem=la hermana:sister:chị gái, em gái
+el abuelo | noun | grandfather | ông (nội, ngoại) | Padre de tu padre o de tu madre. | Mi *abuelo* tiene ochenta años. | My grandfather is eighty. | Ông tôi tám mươi tuổi. | fem=la abuela:grandmother:bà
+el esposo | noun | husband | chồng | Hombre casado con alguien. | Mi *esposo* habla inglés. | My husband speaks English. | Chồng tôi nói tiếng Anh. | fem=la esposa:wife:vợ
+el niño | noun | boy, child | cậu bé, đứa trẻ | Persona de pocos años. | El *niño* quiere jugar. | The boy wants to play. | Cậu bé muốn chơi. | fem=la niña:girl:cô bé
+el amigo | noun | friend | bạn | Persona que quieres y con la que hablas mucho. | Voy al cine con un *amigo*. | I'm going to the movies with a friend. | Tôi đi xem phim với một người bạn. | fem=la amiga:friend (woman):bạn (nữ)
+el vecino | noun | neighbor | hàng xóm | Persona que vive cerca de ti. | Nuestro *vecino* tiene un perro. | Our neighbor has a dog. | Hàng xóm của chúng tôi có một con chó. | fem=la vecina:neighbor (woman):hàng xóm (nữ)
+la familia | noun | family | gia đình | Tus padres, hermanos, hijos y otros parientes. | Mi *familia* es grande. | My family is big. | Gia đình tôi đông người. |
+la gente | noun | people | mọi người | Grupo de personas. | Hay mucha *gente* en la plaza. | There are a lot of people in the square. | Có nhiều người ở quảng trường. | pl=-;n.en=Singular in Spanish: la gente es amable.;n.vi=Trong tiếng Tây Ban Nha là số ít: la gente es amable.
+el novio | noun | boyfriend | bạn trai | Hombre con el que tienes una relación. | Su *novio* se llama Diego. | Her boyfriend's name is Diego. | Bạn trai cô ấy tên là Diego. | fem=la novia:girlfriend:bạn gái
+el jefe | noun | boss | sếp | Persona que dirige el trabajo. | Mi *jefe* llega a las ocho. | My boss arrives at eight. | Sếp tôi đến lúc tám giờ. | fem=la jefa:boss (woman):sếp (nữ)
+el compañero | noun | classmate, coworker | bạn học, đồng nghiệp | Persona que estudia o trabaja contigo. | Estudio con mi *compañero* de clase. | I study with my classmate. | Tôi học với bạn cùng lớp. | fem=la compañera:classmate, coworker (woman):bạn học, đồng nghiệp (nữ);ch=compañero de clase, compañero de trabajo
+joven | adj | young | trẻ | Que tiene pocos años. | Mi profesora es muy *joven*. | My teacher is very young. | Cô giáo tôi rất trẻ. | pl=jóvenes
+mayor | adj | older | lớn tuổi hơn | Que tiene más años. | Tengo una hermana *mayor*. | I have an older sister. | Tôi có một chị gái. | pl=mayores
+casado | adj | married | đã kết hôn | Que tiene esposo o esposa. | Mi hermano está *casado*. | My brother is married. | Anh trai tôi đã kết hôn. |
+
+# cafe ☕ | Ở quán cà phê, nhà hàng | At the café and restaurant | En el café y el restaurante
+el café | noun | coffee, café | cà phê, quán cà phê | Bebida caliente y oscura, o el lugar donde se toma. | Quiero un *café* con leche. | I want a coffee with milk. | Tôi muốn một cà phê sữa. | ch=café con leche, café solo
+el té | noun | tea | trà | Bebida de hojas y agua caliente. | Un *té* sin azúcar, por favor. | A tea without sugar, please. | Làm ơn cho một trà không đường. | n.en=With an accent. Te without one is a pronoun.;n.vi=Có dấu. Te không dấu là đại từ.
+el agua | noun | water | nước | Líquido sin color que bebes cuando tienes sed. | El *agua* está fría. | The water is cold. | Nước lạnh. | f=1;ch=el agua fría, las aguas frías, un vaso de agua;n.en=Feminine: el agua fría, las aguas frías. El is used only because the word starts with a stressed a.;n.vi=Là giống cái: el agua fría, las aguas frías. Dùng el chỉ vì từ bắt đầu bằng âm a có trọng âm.
+la leche | noun | milk | sữa | Líquido blanco que da la vaca. | Tomo *leche* por la mañana. | I drink milk in the morning. | Tôi uống sữa vào buổi sáng. | pl=-
+el azúcar | noun | sugar | đường | Se pone en el café para que sea dulce. | El té no tiene *azúcar*. | The tea has no sugar. | Trà không có đường. | pl=-
+el jugo~el zumo | noun | juice | nước ép | Bebida de fruta. | Un [jugo~zumo] de naranja, por favor. | An orange juice, please. | Làm ơn cho một nước cam ép. | hit=1
+la cerveza | noun | beer | bia | Bebida con alcohol hecha de cereal. | Dos *cervezas*, por favor. | Two beers, please. | Làm ơn cho hai bia. |
+el vino | noun | wine | rượu vang | Bebida con alcohol hecha de uva. | Prefiero el *vino* tinto. | I prefer red wine. | Tôi thích rượu vang đỏ hơn. | ch=vino tinto, vino blanco
+el vaso | noun | glass (to drink from) | cái ly, cốc | Objeto para beber agua. | ¿Me da un *vaso* de agua? | Can I have a glass of water? | Cho tôi một ly nước được không? |
+la taza | noun | cup | tách | Objeto con asa para beber café o té. | La *taza* está caliente. | The cup is hot. | Cái tách đang nóng. |
+el plato | noun | plate, dish | đĩa, món ăn | Objeto donde pones la comida, o la comida misma. | Este *plato* lleva pollo. | This dish has chicken. | Món này có thịt gà. |
+la cuchara | noun | spoon | cái thìa | Sirve para comer sopa. | Necesito una *cuchara* para la sopa. | I need a spoon for the soup. | Tôi cần một cái thìa để ăn súp. |
+el tenedor | noun | fork | cái nĩa | Sirve para comer ensalada o carne. | El *tenedor* está en la mesa. | The fork is on the table. | Cái nĩa ở trên bàn. | pl=tenedores
+el cuchillo | noun | knife | con dao | Sirve para cortar. | Corto el pan con un *cuchillo*. | I cut the bread with a knife. | Tôi cắt bánh mì bằng dao. |
+la servilleta | noun | napkin | khăn ăn | Papel o tela para limpiarte la boca. | ¿Me trae otra *servilleta*? | Could you bring me another napkin? | Mang giúp tôi thêm khăn ăn được không? |
+la mesa | noun | table | cái bàn | Mueble donde comes. | Una *mesa* para dos, por favor. | A table for two, please. | Làm ơn cho bàn hai người. | ch=una mesa para dos
+el mesero~el camarero | noun | waiter | người phục vụ bàn | Persona que sirve en un restaurante. | El [mesero~camarero] trae la cuenta. | The waiter brings the check. | Người phục vụ mang hóa đơn ra. | hit=1;fem=la mesera~la camarera:waitress:nữ phục vụ bàn
+la carta | noun | menu; letter | thực đơn; lá thư | Lista de platos de un restaurante. También un mensaje en papel. | ¿Nos trae la *carta*, por favor? | Could you bring us the menu, please? | Mang thực đơn cho chúng tôi được không? |
+la cuenta | noun | check, bill | hóa đơn | Papel que dice cuánto pagas. | La *cuenta*, por favor. | The check, please. | Làm ơn tính tiền. |
+la propina | noun | tip (money) | tiền boa | Dinero extra para el camarero. | Dejamos una *propina* de diez pesos. | We leave a ten-peso tip. | Chúng tôi để lại mười peso tiền boa. |
+
+# comida 🍽️ | Đồ ăn | Food | La comida
+el pan | noun | bread | bánh mì | Comida hecha con harina. | Compro *pan* todos los días. | I buy bread every day. | Ngày nào tôi cũng mua bánh mì. | pl=panes
+el arroz | noun | rice | cơm, gạo | Grano blanco que se come mucho en Asia. | El pollo viene con *arroz*. | The chicken comes with rice. | Món gà ăn kèm cơm. | pl=arroces
+la carne | noun | meat | thịt | Comida que viene de animales como la vaca. | No como *carne*. | I don't eat meat. | Tôi không ăn thịt. |
+el pollo | noun | chicken | thịt gà | Ave que se come. | Dos tacos de *pollo*, por favor. | Two chicken tacos, please. | Làm ơn cho hai bánh taco gà. |
+el pescado | noun | fish (food) | cá (món ăn) | Animal del mar o del río, como comida. | El *pescado* está muy fresco. | The fish is very fresh. | Cá rất tươi. | n.en=A live fish is un pez.;n.vi=Con cá còn sống là un pez.
+el huevo | noun | egg | trứng | Lo pone la gallina. | Desayuno dos *huevos*. | I have two eggs for breakfast. | Tôi ăn sáng với hai quả trứng. |
+el queso | noun | cheese | phô mai | Comida hecha con leche. | Un sándwich de *queso*, por favor. | A cheese sandwich, please. | Làm ơn cho một sandwich phô mai. |
+la sopa | noun | soup | súp, canh | Comida líquida y caliente. | La *sopa* está muy caliente. | The soup is very hot. | Súp rất nóng. |
+la ensalada | noun | salad | rau trộn, salad | Plato frío de verduras. | De primero, una *ensalada*. | A salad to start. | Món đầu cho tôi một phần salad. |
+la fruta | noun | fruit | trái cây | Comida dulce que viene de los árboles, como la manzana. | Como *fruta* después de cenar. | I eat fruit after dinner. | Tôi ăn trái cây sau bữa tối. |
+la manzana | noun | apple | quả táo | Fruta roja o verde. | Quiero un kilo de *manzanas*. | I want a kilo of apples. | Tôi muốn một ký táo. |
+el plátano | noun | banana | quả chuối | Fruta larga y amarilla. | El *plátano* está verde. | The banana is green. | Quả chuối còn xanh. |
+la naranja | noun | orange (fruit) | quả cam | Fruta redonda con mucho jugo. | Estas *naranjas* son dulces. | These oranges are sweet. | Những quả cam này ngọt. |
+el tomate | noun | tomato | cà chua | Fruto rojo que va en la ensalada. | La ensalada lleva *tomate*. | The salad has tomato. | Món salad có cà chua. | n.en=In central Mexico the red one is often called jitomate.;n.vi=Ở miền trung Mexico, quả đỏ thường gọi là jitomate.
+la papa~la patata | noun | potato | khoai tây | Verdura que se come frita o en puré. | El pescado viene con [papas~patatas]. | The fish comes with potatoes. | Món cá ăn kèm khoai tây. | hit=1
+la verdura | noun | vegetable | rau | Planta que se come, como la zanahoria. | Como *verdura* todos los días. | I eat vegetables every day. | Tôi ăn rau mỗi ngày. |
+la sal | noun | salt | muối | Se pone en la comida. Es blanca y viene del mar. | La sopa necesita *sal*. | The soup needs salt. | Súp cần thêm muối. | pl=sales
+el hambre | noun | hunger | cơn đói | Lo que sientes cuando necesitas comer. | Tengo mucha *hambre*. | I'm very hungry. | Tôi rất đói. | f=1;pl=-;ch=tener hambre;n.en=Feminine: mucha hambre. Say tener hambre, not estar hambre.;n.vi=Là giống cái: mucha hambre. Nói tener hambre, không nói estar hambre.
+el desayuno | noun | breakfast | bữa sáng | Primera comida del día. | El *desayuno* es a las ocho. | Breakfast is at eight. | Bữa sáng lúc tám giờ. |
+la cena | noun | dinner | bữa tối | Última comida del día. | Hoy preparo la *cena*. | I'm making dinner today. | Hôm nay tôi nấu bữa tối. |
+
+# tiempo ⏰ | Thời gian | Time | El tiempo
+el día | noun | day | ngày | Veinticuatro horas. | Trabajo cinco *días* a la semana. | I work five days a week. | Tôi làm việc năm ngày một tuần. | ch=todos los días;n.en=Masculine, although it ends in -a: el día.;n.vi=Là giống đực dù kết thúc bằng -a: el día.
+la noche | noun | night | đêm, buổi tối | Cuando no hay sol. | Salgo del trabajo de *noche*. | I leave work at night. | Tôi tan làm vào buổi tối. |
+la mañana | noun | morning | buổi sáng | Primera parte del día. | Estudio por la *mañana*. | I study in the morning. | Tôi học vào buổi sáng. |
+la tarde | noun | afternoon | buổi chiều | Parte del día después de comer. | La cita es a las tres de la *tarde*. | The appointment is at three in the afternoon. | Cuộc hẹn lúc ba giờ chiều. |
+la hora | noun | hour, time | giờ | Sesenta minutos. | ¿Qué *hora* es? | What time is it? | Mấy giờ rồi? | ch=¿a qué hora?
+el minuto | noun | minute | phút | Sesenta segundos. | Llego en diez *minutos*. | I'll be there in ten minutes. | Mười phút nữa tôi đến. |
+la semana | noun | week | tuần | Siete días. | Voy al mercado una vez por *semana*. | I go to the market once a week. | Tôi đi chợ mỗi tuần một lần. | ch=fin de semana
+el mes | noun | month | tháng | Parte del año, como enero o mayo. | Mi hija nació este *mes*. | My daughter was born this month. | Con gái tôi sinh tháng này. | pl=meses
+el año | noun | year | năm | Doce meses. | Tengo veinte *años*. | I am twenty years old. | Tôi hai mươi tuổi. | ch=tener … años
+la fecha | noun | date (calendar) | ngày tháng | Día, mes y año. | Escriba la *fecha* aquí. | Write the date here. | Hãy viết ngày tháng ở đây. |
+hoy | adv | today | hôm nay | En este día. | *Hoy* no trabajo. | I'm not working today. | Hôm nay tôi không làm việc. |
+ayer | adv | yesterday | hôm qua | El día antes de hoy. | *Ayer* comí con mi hermana. | Yesterday I had lunch with my sister. | Hôm qua tôi ăn trưa với chị. |
+mañana | adv | tomorrow | ngày mai | El día después de hoy. | *Mañana* voy al médico. | I'm going to the doctor tomorrow. | Ngày mai tôi đi khám bác sĩ. |
+ahora | adv | now | bây giờ | En este momento. | *Ahora* estoy en casa. | I'm at home now. | Bây giờ tôi đang ở nhà. | n.en=In Mexico, ahorita can mean “right now” or “in a while”.;n.vi=Ở Mexico, ahorita có thể là “ngay bây giờ” hoặc “lát nữa”.
+después | adv | after, later | sau đó, sau | Más tarde. | Primero como y *después* estudio. | First I eat and then I study. | Tôi ăn trước, sau đó học. | ch=después de
+antes | adv | before | trước, trước đó | En un momento anterior. | *Antes* vivía en Lima. | Before, I lived in Lima. | Trước đây tôi sống ở Lima. | ch=antes de
+siempre | adv | always | luôn luôn | Todas las veces. | *Siempre* desayuno en casa. | I always have breakfast at home. | Tôi luôn ăn sáng ở nhà. |
+nunca | adv | never | không bao giờ | Ninguna vez. | *Nunca* tomo café por la noche. | I never drink coffee at night. | Tôi không bao giờ uống cà phê buổi tối. |
+temprano | adv | early | sớm | Pronto, antes de la hora normal. | Mañana me levanto *temprano*. | I'm getting up early tomorrow. | Mai tôi dậy sớm. |
+el cumpleaños | noun | birthday | sinh nhật | Día en que naciste. | Hoy es el *cumpleaños* de Ana. | Today is Ana's birthday. | Hôm nay là sinh nhật Ana. | pl=cumpleaños;ch=feliz cumpleaños
+
+# casa 🏠 | Nhà cửa | Home | La casa
+la casa | noun | house, home | nhà | Lugar donde vives. | Mi *casa* tiene dos baños. | My house has two bathrooms. | Nhà tôi có hai phòng tắm. | ch=en casa, a casa
+el departamento~el piso | noun | apartment | căn hộ | Vivienda en un edificio. | Busco un [departamento~piso] en el centro. | I'm looking for an apartment downtown. | Tôi đang tìm một căn hộ ở trung tâm. | hit=1
+la habitación | noun | room, bedroom | phòng, phòng ngủ | Parte de una casa u hotel donde duermes. | Tengo una *habitación* para dos noches. | I have a room for two nights. | Tôi có một phòng trong hai đêm. | pl=habitaciones
+la cocina | noun | kitchen | nhà bếp | Lugar donde preparas la comida. | Mi padre está en la *cocina*. | My father is in the kitchen. | Bố tôi đang ở trong bếp. |
+el baño | noun | bathroom | nhà vệ sinh, phòng tắm | Lugar con ducha o inodoro. | El *baño* está al fondo. | The bathroom is at the back. | Nhà vệ sinh ở cuối. |
+la sala~el salón | noun | living room | phòng khách | Lugar de la casa con sofá. | Vemos la tele en [la sala~el salón]. | We watch TV in the living room. | Chúng tôi xem tivi ở phòng khách. | hit=1;pl=salas~salones
+la puerta | noun | door | cửa ra vào | Se abre para entrar. | ¿Puede cerrar la *puerta*? | Can you close the door? | Anh đóng cửa giúp được không? |
+la ventana | noun | window | cửa sổ | Por ella entra la luz. | Abro la *ventana* porque hace calor. | I open the window because it's hot. | Tôi mở cửa sổ vì trời nóng. |
+la llave | noun | key | chìa khóa | Sirve para abrir una puerta. | No encuentro mis *llaves*. | I can't find my keys. | Tôi không tìm thấy chìa khóa. |
+la cama | noun | bed | giường | Mueble para dormir. | La *cama* es muy cómoda. | The bed is very comfortable. | Giường rất thoải mái. |
+la silla | noun | chair | ghế | Mueble para una persona. | Falta una *silla*. | We're one chair short. | Còn thiếu một cái ghế. |
+la lámpara | noun | lamp | đèn | Da luz en una habitación. | La *lámpara* está junto a la cama. | The lamp is next to the bed. | Cái đèn ở cạnh giường. |
+el refrigerador~el frigorífico | noun | refrigerator | tủ lạnh | Aparato que mantiene fría la comida. | La leche está en el [refrigerador~frigorífico]. | The milk is in the refrigerator. | Sữa ở trong tủ lạnh. | hit=1;pl=refrigeradores~frigoríficos
+el jabón | noun | soap | xà phòng | Lo usas para lavarte las manos. | No hay *jabón* en el baño. | There's no soap in the bathroom. | Trong nhà tắm không có xà phòng. | pl=jabones
+la toalla | noun | towel | khăn tắm | Tela para secarte. | ¿Me da otra *toalla*? | Can I have another towel? | Cho tôi thêm một khăn tắm được không? |
+la basura | noun | garbage | rác | Cosas que ya no sirven. | Saco la *basura* por la noche. | I take out the garbage at night. | Tôi đổ rác vào buổi tối. |
+la luz | noun | light | đèn, ánh sáng | Lo que necesitas para ver de noche. | Apaga la *luz*, por favor. | Turn off the light, please. | Tắt đèn giúp nhé. | pl=luces
+la escalera | noun | stairs | cầu thang | Sirve para subir a otro piso. | Los baños están junto a la *escalera*. | The bathrooms are next to the stairs. | Nhà vệ sinh ở cạnh cầu thang. |
+el jardín | noun | garden, yard | khu vườn | Lugar con plantas y flores. | Los niños juegan en el *jardín*. | The children play in the garden. | Bọn trẻ chơi trong vườn. | pl=jardines
+el celular~el móvil | noun | cell phone | điện thoại di động | Teléfono que llevas contigo. | Mi [celular~móvil] no tiene batería. | My cell phone is out of battery. | Điện thoại của tôi hết pin. | hit=1;pl=celulares~móviles
+
+# ciudad 🚌 | Thành phố, đi lại | City and transport | La ciudad y el transporte
+la calle | noun | street | đường phố | Por ella pasan los coches y la gente. | Vivo en la *calle* Juárez. | I live on Juárez Street. | Tôi sống ở đường Juárez. |
+la ciudad | noun | city | thành phố | Lugar grande con muchas casas y gente. | Guadalajara es una *ciudad* grande. | Guadalajara is a big city. | Guadalajara là một thành phố lớn. | pl=ciudades
+el centro | noun | downtown, center | trung tâm | Parte principal de una ciudad. | El hotel está en el *centro*. | The hotel is downtown. | Khách sạn ở trung tâm. |
+la plaza | noun | square | quảng trường | Espacio abierto en una ciudad. | Nos vemos en la *plaza*. | Let's meet in the square. | Gặp nhau ở quảng trường nhé. |
+el mercado | noun | market | chợ | Lugar donde venden comida fresca. | Compro la fruta en el *mercado*. | I buy fruit at the market. | Tôi mua trái cây ở chợ. |
+la tienda | noun | store, shop | cửa hàng | Lugar donde compras cosas. | La *tienda* abre a las nueve. | The store opens at nine. | Cửa hàng mở lúc chín giờ. |
+el banco | noun | bank; bench | ngân hàng; ghế dài | Lugar donde guardas el dinero. También un asiento largo. | Hay un *banco* en la esquina. | There's a bank on the corner. | Có một ngân hàng ở góc phố. |
+el hotel | noun | hotel | khách sạn | Lugar donde duermes cuando viajas. | El *hotel* tiene piscina. | The hotel has a pool. | Khách sạn có hồ bơi. | pl=hoteles
+la farmacia | noun | pharmacy | nhà thuốc | Lugar donde venden medicinas. | ¿Hay una *farmacia* cerca? | Is there a pharmacy nearby? | Gần đây có nhà thuốc không? |
+el hospital | noun | hospital | bệnh viện | Lugar para personas enfermas. | Mi vecina trabaja en un *hospital*. | My neighbor works in a hospital. | Chị hàng xóm của tôi làm ở bệnh viện. | pl=hospitales
+la estación | noun | station; season | nhà ga; mùa | Lugar donde para el tren. También una parte del año. | La *estación* está lejos. | The station is far away. | Nhà ga ở xa. | pl=estaciones
+el aeropuerto | noun | airport | sân bay | Lugar de donde salen los aviones. | Voy al *aeropuerto* en taxi. | I'm going to the airport by taxi. | Tôi đi taxi ra sân bay. |
+el autobús | noun | bus | xe buýt | Transporte grande para mucha gente. | El *autobús* pasa cada diez minutos. | The bus comes every ten minutes. | Xe buýt mười phút có một chuyến. | pl=autobuses;n.en=In Mexico City you will also hear camión.;n.vi=Ở thành phố Mexico bạn còn nghe gọi là camión.
+el metro | noun | subway; meter | tàu điện ngầm; mét | Tren que va por debajo de la ciudad. | Voy al trabajo en *metro*. | I go to work by subway. | Tôi đi làm bằng tàu điện ngầm. |
+el coche | noun | car | ô tô | Transporte de cuatro ruedas para pocas personas. | Mi *coche* es azul. | My car is blue. | Ô tô của tôi màu xanh. | n.en=Carro is common in most of Latin America.;n.vi=Carro phổ biến ở phần lớn châu Mỹ Latinh.
+el boleto~el billete | noun | ticket | vé | Papel que necesitas para viajar. | Un [boleto~billete] para Toledo, por favor. | A ticket to Toledo, please. | Làm ơn cho một vé đi Toledo. | hit=1
+el mapa | noun | map | bản đồ | Dibujo de una ciudad o un país. | ¿Tiene un *mapa* de la ciudad? | Do you have a map of the city? | Anh có bản đồ thành phố không? | n.en=Masculine, although it ends in -a: el mapa.;n.vi=Là giống đực dù kết thúc bằng -a: el mapa.
+la esquina | noun | corner (street) | góc phố | Donde se unen dos calles. | La tienda está en la *esquina*. | The store is on the corner. | Cửa hàng ở góc phố. |
+a la derecha | phrase | to the right | bên phải | Hacia el lado contrario a la izquierda. | El museo está *a la derecha*. | The museum is on the right. | Bảo tàng ở bên phải. |
+a la izquierda | phrase | to the left | bên trái | Hacia el lado contrario a la derecha. | Gire *a la izquierda* en el banco. | Turn left at the bank. | Rẽ trái ở chỗ ngân hàng. |
+
+# compras 🛍️ | Mua sắm, quần áo | Shopping and clothes | Las compras y la ropa
+la ropa | noun | clothes | quần áo | Lo que te pones: camisas, pantalones… | Necesito *ropa* de invierno. | I need winter clothes. | Tôi cần quần áo mùa đông. | pl=-;n.en=Singular in Spanish: la ropa es nueva.;n.vi=Trong tiếng Tây Ban Nha là số ít: la ropa es nueva.
+la camisa | noun | shirt | áo sơ mi | Ropa con botones para la parte de arriba. | Busco una *camisa* blanca. | I'm looking for a white shirt. | Tôi tìm một áo sơ mi trắng. |
+la playera~la camiseta | noun | T-shirt | áo thun | Ropa de algodón sin botones para la parte de arriba. | Esta [playera~camiseta] es de algodón. | This T-shirt is cotton. | Áo thun này bằng cotton. | hit=1
+el pantalón | noun | pants | quần dài | Ropa para las piernas. | Este *pantalón* es muy largo. | These pants are too long. | Cái quần này dài quá. | pl=pantalones
+el vestido | noun | dress | váy liền | Ropa de una sola pieza, muchas veces de mujer. | El *vestido* rojo es muy bonito. | The red dress is very pretty. | Chiếc váy đỏ rất đẹp. |
+la falda | noun | skirt | chân váy | Ropa que cubre desde la cintura y no tiene piernas. | Llevo una *falda* negra. | I'm wearing a black skirt. | Tôi mặc chân váy đen. |
+el zapato | noun | shoe | giày | Va en el pie. | Estos *zapatos* me quedan pequeños. | These shoes are too small for me. | Đôi giày này chật với tôi. |
+el abrigo | noun | coat | áo khoác | Ropa para el frío. | Ponte el *abrigo*, hace frío. | Put on your coat, it's cold. | Mặc áo khoác vào, trời lạnh. |
+el sombrero | noun | hat | mũ | Va en la cabeza y te protege del sol. | Compré un *sombrero* en el mercado. | I bought a hat at the market. | Tôi mua một cái mũ ở chợ. |
+la talla | noun | size (clothes) | cỡ (quần áo) | Medida de la ropa. | ¿Qué *talla* usa? | What size do you wear? | Chị mặc cỡ nào? |
+el color | noun | color | màu | Rojo, azul y verde son ejemplos. | ¿Lo tiene en otro *color*? | Do you have it in another color? | Có màu khác không ạ? | pl=colores
+el precio | noun | price | giá | Dinero que cuesta algo. | El *precio* es de cien pesos. | The price is one hundred pesos. | Giá là một trăm peso. |
+el dinero | noun | money | tiền | Lo usas para comprar. | No tengo *dinero* aquí. | I don't have money here. | Ở đây tôi không có tiền. | pl=-
+la tarjeta | noun | card | thẻ | Pieza de plástico para pagar. | ¿Puedo pagar con *tarjeta*? | Can I pay by card? | Tôi trả bằng thẻ được không? | ch=tarjeta de crédito
+el efectivo | noun | cash | tiền mặt | Dinero en monedas y billetes. | Pago en *efectivo*. | I'm paying cash. | Tôi trả tiền mặt. | pl=-;ch=en efectivo
+barato | adj | cheap | rẻ | Que cuesta poco. | Este hotel es *barato*. | This hotel is cheap. | Khách sạn này rẻ. |
+caro | adj | expensive | đắt | Que cuesta mucho dinero. | Es muy *caro* para mí. | It's too expensive for me. | Đắt quá với tôi. |
+nuevo | adj | new | mới | Que tiene poco tiempo. | Tengo un trabajo *nuevo*. | I have a new job. | Tôi có việc làm mới. |
+grande | adj | big, large | to, lớn | Que no es pequeño. | Quiero un café *grande*. | I want a large coffee. | Tôi muốn một cà phê cỡ lớn. |
+pequeño | adj | small | nhỏ | Que no es grande. | Vivo en un pueblo *pequeño*. | I live in a small town. | Tôi sống ở một thị trấn nhỏ. |
+
+# salud 🩺 | Cơ thể, sức khỏe | Body and health | El cuerpo y la salud
+el cuerpo | noun | body | cơ thể | Cabeza, brazos, piernas y todo lo demás. | Me duele todo el *cuerpo*. | My whole body hurts. | Tôi đau khắp người. |
+la cabeza | noun | head | đầu | Parte del cuerpo donde están los ojos y la boca. | Me duele la *cabeza*. | My head hurts. | Tôi đau đầu. | ch=dolor de cabeza
+la mano | noun | hand | bàn tay | Tiene cinco dedos. | Lávate las *manos* antes de comer. | Wash your hands before eating. | Rửa tay trước khi ăn nhé. | n.en=Feminine, although it ends in -o: la mano, las manos.;n.vi=Là giống cái dù kết thúc bằng -o: la mano, las manos.
+el pie | noun | foot | bàn chân | Con él caminas. | Me duele el *pie* derecho. | My right foot hurts. | Tôi đau bàn chân phải. | ch=a pie
+el brazo | noun | arm | cánh tay | Une el hombro y la mano. | Tiene el *brazo* roto. | His arm is broken. | Anh ấy bị gãy tay. |
+la pierna | noun | leg | chân (cẳng chân, đùi) | Parte del cuerpo entre la cintura y el pie. | Me duelen las *piernas*. | My legs hurt. | Tôi đau chân. |
+el ojo | noun | eye | mắt | Con él ves. | Mi hija tiene los *ojos* verdes. | My daughter has green eyes. | Con gái tôi có mắt xanh. |
+la boca | noun | mouth | miệng | Con ella comes y hablas. | Abra la *boca*, por favor. | Open your mouth, please. | Mời anh há miệng ra. |
+el diente | noun | tooth | răng | Blanco y duro, sirve para morder. | Me duele un *diente*. | I have a toothache. | Tôi đau răng. |
+el estómago | noun | stomach | dạ dày, bụng | Parte del cuerpo adonde va la comida. | Tengo dolor de *estómago*. | I have a stomachache. | Tôi bị đau bụng. |
+la espalda | noun | back (body) | lưng | Parte de atrás del cuerpo. | Me duele la *espalda* por el trabajo. | My back hurts from work. | Tôi đau lưng vì công việc. |
+el dolor | noun | pain, ache | cơn đau | Lo que sientes cuando algo te duele. | Tengo *dolor* de cabeza. | I have a headache. | Tôi bị đau đầu. | pl=dolores;ch=tener dolor de
+la fiebre | noun | fever | sốt | Temperatura alta del cuerpo. | El niño tiene *fiebre*. | The boy has a fever. | Cậu bé bị sốt. |
+la tos | noun | cough | ho | Ruido de la garganta cuando estás resfriado. | Tengo *tos* desde ayer. | I've had a cough since yesterday. | Tôi bị ho từ hôm qua. | pl=toses
+la medicina | noun | medicine | thuốc | Lo que tomas para curarte. | Tomo esta *medicina* dos veces al día. | I take this medicine twice a day. | Tôi uống thuốc này hai lần một ngày. |
+el médico | noun | doctor | bác sĩ | Persona que cura a los enfermos. | Quiero una cita con el *médico*. | I want an appointment with the doctor. | Tôi muốn hẹn gặp bác sĩ. | fem=la médica:doctor (woman):bác sĩ (nữ)
+enfermo | adj | sick, ill | ốm, bệnh | Que no está bien de salud. | Hoy estoy *enfermo*. | I'm sick today. | Hôm nay tôi bị ốm. |
+cansado | adj | tired | mệt | Que necesita dormir. | Estoy muy *cansado* después del trabajo. | I'm very tired after work. | Tôi rất mệt sau giờ làm. |
+el problema | noun | problem | vấn đề | Situación difícil. | Tengo un *problema* con mi habitación. | I have a problem with my room. | Tôi có vấn đề với phòng của mình. | n.en=Masculine, although it ends in -a: el problema.;n.vi=Là giống đực dù kết thúc bằng -a: el problema.
+la ayuda | noun | help | sự giúp đỡ | Lo que das cuando alguien no puede solo. | Necesito *ayuda*, por favor. | I need help, please. | Làm ơn, tôi cần giúp đỡ. |
+
+# acciones 🏃 | Hành động thường dùng | Useful actions | Acciones útiles
+ser | verb | to be (what something is) | là (bản chất, nghề, gốc gác) | Decir qué o quién es alguien. | Yo *soy* de Vietnam. | I am from Vietnam. | Tôi đến từ Việt Nam. | v=soy,eres,es,somos,sois,son;n.en=For identity, origin and jobs. For place or how someone feels, use estar.;n.vi=Dùng cho danh tính, gốc gác, nghề nghiệp. Nói vị trí hay trạng thái thì dùng estar.
+estar | verb | to be (place, state) | ở, đang (vị trí, trạng thái) | Encontrarse en un lugar o de una manera. | Mi hermana *está* en casa. | My sister is at home. | Chị tôi đang ở nhà. | v=estoy,estás,está,estamos,estáis,están
+tener | verb | to have | có | Poseer algo. | *Tengo* dos hijos. | I have two children. | Tôi có hai con. | v=tengo,tienes,tiene,tenemos,tenéis,tienen;ch=tener que, tener hambre
+ir | verb | to go | đi | Moverse a otro lugar. | *Voy* al mercado. | I'm going to the market. | Tôi đi chợ. | v=voy,vas,va,vamos,vais,van;ch=ir a
+querer | verb | to want; to love | muốn; yêu | Desear algo o amar a alguien. | *Quiero* una mesa para dos. | I want a table for two. | Tôi muốn một bàn cho hai người. | v=quiero,quieres,quiere,queremos,queréis,quieren
+poder | verb | can, to be able to | có thể | Ser capaz de hacer algo. | ¿*Puede* ayudarme? | Can you help me? | Anh giúp tôi được không? | v=puedo,puedes,puede,podemos,podéis,pueden
+hacer | verb | to do, to make | làm | Realizar una acción o crear algo. | ¿Qué *haces* los domingos? | What do you do on Sundays? | Chủ nhật bạn làm gì? | v=hago,haces,hace,hacemos,hacéis,hacen
+hablar | verb | to speak, to talk | nói | Decir palabras. | *Hablo* un poco de español. | I speak a little Spanish. | Tôi nói được một chút tiếng Tây Ban Nha. | v=hablo,hablas,habla,hablamos,habláis,hablan
+comer | verb | to eat | ăn | Tomar comida. | *Comemos* a las dos. | We eat at two. | Chúng tôi ăn lúc hai giờ. | v=como,comes,come,comemos,coméis,comen
+beber | verb | to drink | uống | Tomar un líquido. | No *bebo* alcohol. | I don't drink alcohol. | Tôi không uống rượu bia. | v=bebo,bebes,bebe,bebemos,bebéis,beben;n.en=In Latin America tomar is very common for drinks.;n.vi=Ở châu Mỹ Latinh, tomar rất hay dùng cho đồ uống.
+vivir | verb | to live | sống | Tener la casa en un lugar. | *Vivo* con mis padres. | I live with my parents. | Tôi sống với bố mẹ. | v=vivo,vives,vive,vivimos,vivís,viven
+trabajar | verb | to work | làm việc | Hacer una actividad para ganar dinero. | *Trabajo* en una tienda. | I work in a store. | Tôi làm việc ở một cửa hàng. | v=trabajo,trabajas,trabaja,trabajamos,trabajáis,trabajan
+comprar | verb | to buy | mua | Dar dinero para tener algo. | *Compramos* pan en la esquina. | We buy bread on the corner. | Chúng tôi mua bánh mì ở góc phố. | v=compro,compras,compra,compramos,compráis,compran
+pedir | verb | to ask for, to order | xin, gọi (món) | Decir a alguien que te dé algo. | Voy a *pedir* la cuenta. | I'm going to ask for the check. | Tôi sẽ gọi tính tiền. | v=pido,pides,pide,pedimos,pedís,piden;n.en=Pedir is asking for a thing. To ask a question, use preguntar.;n.vi=Pedir là xin hoặc gọi một thứ. Hỏi một câu thì dùng preguntar.
+preguntar | verb | to ask (a question) | hỏi | Hacer una pregunta para saber algo. | Voy a *preguntar* el precio. | I'm going to ask the price. | Tôi sẽ hỏi giá. | v=pregunto,preguntas,pregunta,preguntamos,preguntáis,preguntan;n.en=Preguntar is asking a question. To ask for a thing, use pedir.;n.vi=Preguntar là hỏi để biết. Xin hoặc gọi một thứ thì dùng pedir.
+necesitar | verb | to need | cần | No poder estar sin algo. | *Necesito* un taxi. | I need a taxi. | Tôi cần một chiếc taxi. | v=necesito,necesitas,necesita,necesitamos,necesitáis,necesitan
+gustar | verb | to like (to be pleasing) | thích (làm ai thích) | Parecerte bueno o bonito. | Me *gusta* el café. | I like coffee. | Tôi thích cà phê. | v=-;ch=me gusta, me gustan;n.en=The thing you like decides the verb: me gusta el café, me gustan los tacos.;n.vi=Vật được thích quyết định động từ: me gusta el café, me gustan los tacos.
+llamarse | verb | to be called | tên là | Tener un nombre. | *Me llamo* Lan. | My name is Lan. | Tôi tên là Lan. | v=me llamo,te llamas,se llama,nos llamamos,os llamáis,se llaman
+ver | verb | to see, to watch | xem, nhìn thấy | Usar los ojos. | *Vemos* una película. | We're watching a movie. | Chúng tôi xem một bộ phim. | v=veo,ves,ve,vemos,veis,ven
+saber | verb | to know (a fact, how to) | biết | Tener información o ser capaz de algo. | No *sé* dónde está la estación. | I don't know where the station is. | Tôi không biết nhà ga ở đâu. | v=sé,sabes,sabe,sabemos,sabéis,saben;n.en=To know a person or a place, use conocer.;n.vi=Biết một người hay một nơi thì dùng conocer.

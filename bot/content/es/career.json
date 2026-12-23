@@ -1,0 +1,5330 @@
+{
+ "schemaVersion": 1,
+ "version": 1,
+ "reviewed": false,
+ "source": "Vozneli tự soạn 12/2026. Chưa có người bản ngữ duyệt.",
+ "rights": "Vozneli",
+ "fields": [
+  {
+   "id": "hotel",
+   "icon": "🏨",
+   "name": {
+    "vi": "Khách sạn",
+    "en": "Hotel",
+    "es": "Hotel"
+   },
+   "lessons": [
+    "work-hotel-checkin",
+    "work-hotel-cambio",
+    "work-hotel-reserva"
+   ]
+  },
+  {
+   "id": "restaurante",
+   "icon": "🍽️",
+   "name": {
+    "vi": "Nhà hàng",
+    "en": "Restaurant",
+    "es": "Restaurante"
+   },
+   "lessons": [
+    "work-rest-mesa",
+    "work-rest-pedido",
+    "work-rest-cuenta"
+   ]
+  },
+  {
+   "id": "clientes",
+   "icon": "🎧",
+   "name": {
+    "vi": "Chăm sóc khách hàng",
+    "en": "Customer service",
+    "es": "Atención al cliente"
+   },
+   "lessons": [
+    "work-cli-cita",
+    "work-cli-precio",
+    "work-cli-queja"
+   ]
+  }
+ ],
+ "lessons": {
+  "work-hotel-checkin": {
+   "schemaVersion": 1,
+   "lessonId": "work-hotel-checkin",
+   "revision": 1,
+   "origin": "work",
+   "order": 1,
+   "field": "hotel",
+   "target": "es",
+   "level": "A2",
+   "icon": "🛎️",
+   "locales": [
+    "es-MX",
+    "es-ES"
+   ],
+   "title": {
+    "vi": "Khách hỏi giờ nhận phòng",
+    "en": "A guest asks about check-in",
+    "es": "El huésped pregunta por la entrada"
+   },
+   "goal": {
+    "vi": "Bạn trả lời giờ nhận phòng, xin thông tin đặt phòng và mời khách gửi hành lý.",
+    "en": "You give the check-in time, ask for the booking and offer to keep the luggage.",
+    "es": "Informas de la hora de entrada, pides la reserva y ofreces guardar el equipaje."
+   },
+   "characters": [
+    {
+     "characterId": "n",
+     "name": "Lily",
+     "gender": "female",
+     "role": "guide",
+     "style": "warm"
+    },
+    {
+     "characterId": "a",
+     "name": "Elena",
+     "gender": "female",
+     "role": "recepcionista",
+     "style": "warm, professional"
+    },
+    {
+     "characterId": "b",
+     "name": "Javier",
+     "gender": "male",
+     "role": "huésped",
+     "style": "tired, polite"
+    }
+   ],
+   "scenes": [
+    {
+     "id": "s1",
+     "title": {
+      "vi": "Khách đến sớm",
+      "en": "The guest arrives early",
+      "es": "El huésped llega temprano"
+     },
+     "segmentIds": [
+      "s1-guide",
+      "s1t1",
+      "s1t2",
+      "s1t3",
+      "s1t4"
+     ]
+    },
+    {
+     "id": "s2",
+     "title": {
+      "vi": "Tìm đặt phòng",
+      "en": "Finding the booking",
+      "es": "Buscar la reserva"
+     },
+     "segmentIds": [
+      "s2-guide",
+      "s2t1",
+      "s2t2",
+      "s2t3",
+      "s2t4"
+     ]
+    }
+   ],
+   "segments": [
+    {
+     "id": "s1-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Hãy để ý cách Elena dùng usted với khách.",
+      "en": "Notice how Elena uses usted with the guest.",
+      "es": "Fíjate en que Elena trata de usted al huésped."
+     }
+    },
+    {
+     "id": "s1t1",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Buenos días. ¿A qué hora puedo entrar en la habitación?",
+     "gloss": {
+      "vi": "Chào chị. Mấy giờ tôi được vào phòng?",
+      "en": "Good morning. What time can I get into the room?"
+     }
+    },
+    {
+     "id": "s1t2",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Buenos días, señor. La entrada es a partir de las tres.",
+     "gloss": {
+      "vi": "Chào anh. Khách nhận phòng từ ba giờ chiều.",
+      "en": "Good morning, sir. Check-in is from three o'clock."
+     }
+    },
+    {
+     "id": "s1t3",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Son las once. ¿Puedo dejar las maletas aquí?",
+     "gloss": {
+      "vi": "Bây giờ mới mười một giờ. Tôi gửi vali ở đây được không?",
+      "en": "It is eleven. Can I leave my suitcases here?"
+     }
+    },
+    {
+     "id": "s1t4",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Por supuesto. Las guardamos sin costo.",
+     "gloss": {
+      "vi": "Tất nhiên ạ. Bên em giữ miễn phí.",
+      "en": "Of course. We keep them free of charge."
+     }
+    },
+    {
+     "id": "s2-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Nghe câu hỏi lịch sự để xin tên.",
+      "en": "Listen to the polite way to ask for a name.",
+      "es": "Escucha cómo pide el nombre con cortesía."
+     }
+    },
+    {
+     "id": "s2t1",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "¿A nombre de quién está la reserva?",
+     "gloss": {
+      "vi": "Phòng đặt tên ai ạ?",
+      "en": "What name is the booking under?"
+     }
+    },
+    {
+     "id": "s2t2",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "A nombre de Javier Molina.",
+     "gloss": {
+      "vi": "Tên Javier Molina.",
+      "en": "Under Javier Molina."
+     }
+    },
+    {
+     "id": "s2t3",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Gracias. ¿Me permite su pasaporte, por favor?",
+     "gloss": {
+      "vi": "Cảm ơn anh. Anh cho em xem hộ chiếu ạ.",
+      "en": "Thank you. May I have your passport, please?"
+     }
+    },
+    {
+     "id": "s2t4",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Sí, aquí tiene.",
+     "gloss": {
+      "vi": "Vâng, đây.",
+      "en": "Yes, here you are."
+     }
+    }
+   ],
+   "glossary": [
+    {
+     "id": "w1",
+     "text": "la entrada",
+     "gloss": {
+      "vi": "giờ nhận phòng",
+      "en": "check-in"
+     }
+    },
+    {
+     "id": "w2",
+     "text": "a partir de las tres",
+     "gloss": {
+      "vi": "từ ba giờ trở đi",
+      "en": "from three o'clock"
+     }
+    },
+    {
+     "id": "w3",
+     "text": "el equipaje",
+     "gloss": {
+      "vi": "hành lý",
+      "en": "luggage"
+     }
+    },
+    {
+     "id": "w4",
+     "text": "la reserva",
+     "gloss": {
+      "vi": "đặt phòng",
+      "en": "booking"
+     }
+    },
+    {
+     "id": "w5",
+     "text": "¿Me permite…?",
+     "gloss": {
+      "vi": "Cho phép tôi xem… ạ?",
+      "en": "May I have…?"
+     }
+    },
+    {
+     "id": "w6",
+     "text": "aquí tiene",
+     "gloss": {
+      "vi": "đây ạ",
+      "en": "here you are"
+     }
+    }
+   ],
+   "items": {
+    "c1": {
+     "id": "c1",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Khách được vào phòng từ mấy giờ?",
+      "en": "From what time can the guest get into the room?",
+      "es": "¿Desde qué hora puede entrar el huésped?"
+     },
+     "choices": [
+      "Desde las once",
+      "Desde las tres",
+      "Desde las nueve"
+     ],
+     "correct": 1,
+     "why": {
+      "vi": "Elena nói a partir de las tres.",
+      "en": "Elena says a partir de las tres.",
+      "es": "Elena dice a partir de las tres."
+     }
+    },
+    "c2": {
+     "id": "c2",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Khách để gì ở quầy?",
+      "en": "What does the guest leave at the desk?",
+      "es": "¿Qué deja el huésped en la recepción?"
+     },
+     "choices": [
+      "El pasaporte",
+      "La llave",
+      "Las maletas"
+     ],
+     "correct": 2,
+     "why": {
+      "vi": "Khách hỏi ¿Puedo dejar las maletas aquí?",
+      "en": "The guest asks ¿Puedo dejar las maletas aquí?",
+      "es": "El huésped pregunta por las maletas."
+     }
+    },
+    "o1": {
+     "id": "o1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Nói với khách rằng nhận phòng từ ba giờ.",
+      "en": "Tell the guest that check-in is from three o'clock.",
+      "es": "Informa de que la entrada es desde las tres."
+     },
+     "accept": [
+      {
+       "p": "la entrada es (a partir de|desde) las (tres|quince) [de la tarde] [horas] [señor|señora]"
+      },
+      {
+       "p": "(puede|podrá) entrar (a partir de|desde) las tres [de la tarde] [señor|señora]"
+      },
+      {
+       "p": "el check in es (a partir de|desde) las tres [de la tarde]"
+      }
+     ],
+     "model": "La entrada es a partir de las tres.",
+     "cue": {
+      "vi": "Bắt đầu bằng La entrada es…",
+      "en": "Start with La entrada es…",
+      "es": "Empieza con La entrada es…"
+     }
+    },
+    "o2": {
+     "id": "o2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Hỏi khách xem đặt phòng tên ai.",
+      "en": "Ask the guest what name the booking is under.",
+      "es": "Pregunta a nombre de quién está la reserva."
+     },
+     "accept": [
+      {
+       "p": "[disculpe|perdone] a nombre de quién (está|tiene) la reserva [por favor]"
+      },
+      {
+       "p": "[me] (dice|da) su nombre por favor"
+      },
+      {
+       "p": "(cuál es su nombre|cómo se llama usted|cómo se llama) [por favor]"
+      }
+     ],
+     "model": "¿A nombre de quién está la reserva?",
+     "cue": {
+      "vi": "Dùng A nombre de quién…",
+      "en": "Use A nombre de quién…",
+      "es": "Usa A nombre de quién…"
+     }
+    },
+    "u1": {
+     "id": "u1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang cách nói lịch sự với khách: “¿Me das tu pasaporte?”",
+      "en": "Make it polite for a guest: “¿Me das tu pasaporte?”",
+      "es": "Cámbialo a usted: “¿Me das tu pasaporte?”"
+     },
+     "accept": [
+      {
+       "p": "me (da|permite|deja) su pasaporte [por favor]"
+      },
+      {
+       "p": "podría (darme|dejarme|mostrarme) su pasaporte [por favor]"
+      }
+     ],
+     "model": "¿Me da su pasaporte, por favor?",
+     "cue": {
+      "vi": "das thành da, tu thành su.",
+      "en": "das becomes da, tu becomes su.",
+      "es": "das pasa a da y tu pasa a su."
+     }
+    },
+    "u2": {
+     "id": "u2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “¿Quieres dejar tus maletas?”",
+      "en": "Change it to usted: “¿Quieres dejar tus maletas?”",
+      "es": "Cámbialo a usted: “¿Quieres dejar tus maletas?”"
+     },
+     "accept": [
+      {
+       "p": "(quiere|desea) [usted] dejar (sus|las) maletas [aquí]"
+      },
+      {
+       "p": "(quiere|desea) [usted] dejar su equipaje [aquí]"
+      }
+     ],
+     "model": "¿Quiere dejar sus maletas?",
+     "cue": {
+      "vi": "quieres thành quiere, tus thành sus.",
+      "en": "quieres becomes quiere, tus becomes sus.",
+      "es": "quieres pasa a quiere y tus pasa a sus."
+     }
+    },
+    "t1": {
+     "id": "t1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Một vị khách khác hỏi giờ trả phòng. Hãy nói trước mười hai giờ.",
+      "en": "Another guest asks about check-out. Say it is before twelve.",
+      "es": "Otra persona pregunta por la salida. Di que es antes de las doce."
+     },
+     "accept": [
+      {
+       "p": "la salida es (antes de|a) las doce [del mediodía] [señora|señor]"
+      },
+      {
+       "p": "(debe|tiene que|puede) salir antes de las doce [del mediodía]"
+      }
+     ],
+     "model": "La salida es antes de las doce.",
+     "cue": {
+      "vi": "Trả phòng là la salida.",
+      "en": "Check-out is la salida.",
+      "es": "Se dice la salida."
+     }
+    },
+    "r1": {
+     "id": "r1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Trả lời: từ ba giờ.",
+      "en": "Answer: from three o'clock.",
+      "es": "Responde: desde las tres."
+     },
+     "accept": [
+      {
+       "p": "[buenas tardes] [señor] (la entrada es|es) (a partir de|desde) las tres [de la tarde] [señor]"
+      },
+      {
+       "p": "(puede|podrá) entrar (a partir de|desde) las tres [de la tarde]"
+      }
+     ],
+     "model": "La entrada es a partir de las tres.",
+     "cue": {
+      "vi": "La entrada es…",
+      "en": "La entrada es…",
+      "es": "La entrada es…"
+     }
+    },
+    "r2": {
+     "id": "r2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Mời khách để hành lý ở đây.",
+      "en": "Offer to keep the luggage here.",
+      "es": "Ofrece guardar el equipaje aquí."
+     },
+     "accept": [
+      {
+       "p": "(puede|si quiere puede) (dejar|dejarlo) [el equipaje|su equipaje|las maletas|sus maletas] aquí [sin costo|gratis]"
+      },
+      {
+       "p": "(se lo|lo) (guardamos|puedo guardar|podemos guardar) [aquí] [sin costo|gratis]"
+      },
+      {
+       "p": "(guardamos|podemos guardar) (el|su) equipaje [aquí] [sin costo|gratis]"
+      },
+      {
+       "p": "puede dejarlo aquí [sin costo|gratis]"
+      }
+     ],
+     "model": "Puede dejar el equipaje aquí.",
+     "cue": {
+      "vi": "Puede dejar… aquí.",
+      "en": "Puede dejar… aquí.",
+      "es": "Puede dejar… aquí."
+     }
+    },
+    "r3": {
+     "id": "r3",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đáp lại lời cảm ơn và chúc khách ở vui.",
+      "en": "Reply to the thanks and wish the guest a good stay.",
+      "es": "Responde al agradecimiento y desea una buena estancia."
+     },
+     "accept": [
+      {
+       "p": "(de nada|con gusto|a la orden|es un placer|no hay de qué) [señor] [que tenga (una|) (buena|feliz) (estancia|estadía)] [que disfrute su (estancia|estadía)]"
+      },
+      {
+       "p": "que tenga una (buena|feliz) (estancia|estadía) [señor]"
+      },
+      {
+       "p": "que disfrute (su|de su) (estancia|estadía)"
+      }
+     ],
+     "model": "Con gusto. Que tenga una buena estancia.",
+     "cue": {
+      "vi": "Con gusto. Que tenga…",
+      "en": "Con gusto. Que tenga…",
+      "es": "Con gusto. Que tenga…"
+     }
+    },
+    "case": {
+     "id": "case",
+     "mode": "reply",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Phòng của khách chưa dọn xong lúc ba giờ. Hãy xin lỗi, xác nhận vấn đề và đề xuất cách giải quyết.",
+      "en": "The room is still not ready at three. Apologise, confirm the problem and suggest a solution.",
+      "es": "La habitación no está lista a las tres. Discúlpate, confirma el problema y ofrece una solución."
+     },
+     "need": {
+      "confirm": [
+       "habitacion todavia no",
+       "habitacion no esta",
+       "habitacion aun no",
+       "entiendo que",
+       "entiendo su",
+       "comprendo que"
+      ],
+      "offer": [
+       "puedo ofrecer",
+       "le ofrezco",
+       "podemos ofrecer",
+       "mientras tanto",
+       "si quiere",
+       "si prefiere",
+       "si lo desea",
+       "otra habitacion",
+       "puede esperar"
+      ]
+     },
+     "model": "Lo siento mucho, señor. Entiendo que su habitación todavía no está lista. Mientras tanto, puedo ofrecerle un café en el bar.",
+     "cue": {
+      "vi": "Xin lỗi trước. Sau đó nhắc lại vấn đề của khách và đề xuất một cách giải quyết. Dùng usted.",
+      "en": "Apologise first. Then repeat the problem and suggest a solution. Use usted.",
+      "es": "Primero discúlpate. Después repite el problema y ofrece una solución. Usa usted."
+     }
+    }
+   },
+   "activities": [
+    {
+     "id": "c1",
+     "type": "choice",
+     "item": "c1"
+    },
+    {
+     "id": "c2",
+     "type": "choice",
+     "item": "c2"
+    },
+    {
+     "id": "o1",
+     "type": "open",
+     "item": "o1"
+    },
+    {
+     "id": "o2",
+     "type": "open",
+     "item": "o2"
+    },
+    {
+     "id": "u1",
+     "type": "usted",
+     "item": "u1"
+    },
+    {
+     "id": "u2",
+     "type": "usted",
+     "item": "u2"
+    },
+    {
+     "id": "t1",
+     "type": "transfer",
+     "item": "t1"
+    }
+   ],
+   "roleplay": {
+    "start": "n1",
+    "nodes": {
+     "n1": {
+      "character": "b",
+      "say": "Buenas tardes. ¿A qué hora es la entrada?",
+      "item": "r1",
+      "next": "n2"
+     },
+     "n2": {
+      "character": "b",
+      "say": "¿Y qué hago con el equipaje?",
+      "item": "r2",
+      "next": "n3"
+     },
+     "n3": {
+      "character": "b",
+      "say": "Perfecto, muchas gracias.",
+      "item": "r3",
+      "next": "end"
+     },
+     "end": {
+      "character": "b",
+      "say": "Gracias, muy amable.",
+      "end": true
+     }
+    },
+    "title": {
+     "vi": "Bạn là lễ tân",
+     "en": "You are the receptionist",
+     "es": "Trabajas en la recepción"
+    }
+   },
+   "topics": [],
+   "audio": {
+    "state": "pending",
+    "file": null,
+    "timeline": []
+   },
+   "case": {
+    "character": "b",
+    "say": "Llegué a las tres y mi habitación todavía no está lista. Estoy muy cansado.",
+    "item": "case"
+   }
+  },
+  "work-hotel-cambio": {
+   "schemaVersion": 1,
+   "lessonId": "work-hotel-cambio",
+   "revision": 1,
+   "origin": "work",
+   "order": 2,
+   "field": "hotel",
+   "target": "es",
+   "level": "B1",
+   "icon": "🔑",
+   "locales": [
+    "es-MX",
+    "es-ES"
+   ],
+   "title": {
+    "vi": "Khách muốn đổi phòng",
+    "en": "A guest wants to change rooms",
+    "es": "El huésped quiere cambiar de habitación"
+   },
+   "goal": {
+    "vi": "Bạn nghe lý do, xác nhận yêu cầu và đưa ra hai lựa chọn.",
+    "en": "You listen to the reason, confirm the request and give two options.",
+    "es": "Escuchas el motivo, confirmas la petición y das dos opciones."
+   },
+   "characters": [
+    {
+     "characterId": "n",
+     "name": "Lily",
+     "gender": "female",
+     "role": "guide",
+     "style": "warm"
+    },
+    {
+     "characterId": "a",
+     "name": "Rosa",
+     "gender": "female",
+     "role": "recepcionista",
+     "style": "calm, helpful"
+    },
+    {
+     "characterId": "b",
+     "name": "Andrés",
+     "gender": "male",
+     "role": "huésped",
+     "style": "worried, polite"
+    }
+   ],
+   "scenes": [
+    {
+     "id": "s1",
+     "title": {
+      "vi": "Phòng quá ồn",
+      "en": "The room is too noisy",
+      "es": "La habitación es muy ruidosa"
+     },
+     "segmentIds": [
+      "s1-guide",
+      "s1t1",
+      "s1t2",
+      "s1t3"
+     ]
+    },
+    {
+     "id": "s2",
+     "title": {
+      "vi": "Hai lựa chọn",
+      "en": "Two options",
+      "es": "Dos opciones"
+     },
+     "segmentIds": [
+      "s2-guide",
+      "s2t1",
+      "s2t2",
+      "s2t3",
+      "s2t4"
+     ]
+    }
+   ],
+   "segments": [
+    {
+     "id": "s1-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Hãy để ý cách Rosa nhắc lại yêu cầu của khách.",
+      "en": "Notice how Rosa repeats what the guest wants.",
+      "es": "Fíjate en cómo Rosa repite lo que quiere el huésped."
+     }
+    },
+    {
+     "id": "s1t1",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Disculpe, no pude dormir. Mi habitación da a la calle y hay mucho ruido.",
+     "gloss": {
+      "vi": "Xin lỗi, tôi không ngủ được. Phòng tôi hướng ra đường và ồn lắm.",
+      "en": "Excuse me, I could not sleep. My room faces the street and it is very noisy."
+     }
+    },
+    {
+     "id": "s1t2",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Lo siento mucho, señor. ¿Quiere cambiar de habitación?",
+     "gloss": {
+      "vi": "Em rất xin lỗi. Anh muốn đổi phòng phải không ạ?",
+      "en": "I am very sorry, sir. Would you like to change rooms?"
+     }
+    },
+    {
+     "id": "s1t3",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Sí, por favor. Necesito una más tranquila.",
+     "gloss": {
+      "vi": "Vâng. Tôi cần phòng yên tĩnh hơn.",
+      "en": "Yes, please. I need a quieter one."
+     }
+    },
+    {
+     "id": "s2-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Nghe Rosa đưa ra hai lựa chọn và xác nhận giá.",
+      "en": "Listen to Rosa give two options and confirm the price.",
+      "es": "Escucha las dos opciones de Rosa y la confirmación del precio."
+     }
+    },
+    {
+     "id": "s2t1",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Tengo dos opciones. Una habitación interior en el segundo piso o una más grande en el quinto.",
+     "gloss": {
+      "vi": "Em có hai phòng. Một phòng phía trong ở tầng hai hoặc phòng rộng hơn ở tầng năm.",
+      "en": "I have two options. An inside room on the second floor or a larger one on the fifth."
+     }
+    },
+    {
+     "id": "s2t2",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "¿La grande cuesta más?",
+     "gloss": {
+      "vi": "Phòng rộng có đắt hơn không?",
+      "en": "Does the larger one cost more?"
+     }
+    },
+    {
+     "id": "s2t3",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "No, señor. El precio es el mismo.",
+     "gloss": {
+      "vi": "Không ạ. Giá như nhau.",
+      "en": "No, sir. The price is the same."
+     }
+    },
+    {
+     "id": "s2t4",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Entonces prefiero la grande.",
+     "gloss": {
+      "vi": "Vậy tôi chọn phòng rộng.",
+      "en": "Then I prefer the larger one."
+     }
+    }
+   ],
+   "glossary": [
+    {
+     "id": "w1",
+     "text": "cambiar de habitación",
+     "gloss": {
+      "vi": "đổi phòng",
+      "en": "change rooms"
+     }
+    },
+    {
+     "id": "w2",
+     "text": "dar a la calle",
+     "gloss": {
+      "vi": "hướng ra đường",
+      "en": "face the street"
+     }
+    },
+    {
+     "id": "w3",
+     "text": "el ruido",
+     "gloss": {
+      "vi": "tiếng ồn",
+      "en": "noise"
+     }
+    },
+    {
+     "id": "w4",
+     "text": "tranquila",
+     "gloss": {
+      "vi": "yên tĩnh",
+      "en": "quiet"
+     }
+    },
+    {
+     "id": "w5",
+     "text": "una habitación interior",
+     "gloss": {
+      "vi": "phòng phía trong",
+      "en": "an inside room"
+     }
+    },
+    {
+     "id": "w6",
+     "text": "el mismo precio",
+     "gloss": {
+      "vi": "cùng giá",
+      "en": "the same price"
+     }
+    }
+   ],
+   "items": {
+    "c1": {
+     "id": "c1",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Vì sao khách không ngủ được?",
+      "en": "Why could the guest not sleep?",
+      "es": "¿Por qué no pudo dormir el huésped?"
+     },
+     "choices": [
+      "La cama es pequeña",
+      "Hace mucho frío",
+      "Hay mucho ruido"
+     ],
+     "correct": 2,
+     "why": {
+      "vi": "Khách nói hay mucho ruido.",
+      "en": "The guest says hay mucho ruido.",
+      "es": "El huésped dice que hay mucho ruido."
+     }
+    },
+    "c2": {
+     "id": "c2",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Khách chọn phòng nào?",
+      "en": "Which room does the guest choose?",
+      "es": "¿Qué habitación elige el huésped?"
+     },
+     "choices": [
+      "La del quinto piso",
+      "La del segundo piso",
+      "La misma habitación"
+     ],
+     "correct": 0,
+     "why": {
+      "vi": "Khách chọn la grande, ở tầng năm.",
+      "en": "The guest chooses la grande, on the fifth floor.",
+      "es": "Elige la grande, en el quinto piso."
+     }
+    },
+    "o1": {
+     "id": "o1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Hỏi khách có muốn đổi phòng không.",
+      "en": "Ask the guest whether they want to change rooms.",
+      "es": "Pregunta si quiere cambiar de habitación."
+     },
+     "accept": [
+      {
+       "p": "(quiere|desea|le gustaría) [usted] cambiar de habitación [señor|señora]"
+      },
+      {
+       "p": "(quiere|desea|prefiere) [usted] otra habitación"
+      }
+     ],
+     "model": "¿Quiere cambiar de habitación?",
+     "cue": {
+      "vi": "Dùng quiere, không dùng quieres.",
+      "en": "Use quiere, not quieres.",
+      "es": "Usa quiere, no quieres."
+     }
+    },
+    "o2": {
+     "id": "o2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Nói rằng giá như nhau.",
+      "en": "Say that the price is the same.",
+      "es": "Di que el precio no cambia."
+     },
+     "accept": [
+      {
+       "p": "[no] [señor|señora] el precio es el mismo"
+      },
+      {
+       "p": "(cuesta|cuestan) lo mismo"
+      },
+      {
+       "p": "tienen el mismo precio"
+      },
+      {
+       "p": "es el mismo precio"
+      }
+     ],
+     "model": "El precio es el mismo.",
+     "cue": {
+      "vi": "El precio es…",
+      "en": "El precio es…",
+      "es": "El precio es…"
+     }
+    },
+    "u1": {
+     "id": "u1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “Lo siento, ¿prefieres otra habitación?”",
+      "en": "Change it to usted: “Lo siento, ¿prefieres otra habitación?”",
+      "es": "Cámbialo a usted: “Lo siento, ¿prefieres otra habitación?”"
+     },
+     "accept": [
+      {
+       "p": "lo siento [mucho] prefiere [usted] otra habitación"
+      },
+      {
+       "p": "prefiere [usted] otra habitación"
+      }
+     ],
+     "model": "Lo siento, ¿prefiere otra habitación?",
+     "cue": {
+      "vi": "prefieres thành prefiere.",
+      "en": "prefieres becomes prefiere.",
+      "es": "prefieres pasa a prefiere."
+     }
+    },
+    "u2": {
+     "id": "u2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “Te doy la llave nueva.”",
+      "en": "Change it to usted: “Te doy la llave nueva.”",
+      "es": "Cámbialo a usted: “Te doy la llave nueva.”"
+     },
+     "accept": [
+      {
+       "p": "le doy la llave nueva"
+      },
+      {
+       "p": "aquí tiene la llave nueva"
+      },
+      {
+       "p": "le doy la nueva llave"
+      },
+      {
+       "p": "aquí tiene la nueva llave"
+      }
+     ],
+     "model": "Le doy la llave nueva.",
+     "cue": {
+      "vi": "te thành le.",
+      "en": "te becomes le.",
+      "es": "te pasa a le."
+     }
+    },
+    "t1": {
+     "id": "t1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Khách nói phòng quá nóng. Hãy đề xuất một phòng khác.",
+      "en": "A guest says the room is too hot. Offer another room.",
+      "es": "Un huésped dice que hace calor. Ofrece otra habitación."
+     },
+     "accept": [
+      {
+       "p": "[lo siento] [mucho] (puedo|podemos) (ofrecerle|darle) otra habitación [más fresca]"
+      },
+      {
+       "p": "[lo siento] [mucho] (le ofrezco|le doy|tenemos|tengo) otra habitación [más fresca]"
+      },
+      {
+       "p": "[lo siento] [mucho] (quiere|prefiere|desea) otra habitación [más fresca]"
+      }
+     ],
+     "model": "Puedo ofrecerle otra habitación.",
+     "cue": {
+      "vi": "Puedo ofrecerle…",
+      "en": "Puedo ofrecerle…",
+      "es": "Puedo ofrecerle…"
+     }
+    },
+    "r1": {
+     "id": "r1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Xin lỗi và hỏi khách có muốn đổi phòng không.",
+      "en": "Apologise and ask if the guest wants to change rooms.",
+      "es": "Discúlpate y pregunta si quiere cambiar."
+     },
+     "accept": [
+      {
+       "p": "(lo siento [mucho]|disculpe|le pido disculpas) [señor] (quiere|desea|le gustaría) cambiar de habitación [señor]"
+      },
+      {
+       "p": "(lo siento [mucho]|disculpe) [señor] (quiere|prefiere|desea) otra habitación [señor]"
+      }
+     ],
+     "model": "Lo siento mucho. ¿Quiere cambiar de habitación?",
+     "cue": {
+      "vi": "Lo siento… ¿Quiere…?",
+      "en": "Lo siento… ¿Quiere…?",
+      "es": "Lo siento… ¿Quiere…?"
+     }
+    },
+    "r2": {
+     "id": "r2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Nói bạn có một phòng ở tầng năm.",
+      "en": "Say you have a room on the fifth floor.",
+      "es": "Di que tienes una habitación en el quinto piso."
+     },
+     "accept": [
+      {
+       "p": "[claro] [sí] (tengo|tenemos|hay) una [habitación] [más tranquila] [interior] [tranquila] en el quinto [piso]"
+      }
+     ],
+     "model": "Tengo una en el quinto piso.",
+     "cue": {
+      "vi": "Tengo una en…",
+      "en": "Tengo una en…",
+      "es": "Tengo una en…"
+     }
+    },
+    "r3": {
+     "id": "r3",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Nói giá như nhau.",
+      "en": "Say the price is the same.",
+      "es": "Di que el precio es igual."
+     },
+     "accept": [
+      {
+       "p": "[no] [señor] [no] el precio es (el mismo|igual)"
+      },
+      {
+       "p": "[no] [señor] [no] cuesta lo mismo"
+      },
+      {
+       "p": "no [señor] no cuesta más"
+      },
+      {
+       "p": "[no] [señor] es el mismo precio"
+      }
+     ],
+     "model": "No, el precio es el mismo.",
+     "cue": {
+      "vi": "No, el precio es…",
+      "en": "No, el precio es…",
+      "es": "No, el precio es…"
+     }
+    },
+    "case": {
+     "id": "case",
+     "mode": "reply",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Khách muốn đổi phòng ngay nhưng phòng yên tĩnh chỉ trống từ hai giờ chiều. Hãy xác nhận yêu cầu và đưa ra lựa chọn.",
+      "en": "The guest wants to change right now, but the quiet room is free only from two. Confirm the request and give options.",
+      "es": "El huésped quiere cambiar ya, pero la habitación tranquila está libre desde las dos. Confirma y da opciones."
+     },
+     "need": {
+      "confirm": [
+       "cambiar de habitacion",
+       "entiendo que",
+       "comprendo que",
+       "por el ruido",
+       "otra habitacion",
+       "quiere cambiarse"
+      ],
+      "offer": [
+       "tengo una",
+       "tenemos una",
+       "puedo ofrecer",
+       "le ofrezco",
+       "si prefiere",
+       "si quiere",
+       "a partir de las dos",
+       "desde las dos",
+       "hay una"
+      ]
+     },
+     "model": "Lo siento mucho. Entiendo que quiere cambiar de habitación por el ruido. Tengo una más tranquila a partir de las dos o, si prefiere, una más pequeña ahora.",
+     "cue": {
+      "vi": "Xin lỗi trước. Sau đó nhắc lại vấn đề của khách và đề xuất một cách giải quyết. Dùng usted.",
+      "en": "Apologise first. Then repeat the problem and suggest a solution. Use usted.",
+      "es": "Primero discúlpate. Después repite el problema y ofrece una solución. Usa usted."
+     }
+    }
+   },
+   "activities": [
+    {
+     "id": "c1",
+     "type": "choice",
+     "item": "c1"
+    },
+    {
+     "id": "c2",
+     "type": "choice",
+     "item": "c2"
+    },
+    {
+     "id": "o1",
+     "type": "open",
+     "item": "o1"
+    },
+    {
+     "id": "o2",
+     "type": "open",
+     "item": "o2"
+    },
+    {
+     "id": "u1",
+     "type": "usted",
+     "item": "u1"
+    },
+    {
+     "id": "u2",
+     "type": "usted",
+     "item": "u2"
+    },
+    {
+     "id": "t1",
+     "type": "transfer",
+     "item": "t1"
+    }
+   ],
+   "roleplay": {
+    "start": "n1",
+    "nodes": {
+     "n1": {
+      "character": "b",
+      "say": "Disculpe, mi habitación es muy ruidosa.",
+      "item": "r1",
+      "next": "n2"
+     },
+     "n2": {
+      "character": "b",
+      "say": "Sí, una más tranquila, por favor.",
+      "item": "r2",
+      "next": "n3"
+     },
+     "n3": {
+      "character": "b",
+      "say": "¿Cuesta más?",
+      "item": "r3",
+      "next": "end"
+     },
+     "end": {
+      "character": "b",
+      "say": "Perfecto. Muchas gracias por su ayuda.",
+      "end": true
+     }
+    },
+    "title": {
+     "vi": "Bạn là lễ tân",
+     "en": "You are the receptionist",
+     "es": "Trabajas en la recepción"
+    }
+   },
+   "topics": [],
+   "audio": {
+    "state": "pending",
+    "file": null,
+    "timeline": []
+   },
+   "case": {
+    "character": "b",
+    "say": "En mi habitación hay mucho ruido y quiero cambiarme ahora mismo.",
+    "item": "case"
+   }
+  },
+  "work-hotel-reserva": {
+   "schemaVersion": 1,
+   "lessonId": "work-hotel-reserva",
+   "revision": 1,
+   "origin": "work",
+   "order": 3,
+   "field": "hotel",
+   "target": "es",
+   "level": "A2",
+   "icon": "📞",
+   "locales": [
+    "es-MX",
+    "es-ES"
+   ],
+   "title": {
+    "vi": "Nhận đặt phòng qua điện thoại",
+    "en": "Taking a booking by phone",
+    "es": "Una reserva por teléfono"
+   },
+   "goal": {
+    "vi": "Bạn hỏi ngày, số người, báo giá và xác nhận lại.",
+    "en": "You ask for the dates and number of people, give the price and confirm.",
+    "es": "Preguntas fechas y personas, das el precio y confirmas."
+   },
+   "characters": [
+    {
+     "characterId": "n",
+     "name": "Lily",
+     "gender": "female",
+     "role": "guide",
+     "style": "warm"
+    },
+    {
+     "characterId": "a",
+     "name": "Tomás",
+     "gender": "male",
+     "role": "recepcionista",
+     "style": "clear, friendly"
+    },
+    {
+     "characterId": "b",
+     "name": "Lucía",
+     "gender": "female",
+     "role": "clienta",
+     "style": "relaxed, clear"
+    }
+   ],
+   "scenes": [
+    {
+     "id": "s1",
+     "title": {
+      "vi": "Ngày và số người",
+      "en": "Dates and people",
+      "es": "Fechas y personas"
+     },
+     "segmentIds": [
+      "s1-guide",
+      "s1t1",
+      "s1t2",
+      "s1t3",
+      "s1t4"
+     ]
+    },
+    {
+     "id": "s2",
+     "title": {
+      "vi": "Giá và xác nhận",
+      "en": "Price and confirmation",
+      "es": "Precio y confirmación"
+     },
+     "segmentIds": [
+      "s2-guide",
+      "s2t1",
+      "s2t2",
+      "s2t3",
+      "s2t4"
+     ]
+    }
+   ],
+   "segments": [
+    {
+     "id": "s1-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Hãy để ý các câu hỏi ngắn và lịch sự.",
+      "en": "Notice the short, polite questions.",
+      "es": "Fíjate en las preguntas cortas y corteses."
+     }
+    },
+    {
+     "id": "s1t1",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Hotel Sol, buenas tardes. ¿En qué puedo ayudarle?",
+     "gloss": {
+      "vi": "Khách sạn Sol xin chào. Em giúp gì được chị ạ?",
+      "en": "Hotel Sol, good afternoon. How can I help you?"
+     }
+    },
+    {
+     "id": "s1t2",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Buenas tardes. Quisiera reservar una habitación doble.",
+     "gloss": {
+      "vi": "Chào anh. Tôi muốn đặt một phòng đôi.",
+      "en": "Good afternoon. I would like to book a double room."
+     }
+    },
+    {
+     "id": "s1t3",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Claro. ¿Para qué fechas?",
+     "gloss": {
+      "vi": "Vâng. Chị đặt cho ngày nào ạ?",
+      "en": "Of course. For what dates?"
+     }
+    },
+    {
+     "id": "s1t4",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Del diez al doce de mayo, para dos personas.",
+     "gloss": {
+      "vi": "Từ mùng mười đến mười hai tháng năm, hai người.",
+      "en": "From the tenth to the twelfth of May, for two people."
+     }
+    },
+    {
+     "id": "s2-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Nghe cách nhắc lại thông tin trước khi kết thúc.",
+      "en": "Listen to how the details are repeated at the end.",
+      "es": "Escucha cómo repite los datos al final."
+     }
+    },
+    {
+     "id": "s2t1",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Son ochenta por noche, con desayuno.",
+     "gloss": {
+      "vi": "Tám mươi một đêm, có bữa sáng.",
+      "en": "It is eighty per night, with breakfast."
+     }
+    },
+    {
+     "id": "s2t2",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Muy bien. A nombre de Lucía Vega.",
+     "gloss": {
+      "vi": "Được. Đặt tên Lucía Vega.",
+      "en": "Very good. Under the name Lucía Vega."
+     }
+    },
+    {
+     "id": "s2t3",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Le confirmo: habitación doble, dos noches, a nombre de Lucía Vega.",
+     "gloss": {
+      "vi": "Em xác nhận: phòng đôi, hai đêm, tên Lucía Vega.",
+      "en": "To confirm: a double room, two nights, under the name Lucía Vega."
+     }
+    },
+    {
+     "id": "s2t4",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Perfecto. Muchas gracias.",
+     "gloss": {
+      "vi": "Tuyệt. Cảm ơn anh.",
+      "en": "Perfect. Thank you very much."
+     }
+    }
+   ],
+   "glossary": [
+    {
+     "id": "w1",
+     "text": "una habitación doble",
+     "gloss": {
+      "vi": "phòng đôi",
+      "en": "a double room"
+     }
+    },
+    {
+     "id": "w2",
+     "text": "la fecha",
+     "gloss": {
+      "vi": "ngày",
+      "en": "date"
+     }
+    },
+    {
+     "id": "w3",
+     "text": "por noche",
+     "gloss": {
+      "vi": "mỗi đêm",
+      "en": "per night"
+     }
+    },
+    {
+     "id": "w4",
+     "text": "con desayuno",
+     "gloss": {
+      "vi": "có bữa sáng",
+      "en": "with breakfast"
+     }
+    },
+    {
+     "id": "w5",
+     "text": "le confirmo",
+     "gloss": {
+      "vi": "tôi xác nhận với anh/chị",
+      "en": "I confirm"
+     }
+    },
+    {
+     "id": "w6",
+     "text": "¿En qué puedo ayudarle?",
+     "gloss": {
+      "vi": "Tôi giúp gì được ạ?",
+      "en": "How can I help you?"
+     }
+    }
+   ],
+   "items": {
+    "c1": {
+     "id": "c1",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Khách ở mấy đêm?",
+      "en": "How many nights will the guest stay?",
+      "es": "¿Cuántas noches se queda la clienta?"
+     },
+     "choices": [
+      "Dos noches",
+      "Tres noches",
+      "Una noche"
+     ],
+     "correct": 0,
+     "why": {
+      "vi": "Tomás xác nhận dos noches.",
+      "en": "Tomás confirms dos noches.",
+      "es": "Tomás confirma dos noches."
+     }
+    },
+    "c2": {
+     "id": "c2",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Giá phòng có gồm gì?",
+      "en": "What does the price include?",
+      "es": "¿Qué incluye el precio?"
+     },
+     "choices": [
+      "La cena",
+      "El desayuno",
+      "El estacionamiento"
+     ],
+     "correct": 1,
+     "why": {
+      "vi": "Tomás nói con desayuno.",
+      "en": "Tomás says con desayuno.",
+      "es": "Tomás dice con desayuno."
+     }
+    },
+    "o1": {
+     "id": "o1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Hỏi khách đặt phòng cho ngày nào.",
+      "en": "Ask what dates the booking is for.",
+      "es": "Pregunta las fechas de la reserva."
+     },
+     "accept": [
+      {
+       "p": "[claro] para qué (fechas|fecha|días|día) [es|sería] [la reserva] [por favor]"
+      },
+      {
+       "p": "qué (fechas|días) (desea|quiere|necesita|prefiere)"
+      }
+     ],
+     "model": "¿Para qué fechas?",
+     "cue": {
+      "vi": "Bắt đầu bằng ¿Para qué…?",
+      "en": "Start with ¿Para qué…?",
+      "es": "Empieza con ¿Para qué…?"
+     }
+    },
+    "o2": {
+     "id": "o2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Báo giá tám mươi một đêm, có bữa sáng.",
+      "en": "Give the price: eighty per night, with breakfast.",
+      "es": "Da el precio: ochenta por noche, con desayuno."
+     },
+     "accept": [
+      {
+       "p": "(son|cuesta|es|el precio es [de]) ochenta [euros|pesos|dólares] (por|la|cada) noche [con|e incluye|incluye] [el] [desayuno] [incluido]"
+      },
+      {
+       "p": "ochenta [euros|pesos|dólares] por noche con desayuno"
+      }
+     ],
+     "model": "Son ochenta por noche, con desayuno.",
+     "cue": {
+      "vi": "Son… por noche.",
+      "en": "Son… por noche.",
+      "es": "Son… por noche."
+     }
+    },
+    "u1": {
+     "id": "u1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “¿En qué puedo ayudarte?”",
+      "en": "Change it to usted: “¿En qué puedo ayudarte?”",
+      "es": "Cámbialo a usted: “¿En qué puedo ayudarte?”"
+     },
+     "accept": [
+      {
+       "p": "en qué (puedo ayudarle|le puedo ayudar|puedo servirle|le puedo servir)"
+      }
+     ],
+     "model": "¿En qué puedo ayudarle?",
+     "cue": {
+      "vi": "ayudarte thành ayudarle.",
+      "en": "ayudarte becomes ayudarle.",
+      "es": "ayudarte pasa a ayudarle."
+     }
+    },
+    "u2": {
+     "id": "u2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “¿Cuántas noches te quedas?”",
+      "en": "Change it to usted: “¿Cuántas noches te quedas?”",
+      "es": "Cámbialo a usted: “¿Cuántas noches te quedas?”"
+     },
+     "accept": [
+      {
+       "p": "cuántas noches se (queda|va a quedar|quedará) [usted]"
+      }
+     ],
+     "model": "¿Cuántas noches se queda?",
+     "cue": {
+      "vi": "te quedas thành se queda.",
+      "en": "te quedas becomes se queda.",
+      "es": "te quedas pasa a se queda."
+     }
+    },
+    "t1": {
+     "id": "t1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Khách đặt phòng đơn một đêm. Hãy xác nhận lại.",
+      "en": "The guest books a single room for one night. Confirm it.",
+      "es": "Reservan una individual por una noche. Confírmalo."
+     },
+     "accept": [
+      {
+       "p": "(le confirmo|confirmo|entonces es|entonces) [una] habitación (individual|sencilla) (por|para|) una noche"
+      },
+      {
+       "p": "[una] habitación (individual|sencilla) (por|para|) una noche [es] correcto"
+      }
+     ],
+     "model": "Le confirmo: habitación individual, una noche.",
+     "cue": {
+      "vi": "Le confirmo: …",
+      "en": "Le confirmo: …",
+      "es": "Le confirmo: …"
+     }
+    },
+    "r1": {
+     "id": "r1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Hỏi đặt cho ngày nào.",
+      "en": "Ask for the dates.",
+      "es": "Pregunta las fechas."
+     },
+     "accept": [
+      {
+       "p": "[buenas tardes] [claro] [por supuesto] [con gusto] para qué (fechas|fecha|días|día) [por favor]"
+      },
+      {
+       "p": "[buenas tardes] [claro] qué (fechas|días) (desea|quiere|necesita)"
+      }
+     ],
+     "model": "Claro. ¿Para qué fechas?",
+     "cue": {
+      "vi": "¿Para qué…?",
+      "en": "¿Para qué…?",
+      "es": "¿Para qué…?"
+     }
+    },
+    "r2": {
+     "id": "r2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Hỏi cho mấy người.",
+      "en": "Ask for how many people.",
+      "es": "Pregunta para cuántas personas."
+     },
+     "accept": [
+      {
+       "p": "[muy bien] [perfecto] [y] para cuántas personas [es] [por favor]"
+      },
+      {
+       "p": "[muy bien] [perfecto] cuántas personas son"
+      }
+     ],
+     "model": "¿Para cuántas personas?",
+     "cue": {
+      "vi": "¿Para cuántas…?",
+      "en": "¿Para cuántas…?",
+      "es": "¿Para cuántas…?"
+     }
+    },
+    "r3": {
+     "id": "r3",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Báo giá tám mươi một đêm.",
+      "en": "Give the price: eighty per night.",
+      "es": "Di que son ochenta por noche."
+     },
+     "accept": [
+      {
+       "p": "(son|cuesta|es) ochenta [euros|pesos|dólares] (por|la|cada) noche [con desayuno]"
+      },
+      {
+       "p": "ochenta [euros|pesos|dólares] por noche [con desayuno]"
+      }
+     ],
+     "model": "Son ochenta por noche.",
+     "cue": {
+      "vi": "Son… por noche.",
+      "en": "Son… por noche.",
+      "es": "Son… por noche."
+     }
+    },
+    "case": {
+     "id": "case",
+     "mode": "reply",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Không thấy tên khách trong hệ thống. Hãy xin lỗi, xác nhận thông tin và đề xuất cách giải quyết.",
+      "en": "The guest's name is not in the system. Apologise, confirm the details and suggest a solution.",
+      "es": "El nombre no aparece en el sistema. Discúlpate, confirma los datos y ofrece una solución."
+     },
+     "need": {
+      "confirm": [
+       "le confirmo",
+       "habitacion doble",
+       "su reserva",
+       "reservo una",
+       "entiendo que",
+       "a nombre de"
+      ],
+      "offer": [
+       "puedo ofrecer",
+       "le ofrezco",
+       "voy a revisar",
+       "voy a buscar",
+       "si quiere",
+       "si prefiere",
+       "tenemos una",
+       "puedo buscar",
+       "habitacion disponible"
+      ]
+     },
+     "model": "Disculpe la molestia. Le confirmo: usted reservó una habitación doble. Voy a revisar los datos y, si quiere, puedo ofrecerle una habitación disponible ahora.",
+     "cue": {
+      "vi": "Xin lỗi trước. Sau đó nhắc lại vấn đề của khách và đề xuất một cách giải quyết. Dùng usted.",
+      "en": "Apologise first. Then repeat the problem and suggest a solution. Use usted.",
+      "es": "Primero discúlpate. Después repite el problema y ofrece una solución. Usa usted."
+     }
+    }
+   },
+   "activities": [
+    {
+     "id": "c1",
+     "type": "choice",
+     "item": "c1"
+    },
+    {
+     "id": "c2",
+     "type": "choice",
+     "item": "c2"
+    },
+    {
+     "id": "o1",
+     "type": "open",
+     "item": "o1"
+    },
+    {
+     "id": "o2",
+     "type": "open",
+     "item": "o2"
+    },
+    {
+     "id": "u1",
+     "type": "usted",
+     "item": "u1"
+    },
+    {
+     "id": "u2",
+     "type": "usted",
+     "item": "u2"
+    },
+    {
+     "id": "t1",
+     "type": "transfer",
+     "item": "t1"
+    }
+   ],
+   "roleplay": {
+    "start": "n1",
+    "nodes": {
+     "n1": {
+      "character": "b",
+      "say": "Buenas tardes. Quisiera reservar una habitación.",
+      "item": "r1",
+      "next": "n2"
+     },
+     "n2": {
+      "character": "b",
+      "say": "Para el diez de mayo, dos noches.",
+      "item": "r2",
+      "next": "n3"
+     },
+     "n3": {
+      "character": "b",
+      "say": "Para dos. ¿Qué precio tiene?",
+      "item": "r3",
+      "next": "end"
+     },
+     "end": {
+      "character": "b",
+      "say": "Muy bien, la reservo. Gracias.",
+      "end": true
+     }
+    },
+    "title": {
+     "vi": "Bạn nghe điện thoại ở khách sạn",
+     "en": "You answer the hotel phone",
+     "es": "Contestas el teléfono del hotel"
+    }
+   },
+   "topics": [],
+   "audio": {
+    "state": "pending",
+    "file": null,
+    "timeline": []
+   },
+   "case": {
+    "character": "b",
+    "say": "Reservé una habitación doble, pero en su sistema no aparece mi nombre.",
+    "item": "case"
+   }
+  },
+  "work-rest-mesa": {
+   "schemaVersion": 1,
+   "lessonId": "work-rest-mesa",
+   "revision": 1,
+   "origin": "work",
+   "order": 4,
+   "field": "restaurante",
+   "target": "es",
+   "level": "A2",
+   "icon": "🍽️",
+   "locales": [
+    "es-MX",
+    "es-ES"
+   ],
+   "title": {
+    "vi": "Đón khách và xếp bàn",
+    "en": "Welcoming guests and finding a table",
+    "es": "Recibir a los clientes"
+   },
+   "goal": {
+    "vi": "Bạn chào khách, hỏi số người và mời khách chờ hoặc chọn bàn khác.",
+    "en": "You welcome guests, ask how many they are and offer to wait or take another table.",
+    "es": "Recibes a los clientes, preguntas cuántos son y ofreces esperar u otra mesa."
+   },
+   "characters": [
+    {
+     "characterId": "n",
+     "name": "Lily",
+     "gender": "female",
+     "role": "guide",
+     "style": "warm"
+    },
+    {
+     "characterId": "a",
+     "name": "Nora",
+     "gender": "female",
+     "role": "camarera",
+     "style": "lively, polite"
+    },
+    {
+     "characterId": "b",
+     "name": "Pablo",
+     "gender": "male",
+     "role": "cliente",
+     "style": "friendly, hungry"
+    }
+   ],
+   "scenes": [
+    {
+     "id": "s1",
+     "title": {
+      "vi": "Ở cửa",
+      "en": "At the door",
+      "es": "En la entrada"
+     },
+     "segmentIds": [
+      "s1-guide",
+      "s1t1",
+      "s1t2",
+      "s1t3"
+     ]
+    },
+    {
+     "id": "s2",
+     "title": {
+      "vi": "Chờ hay ngồi ngoài",
+      "en": "Wait or sit outside",
+      "es": "Esperar o sentarse fuera"
+     },
+     "segmentIds": [
+      "s2-guide",
+      "s2t1",
+      "s2t2",
+      "s2t3"
+     ]
+    }
+   ],
+   "segments": [
+    {
+     "id": "s1-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Hãy để ý câu hỏi về số người.",
+      "en": "Notice how Nora asks how many people there are.",
+      "es": "Fíjate en cómo sabe Nora cuántos son."
+     }
+    },
+    {
+     "id": "s1t1",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Buenas noches. Bienvenidos. ¿Tienen reserva?",
+     "gloss": {
+      "vi": "Chào anh chị. Mình có đặt bàn không ạ?",
+      "en": "Good evening. Welcome. Do you have a booking?"
+     }
+    },
+    {
+     "id": "s1t2",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "No, no tenemos. Somos cuatro.",
+     "gloss": {
+      "vi": "Không, chúng tôi chưa đặt. Chúng tôi có bốn người.",
+      "en": "No, we don't. There are four of us."
+     }
+    },
+    {
+     "id": "s1t3",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Un momento, por favor.",
+     "gloss": {
+      "vi": "Xin anh chị chờ một chút.",
+      "en": "One moment, please."
+     }
+    },
+    {
+     "id": "s2-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Nghe hai lựa chọn Nora đưa ra.",
+      "en": "Listen to the two options Nora gives.",
+      "es": "Escucha las dos opciones de Nora."
+     }
+    },
+    {
+     "id": "s2t1",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Dentro hay que esperar veinte minutos. ¿Prefieren una mesa en la terraza?",
+     "gloss": {
+      "vi": "Bên trong phải chờ hai mươi phút. Anh chị có muốn ngồi ngoài hiên không?",
+      "en": "Inside there is a twenty-minute wait. Would you prefer a table on the terrace?"
+     }
+    },
+    {
+     "id": "s2t2",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Sí, la terraza está bien.",
+     "gloss": {
+      "vi": "Được, ngoài hiên cũng được.",
+      "en": "Yes, the terrace is fine."
+     }
+    },
+    {
+     "id": "s2t3",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Perfecto. Síganme, por favor.",
+     "gloss": {
+      "vi": "Tuyệt. Mời anh chị theo em.",
+      "en": "Perfect. Follow me, please."
+     }
+    }
+   ],
+   "glossary": [
+    {
+     "id": "w1",
+     "text": "¿Tienen reserva?",
+     "gloss": {
+      "vi": "Mình có đặt bàn không ạ?",
+      "en": "Do you have a booking?"
+     }
+    },
+    {
+     "id": "w2",
+     "text": "la mesa",
+     "gloss": {
+      "vi": "bàn",
+      "en": "table"
+     }
+    },
+    {
+     "id": "w3",
+     "text": "esperar",
+     "gloss": {
+      "vi": "chờ",
+      "en": "wait"
+     }
+    },
+    {
+     "id": "w4",
+     "text": "la terraza",
+     "gloss": {
+      "vi": "ngoài hiên, sân ngoài",
+      "en": "terrace"
+     }
+    },
+    {
+     "id": "w5",
+     "text": "dentro",
+     "gloss": {
+      "vi": "bên trong",
+      "en": "inside"
+     }
+    },
+    {
+     "id": "w6",
+     "text": "Síganme, por favor",
+     "gloss": {
+      "vi": "Mời theo tôi",
+      "en": "Follow me, please"
+     }
+    }
+   ],
+   "items": {
+    "c1": {
+     "id": "c1",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Nhóm khách có mấy người?",
+      "en": "How many people are in the group?",
+      "es": "¿Cuántas personas son?"
+     },
+     "choices": [
+      "Dos",
+      "Cuatro",
+      "Veinte"
+     ],
+     "correct": 1,
+     "why": {
+      "vi": "Khách nói somos cuatro.",
+      "en": "The guest says somos cuatro.",
+      "es": "El cliente dice somos cuatro."
+     }
+    },
+    "c2": {
+     "id": "c2",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Khách ngồi ở đâu?",
+      "en": "Where do the guests sit?",
+      "es": "¿Dónde se sientan?"
+     },
+     "choices": [
+      "Dentro",
+      "En la barra",
+      "En la terraza"
+     ],
+     "correct": 2,
+     "why": {
+      "vi": "Khách nói la terraza está bien.",
+      "en": "The guest says la terraza está bien.",
+      "es": "El cliente dice la terraza está bien."
+     }
+    },
+    "o1": {
+     "id": "o1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Hỏi khách có đặt bàn không.",
+      "en": "Ask whether they have a booking.",
+      "es": "Pregunta si tienen reserva."
+     },
+     "accept": [
+      {
+       "p": "[buenas noches] [buenas tardes] [bienvenidos] (tienen|tiene) [una] reserva [ustedes|usted]"
+      },
+      {
+       "p": "[buenas noches] (han|ha) reservado"
+      }
+     ],
+     "model": "¿Tienen reserva?",
+     "cue": {
+      "vi": "Với nhiều người, dùng tienen.",
+      "en": "For several people, use tienen.",
+      "es": "Para varias personas, usa tienen."
+     }
+    },
+    "o2": {
+     "id": "o2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Hỏi khách đi mấy người.",
+      "en": "Ask how many people there are.",
+      "es": "Pregunta cuántas personas son."
+     },
+     "accept": [
+      {
+       "p": "cuántos son [ustedes]"
+      },
+      {
+       "p": "cuántas personas son"
+      },
+      {
+       "p": "para cuántas personas [por favor]"
+      },
+      {
+       "p": "para cuántos [por favor]"
+      }
+     ],
+     "model": "¿Cuántos son?",
+     "cue": {
+      "vi": "Bắt đầu bằng ¿Cuántos…?",
+      "en": "Start with ¿Cuántos…?",
+      "es": "Empieza con ¿Cuántos…?"
+     }
+    },
+    "u1": {
+     "id": "u1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang ustedes: “Seguidme, por favor.”",
+      "en": "Change it to ustedes: “Seguidme, por favor.”",
+      "es": "Cámbialo a ustedes: “Seguidme, por favor.”"
+     },
+     "accept": [
+      {
+       "p": "síganme [por favor]"
+      }
+     ],
+     "model": "Síganme, por favor.",
+     "cue": {
+      "vi": "Với ustedes, seguidme thành síganme.",
+      "en": "With ustedes, seguidme becomes síganme.",
+      "es": "Con ustedes, seguidme pasa a síganme."
+     }
+    },
+    "u2": {
+     "id": "u2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “¿Quieres esperar o prefieres la terraza?”",
+      "en": "Change it to usted: “¿Quieres esperar o prefieres la terraza?”",
+      "es": "Cámbialo a usted: “¿Quieres esperar o prefieres la terraza?”"
+     },
+     "accept": [
+      {
+       "p": "(quiere|quieren|desea|desean) [usted|ustedes] esperar o (prefiere|prefieren) la terraza"
+      }
+     ],
+     "model": "¿Quiere esperar o prefiere la terraza?",
+     "cue": {
+      "vi": "quieres thành quiere, prefieres thành prefiere.",
+      "en": "quieres becomes quiere, prefieres becomes prefiere.",
+      "es": "quieres pasa a quiere y prefieres a prefiere."
+     }
+    },
+    "t1": {
+     "id": "t1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Quán hết bàn cạnh cửa sổ. Hãy mời khách một bàn ở trong.",
+      "en": "There is no table by the window. Offer one inside.",
+      "es": "No hay mesa junto a la ventana. Ofrece una dentro."
+     },
+     "accept": [
+      {
+       "p": "[lo siento] (tenemos|hay|tengo|puedo (ofrecerle|ofrecerles)) una mesa [libre] dentro"
+      },
+      {
+       "p": "[lo siento] (prefieren|prefiere|quieren|quiere) una mesa dentro"
+      }
+     ],
+     "model": "Tenemos una mesa dentro.",
+     "cue": {
+      "vi": "Tenemos una mesa…",
+      "en": "Tenemos una mesa…",
+      "es": "Tenemos una mesa…"
+     }
+    },
+    "r1": {
+     "id": "r1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Chào lại và hỏi khách có đặt bàn không.",
+      "en": "Greet back and ask if they have a booking.",
+      "es": "Saluda y pregunta si tienen reserva."
+     },
+     "accept": [
+      {
+       "p": "[buenas noches] [bienvenidos|bienvenido] (tienen|tiene) [una] reserva"
+      }
+     ],
+     "model": "Buenas noches. ¿Tienen reserva?",
+     "cue": {
+      "vi": "Buenas noches. ¿Tienen…?",
+      "en": "Buenas noches. ¿Tienen…?",
+      "es": "Buenas noches. ¿Tienen…?"
+     }
+    },
+    "r2": {
+     "id": "r2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Mời khách chờ một chút.",
+      "en": "Ask them to wait a moment.",
+      "es": "Pide que esperen un momento."
+     },
+     "accept": [
+      {
+       "p": "[muy bien] [claro] un (momento|momentito) [por favor]"
+      },
+      {
+       "p": "(esperen|espere) un (momento|momentito) [por favor]"
+      }
+     ],
+     "model": "Un momento, por favor.",
+     "cue": {
+      "vi": "Un momento…",
+      "en": "Un momento…",
+      "es": "Un momento…"
+     }
+    },
+    "r3": {
+     "id": "r3",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Nói phải chờ hai mươi phút.",
+      "en": "Say there is a twenty-minute wait.",
+      "es": "Di que hay que esperar veinte minutos."
+     },
+     "accept": [
+      {
+       "p": "[sí] [pero] (hay|tienen|tiene) que esperar veinte minutos [dentro]"
+      },
+      {
+       "p": "[sí] [pero] la espera es de veinte minutos"
+      },
+      {
+       "p": "[dentro] hay que esperar veinte minutos"
+      },
+      {
+       "p": "en veinte minutos"
+      }
+     ],
+     "model": "Hay que esperar veinte minutos.",
+     "cue": {
+      "vi": "Hay que esperar…",
+      "en": "Hay que esperar…",
+      "es": "Hay que esperar…"
+     }
+    },
+    "case": {
+     "id": "case",
+     "mode": "reply",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Khách đã đặt bàn tám giờ nhưng phải chờ nửa tiếng. Hãy xin lỗi, xác nhận việc đặt bàn và đề xuất cách giải quyết.",
+      "en": "The guests booked for eight and have waited half an hour. Apologise, confirm the booking and suggest a solution.",
+      "es": "Reservaron a las ocho y llevan media hora esperando. Discúlpate, confirma la reserva y ofrece una solución."
+     },
+     "need": {
+      "confirm": [
+       "tienen razon",
+       "tiene razon",
+       "su reserva",
+       "su mesa",
+       "para las ocho",
+       "media hora",
+       "entiendo que"
+      ],
+      "offer": [
+       "puedo ofrecer",
+       "les ofrezco",
+       "le ofrezco",
+       "en la terraza",
+       "si quieren",
+       "si prefieren",
+       "otra mesa",
+       "mientras esperan",
+       "unas bebidas"
+      ]
+     },
+     "model": "Les pido disculpas. Tienen razón, su mesa era para las ocho. Puedo ofrecerles una mesa en la terraza ahora o unas bebidas mientras esperan.",
+     "cue": {
+      "vi": "Xin lỗi trước. Sau đó nhắc lại vấn đề của khách và đề xuất một cách giải quyết. Dùng usted.",
+      "en": "Apologise first. Then repeat the problem and suggest a solution. Use usted.",
+      "es": "Primero discúlpate. Después repite el problema y ofrece una solución. Usa usted."
+     }
+    }
+   },
+   "activities": [
+    {
+     "id": "c1",
+     "type": "choice",
+     "item": "c1"
+    },
+    {
+     "id": "c2",
+     "type": "choice",
+     "item": "c2"
+    },
+    {
+     "id": "o1",
+     "type": "open",
+     "item": "o1"
+    },
+    {
+     "id": "o2",
+     "type": "open",
+     "item": "o2"
+    },
+    {
+     "id": "u1",
+     "type": "usted",
+     "item": "u1"
+    },
+    {
+     "id": "u2",
+     "type": "usted",
+     "item": "u2"
+    },
+    {
+     "id": "t1",
+     "type": "transfer",
+     "item": "t1"
+    }
+   ],
+   "roleplay": {
+    "start": "n1",
+    "nodes": {
+     "n1": {
+      "character": "b",
+      "say": "Buenas noches.",
+      "item": "r1",
+      "next": "n2"
+     },
+     "n2": {
+      "character": "b",
+      "say": "No, somos tres.",
+      "item": "r2",
+      "next": "n3"
+     },
+     "n3": {
+      "character": "b",
+      "say": "¿Hay mesa dentro?",
+      "item": "r3",
+      "next": "end"
+     },
+     "end": {
+      "character": "b",
+      "say": "Está bien, esperamos.",
+      "end": true
+     }
+    },
+    "title": {
+     "vi": "Bạn đón khách ở cửa",
+     "en": "You welcome guests at the door",
+     "es": "Recibes a los clientes"
+    }
+   },
+   "topics": [],
+   "audio": {
+    "state": "pending",
+    "file": null,
+    "timeline": []
+   },
+   "case": {
+    "character": "b",
+    "say": "Reservamos una mesa para las ocho y llevamos media hora esperando.",
+    "item": "case"
+   }
+  },
+  "work-rest-pedido": {
+   "schemaVersion": 1,
+   "lessonId": "work-rest-pedido",
+   "revision": 1,
+   "origin": "work",
+   "order": 5,
+   "field": "restaurante",
+   "target": "es",
+   "level": "A2",
+   "icon": "📝",
+   "locales": [
+    "es-MX",
+    "es-ES"
+   ],
+   "title": {
+    "vi": "Ghi món khi món đã hết",
+    "en": "Taking an order when a dish is sold out",
+    "es": "Un plato se ha terminado"
+   },
+   "goal": {
+    "vi": "Bạn ghi món, báo món đã hết và gợi ý món khác.",
+    "en": "You take the order, say a dish is sold out and suggest another.",
+    "es": "Tomas nota, avisas de que un plato se terminó y recomiendas otro."
+   },
+   "characters": [
+    {
+     "characterId": "n",
+     "name": "Lily",
+     "gender": "female",
+     "role": "guide",
+     "style": "warm"
+    },
+    {
+     "characterId": "a",
+     "name": "Iván",
+     "gender": "male",
+     "role": "camarero",
+     "style": "cheerful, attentive"
+    },
+    {
+     "characterId": "b",
+     "name": "Carla",
+     "gender": "female",
+     "role": "clienta",
+     "style": "curious, kind"
+    }
+   ],
+   "scenes": [
+    {
+     "id": "s1",
+     "title": {
+      "vi": "Gọi món",
+      "en": "Ordering",
+      "es": "Pedir la comida"
+     },
+     "segmentIds": [
+      "s1-guide",
+      "s1t1",
+      "s1t2",
+      "s1t3"
+     ]
+    },
+    {
+     "id": "s2",
+     "title": {
+      "vi": "Gợi ý món khác",
+      "en": "Suggesting something else",
+      "es": "Recomendar otro plato"
+     },
+     "segmentIds": [
+      "s2-guide",
+      "s2t1",
+      "s2t2",
+      "s2t3",
+      "s2t4"
+     ]
+    }
+   ],
+   "segments": [
+    {
+     "id": "s1-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Hãy để ý cách Iván hỏi khách đã chọn món chưa.",
+      "en": "Notice how Iván asks whether the guest is ready.",
+      "es": "Fíjate en cómo pregunta Iván si ya puede tomar nota."
+     }
+    },
+    {
+     "id": "s1t1",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Buenas tardes. ¿Ya sabe qué va a pedir?",
+     "gloss": {
+      "vi": "Chào chị. Chị chọn được món chưa ạ?",
+      "en": "Good afternoon. Do you know what you would like?"
+     }
+    },
+    {
+     "id": "s1t2",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Sí. Quisiera la sopa de verduras.",
+     "gloss": {
+      "vi": "Rồi. Cho tôi súp rau.",
+      "en": "Yes. I would like the vegetable soup."
+     }
+    },
+    {
+     "id": "s1t3",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Lo siento, la sopa se terminó.",
+     "gloss": {
+      "vi": "Xin lỗi chị, súp hết rồi ạ.",
+      "en": "I am sorry, the soup is sold out."
+     }
+    },
+    {
+     "id": "s2-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Nghe câu gợi ý lịch sự.",
+      "en": "Listen to the polite suggestion.",
+      "es": "Escucha la recomendación cortés."
+     }
+    },
+    {
+     "id": "s2t1",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "¿Qué me recomienda?",
+     "gloss": {
+      "vi": "Anh gợi ý món gì?",
+      "en": "What do you recommend?"
+     }
+    },
+    {
+     "id": "s2t2",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Le recomiendo la crema de tomate. Es muy suave.",
+     "gloss": {
+      "vi": "Em gợi ý súp kem cà chua. Vị rất nhẹ.",
+      "en": "I recommend the cream of tomato. It is very mild."
+     }
+    },
+    {
+     "id": "s2t3",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Perfecto, esa.",
+     "gloss": {
+      "vi": "Được, cho tôi món đó.",
+      "en": "Perfect, that one."
+     }
+    },
+    {
+     "id": "s2t4",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Muy bien. ¿Y para beber?",
+     "gloss": {
+      "vi": "Vâng. Chị uống gì ạ?",
+      "en": "Very good. And to drink?"
+     }
+    }
+   ],
+   "glossary": [
+    {
+     "id": "w1",
+     "text": "pedir",
+     "gloss": {
+      "vi": "gọi món",
+      "en": "order"
+     }
+    },
+    {
+     "id": "w2",
+     "text": "se terminó",
+     "gloss": {
+      "vi": "đã hết",
+      "en": "it is sold out"
+     }
+    },
+    {
+     "id": "w3",
+     "text": "recomendar",
+     "gloss": {
+      "vi": "gợi ý",
+      "en": "recommend"
+     }
+    },
+    {
+     "id": "w4",
+     "text": "le recomiendo",
+     "gloss": {
+      "vi": "tôi gợi ý anh/chị",
+      "en": "I recommend"
+     }
+    },
+    {
+     "id": "w5",
+     "text": "suave",
+     "gloss": {
+      "vi": "nhẹ, dịu",
+      "en": "mild"
+     }
+    },
+    {
+     "id": "w6",
+     "text": "¿Y para beber?",
+     "gloss": {
+      "vi": "Còn đồ uống ạ?",
+      "en": "And to drink?"
+     }
+    }
+   ],
+   "items": {
+    "c1": {
+     "id": "c1",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Món nào đã hết?",
+      "en": "Which dish is sold out?",
+      "es": "¿Qué plato se terminó?"
+     },
+     "choices": [
+      "La crema de tomate",
+      "La ensalada",
+      "La sopa de verduras"
+     ],
+     "correct": 2,
+     "why": {
+      "vi": "Iván nói la sopa se terminó.",
+      "en": "Iván says la sopa se terminó.",
+      "es": "Iván dice que la sopa se terminó."
+     }
+    },
+    "c2": {
+     "id": "c2",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Iván gợi ý món gì?",
+      "en": "What does Iván recommend?",
+      "es": "¿Qué recomienda Iván?"
+     },
+     "choices": [
+      "La crema de tomate",
+      "El pescado",
+      "La sopa"
+     ],
+     "correct": 0,
+     "why": {
+      "vi": "Iván nói le recomiendo la crema de tomate.",
+      "en": "Iván says le recomiendo la crema de tomate.",
+      "es": "Dice le recomiendo la crema de tomate."
+     }
+    },
+    "o1": {
+     "id": "o1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Xin lỗi và nói súp đã hết.",
+      "en": "Apologise and say the soup is sold out.",
+      "es": "Discúlpate y di que la sopa se terminó."
+     },
+     "accept": [
+      {
+       "p": "lo siento [mucho] [pero] (la|) sopa (se terminó|se acabó|se ha terminado|se ha acabado)"
+      },
+      {
+       "p": "lo siento [mucho] [pero] (no queda|no tenemos|no hay|ya no hay|ya no tenemos) [más] sopa"
+      }
+     ],
+     "model": "Lo siento, la sopa se terminó.",
+     "cue": {
+      "vi": "Lo siento, … se terminó.",
+      "en": "Lo siento, … se terminó.",
+      "es": "Lo siento, … se terminó."
+     }
+    },
+    "o2": {
+     "id": "o2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Gợi ý khách món gà.",
+      "en": "Recommend the chicken.",
+      "es": "Recomienda el pollo."
+     },
+     "accept": [
+      {
+       "p": "le (recomiendo|sugiero) el pollo"
+      },
+      {
+       "p": "le puedo recomendar el pollo"
+      },
+      {
+       "p": "puedo recomendarle el pollo"
+      }
+     ],
+     "model": "Le recomiendo el pollo.",
+     "cue": {
+      "vi": "Với usted, dùng le.",
+      "en": "With usted, use le.",
+      "es": "Con usted, usa le."
+     }
+    },
+    "u1": {
+     "id": "u1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “¿Qué vas a tomar?”",
+      "en": "Change it to usted: “¿Qué vas a tomar?”",
+      "es": "Cámbialo a usted: “¿Qué vas a tomar?”"
+     },
+     "accept": [
+      {
+       "p": "qué va a (tomar|beber|pedir) [usted]"
+      }
+     ],
+     "model": "¿Qué va a tomar?",
+     "cue": {
+      "vi": "vas thành va.",
+      "en": "vas becomes va.",
+      "es": "vas pasa a va."
+     }
+    },
+    "u2": {
+     "id": "u2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “Te recomiendo el pescado.”",
+      "en": "Change it to usted: “Te recomiendo el pescado.”",
+      "es": "Cámbialo a usted: “Te recomiendo el pescado.”"
+     },
+     "accept": [
+      {
+       "p": "le recomiendo el pescado"
+      }
+     ],
+     "model": "Le recomiendo el pescado.",
+     "cue": {
+      "vi": "te thành le.",
+      "en": "te becomes le.",
+      "es": "te pasa a le."
+     }
+    },
+    "t1": {
+     "id": "t1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Quán hết cá. Hãy xin lỗi và gợi ý món gà.",
+      "en": "There is no fish left. Apologise and recommend the chicken.",
+      "es": "No queda pescado. Discúlpate y recomienda el pollo."
+     },
+     "accept": [
+      {
+       "p": "lo siento [mucho] [pero] [el pescado se terminó|no hay pescado|no queda pescado|no tenemos pescado] [pero] le (recomiendo|sugiero) el pollo"
+      }
+     ],
+     "model": "Lo siento, no queda pescado. Le recomiendo el pollo.",
+     "cue": {
+      "vi": "Lo siento… Le recomiendo…",
+      "en": "Lo siento… Le recomiendo…",
+      "es": "Lo siento… Le recomiendo…"
+     }
+    },
+    "r1": {
+     "id": "r1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Xin lỗi và nói cá đã hết.",
+      "en": "Apologise and say the fish is sold out.",
+      "es": "Discúlpate y di que se terminó."
+     },
+     "accept": [
+      {
+       "p": "lo siento [mucho] [pero] [el pescado] (se terminó|se acabó|ya no hay|no queda|no hay|no tenemos) [pescado|más]"
+      }
+     ],
+     "model": "Lo siento, el pescado se terminó.",
+     "cue": {
+      "vi": "Lo siento, …",
+      "en": "Lo siento, …",
+      "es": "Lo siento, …"
+     }
+    },
+    "r2": {
+     "id": "r2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Gợi ý món gà.",
+      "en": "Recommend the chicken.",
+      "es": "Recomienda el pollo."
+     },
+     "accept": [
+      {
+       "p": "le (recomiendo|sugiero) el pollo [es muy bueno]"
+      },
+      {
+       "p": "el pollo [es muy bueno|está muy bueno]"
+      }
+     ],
+     "model": "Le recomiendo el pollo.",
+     "cue": {
+      "vi": "Le recomiendo…",
+      "en": "Le recomiendo…",
+      "es": "Le recomiendo…"
+     }
+    },
+    "r3": {
+     "id": "r3",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Hỏi khách uống gì.",
+      "en": "Ask what the guest would like to drink.",
+      "es": "Pregunta por la bebida."
+     },
+     "accept": [
+      {
+       "p": "[muy bien] [perfecto] [y] para beber [qué desea]"
+      },
+      {
+       "p": "[muy bien] [perfecto] [y] qué (va a|quiere|desea) (beber|tomar)"
+      },
+      {
+       "p": "[muy bien] [y] de beber"
+      }
+     ],
+     "model": "¿Y para beber?",
+     "cue": {
+      "vi": "¿Y para…?",
+      "en": "¿Y para…?",
+      "es": "¿Y para…?"
+     }
+    },
+    "case": {
+     "id": "case",
+     "mode": "reply",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Khách nhận nhầm món. Hãy xin lỗi, xác nhận món đúng và nói bạn sẽ làm gì.",
+      "en": "The guest got the wrong dish. Apologise, confirm the right dish and say what you will do.",
+      "es": "Trajeron el plato equivocado. Discúlpate, confirma el pedido y ofrece una solución."
+     },
+     "need": {
+      "confirm": [
+       "pidio",
+       "pollo",
+       "tiene razon",
+       "su pedido",
+       "entiendo que"
+      ],
+      "offer": [
+       "se lo cambio",
+       "lo cambio",
+       "le traigo",
+       "enseguida",
+       "ahora mismo",
+       "le ofrezco",
+       "puedo ofrecer",
+       "si quiere"
+      ]
+     },
+     "model": "Disculpe, es un error nuestro. Usted pidió el pollo. Se lo cambio enseguida y, si quiere, le ofrezco una bebida.",
+     "cue": {
+      "vi": "Xin lỗi trước. Sau đó nhắc lại vấn đề của khách và đề xuất một cách giải quyết. Dùng usted.",
+      "en": "Apologise first. Then repeat the problem and suggest a solution. Use usted.",
+      "es": "Primero discúlpate. Después repite el problema y ofrece una solución. Usa usted."
+     }
+    }
+   },
+   "activities": [
+    {
+     "id": "c1",
+     "type": "choice",
+     "item": "c1"
+    },
+    {
+     "id": "c2",
+     "type": "choice",
+     "item": "c2"
+    },
+    {
+     "id": "o1",
+     "type": "open",
+     "item": "o1"
+    },
+    {
+     "id": "o2",
+     "type": "open",
+     "item": "o2"
+    },
+    {
+     "id": "u1",
+     "type": "usted",
+     "item": "u1"
+    },
+    {
+     "id": "u2",
+     "type": "usted",
+     "item": "u2"
+    },
+    {
+     "id": "t1",
+     "type": "transfer",
+     "item": "t1"
+    }
+   ],
+   "roleplay": {
+    "start": "n1",
+    "nodes": {
+     "n1": {
+      "character": "b",
+      "say": "Quisiera el pescado, por favor.",
+      "item": "r1",
+      "next": "n2"
+     },
+     "n2": {
+      "character": "b",
+      "say": "¿Qué me recomienda?",
+      "item": "r2",
+      "next": "n3"
+     },
+     "n3": {
+      "character": "b",
+      "say": "Muy bien, el pollo.",
+      "item": "r3",
+      "next": "end"
+     },
+     "end": {
+      "character": "b",
+      "say": "Agua, por favor. Gracias.",
+      "end": true
+     }
+    },
+    "title": {
+     "vi": "Bạn là phục vụ bàn",
+     "en": "You are the waiter",
+     "es": "Trabajas de camarero"
+    }
+   },
+   "topics": [],
+   "audio": {
+    "state": "pending",
+    "file": null,
+    "timeline": []
+   },
+   "case": {
+    "character": "b",
+    "say": "Pedí pollo y me trajeron pescado.",
+    "item": "case"
+   }
+  },
+  "work-rest-cuenta": {
+   "schemaVersion": 1,
+   "lessonId": "work-rest-cuenta",
+   "revision": 1,
+   "origin": "work",
+   "order": 6,
+   "field": "restaurante",
+   "target": "es",
+   "level": "A2",
+   "icon": "🧾",
+   "locales": [
+    "es-MX",
+    "es-ES"
+   ],
+   "title": {
+    "vi": "Tính tiền và giải thích hóa đơn",
+    "en": "The bill",
+    "es": "La cuenta"
+   },
+   "goal": {
+    "vi": "Bạn đưa hóa đơn, xác nhận số tiền và hỏi cách trả.",
+    "en": "You bring the bill, confirm the total and ask how the guest will pay.",
+    "es": "Llevas la cuenta, confirmas el total y preguntas cómo van a pagar."
+   },
+   "characters": [
+    {
+     "characterId": "n",
+     "name": "Lily",
+     "gender": "female",
+     "role": "guide",
+     "style": "warm"
+    },
+    {
+     "characterId": "a",
+     "name": "Marta",
+     "gender": "female",
+     "role": "camarera",
+     "style": "friendly, precise"
+    },
+    {
+     "characterId": "b",
+     "name": "Raúl",
+     "gender": "male",
+     "role": "cliente",
+     "style": "attentive, polite"
+    }
+   ],
+   "scenes": [
+    {
+     "id": "s1",
+     "title": {
+      "vi": "Xin hóa đơn",
+      "en": "Asking for the bill",
+      "es": "Pedir la cuenta"
+     },
+     "segmentIds": [
+      "s1-guide",
+      "s1t1",
+      "s1t2",
+      "s1t3",
+      "s1t4"
+     ]
+    },
+    {
+     "id": "s2",
+     "title": {
+      "vi": "Trả tiền",
+      "en": "Paying",
+      "es": "Pagar"
+     },
+     "segmentIds": [
+      "s2-guide",
+      "s2t1",
+      "s2t2",
+      "s2t3",
+      "s2t4"
+     ]
+    }
+   ],
+   "segments": [
+    {
+     "id": "s1-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Hãy để ý cách xác nhận số tiền.",
+      "en": "Notice how the total is confirmed.",
+      "es": "Fíjate en cómo se confirma el total."
+     }
+    },
+    {
+     "id": "s1t1",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "La cuenta, por favor.",
+     "gloss": {
+      "vi": "Cho tôi xin hóa đơn.",
+      "en": "The bill, please."
+     }
+    },
+    {
+     "id": "s1t2",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Enseguida. Aquí tiene. Son cuarenta y cinco.",
+     "gloss": {
+      "vi": "Có ngay ạ. Đây ạ. Tổng cộng bốn mươi lăm.",
+      "en": "Right away. Here you are. That is forty-five."
+     }
+    },
+    {
+     "id": "s1t3",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Perdone, ¿qué es esto?",
+     "gloss": {
+      "vi": "Xin lỗi, khoản này là gì?",
+      "en": "Excuse me, what is this?"
+     }
+    },
+    {
+     "id": "s1t4",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Son dos cafés, señor.",
+     "gloss": {
+      "vi": "Là hai cà phê ạ.",
+      "en": "It is two coffees, sir."
+     }
+    },
+    {
+     "id": "s2-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Nghe câu hỏi về cách trả tiền.",
+      "en": "Listen to the question about how to pay.",
+      "es": "Escucha la pregunta sobre la forma de pago."
+     }
+    },
+    {
+     "id": "s2t1",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Ah, sí. Tiene razón.",
+     "gloss": {
+      "vi": "À vâng. Chị nói đúng.",
+      "en": "Ah, yes. You are right."
+     }
+    },
+    {
+     "id": "s2t2",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "¿Paga en efectivo o con tarjeta?",
+     "gloss": {
+      "vi": "Anh trả tiền mặt hay thẻ ạ?",
+      "en": "Are you paying in cash or by card?"
+     }
+    },
+    {
+     "id": "s2t3",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Con tarjeta.",
+     "gloss": {
+      "vi": "Bằng thẻ.",
+      "en": "By card."
+     }
+    },
+    {
+     "id": "s2t4",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Muy bien. Gracias por su visita.",
+     "gloss": {
+      "vi": "Vâng. Cảm ơn anh đã ghé.",
+      "en": "Very good. Thank you for coming."
+     }
+    }
+   ],
+   "glossary": [
+    {
+     "id": "w1",
+     "text": "la cuenta",
+     "gloss": {
+      "vi": "hóa đơn",
+      "en": "the bill"
+     }
+    },
+    {
+     "id": "w2",
+     "text": "enseguida",
+     "gloss": {
+      "vi": "ngay",
+      "en": "right away"
+     }
+    },
+    {
+     "id": "w3",
+     "text": "en efectivo",
+     "gloss": {
+      "vi": "bằng tiền mặt",
+      "en": "in cash"
+     }
+    },
+    {
+     "id": "w4",
+     "text": "con tarjeta",
+     "gloss": {
+      "vi": "bằng thẻ",
+      "en": "by card"
+     }
+    },
+    {
+     "id": "w5",
+     "text": "tiene razón",
+     "gloss": {
+      "vi": "anh/chị nói đúng",
+      "en": "you are right"
+     }
+    },
+    {
+     "id": "w6",
+     "text": "Gracias por su visita",
+     "gloss": {
+      "vi": "Cảm ơn đã ghé",
+      "en": "Thank you for coming"
+     }
+    }
+   ],
+   "items": {
+    "c1": {
+     "id": "c1",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Khách trả bằng gì?",
+      "en": "How does the guest pay?",
+      "es": "¿Cómo paga el cliente?"
+     },
+     "choices": [
+      "Con tarjeta",
+      "En efectivo",
+      "Con el teléfono"
+     ],
+     "correct": 0,
+     "why": {
+      "vi": "Khách nói con tarjeta.",
+      "en": "The guest says con tarjeta.",
+      "es": "El cliente dice con tarjeta."
+     }
+    },
+    "c2": {
+     "id": "c2",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Khoản khách hỏi là gì?",
+      "en": "What does the guest ask about?",
+      "es": "¿Por qué pregunta el cliente?"
+     },
+     "choices": [
+      "Dos postres",
+      "Dos cafés",
+      "El pan"
+     ],
+     "correct": 1,
+     "why": {
+      "vi": "Marta nói son dos cafés.",
+      "en": "Marta says son dos cafés.",
+      "es": "Marta dice son dos cafés."
+     }
+    },
+    "o1": {
+     "id": "o1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Hỏi khách trả tiền mặt hay thẻ.",
+      "en": "Ask if the guest is paying in cash or by card.",
+      "es": "Pregunta si paga en efectivo o con tarjeta."
+     },
+     "accept": [
+      {
+       "p": "(paga|pagan|va a pagar|van a pagar|desea pagar|quiere pagar) [usted] (en efectivo o con tarjeta|con tarjeta o en efectivo)"
+      },
+      {
+       "p": "(en efectivo o con tarjeta|con tarjeta o en efectivo)"
+      }
+     ],
+     "model": "¿Paga en efectivo o con tarjeta?",
+     "cue": {
+      "vi": "¿Paga en… o con…?",
+      "en": "¿Paga en… o con…?",
+      "es": "¿Paga en… o con…?"
+     }
+    },
+    "o2": {
+     "id": "o2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đưa hóa đơn và nói tổng cộng ba mươi.",
+      "en": "Hand over the bill and say it is thirty.",
+      "es": "Entrega la cuenta y di que son treinta."
+     },
+     "accept": [
+      {
+       "p": "aquí (tiene|tienen) [la cuenta|su cuenta] son treinta [euros|pesos|dólares]"
+      },
+      {
+       "p": "son treinta [euros|pesos|dólares] [por favor] [en total]"
+      }
+     ],
+     "model": "Aquí tiene. Son treinta.",
+     "cue": {
+      "vi": "Aquí tiene. Son…",
+      "en": "Aquí tiene. Son…",
+      "es": "Aquí tiene. Son…"
+     }
+    },
+    "u1": {
+     "id": "u1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “Tienes razón, perdona.”",
+      "en": "Change it to usted: “Tienes razón, perdona.”",
+      "es": "Cámbialo a usted: “Tienes razón, perdona.”"
+     },
+     "accept": [
+      {
+       "p": "tiene [usted] razón (perdone|disculpe)"
+      },
+      {
+       "p": "(perdone|disculpe) tiene [usted] razón"
+      }
+     ],
+     "model": "Tiene razón, perdone.",
+     "cue": {
+      "vi": "tienes thành tiene, perdona thành perdone.",
+      "en": "tienes becomes tiene, perdona becomes perdone.",
+      "es": "tienes pasa a tiene y perdona a perdone."
+     }
+    },
+    "u2": {
+     "id": "u2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “Gracias por tu visita.”",
+      "en": "Change it to usted: “Gracias por tu visita.”",
+      "es": "Cámbialo a usted: “Gracias por tu visita.”"
+     },
+     "accept": [
+      {
+       "p": "[muchas] gracias por su visita [señor|señora]"
+      }
+     ],
+     "model": "Gracias por su visita.",
+     "cue": {
+      "vi": "tu thành su.",
+      "en": "tu becomes su.",
+      "es": "tu pasa a su."
+     }
+    },
+    "t1": {
+     "id": "t1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Khách mua hai chai nước. Hãy nói tổng cộng năm.",
+      "en": "A customer buys two bottles of water. Say the total is five.",
+      "es": "Compran dos botellas de agua. Di que son cinco."
+     },
+     "accept": [
+      {
+       "p": "[en total] son cinco [euros|pesos|dólares] [en total] [por favor]"
+      }
+     ],
+     "model": "Son cinco, por favor.",
+     "cue": {
+      "vi": "Son…",
+      "en": "Son…",
+      "es": "Son…"
+     }
+    },
+    "r1": {
+     "id": "r1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Nói bạn mang ra ngay.",
+      "en": "Say you will bring it right away.",
+      "es": "Di que la traes enseguida."
+     },
+     "accept": [
+      {
+       "p": "[sí] [claro] [por supuesto] (enseguida|ahora mismo) [se la traigo] [señor]"
+      },
+      {
+       "p": "[sí] [claro] se la traigo [enseguida|ahora mismo]"
+      }
+     ],
+     "model": "Claro, enseguida.",
+     "cue": {
+      "vi": "Claro, …",
+      "en": "Claro, …",
+      "es": "Claro, …"
+     }
+    },
+    "r2": {
+     "id": "r2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Nói tổng cộng bốn mươi lăm.",
+      "en": "Say it is forty-five.",
+      "es": "Di que son cuarenta y cinco."
+     },
+     "accept": [
+      {
+       "p": "[aquí tiene] [en total] son cuarenta y cinco [euros|pesos|dólares] [en total]"
+      }
+     ],
+     "model": "Son cuarenta y cinco.",
+     "cue": {
+      "vi": "Son…",
+      "en": "Son…",
+      "es": "Son…"
+     }
+    },
+    "r3": {
+     "id": "r3",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Hỏi khách trả tiền mặt hay thẻ.",
+      "en": "Ask how the guest will pay.",
+      "es": "Pregunta cómo va a pagar."
+     },
+     "accept": [
+      {
+       "p": "(paga|va a pagar|desea pagar) (en efectivo o con tarjeta|con tarjeta o en efectivo)"
+      },
+      {
+       "p": "(en efectivo o con tarjeta|con tarjeta o en efectivo)"
+      },
+      {
+       "p": "cómo (va a|desea|quiere) pagar"
+      }
+     ],
+     "model": "¿Paga en efectivo o con tarjeta?",
+     "cue": {
+      "vi": "¿Paga…?",
+      "en": "¿Paga…?",
+      "es": "¿Paga…?"
+     }
+    },
+    "case": {
+     "id": "case",
+     "mode": "reply",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Hóa đơn tính thừa một cà phê. Hãy xin lỗi, xác nhận và nói cách sửa.",
+      "en": "The bill has one coffee too many. Apologise, confirm and say how you will fix it.",
+      "es": "Cobraron un café de más. Discúlpate, confirma y ofrece una solución."
+     },
+     "need": {
+      "confirm": [
+       "tiene razon",
+       "dos cafes",
+       "entiendo que",
+       "no tres"
+      ],
+      "offer": [
+       "le traigo",
+       "la cambio",
+       "lo corrijo",
+       "corrijo la cuenta",
+       "voy a corregir",
+       "voy a cambiar",
+       "enseguida",
+       "ahora mismo",
+       "cuenta correcta"
+      ]
+     },
+     "model": "Disculpe, tiene razón. Fueron dos cafés, no tres. Le traigo la cuenta correcta enseguida.",
+     "cue": {
+      "vi": "Xin lỗi trước. Sau đó nhắc lại vấn đề của khách và đề xuất một cách giải quyết. Dùng usted.",
+      "en": "Apologise first. Then repeat the problem and suggest a solution. Use usted.",
+      "es": "Primero discúlpate. Después repite el problema y ofrece una solución. Usa usted."
+     }
+    }
+   },
+   "activities": [
+    {
+     "id": "c1",
+     "type": "choice",
+     "item": "c1"
+    },
+    {
+     "id": "c2",
+     "type": "choice",
+     "item": "c2"
+    },
+    {
+     "id": "o1",
+     "type": "open",
+     "item": "o1"
+    },
+    {
+     "id": "o2",
+     "type": "open",
+     "item": "o2"
+    },
+    {
+     "id": "u1",
+     "type": "usted",
+     "item": "u1"
+    },
+    {
+     "id": "u2",
+     "type": "usted",
+     "item": "u2"
+    },
+    {
+     "id": "t1",
+     "type": "transfer",
+     "item": "t1"
+    }
+   ],
+   "roleplay": {
+    "start": "n1",
+    "nodes": {
+     "n1": {
+      "character": "b",
+      "say": "¿Me trae la cuenta, por favor?",
+      "item": "r1",
+      "next": "n2"
+     },
+     "n2": {
+      "character": "b",
+      "say": "¿Cuánto es?",
+      "item": "r2",
+      "next": "n3"
+     },
+     "n3": {
+      "character": "b",
+      "say": "Muy bien.",
+      "item": "r3",
+      "next": "end"
+     },
+     "end": {
+      "character": "b",
+      "say": "Con tarjeta. Aquí tiene.",
+      "end": true
+     }
+    },
+    "title": {
+     "vi": "Bạn là phục vụ bàn",
+     "en": "You are the waiter",
+     "es": "Trabajas de camarera"
+    }
+   },
+   "topics": [],
+   "audio": {
+    "state": "pending",
+    "file": null,
+    "timeline": []
+   },
+   "case": {
+    "character": "b",
+    "say": "Perdone, en la cuenta hay tres cafés y solo tomamos dos.",
+    "item": "case"
+   }
+  },
+  "work-cli-cita": {
+   "schemaVersion": 1,
+   "lessonId": "work-cli-cita",
+   "revision": 1,
+   "origin": "work",
+   "order": 7,
+   "field": "clientes",
+   "target": "es",
+   "level": "A2",
+   "icon": "🗓️",
+   "locales": [
+    "es-MX",
+    "es-ES"
+   ],
+   "title": {
+    "vi": "Đặt và đổi lịch hẹn",
+    "en": "Booking and moving an appointment",
+    "es": "Dar y cambiar una cita"
+   },
+   "goal": {
+    "vi": "Bạn đề xuất giờ hẹn, đổi lịch và xác nhận lại.",
+    "en": "You suggest a time, move the appointment and confirm it.",
+    "es": "Propones una hora, cambias la cita y la confirmas."
+   },
+   "characters": [
+    {
+     "characterId": "n",
+     "name": "Lily",
+     "gender": "female",
+     "role": "guide",
+     "style": "warm"
+    },
+    {
+     "characterId": "a",
+     "name": "Sara",
+     "gender": "female",
+     "role": "asistente",
+     "style": "organized, kind"
+    },
+    {
+     "characterId": "b",
+     "name": "Miguel",
+     "gender": "male",
+     "role": "cliente",
+     "style": "busy, polite"
+    }
+   ],
+   "scenes": [
+    {
+     "id": "s1",
+     "title": {
+      "vi": "Đổi lịch",
+      "en": "Moving the appointment",
+      "es": "Cambiar la cita"
+     },
+     "segmentIds": [
+      "s1-guide",
+      "s1t1",
+      "s1t2",
+      "s1t3"
+     ]
+    },
+    {
+     "id": "s2",
+     "title": {
+      "vi": "Xác nhận",
+      "en": "Confirming",
+      "es": "Confirmar"
+     },
+     "segmentIds": [
+      "s2-guide",
+      "s2t1",
+      "s2t2",
+      "s2t3",
+      "s2t4"
+     ]
+    }
+   ],
+   "segments": [
+    {
+     "id": "s1-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Hãy để ý cách Sara nhắc lại ngày giờ.",
+      "en": "Notice how Sara repeats the day and time.",
+      "es": "Fíjate en cómo Sara repite el día y la hora."
+     }
+    },
+    {
+     "id": "s1t1",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Buenos días. Tengo una cita el lunes, pero no puedo ir.",
+     "gloss": {
+      "vi": "Chào chị. Tôi có hẹn thứ hai nhưng không đến được.",
+      "en": "Good morning. I have an appointment on Monday, but I can't go."
+     }
+    },
+    {
+     "id": "s1t2",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "No hay problema. ¿Qué día le conviene?",
+     "gloss": {
+      "vi": "Không sao ạ. Hôm nào tiện cho anh?",
+      "en": "No problem. What day suits you?"
+     }
+    },
+    {
+     "id": "s1t3",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "El miércoles por la tarde.",
+     "gloss": {
+      "vi": "Chiều thứ tư.",
+      "en": "Wednesday afternoon."
+     }
+    },
+    {
+     "id": "s2-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Nghe hai giờ hẹn và câu xác nhận.",
+      "en": "Listen to the two times and the confirmation.",
+      "es": "Escucha las dos horas y la confirmación."
+     }
+    },
+    {
+     "id": "s2t1",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Tengo libre a las cuatro o a las cinco y media.",
+     "gloss": {
+      "vi": "Em còn trống bốn giờ hoặc năm rưỡi.",
+      "en": "I have four o'clock or half past five."
+     }
+    },
+    {
+     "id": "s2t2",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "A las cuatro, por favor.",
+     "gloss": {
+      "vi": "Bốn giờ nhé.",
+      "en": "Four o'clock, please."
+     }
+    },
+    {
+     "id": "s2t3",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Perfecto. Su cita es el miércoles a las cuatro.",
+     "gloss": {
+      "vi": "Vâng. Lịch của anh là thứ tư lúc bốn giờ.",
+      "en": "Perfect. Your appointment is on Wednesday at four."
+     }
+    },
+    {
+     "id": "s2t4",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Muchas gracias por el cambio.",
+     "gloss": {
+      "vi": "Cảm ơn chị đã đổi giúp.",
+      "en": "Thank you very much for the change."
+     }
+    }
+   ],
+   "glossary": [
+    {
+     "id": "w1",
+     "text": "la cita",
+     "gloss": {
+      "vi": "lịch hẹn",
+      "en": "appointment"
+     }
+    },
+    {
+     "id": "w2",
+     "text": "¿Qué día le conviene?",
+     "gloss": {
+      "vi": "Hôm nào tiện cho anh/chị?",
+      "en": "What day suits you?"
+     }
+    },
+    {
+     "id": "w3",
+     "text": "por la tarde",
+     "gloss": {
+      "vi": "buổi chiều",
+      "en": "in the afternoon"
+     }
+    },
+    {
+     "id": "w4",
+     "text": "libre",
+     "gloss": {
+      "vi": "còn trống",
+      "en": "free"
+     }
+    },
+    {
+     "id": "w5",
+     "text": "cambiar la cita",
+     "gloss": {
+      "vi": "đổi lịch hẹn",
+      "en": "move the appointment"
+     }
+    },
+    {
+     "id": "w6",
+     "text": "el cambio",
+     "gloss": {
+      "vi": "sự thay đổi",
+      "en": "the change"
+     }
+    }
+   ],
+   "items": {
+    "c1": {
+     "id": "c1",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Lịch mới là khi nào?",
+      "en": "When is the new appointment?",
+      "es": "¿Cuándo es la nueva cita?"
+     },
+     "choices": [
+      "El lunes a las cuatro",
+      "El miércoles a las cuatro",
+      "El miércoles a las cinco y media"
+     ],
+     "correct": 1,
+     "why": {
+      "vi": "Sara xác nhận el miércoles a las cuatro.",
+      "en": "Sara confirms el miércoles a las cuatro.",
+      "es": "Sara confirma el miércoles a las cuatro."
+     }
+    },
+    "c2": {
+     "id": "c2",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Vì sao khách gọi?",
+      "en": "Why does the client call?",
+      "es": "¿Por qué llama el cliente?"
+     },
+     "choices": [
+      "No sabe la dirección",
+      "Quiere otra cosa",
+      "No puede ir el lunes"
+     ],
+     "correct": 2,
+     "why": {
+      "vi": "Khách nói no puedo ir.",
+      "en": "The client says no puedo ir.",
+      "es": "El cliente dice que no puede ir el lunes."
+     }
+    },
+    "o1": {
+     "id": "o1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Hỏi khách hôm nào tiện.",
+      "en": "Ask what day suits the client.",
+      "es": "Pregunta qué día prefiere."
+     },
+     "accept": [
+      {
+       "p": "qué día le (conviene|viene bien|queda bien|va bien)"
+      },
+      {
+       "p": "qué día (prefiere|puede|quiere) [usted] [venir]"
+      }
+     ],
+     "model": "¿Qué día le conviene?",
+     "cue": {
+      "vi": "¿Qué día le…?",
+      "en": "¿Qué día le…?",
+      "es": "¿Qué día le…?"
+     }
+    },
+    "o2": {
+     "id": "o2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Xác nhận lịch hẹn thứ sáu lúc mười giờ.",
+      "en": "Confirm the appointment for Friday at ten.",
+      "es": "Confirma la cita del viernes a las diez."
+     },
+     "accept": [
+      {
+       "p": "[perfecto] [entonces] [le confirmo] su cita es el viernes a las diez [de la mañana]"
+      },
+      {
+       "p": "[perfecto] [entonces] (le confirmo|confirmo) (la|su) cita (el|para el) viernes a las diez [de la mañana]"
+      },
+      {
+       "p": "[entonces] nos vemos el viernes a las diez [de la mañana]"
+      }
+     ],
+     "model": "Su cita es el viernes a las diez.",
+     "cue": {
+      "vi": "Su cita es…",
+      "en": "Su cita es…",
+      "es": "Su cita es…"
+     }
+    },
+    "u1": {
+     "id": "u1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “¿Te viene bien el martes?”",
+      "en": "Change it to usted: “¿Te viene bien el martes?”",
+      "es": "Cámbialo a usted: “¿Te viene bien el martes?”"
+     },
+     "accept": [
+      {
+       "p": "le (viene|va|queda) bien el martes"
+      },
+      {
+       "p": "le conviene el martes"
+      }
+     ],
+     "model": "¿Le viene bien el martes?",
+     "cue": {
+      "vi": "te thành le.",
+      "en": "te becomes le.",
+      "es": "te pasa a le."
+     }
+    },
+    "u2": {
+     "id": "u2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “Tu cita es mañana.”",
+      "en": "Change it to usted: “Tu cita es mañana.”",
+      "es": "Cámbialo a usted: “Tu cita es mañana.”"
+     },
+     "accept": [
+      {
+       "p": "su cita es mañana"
+      },
+      {
+       "p": "[usted] tiene [una|la] cita mañana"
+      }
+     ],
+     "model": "Su cita es mañana.",
+     "cue": {
+      "vi": "tu thành su.",
+      "en": "tu becomes su.",
+      "es": "tu pasa a su."
+     }
+    },
+    "t1": {
+     "id": "t1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Khách muốn đến sáng thứ ba. Hãy đề xuất chín giờ.",
+      "en": "The client wants Tuesday morning. Suggest nine o'clock.",
+      "es": "Quiere venir el martes por la mañana. Propón las nueve."
+     },
+     "accept": [
+      {
+       "p": "[el martes] (tengo libre|hay|tenemos|tengo) [un hueco|un espacio] [el martes] a las nueve [de la mañana]"
+      },
+      {
+       "p": "(le viene bien|le conviene|le va bien|le queda bien|puede) [el martes] a las nueve [de la mañana]"
+      }
+     ],
+     "model": "¿Le viene bien a las nueve?",
+     "cue": {
+      "vi": "¿Le viene bien…?",
+      "en": "¿Le viene bien…?",
+      "es": "¿Le viene bien…?"
+     }
+    },
+    "r1": {
+     "id": "r1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Nói không sao và hỏi hôm nào tiện.",
+      "en": "Say it is no problem and ask what day suits.",
+      "es": "Di que no hay problema y pregunta el día."
+     },
+     "accept": [
+      {
+       "p": "[buenos días] [claro] [no hay problema] [por supuesto] qué día (le conviene|le viene bien|le queda bien|le va bien|prefiere|puede)"
+      }
+     ],
+     "model": "No hay problema. ¿Qué día le conviene?",
+     "cue": {
+      "vi": "¿Qué día le…?",
+      "en": "¿Qué día le…?",
+      "es": "¿Qué día le…?"
+     }
+    },
+    "r2": {
+     "id": "r2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đề xuất mười giờ.",
+      "en": "Suggest ten o'clock.",
+      "es": "Propón las diez."
+     },
+     "accept": [
+      {
+       "p": "[muy bien] (le viene bien|le conviene|le va bien|le queda bien|puede) a las diez [de la mañana]"
+      },
+      {
+       "p": "[muy bien] (tengo libre|tengo|hay|tenemos) [un hueco|un espacio] a las diez [de la mañana]"
+      }
+     ],
+     "model": "¿Le viene bien a las diez?",
+     "cue": {
+      "vi": "¿Le viene bien…?",
+      "en": "¿Le viene bien…?",
+      "es": "¿Le viene bien…?"
+     }
+    },
+    "r3": {
+     "id": "r3",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Xác nhận thứ năm lúc mười giờ.",
+      "en": "Confirm Thursday at ten.",
+      "es": "Confirma el jueves a las diez."
+     },
+     "accept": [
+      {
+       "p": "[perfecto] [muy bien] [entonces] [le confirmo] su cita es el jueves a las diez [de la mañana]"
+      },
+      {
+       "p": "[perfecto] [entonces] (le espero|lo espero|la espero|nos vemos|le esperamos|le confirmo) el jueves a las diez [de la mañana]"
+      }
+     ],
+     "model": "Su cita es el jueves a las diez.",
+     "cue": {
+      "vi": "Su cita es…",
+      "en": "Su cita es…",
+      "es": "Su cita es…"
+     }
+    },
+    "case": {
+     "id": "case",
+     "mode": "reply",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Khách đến nhầm ngày do lỗi xác nhận. Hãy xin lỗi, xác nhận lại và đề xuất giờ khác.",
+      "en": "The client came on the wrong day because of a mix-up. Apologise, confirm and suggest another time.",
+      "es": "Hubo un error con el día. Discúlpate, confirma y propón otra hora."
+     },
+     "need": {
+      "confirm": [
+       "su cita",
+       "a las cuatro",
+       "entiendo que",
+       "manana a las"
+      ],
+      "offer": [
+       "si prefiere",
+       "si quiere",
+       "puedo atender",
+       "podemos atender",
+       "hoy a las",
+       "otra hora",
+       "le viene bien",
+       "le conviene",
+       "puedo ofrecer"
+      ]
+     },
+     "model": "Lo siento mucho por la confusión. Su cita está para mañana a las cuatro. Si prefiere, puedo atenderle hoy a las cinco.",
+     "cue": {
+      "vi": "Xin lỗi trước. Sau đó nhắc lại vấn đề của khách và đề xuất một cách giải quyết. Dùng usted.",
+      "en": "Apologise first. Then repeat the problem and suggest a solution. Use usted.",
+      "es": "Primero discúlpate. Después repite el problema y ofrece una solución. Usa usted."
+     }
+    }
+   },
+   "activities": [
+    {
+     "id": "c1",
+     "type": "choice",
+     "item": "c1"
+    },
+    {
+     "id": "c2",
+     "type": "choice",
+     "item": "c2"
+    },
+    {
+     "id": "o1",
+     "type": "open",
+     "item": "o1"
+    },
+    {
+     "id": "o2",
+     "type": "open",
+     "item": "o2"
+    },
+    {
+     "id": "u1",
+     "type": "usted",
+     "item": "u1"
+    },
+    {
+     "id": "u2",
+     "type": "usted",
+     "item": "u2"
+    },
+    {
+     "id": "t1",
+     "type": "transfer",
+     "item": "t1"
+    }
+   ],
+   "roleplay": {
+    "start": "n1",
+    "nodes": {
+     "n1": {
+      "character": "b",
+      "say": "Buenos días. Quisiera cambiar mi cita.",
+      "item": "r1",
+      "next": "n2"
+     },
+     "n2": {
+      "character": "b",
+      "say": "El jueves por la mañana.",
+      "item": "r2",
+      "next": "n3"
+     },
+     "n3": {
+      "character": "b",
+      "say": "Sí, perfecto.",
+      "item": "r3",
+      "next": "end"
+     },
+     "end": {
+      "character": "b",
+      "say": "Muchas gracias. Hasta el jueves.",
+      "end": true
+     }
+    },
+    "title": {
+     "vi": "Bạn sắp lịch cho khách",
+     "en": "You arrange appointments",
+     "es": "Organizas las citas"
+    }
+   },
+   "topics": [],
+   "audio": {
+    "state": "pending",
+    "file": null,
+    "timeline": []
+   },
+   "case": {
+    "character": "b",
+    "say": "Vine a mi cita de las cuatro y me dicen que es mañana.",
+    "item": "case"
+   }
+  },
+  "work-cli-precio": {
+   "schemaVersion": 1,
+   "lessonId": "work-cli-precio",
+   "revision": 1,
+   "origin": "work",
+   "order": 8,
+   "field": "clientes",
+   "target": "es",
+   "level": "A2",
+   "icon": "🏷️",
+   "locales": [
+    "es-MX",
+    "es-ES"
+   ],
+   "title": {
+    "vi": "Báo giá và xác nhận đơn",
+    "en": "Giving a price and confirming an order",
+    "es": "Precio y pedido"
+   },
+   "goal": {
+    "vi": "Bạn báo giá, nói điều gì đã gồm và xác nhận đơn hàng.",
+    "en": "You give a price, say what it includes and confirm the order.",
+    "es": "Das un precio, explicas qué incluye y confirmas el pedido."
+   },
+   "characters": [
+    {
+     "characterId": "n",
+     "name": "Lily",
+     "gender": "female",
+     "role": "guide",
+     "style": "warm"
+    },
+    {
+     "characterId": "a",
+     "name": "Diego",
+     "gender": "male",
+     "role": "vendedor",
+     "style": "clear, patient"
+    },
+    {
+     "characterId": "b",
+     "name": "Beatriz",
+     "gender": "female",
+     "role": "clienta",
+     "style": "careful, polite"
+    }
+   ],
+   "scenes": [
+    {
+     "id": "s1",
+     "title": {
+      "vi": "Hỏi giá",
+      "en": "Asking the price",
+      "es": "Preguntar el precio"
+     },
+     "segmentIds": [
+      "s1-guide",
+      "s1t1",
+      "s1t2",
+      "s1t3",
+      "s1t4"
+     ]
+    },
+    {
+     "id": "s2",
+     "title": {
+      "vi": "Xác nhận đơn",
+      "en": "Confirming the order",
+      "es": "Confirmar el pedido"
+     },
+     "segmentIds": [
+      "s2-guide",
+      "s2t1",
+      "s2t2",
+      "s2t3",
+      "s2t4"
+     ]
+    }
+   ],
+   "segments": [
+    {
+     "id": "s1-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Hãy để ý cách nói giá đã gồm gì.",
+      "en": "Notice how the price and what it includes are explained.",
+      "es": "Fíjate en cómo explica el precio y lo que incluye."
+     }
+    },
+    {
+     "id": "s1t1",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "¿Cuánto cuesta el envío?",
+     "gloss": {
+      "vi": "Phí giao hàng bao nhiêu?",
+      "en": "How much is delivery?"
+     }
+    },
+    {
+     "id": "s1t2",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Cuesta cinco. Si compra más de cincuenta, es gratis.",
+     "gloss": {
+      "vi": "Năm ạ. Nếu mua trên năm mươi thì miễn phí.",
+      "en": "It is five. If you spend more than fifty, it is free."
+     }
+    },
+    {
+     "id": "s1t3",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "¿Y el precio incluye los impuestos?",
+     "gloss": {
+      "vi": "Giá đã gồm thuế chưa?",
+      "en": "And does the price include tax?"
+     }
+    },
+    {
+     "id": "s1t4",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Sí, señora, todo está incluido.",
+     "gloss": {
+      "vi": "Vâng, đã gồm hết ạ.",
+      "en": "Yes, madam, everything is included."
+     }
+    },
+    {
+     "id": "s2-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Nghe Diego nhắc lại đơn hàng.",
+      "en": "Listen to Diego repeat the order.",
+      "es": "Escucha cómo Diego repite el pedido."
+     }
+    },
+    {
+     "id": "s2t1",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Entonces quiero dos camisas azules.",
+     "gloss": {
+      "vi": "Vậy tôi lấy hai áo sơ mi xanh.",
+      "en": "Then I want two blue shirts."
+     }
+    },
+    {
+     "id": "s2t2",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Le confirmo: dos camisas azules, sesenta en total.",
+     "gloss": {
+      "vi": "Em xác nhận: hai áo xanh, tổng cộng sáu mươi.",
+      "en": "To confirm: two blue shirts, sixty in total."
+     }
+    },
+    {
+     "id": "s2t3",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Sí, es correcto.",
+     "gloss": {
+      "vi": "Vâng, đúng rồi.",
+      "en": "Yes, that's right."
+     }
+    },
+    {
+     "id": "s2t4",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Las recibirá el viernes.",
+     "gloss": {
+      "vi": "Chị sẽ nhận hàng thứ sáu.",
+      "en": "You will receive them on Friday."
+     }
+    }
+   ],
+   "glossary": [
+    {
+     "id": "w1",
+     "text": "el envío",
+     "gloss": {
+      "vi": "giao hàng",
+      "en": "delivery"
+     }
+    },
+    {
+     "id": "w2",
+     "text": "gratis",
+     "gloss": {
+      "vi": "miễn phí",
+      "en": "free"
+     }
+    },
+    {
+     "id": "w3",
+     "text": "los impuestos",
+     "gloss": {
+      "vi": "thuế",
+      "en": "tax"
+     }
+    },
+    {
+     "id": "w4",
+     "text": "incluido",
+     "gloss": {
+      "vi": "đã bao gồm",
+      "en": "included"
+     }
+    },
+    {
+     "id": "w5",
+     "text": "el pedido",
+     "gloss": {
+      "vi": "đơn hàng",
+      "en": "order"
+     }
+    },
+    {
+     "id": "w6",
+     "text": "en total",
+     "gloss": {
+      "vi": "tổng cộng",
+      "en": "in total"
+     }
+    }
+   ],
+   "items": {
+    "c1": {
+     "id": "c1",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Khi nào giao hàng miễn phí?",
+      "en": "When is delivery free?",
+      "es": "¿Cuándo es gratis el envío?"
+     },
+     "choices": [
+      "Con más de cinco",
+      "Los viernes",
+      "Con más de cincuenta"
+     ],
+     "correct": 2,
+     "why": {
+      "vi": "Diego nói más de cincuenta.",
+      "en": "Diego says más de cincuenta.",
+      "es": "Diego dice más de cincuenta."
+     }
+    },
+    "c2": {
+     "id": "c2",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Khách mua gì?",
+      "en": "What does the customer buy?",
+      "es": "¿Qué compra la clienta?"
+     },
+     "choices": [
+      "Dos camisas azules",
+      "Dos camisas rojas",
+      "Una camisa azul"
+     ],
+     "correct": 0,
+     "why": {
+      "vi": "Diego xác nhận dos camisas azules.",
+      "en": "Diego confirms dos camisas azules.",
+      "es": "Diego confirma dos camisas azules."
+     }
+    },
+    "o1": {
+     "id": "o1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Nói phí giao hàng là năm.",
+      "en": "Say delivery is five.",
+      "es": "Di que el envío cuesta cinco."
+     },
+     "accept": [
+      {
+       "p": "el envío (cuesta|es|vale|son) cinco [euros|pesos|dólares]"
+      },
+      {
+       "p": "(cuesta|vale|son) cinco [euros|pesos|dólares]"
+      }
+     ],
+     "model": "El envío cuesta cinco.",
+     "cue": {
+      "vi": "El envío cuesta…",
+      "en": "El envío cuesta…",
+      "es": "El envío cuesta…"
+     }
+    },
+    "o2": {
+     "id": "o2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Xác nhận tổng cộng sáu mươi, đã gồm thuế.",
+      "en": "Confirm it is sixty in total, tax included.",
+      "es": "Confirma que son sesenta en total con impuestos incluidos."
+     },
+     "accept": [
+      {
+       "p": "[le confirmo] (son|es) sesenta [euros|pesos|dólares] [en total] [con] [los] impuestos incluidos"
+      },
+      {
+       "p": "[le confirmo] [el total es] sesenta [en total] [con] [los] impuestos incluidos"
+      }
+     ],
+     "model": "Son sesenta en total, impuestos incluidos.",
+     "cue": {
+      "vi": "Son… en total, …",
+      "en": "Son… en total, …",
+      "es": "Son… en total, …"
+     }
+    },
+    "u1": {
+     "id": "u1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “¿Necesitas algo más?”",
+      "en": "Change it to usted: “¿Necesitas algo más?”",
+      "es": "Cámbialo a usted: “¿Necesitas algo más?”"
+     },
+     "accept": [
+      {
+       "p": "(necesita|desea|quiere) [usted] algo más"
+      },
+      {
+       "p": "(necesita|desea) [usted] alguna otra cosa"
+      }
+     ],
+     "model": "¿Necesita algo más?",
+     "cue": {
+      "vi": "necesitas thành necesita.",
+      "en": "necesitas becomes necesita.",
+      "es": "necesitas pasa a necesita."
+     }
+    },
+    "u2": {
+     "id": "u2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “Te confirmo el pedido.”",
+      "en": "Change it to usted: “Te confirmo el pedido.”",
+      "es": "Cámbialo a usted: “Te confirmo el pedido.”"
+     },
+     "accept": [
+      {
+       "p": "le confirmo (el|su) pedido"
+      }
+     ],
+     "model": "Le confirmo el pedido.",
+     "cue": {
+      "vi": "te thành le.",
+      "en": "te becomes le.",
+      "es": "te pasa a le."
+     }
+    },
+    "t1": {
+     "id": "t1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Khách mua ba quyển sách, tổng cộng ba mươi. Hãy xác nhận.",
+      "en": "The customer buys three books, thirty in total. Confirm it.",
+      "es": "Compra tres libros por treinta. Confírmalo."
+     },
+     "accept": [
+      {
+       "p": "(le confirmo|confirmo|entonces|entonces son) tres libros [son] treinta [euros|pesos|dólares] [en total]"
+      },
+      {
+       "p": "son tres libros [por] treinta [euros|pesos|dólares] [en total]"
+      }
+     ],
+     "model": "Le confirmo: tres libros, treinta en total.",
+     "cue": {
+      "vi": "Le confirmo: …",
+      "en": "Le confirmo: …",
+      "es": "Le confirmo: …"
+     }
+    },
+    "r1": {
+     "id": "r1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Nói giá ba mươi.",
+      "en": "Say it costs thirty.",
+      "es": "Di que cuesta treinta."
+     },
+     "accept": [
+      {
+       "p": "[esta camisa] (cuesta|vale|son) treinta [euros|pesos|dólares] [señora]"
+      }
+     ],
+     "model": "Cuesta treinta.",
+     "cue": {
+      "vi": "Cuesta…",
+      "en": "Cuesta…",
+      "es": "Cuesta…"
+     }
+    },
+    "r2": {
+     "id": "r2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Nói đã gồm hết.",
+      "en": "Say everything is included.",
+      "es": "Di que todo está incluido."
+     },
+     "accept": [
+      {
+       "p": "sí [señora] [todo está incluido|están incluidos|impuestos incluidos|todo incluido|con impuestos]"
+      },
+      {
+       "p": "todo está incluido"
+      },
+      {
+       "p": "[sí] los impuestos están incluidos"
+      }
+     ],
+     "model": "Sí, todo está incluido.",
+     "cue": {
+      "vi": "Sí, todo…",
+      "en": "Sí, todo…",
+      "es": "Sí, todo…"
+     }
+    },
+    "r3": {
+     "id": "r3",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Xác nhận hai áo, sáu mươi.",
+      "en": "Confirm two shirts for sixty.",
+      "es": "Confirma dos camisas por sesenta."
+     },
+     "accept": [
+      {
+       "p": "[perfecto] [muy bien] [entonces] [le confirmo] [son] dos camisas [son] [por] sesenta [euros|pesos|dólares] [en total]"
+      }
+     ],
+     "model": "Le confirmo: dos camisas, sesenta en total.",
+     "cue": {
+      "vi": "Le confirmo: …",
+      "en": "Le confirmo: …",
+      "es": "Le confirmo: …"
+     }
+    },
+    "case": {
+     "id": "case",
+     "mode": "reply",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Giá trên trang và giá tính tiền khác nhau. Hãy xin lỗi, xác nhận giá đúng và đề xuất cách giải quyết.",
+      "en": "The website price and the charge differ. Apologise, confirm the right price and suggest a solution.",
+      "es": "El precio de la página y el cobro son distintos. Discúlpate, confirma el precio y ofrece una solución."
+     },
+     "need": {
+      "confirm": [
+       "tiene razon",
+       "el precio",
+       "cincuenta",
+       "entiendo que",
+       "el correcto"
+      ],
+      "offer": [
+       "le devuelvo",
+       "le devolvemos",
+       "puedo devolver",
+       "podemos devolver",
+       "la diferencia",
+       "le cobro",
+       "ahora mismo",
+       "enseguida",
+       "le ofrezco",
+       "puedo ofrecer"
+      ]
+     },
+     "model": "Disculpe el error. Tiene razón, el precio correcto es cincuenta. Le devuelvo la diferencia ahora mismo.",
+     "cue": {
+      "vi": "Xin lỗi trước. Sau đó nhắc lại vấn đề của khách và đề xuất một cách giải quyết. Dùng usted.",
+      "en": "Apologise first. Then repeat the problem and suggest a solution. Use usted.",
+      "es": "Primero discúlpate. Después repite el problema y ofrece una solución. Usa usted."
+     }
+    }
+   },
+   "activities": [
+    {
+     "id": "c1",
+     "type": "choice",
+     "item": "c1"
+    },
+    {
+     "id": "c2",
+     "type": "choice",
+     "item": "c2"
+    },
+    {
+     "id": "o1",
+     "type": "open",
+     "item": "o1"
+    },
+    {
+     "id": "o2",
+     "type": "open",
+     "item": "o2"
+    },
+    {
+     "id": "u1",
+     "type": "usted",
+     "item": "u1"
+    },
+    {
+     "id": "u2",
+     "type": "usted",
+     "item": "u2"
+    },
+    {
+     "id": "t1",
+     "type": "transfer",
+     "item": "t1"
+    }
+   ],
+   "roleplay": {
+    "start": "n1",
+    "nodes": {
+     "n1": {
+      "character": "b",
+      "say": "¿Cuánto cuesta esta camisa?",
+      "item": "r1",
+      "next": "n2"
+     },
+     "n2": {
+      "character": "b",
+      "say": "¿Con impuestos?",
+      "item": "r2",
+      "next": "n3"
+     },
+     "n3": {
+      "character": "b",
+      "say": "Bien, quiero dos.",
+      "item": "r3",
+      "next": "end"
+     },
+     "end": {
+      "character": "b",
+      "say": "Sí, es correcto. Gracias.",
+      "end": true
+     }
+    },
+    "title": {
+     "vi": "Bạn trả lời khách hàng",
+     "en": "You help a customer",
+     "es": "Atiendes a una clienta"
+    }
+   },
+   "topics": [],
+   "audio": {
+    "state": "pending",
+    "file": null,
+    "timeline": []
+   },
+   "case": {
+    "character": "b",
+    "say": "En la página dice cincuenta y ustedes me cobran sesenta.",
+    "item": "case"
+   }
+  },
+  "work-cli-queja": {
+   "schemaVersion": 1,
+   "lessonId": "work-cli-queja",
+   "revision": 1,
+   "origin": "work",
+   "order": 9,
+   "field": "clientes",
+   "target": "es",
+   "level": "B1",
+   "icon": "🎧",
+   "locales": [
+    "es-MX",
+    "es-ES"
+   ],
+   "title": {
+    "vi": "Xử lý phàn nàn về đơn giao trễ",
+    "en": "A complaint about a late order",
+    "es": "Una queja por un pedido tardío"
+   },
+   "goal": {
+    "vi": "Bạn xin lỗi, hỏi số đơn và cho khách hai cách giải quyết.",
+    "en": "You apologise, ask for the order number and give two solutions.",
+    "es": "Te disculpas, pides el número de pedido y das dos soluciones."
+   },
+   "characters": [
+    {
+     "characterId": "n",
+     "name": "Lily",
+     "gender": "female",
+     "role": "guide",
+     "style": "warm"
+    },
+    {
+     "characterId": "a",
+     "name": "Paula",
+     "gender": "female",
+     "role": "agente",
+     "style": "patient, sincere"
+    },
+    {
+     "characterId": "b",
+     "name": "Óscar",
+     "gender": "male",
+     "role": "cliente",
+     "style": "annoyed but polite"
+    }
+   ],
+   "scenes": [
+    {
+     "id": "s1",
+     "title": {
+      "vi": "Nghe phàn nàn",
+      "en": "Listening to the complaint",
+      "es": "Escuchar la queja"
+     },
+     "segmentIds": [
+      "s1-guide",
+      "s1t1",
+      "s1t2",
+      "s1t3"
+     ]
+    },
+    {
+     "id": "s2",
+     "title": {
+      "vi": "Hai cách giải quyết",
+      "en": "Two solutions",
+      "es": "Dos soluciones"
+     },
+     "segmentIds": [
+      "s2-guide",
+      "s2t1",
+      "s2t2",
+      "s2t3",
+      "s2t4"
+     ]
+    }
+   ],
+   "segments": [
+    {
+     "id": "s1-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Hãy để ý Paula xin lỗi trước, rồi mới hỏi thông tin.",
+      "en": "Notice that Paula apologises first, then asks for details.",
+      "es": "Fíjate en que Paula primero se disculpa y después pide datos."
+     }
+    },
+    {
+     "id": "s1t1",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Buenas tardes. Mi pedido debía llegar el lunes y hoy es jueves.",
+     "gloss": {
+      "vi": "Chào chị. Đơn của tôi phải tới hôm thứ hai mà hôm nay đã thứ năm.",
+      "en": "Good afternoon. My order was due on Monday and today is Thursday."
+     }
+    },
+    {
+     "id": "s1t2",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Siento mucho el retraso, señor. ¿Me da el número de pedido?",
+     "gloss": {
+      "vi": "Em rất xin lỗi vì giao trễ. Anh cho em số đơn hàng ạ.",
+      "en": "I am very sorry for the delay, sir. Could you give me the order number?"
+     }
+    },
+    {
+     "id": "s1t3",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Sí, es el cuatro dos siete.",
+     "gloss": {
+      "vi": "Vâng, bốn hai bảy.",
+      "en": "Yes, it is four two seven."
+     }
+    },
+    {
+     "id": "s2-guide",
+     "characterId": "n",
+     "kind": "guide",
+     "text": {
+      "vi": "Nghe hai cách giải quyết và câu cảm ơn.",
+      "en": "Listen to the two solutions and the thanks.",
+      "es": "Escucha las dos soluciones y el agradecimiento."
+     }
+    },
+    {
+     "id": "s2t1",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "Gracias. El paquete llega mañana. También puede cancelar el pedido.",
+     "gloss": {
+      "vi": "Cảm ơn anh. Hàng sẽ tới ngày mai. Anh cũng có thể hủy đơn.",
+      "en": "Thank you. The parcel arrives tomorrow. You can also cancel the order."
+     }
+    },
+    {
+     "id": "s2t2",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "No, prefiero esperar hasta mañana.",
+     "gloss": {
+      "vi": "Thôi, tôi chờ tới mai.",
+      "en": "No, I prefer to wait until tomorrow."
+     }
+    },
+    {
+     "id": "s2t3",
+     "characterId": "a",
+     "kind": "dialogue",
+     "text": "De acuerdo. No le cobramos el envío.",
+     "gloss": {
+      "vi": "Vâng. Bên em không tính phí giao hàng.",
+      "en": "All right. We will not charge you for delivery."
+     }
+    },
+    {
+     "id": "s2t4",
+     "characterId": "b",
+     "kind": "dialogue",
+     "text": "Se lo agradezco.",
+     "gloss": {
+      "vi": "Cảm ơn chị.",
+      "en": "I appreciate it."
+     }
+    }
+   ],
+   "glossary": [
+    {
+     "id": "w1",
+     "text": "el retraso",
+     "gloss": {
+      "vi": "sự chậm trễ",
+      "en": "delay"
+     }
+    },
+    {
+     "id": "w2",
+     "text": "el número de pedido",
+     "gloss": {
+      "vi": "số đơn hàng",
+      "en": "order number"
+     }
+    },
+    {
+     "id": "w3",
+     "text": "el paquete",
+     "gloss": {
+      "vi": "gói hàng",
+      "en": "parcel"
+     }
+    },
+    {
+     "id": "w4",
+     "text": "cancelar",
+     "gloss": {
+      "vi": "hủy",
+      "en": "cancel"
+     }
+    },
+    {
+     "id": "w5",
+     "text": "cobrar",
+     "gloss": {
+      "vi": "tính tiền",
+      "en": "charge"
+     }
+    },
+    {
+     "id": "w6",
+     "text": "se lo agradezco",
+     "gloss": {
+      "vi": "tôi xin cảm ơn",
+      "en": "I appreciate it"
+     }
+    }
+   ],
+   "items": {
+    "c1": {
+     "id": "c1",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Khách chọn cách nào?",
+      "en": "Which solution does the customer choose?",
+      "es": "¿Qué solución elige el cliente?"
+     },
+     "choices": [
+      "Esperar hasta mañana",
+      "Cancelar el pedido",
+      "Hablar con otra persona"
+     ],
+     "correct": 0,
+     "why": {
+      "vi": "Khách nói prefiero esperar.",
+      "en": "The customer says prefiero esperar.",
+      "es": "El cliente dice prefiero esperar."
+     }
+    },
+    "c2": {
+     "id": "c2",
+     "mode": "choice",
+     "prompt": {
+      "vi": "Khách không phải trả khoản nào?",
+      "en": "What does the customer not have to pay?",
+      "es": "¿Qué no paga el cliente?"
+     },
+     "choices": [
+      "El paquete",
+      "El envío",
+      "Los impuestos"
+     ],
+     "correct": 1,
+     "why": {
+      "vi": "Paula nói no le cobramos el envío.",
+      "en": "Paula says no le cobramos el envío.",
+      "es": "Paula dice no le cobramos el envío."
+     }
+    },
+    "o1": {
+     "id": "o1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Xin lỗi khách vì giao trễ.",
+      "en": "Apologise for the delay.",
+      "es": "Discúlpate por el retraso."
+     },
+     "accept": [
+      {
+       "p": "(siento|lamento) [mucho] el retraso [señor|señora]"
+      },
+      {
+       "p": "lo siento [mucho] por el retraso [señor|señora]"
+      },
+      {
+       "p": "(le pido disculpas|disculpe|disculpas) por el retraso"
+      },
+      {
+       "p": "disculpe el retraso"
+      }
+     ],
+     "model": "Siento mucho el retraso.",
+     "cue": {
+      "vi": "Siento mucho…",
+      "en": "Siento mucho…",
+      "es": "Siento mucho…"
+     }
+    },
+    "o2": {
+     "id": "o2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Hỏi số đơn hàng một cách lịch sự.",
+      "en": "Politely ask for the order number.",
+      "es": "Pide el número de pedido con cortesía."
+     },
+     "accept": [
+      {
+       "p": "(me da|me dice|me puede dar|me puede decir|puede darme|puede decirme|podría darme|podría decirme) (el|su) número de [su] pedido [por favor]"
+      },
+      {
+       "p": "cuál es (el|su) número de pedido [por favor]"
+      }
+     ],
+     "model": "¿Me da el número de pedido, por favor?",
+     "cue": {
+      "vi": "¿Me da…?",
+      "en": "¿Me da…?",
+      "es": "¿Me da…?"
+     }
+    },
+    "u1": {
+     "id": "u1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “¿Puedes esperar un momento?”",
+      "en": "Change it to usted: “¿Puedes esperar un momento?”",
+      "es": "Cámbialo a usted: “¿Puedes esperar un momento?”"
+     },
+     "accept": [
+      {
+       "p": "(puede|podría) [usted] esperar un momento [por favor]"
+      }
+     ],
+     "model": "¿Puede esperar un momento?",
+     "cue": {
+      "vi": "puedes thành puede.",
+      "en": "puedes becomes puede.",
+      "es": "puedes pasa a puede."
+     }
+    },
+    "u2": {
+     "id": "u2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Đổi sang usted: “Te llamo mañana.”",
+      "en": "Change it to usted: “Te llamo mañana.”",
+      "es": "Cámbialo a usted: “Te llamo mañana.”"
+     },
+     "accept": [
+      {
+       "p": "(le|lo|la) llamo mañana"
+      },
+      {
+       "p": "mañana (le|lo|la) llamo"
+      }
+     ],
+     "model": "Le llamo mañana.",
+     "cue": {
+      "vi": "te thành le (hoặc lo, la).",
+      "en": "te becomes le (or lo, la).",
+      "es": "te pasa a le (o lo, la)."
+     }
+    },
+    "t1": {
+     "id": "t1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Gói hàng bị hỏng. Hãy xin lỗi và đề xuất gửi gói khác.",
+      "en": "The parcel is damaged. Apologise and offer to send another.",
+      "es": "El paquete llegó roto. Discúlpate y ofrece enviar otro."
+     },
+     "accept": [
+      {
+       "p": "(lo siento [mucho]|disculpe|le pido disculpas) (le (enviamos|envío|mandamos|mando)|podemos enviarle|puedo enviarle|le podemos enviar|le puedo enviar) otro [paquete] [mañana|hoy]"
+      }
+     ],
+     "model": "Lo siento mucho. Le enviamos otro.",
+     "cue": {
+      "vi": "Lo siento… Le enviamos…",
+      "en": "Lo siento… Le enviamos…",
+      "es": "Lo siento… Le enviamos…"
+     }
+    },
+    "r1": {
+     "id": "r1",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Xin lỗi và hỏi số đơn hàng.",
+      "en": "Apologise and ask for the order number.",
+      "es": "Discúlpate y pide el número de pedido."
+     },
+     "accept": [
+      {
+       "p": "(lo siento [mucho]|siento [mucho] el retraso|disculpe|lamento el retraso) [señor] (me da|me dice|me puede dar|puede darme|podría darme|cuál es) (el|su) número de pedido [por favor]"
+      }
+     ],
+     "model": "Lo siento mucho. ¿Me da el número de pedido?",
+     "cue": {
+      "vi": "Lo siento… ¿Me da…?",
+      "en": "Lo siento… ¿Me da…?",
+      "es": "Lo siento… ¿Me da…?"
+     }
+    },
+    "r2": {
+     "id": "r2",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Cảm ơn và nói hàng tới ngày mai.",
+      "en": "Thank him and say it arrives tomorrow.",
+      "es": "Da las gracias y di que llega mañana."
+     },
+     "accept": [
+      {
+       "p": "[muchas] [gracias] [señor] (llega|llegará|va a llegar) mañana"
+      },
+      {
+       "p": "[muchas] [gracias] [señor] (el paquete|su paquete|el pedido|su pedido) (llega|llegará|va a llegar) mañana"
+      }
+     ],
+     "model": "Gracias. El paquete llega mañana.",
+     "cue": {
+      "vi": "Gracias. … llega…",
+      "en": "Gracias. … llega…",
+      "es": "Gracias. … llega…"
+     }
+    },
+    "r3": {
+     "id": "r3",
+     "mode": "open",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Nói khách có thể hủy đơn.",
+      "en": "Say the customer can cancel the order.",
+      "es": "Di que puede cancelar el pedido."
+     },
+     "accept": [
+      {
+       "p": "[entonces] [si quiere] [también] [usted] puede (cancelar|cancelarlo) [el pedido|su pedido]"
+      },
+      {
+       "p": "[entonces] [si quiere] (lo cancelamos|cancelamos el pedido)"
+      },
+      {
+       "p": "puede cancelarlo"
+      }
+     ],
+     "model": "Puede cancelar el pedido.",
+     "cue": {
+      "vi": "Puede cancelar…",
+      "en": "Puede cancelar…",
+      "es": "Puede cancelar…"
+     }
+    },
+    "case": {
+     "id": "case",
+     "mode": "reply",
+     "selfCheck": true,
+     "register": "usted",
+     "prompt": {
+      "vi": "Khách bực vì trễ lần thứ hai và muốn gặp quản lý. Hãy xin lỗi, xác nhận vấn đề và đề xuất bước tiếp theo.",
+      "en": "The customer is upset about a second delay and wants the manager. Apologise, confirm the problem and suggest the next step.",
+      "es": "Es el segundo retraso y quiere hablar con el jefe. Discúlpate, confirma el problema y propón el siguiente paso."
+     },
+     "need": {
+      "confirm": [
+       "segunda vez",
+       "entiendo que",
+       "comprendo que",
+       "el retraso",
+       "tiene razon"
+      ],
+      "offer": [
+       "puedo pasar",
+       "le paso",
+       "si prefiere",
+       "si quiere",
+       "le llama",
+       "le llamamos",
+       "puedo ofrecer",
+       "le ofrezco",
+       "podemos"
+      ]
+     },
+     "model": "Le pido disculpas, señor. Entiendo que es la segunda vez y que está molesto. Puedo pasarle con mi jefa ahora o, si prefiere, ella le llama hoy.",
+     "cue": {
+      "vi": "Xin lỗi trước. Sau đó nhắc lại vấn đề của khách và đề xuất một cách giải quyết. Dùng usted.",
+      "en": "Apologise first. Then repeat the problem and suggest a solution. Use usted.",
+      "es": "Primero discúlpate. Después repite el problema y ofrece una solución. Usa usted."
+     }
+    }
+   },
+   "activities": [
+    {
+     "id": "c1",
+     "type": "choice",
+     "item": "c1"
+    },
+    {
+     "id": "c2",
+     "type": "choice",
+     "item": "c2"
+    },
+    {
+     "id": "o1",
+     "type": "open",
+     "item": "o1"
+    },
+    {
+     "id": "o2",
+     "type": "open",
+     "item": "o2"
+    },
+    {
+     "id": "u1",
+     "type": "usted",
+     "item": "u1"
+    },
+    {
+     "id": "u2",
+     "type": "usted",
+     "item": "u2"
+    },
+    {
+     "id": "t1",
+     "type": "transfer",
+     "item": "t1"
+    }
+   ],
+   "roleplay": {
+    "start": "n1",
+    "nodes": {
+     "n1": {
+      "character": "b",
+      "say": "Mi pedido no ha llegado.",
+      "item": "r1",
+      "next": "n2"
+     },
+     "n2": {
+      "character": "b",
+      "say": "Es el cuatro dos siete.",
+      "item": "r2",
+      "next": "n3"
+     },
+     "n3": {
+      "character": "b",
+      "say": "¿Y si ya no lo quiero?",
+      "item": "r3",
+      "next": "end"
+     },
+     "end": {
+      "character": "b",
+      "say": "De acuerdo, prefiero esperar. Gracias.",
+      "end": true
+     }
+    },
+    "title": {
+     "vi": "Bạn chăm sóc khách hàng",
+     "en": "You work in customer service",
+     "es": "Trabajas en atención al cliente"
+    }
+   },
+   "topics": [],
+   "audio": {
+    "state": "pending",
+    "file": null,
+    "timeline": []
+   },
+   "case": {
+    "character": "b",
+    "say": "Es la segunda vez que llega tarde. Quiero hablar con su jefe.",
+    "item": "case"
+   }
+  }
+ }
+}

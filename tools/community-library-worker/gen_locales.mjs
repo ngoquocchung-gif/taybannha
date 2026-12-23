@@ -9,7 +9,8 @@ const REG = JSON.parse(fs.readFileSync(path.join(DIR, '..', '..', 'bot', 'i18n',
 export function render(reg) {
   const locales = {};
   for (const l of reg.locales) locales[l.code] = { status: l.status, script: l.script || 'Latn', dir: l.dir || 'ltr' };
-  return 'export const LEARNING_LANGS = ' + JSON.stringify([reg.target || 'en']) + ';\n'
+  return 'export const LEARNING_LANGS = ' + JSON.stringify([reg.target]) + ';\n'
+    + 'export const TARGET_LOCALES = ' + JSON.stringify(Object.keys(reg.targetLocales)) + ';\n'
     + 'export const LOCALES = ' + JSON.stringify(locales) + ';\n';
 }
 

@@ -1,20 +1,21 @@
-import { CONTENT_TYPES, LEVELS, ASSET_SLOTS, IMAGE_MIME, AUDIO_MIME, RESOURCES, MIN_QUALITY, theoreticalMaxItems, localeBudgets, localeTier, sumLocaleBudgets } from './config.js';
-import { LOCALES, LEARNING_LANGS } from './locales.js';
+import { CONTENT_TYPES, LEVELS, ASSET_SLOTS, IMAGE_MIME, AUDIO_MIME, RESOURCES, MIN_QUALITY, localeBudgets, localeTier, sumLocaleBudgets } from './config.js';
+import { LOCALES, LEARNING_LANGS, TARGET_LOCALES } from './locales.js';
 import {
-  CORS, json, fail, sha256Hex, canonical, byteLength, randomId, slug, learningText, simhash, hamming,
+  CORS, json, fail, sha256Hex, canonical, byteLength, randomId, spanishText, isSpanish, simhash, hamming,
   privateHits, allStrings, scriptOk, cleanText, magicOk, hasImageMetadata, dayKey,
 } from './util.js';
 import {
   ACTIVE, configFor, reserve, commitStmts, freeStmts, release, getReservation, dailyStmt, dailyOk, rateOk,
-  idemGet, idemStmt, settingStmt, d1Full, noteD1Size, readRows, limitFor, WORD_AUDIO_KEY,
+  idemGet, idemStmt, settingStmt, d1Full, noteD1Size, readRows, limitFor, WORD_AUDIO_KEY, LESSON_KEY,
 } from './db.js';
 import { reconcile } from './reconcile.js';
 
+const LEARNING = LEARNING_LANGS[0];
 const ok = (obj = {}, status = 200, extra = {}) => json({ ok: true, ...obj }, status, extra);
 
 async function identity(request, env) {
   const raw = String(request.headers.get('x-install-id') || '');
-  const salt = String(env.INSTALL_SALT || 'eat-community-v1');
+  const salt = String(env.INSTALL_SALT || 'vozneli-community-v1');
   const ip = String(request.headers.get('cf-connecting-ip') || '0');
   const install = /^[A-Za-z0-9_-]{16,128}$/.test(raw) ? (await sha256Hex(salt + ':install:' + raw)).slice(0, 32) : '';
   return { install, ip: (await sha256Hex(salt + ':ip:' + ip)).slice(0, 24) };
@@ -58,55 +59,25 @@ async function idempotent(env, request, who, op, now, fn) {
 }
 
 const isLocale = (l) => Object.prototype.hasOwnProperty.call(LOCALES, l);
-const isLearning = (l) => LEARNING_LANGS.includes(l);
+const isRegion = (l) => TARGET_LOCALES.includes(l);
+const LESSON_ID = /^es_(mx|es)_[a-f0-9]{24}$/;
+const localeKey = (l) => `locale:${l}`;
+const countKey = (type, cefr) => `count:${type}:${cefr}`;
+const visible = (row) => row && row.status === 'published';
+const safeParse = (s, d) => { try { return JSON.parse(s); } catch (_) { return d; } };
+const validSha = (s) => /^[a-f0-9]{64}$/.test(String(s || ''));
+const textsId = (row, support) => `${row.master_lesson_id}~${support}~v${row.content_version}`;
 
-function audioNeeded(type) { return (RESOURCES[type] || []).includes('audio'); }
-function imageNeeded(type) { return (RESOURCES[type] || []).includes('image'); }
-
-function resourceStatus(row, audioCount, pending) {
-  const missImg = imageNeeded(row.content_type) && !(row.image_count > 0);
-  const missAud = audioNeeded(row.content_type) && !(audioCount > 0);
-  if (pending && (missImg || missAud)) return 'pending_contribution';
-  if (missImg && missAud) return 'partial';
-  if (missImg) return 'missing_image';
-  if (missAud) return 'missing_audio';
-  if (!(RESOURCES[row.content_type] || []).length && !(row.image_count > 0)) return 'missing_optional_assets';
-  return 'complete';
-}
-
-function masterPublic(row, extra = {}) {
+function lessonPublic(row, extra = {}) {
   return {
-    master_lesson_id: row.master_lesson_id,
-    content_type: row.content_type,
-    schema_version: row.schema_version,
-    cefr: row.cefr,
-    category: row.category,
-    topic: row.topic,
-    title: row.title,
-    summary: row.summary,
-    learning_lang: row.learning_lang,
-    source_support_lang: row.source_support_lang,
-    library_locale: row.source_support_lang,
-    content_version: row.content_version,
-    content_hash: row.content_hash,
-    quality_score: row.quality_score,
-    asset_manifest_version: row.asset_manifest_version,
-    image_count: row.image_count,
-    image_status: row.image_count > 0 ? 'complete' : 'missing_image',
-    downloads: row.downloads,
-    status: row.status,
-    published_at: row.published_at,
-    updated_at: row.updated_at,
-    ...extra,
+    id: row.master_lesson_id, content_type: row.content_type, cefr: row.cefr, target_locale: row.target_locale, learning_lang: row.learning_lang, title: row.title,
+    content_version: row.content_version, asset_manifest_version: row.asset_manifest_version, image_count: row.image_count, published_at: row.published_at, ...extra,
   };
 }
 
-async function getMaster(env, id) {
-  if (!/^master_[a-z0-9_]{3,80}$/.test(id)) return null;
-  return env.DB.prepare('SELECT * FROM master_lessons WHERE master_lesson_id = ?').bind(id).first();
+async function getLesson(env, id) {
+  return LESSON_ID.test(id) ? env.DB.prepare('SELECT * FROM master_lessons WHERE master_lesson_id = ? AND learning_lang = ?').bind(id, LEARNING).first() : null;
 }
-
-const visible = (row) => row && row.status === 'published';
 
 async function r2Text(env, key) {
   const obj = await env.BUCKET.get(key);
@@ -117,166 +88,157 @@ async function putJson(env, key, text, sha) {
   return env.BUCKET.put(key, text, { httpMetadata: { contentType: 'application/json; charset=utf-8', cacheControl: 'public, max-age=31536000, immutable' }, sha256: sha });
 }
 
-function validateMaster(cfg, b) {
-  const type = String(b.content_type || '');
+function validateTexts(cfg, support, texts) {
+  if (!isLocale(support)) return { error: 'invalid_locale', reason: 'support' };
+  if (!texts || typeof texts !== 'object' || Array.isArray(texts)) return { error: 'invalid_content', reason: 'texts' };
+  const keys = Object.keys(texts).sort(), values = keys.map((k) => texts[k]);
+  if (!keys.length || keys.length > 300 || !keys.every((k) => /^[a-z]+(:[A-Za-z0-9_-]{1,24})?$/.test(k)) || !values.every((v) => typeof v === 'string' && v.trim() && v.length <= 600)) return { error: 'invalid_content', reason: 'texts' };
+  const text = canonical(texts);
+  if (byteLength(text) > cfg.MAX_TEXTS_BYTES) return { error: 'too_large' };
+  const script = scriptOk(support, (LOCALES[support] || {}).script, values, 8);
+  if (!script.ok) return { error: 'invalid_content', reason: script.reason };
+  const priv = privateHits(values.join('\n'));
+  if (priv.length) return { error: 'invalid_content', reason: 'private_data', fields: priv };
+  return { support, text, slots: keys.join('|'), title: cleanText(texts.title, 160), summary: cleanText(texts.goal, 300) };
+}
+
+function validateLesson(cfg, b) {
+  const type = String(b.content_type || ''), cefr = String(b.cefr || '').toUpperCase(), region = String(b.target_locale || ''), content = b.content;
   if (!CONTENT_TYPES[type]) return { error: 'invalid_content', reason: 'content_type' };
-  const cefr = String(b.cefr || '').toUpperCase();
   if (!LEVELS.includes(cefr)) return { error: 'invalid_content', reason: 'cefr' };
-  if (!((cfg.QUOTAS[type] || {})[cefr] > 0)) return { error: 'category_quota_full', reason: 'not_offered' };
-  const learning = String(b.learning_lang || 'es');
-  if (!isLearning(learning)) return { error: 'invalid_locale', reason: 'learning_lang' };
-  const support = String(b.source_support_lang || '');
-  if (!isLocale(support)) return { error: 'invalid_locale', reason: 'source_support_lang' };
-  const content = b.source_content;
-  if (!content || typeof content !== 'object' || Array.isArray(content)) return { error: 'invalid_content', reason: 'source_content' };
+  if (b.learning_lang !== LEARNING) return { error: 'invalid_locale', reason: 'learning_lang' };
+  if (!isRegion(region)) return { error: 'invalid_locale', reason: 'target_locale' };
+  if (!content || typeof content !== 'object' || Array.isArray(content) || content.target !== LEARNING || content.targetLocale !== region || content.level !== cefr) return { error: 'invalid_content', reason: 'content' };
   const text = canonical(content);
   if (byteLength(text) > cfg.MAX_MASTER_BYTES) return { error: 'too_large' };
-  const title = cleanText(b.title, 160);
+  const spanish = spanishText(content), title = cleanText(content.title && content.title.es, 160);
   if (!title) return { error: 'invalid_content', reason: 'title' };
-  const english = learningText(content);
-  if (english.replace(/\s+/g, '').length < 120) return { error: 'invalid_content', reason: 'too_short' };
-  const priv = privateHits(allStrings(content).join('\n') + '\n' + title);
+  if (!isSpanish(spanish)) return { error: 'invalid_content', reason: 'not_spanish' };
+  const priv = privateHits(allStrings(content).join('\n'));
   if (priv.length) return { error: 'invalid_content', reason: 'private_data', fields: priv };
   const quality = Math.max(0, Math.min(100, Number(b.quality_score) || 0));
   if (quality < MIN_QUALITY) return { error: 'invalid_content', reason: 'quality' };
-  const schema = Math.max(1, Math.floor(Number(b.schema_version) || 1));
-  return {
-    type, cefr, learning, support, content, text, title, quality, schema, english,
-    category: cleanText(b.category, 60), topic: cleanText(b.topic, 120), summary: cleanText(b.summary, 300),
-  };
+  const texts = validateTexts(cfg, String(b.support || ''), b.texts);
+  if (texts.error) return texts;
+  return { type, cefr, region, text, title, spanish, quality, texts };
 }
 
-const localeKey = (l) => `locale:${l}`;
-const countKey = (l, type, cefr) => `count:${l}:${type}:${cefr}`;
-
-async function similar(env, cfg, locale, type, cefr, sim) {
-  const r = await env.DB.prepare("SELECT master_lesson_id, sim_hex FROM master_lessons WHERE source_support_lang = ? AND content_type = ? AND cefr = ? AND status IN ('published', 'pending_review', 'hidden')").bind(locale, type, cefr).all();
+async function similar(env, cfg, v, sim) {
+  const r = await env.DB.prepare("SELECT master_lesson_id, sim_hex FROM master_lessons WHERE target_locale = ? AND content_type = ? AND cefr = ? AND status IN ('published', 'pending_review', 'hidden')").bind(v.region, v.type, v.cefr).all();
   for (const row of r.results || []) if (hamming(row.sim_hex, sim) <= cfg.SIMHASH_MAX_DISTANCE) return row.master_lesson_id;
   return null;
 }
 
-function searchText(row, extra = '') {
-  return [row.title, row.category, row.topic, row.summary, extra].filter(Boolean).join(' ').slice(0, 2000);
-}
-
-async function publishMaster(env, request, cfg, who, now) {
+async function publishLesson(env, request, cfg, who, now) {
   const blocked = await gate(env, cfg, who, 'master', now);
   if (blocked) return blocked;
-  const { body, error } = await readJson(request, cfg.MAX_MASTER_BYTES + 16384);
+  const { body, error } = await readJson(request, cfg.MAX_MASTER_BYTES + cfg.MAX_TEXTS_BYTES + 16384);
   if (error) return fail(error);
-  const v = validateMaster(cfg, body);
+  const v = validateLesson(cfg, body);
   if (v.error) return fail(v.error, { reason: v.reason, fields: v.fields });
-  const hash = await sha256Hex(v.text);
-  const dup = await env.DB.prepare('SELECT master_lesson_id, status FROM master_lessons WHERE source_support_lang = ? AND content_type = ? AND content_hash = ?').bind(v.support, v.type, hash).first();
-  if (dup) {
-    if (dup.status === 'removed') return fail('invalid_content', { reason: 'removed' });
-    return fail('duplicate', { master_lesson_id: dup.master_lesson_id, semantic: false });
+  const hash = await sha256Hex(v.text), id = `es_${v.region.slice(3).toLowerCase()}_${hash.slice(0, 24)}`;
+  const old = await getLesson(env, id);
+  if (old) {
+    if (old.status !== 'published') return fail(old.status === 'pending_review' ? 'pending_review' : 'invalid_content', { reason: old.status, id });
+    return addTexts(env, cfg, who, now, old, v.texts);
   }
-  const sim = simhash(v.english);
-  const near = await similar(env, cfg, v.support, v.type, v.cefr, sim);
-  if (near) return fail('duplicate', { master_lesson_id: near, semantic: true });
-  const bytes = byteLength(v.text);
-  const rid = randomId('r_');
+  const sim = simhash(v.spanish), near = await similar(env, cfg, v, sim);
+  if (near) return fail('duplicate', { id: near, semantic: true });
+  const bytes = byteLength(v.text), extra = byteLength(v.texts.text), rid = randomId('r_');
   const meta = {
-    type: v.type, cefr: v.cefr, learning: v.learning, support: v.support, title: v.title, category: v.category, topic: v.topic,
-    summary: v.summary, quality: v.quality, schema: v.schema, hash, sim, localizable: 0, contributor: who.install, count: 1,
+    id, type: v.type, cefr: v.cefr, region: v.region, title: v.title, quality: v.quality, hash, sim, support: v.texts.support, slot_hash: await sha256Hex(v.texts.slots), slots: v.texts.slots.split('|').length,
+    texts_hash: await sha256Hex(v.texts.text), texts_title: v.texts.title, texts_summary: v.texts.summary, size: bytes, contributor: who.install,
   };
+  const key = `lessons/${id}/v1/content.json`, textsKey = `lessons/${id}/v1/texts/${v.texts.support}.json`;
   const r = await reserve(env, cfg, {
-    sets: [['total'], [localeKey(v.support)]], bytes, countKey: countKey(v.support, v.type, v.cefr), count: 1, seq: true,
-    reservation: { reservation_id: rid, kind: 'master', state: 'uploading', install_hash: who.install, meta, sha256: hash, mime_type: 'application/json' },
+    keys: ['total', LESSON_KEY], bytes: bytes + extra, countKey: countKey(v.type, v.cefr),
+    reservation: { reservation_id: rid, kind: 'master', state: 'uploading', master_lesson_id: id, support_lang: v.texts.support, slot_key: 'master:' + id, object_key: key, extra_key: textsKey, extra_bytes: extra, install_hash: who.install, meta, sha256: hash, mime_type: 'application/json' },
   }, now);
-  if (!r.ok) return fail(r.error, { reason: r.key });
-  const id = `master_${v.cefr.toLowerCase()}_${slug(v.category || v.topic || v.type)}_${String(r.seq).padStart(6, '0')}`;
-  const key = `global/masters/${id}/v1/content.json`;
-  meta.id = id;
-  await env.DB.prepare("UPDATE library_reservations SET master_lesson_id = ?, object_key = ?, meta = ?, updated_at = ? WHERE reservation_id = ?").bind(id, key, JSON.stringify(meta), now, rid).run();
+  if (!r.ok) return fail(r.error, { reason: r.key || 'another_upload' });
   try {
     await putJson(env, key, v.text, hash);
-  } catch (e) {
-    const res = await getReservation(env.DB, rid);
-    if (res) await release(env, res, now);
-    return fail('upload_failed');
-  }
-  await env.DB.prepare("UPDATE library_reservations SET state = 'uploaded', updated_at = ? WHERE reservation_id = ?").bind(now, rid).run();
-  const res = await getReservation(env.DB, rid);
-  return finalizeMaster(env, cfg, res, now);
-}
-
-export async function finalizeMaster(env, cfg, res, now) {
-  const m = JSON.parse(res.meta || '{}');
-  const db = env.DB;
-  const stmts = [
-    db.prepare(`INSERT INTO master_lessons (master_lesson_id, seq, content_type, schema_version, category, topic, title, summary, cefr, learning_lang, source_support_lang,
-      content_version, content_hash, sim_hex, quality_score, object_key, size_bytes, localizable_count, quota_keys, count_key, status, contributor_hash, created_at, published_at, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?, ?, ?)`).bind(
-      m.id, Number(String(m.id).slice(-6)) || 0, m.type, m.schema, m.category, m.topic, m.title, m.summary, m.cefr, m.learning, m.support,
-      m.hash, m.sim, m.quality, res.object_key, res.bytes, m.localizable, res.quota_keys, res.count_key, m.contributor, now, now, now),
-    db.prepare('INSERT INTO master_search (master_lesson_id, support_lang, body) VALUES (?, ?, ?)').bind(m.id, m.support, searchText(m)),
-    ...commitStmts(db, res, Number(res.bytes) || 0, now),
-    dailyStmt(db, now, 'master'),
-  ];
-  try {
-    const out = await db.batch(stmts);
-    await noteD1Size(env, cfg, out, now);
-  } catch (e) {
-    const msg = String((e && e.message) || e);
-    if (/UNIQUE/i.test(msg)) {
-      const mine = await db.prepare('SELECT master_lesson_id, object_key FROM master_lessons WHERE master_lesson_id = ?').bind(m.id).first();
-      if (mine && mine.object_key === res.object_key) {
-        await db.batch(commitStmts(db, res, Number(res.bytes) || 0, now));
-        return ok({ status: 'published', master_lesson_id: m.id, content_version: 1, content_hash: m.hash, asset_manifest_version: 0 });
-      }
-      try { await env.BUCKET.delete(res.object_key); } catch (_) {}
-      await release(env, res, now);
-      const dup = await db.prepare('SELECT master_lesson_id FROM master_lessons WHERE source_support_lang = ? AND content_type = ? AND content_hash = ?').bind(m.support, m.type, m.hash).first();
-      return fail('duplicate', { master_lesson_id: dup ? dup.master_lesson_id : null });
-    }
-    return fail('server_error', { reason: 'finalize_pending', master_lesson_id: m.id });
-  }
-  return ok({
-    status: 'published', master_lesson_id: m.id, content_version: 1, content_hash: m.hash, asset_manifest_version: 0, image_status: 'missing_image',
-    resource_status: resourceStatus({ content_type: m.type, image_count: 0 }, 0, false), library_locale: m.support,
-  });
-}
-
-async function reviseMaster(env, request, cfg, who, now, id) {
-  const blocked = await gate(env, cfg, who, 'revise', now);
-  if (blocked) return blocked;
-  const row = await getMaster(env, id);
-  if (!visible(row)) return fail('not_found');
-  if (row.contributor_hash !== who.install) return fail('forbidden', { reason: 'not_owner' });
-  const { body, error } = await readJson(request, cfg.MAX_MASTER_BYTES + 16384);
-  if (error) return fail(error);
-  const v = validateMaster(cfg, { ...body, content_type: row.content_type, cefr: row.cefr, learning_lang: row.learning_lang, source_support_lang: row.source_support_lang, title: body.title || row.title });
-  if (v.error) return fail(v.error, { reason: v.reason, fields: v.fields });
-  const hash = await sha256Hex(v.text);
-  if (hash === row.content_hash) return fail('duplicate', { master_lesson_id: id, content_version: row.content_version });
-  const other = await env.DB.prepare('SELECT master_lesson_id FROM master_lessons WHERE content_type = ? AND content_hash = ?').bind(row.content_type, hash).first();
-  if (other) return fail('duplicate', { master_lesson_id: other.master_lesson_id });
-  const version = row.content_version + 1;
-  const key = `global/masters/${id}/v${version}/content.json`;
-  const bytes = byteLength(v.text);
-  const rid = randomId('r_');
-  const r = await reserve(env, cfg, {
-    sets: [['total'], [localeKey(row.source_support_lang)]], bytes,
-    reservation: { reservation_id: rid, kind: 'revise', master_lesson_id: id, state: 'uploading', install_hash: who.install, object_key: key, sha256: hash, meta: { version } },
-  }, now);
-  if (!r.ok) return fail(r.error, { reason: r.key });
-  try { await putJson(env, key, v.text, hash); } catch (_) {
+    await putJson(env, textsKey, v.texts.text, meta.texts_hash);
+  } catch (_) {
+    await removeObjects(env, [key, textsKey]);
     await release(env, await getReservation(env.DB, rid), now);
     return fail('upload_failed');
   }
+  await env.DB.prepare("UPDATE library_reservations SET state = 'uploaded', updated_at = ? WHERE reservation_id = ?").bind(now, rid).run();
+  return finalizeLesson(env, cfg, await getReservation(env.DB, rid), now);
+}
+
+function textsStmts(db, res, x, now) {
+  return [
+    db.prepare(`INSERT INTO localized_lessons (localization_id, master_lesson_id, support_lang, learning_lang, localized_content_key, source_content_version, translation_version, content_hash, title, summary, size_bytes, quota_keys, status, contributor_hash, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, 'published', ?, ?, ?)`).bind(x.lid, x.id, x.support, LEARNING, x.key, x.version, x.hash, x.title, x.summary, x.size, res.quota_keys, x.contributor, now, now),
+    db.prepare('INSERT INTO master_search (master_lesson_id, support_lang, body) VALUES (?, ?, ?)').bind(x.id, x.support, [x.title, x.summary, x.spanish].filter(Boolean).join(' ').slice(0, 2000)),
+  ];
+}
+
+export async function finalizeLesson(env, cfg, res, now) {
+  const m = JSON.parse(res.meta || '{}'), db = env.DB;
+  const published = { status: 'published', id: m.id, content_version: 1, asset_manifest_version: 0 };
+  try {
+    const out = await db.batch([
+      db.prepare(`INSERT INTO master_lessons (master_lesson_id, seq, content_type, title, cefr, learning_lang, source_support_lang, target_locale, slot_hash, content_version, content_hash, sim_hex, quality_score, object_key, size_bytes, localizable_count, quota_keys, count_key, status, contributor_hash, created_at, published_at, updated_at)
+        VALUES (?, 0, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?, ?, ?)`).bind(
+        m.id, m.type, m.title, m.cefr, LEARNING, m.support, m.region, m.slot_hash, m.hash, m.sim, m.quality, res.object_key, m.size, m.slots, res.quota_keys, res.count_key, m.contributor, now, now, now),
+      ...textsStmts(db, res, { lid: `${m.id}~${m.support}~v1`, id: m.id, support: m.support, key: res.extra_key, version: 1, hash: m.texts_hash, title: m.texts_title, summary: m.texts_summary, size: res.extra_bytes, contributor: m.contributor, spanish: m.title }, now),
+      ...commitStmts(db, res, Number(res.bytes) || 0, now),
+      dailyStmt(db, now, 'master'),
+    ]);
+    await noteD1Size(env, cfg, out, now);
+  } catch (e) {
+    if (!/UNIQUE/i.test(String((e && e.message) || e))) return fail('server_error', { reason: 'finalize_pending' });
+    await release(env, res, now);
+    return fail('duplicate', { id: m.id });
+  }
+  return ok(published);
+}
+
+async function addTexts(env, cfg, who, now, row, v) {
+  const lid = textsId(row, v.support);
+  const have = await env.DB.prepare("SELECT 1 AS n FROM localized_lessons WHERE master_lesson_id = ? AND support_lang = ? AND source_content_version = ? AND status = 'published'").bind(row.master_lesson_id, v.support, row.content_version).first();
+  const now2 = { id: row.master_lesson_id, content_version: row.content_version, asset_manifest_version: row.asset_manifest_version };
+  if (have) return fail('duplicate', { ...now2, semantic: false });
+  if ((await sha256Hex(v.slots)) !== row.slot_hash) return fail('invalid_content', { reason: 'slots' });
+  const size = byteLength(v.text), hash = await sha256Hex(v.text), rid = randomId('r_'), key = `lessons/${row.master_lesson_id}/v${row.content_version}/texts/${v.support}.json`;
+  const r = await reserve(env, cfg, {
+    keys: ['total', LESSON_KEY], bytes: size,
+    reservation: { reservation_id: rid, kind: 'texts', state: 'uploading', master_lesson_id: row.master_lesson_id, support_lang: v.support, slot_key: 'texts:' + lid, object_key: key, install_hash: who.install, sha256: hash, mime_type: 'application/json' },
+  }, now);
+  if (!r.ok) return fail(r.error, { reason: r.key || 'another_upload' });
   const res = await getReservation(env.DB, rid);
-  const keys = JSON.parse(row.quota_keys || '[]');
-  const merged = JSON.stringify([...new Set([...keys, ...r.keys])]);
+  try { await putJson(env, key, v.text, hash); } catch (_) { await release(env, res, now); return fail('upload_failed'); }
   await env.DB.batch([
-    env.DB.prepare(`UPDATE master_lessons SET content_version = ?, content_hash = ?, sim_hex = ?, object_key = ?, size_bytes = size_bytes + ?, quota_keys = ?,
-      title = ?, summary = ?, quality_score = ?, updated_at = ? WHERE master_lesson_id = ? AND content_version = ?`).bind(
-      version, hash, simhash(v.english), key, bytes, merged, v.title, v.summary || row.summary, v.quality, now, id, row.content_version),
-    ...commitStmts(env.DB, res, bytes, now),
-    dailyStmt(env.DB, now, 'revise'),
+    ...textsStmts(env.DB, res, { lid, id: row.master_lesson_id, support: v.support, key, version: row.content_version, hash, title: v.title, summary: v.summary, size, contributor: who.install, spanish: row.title }, now),
+    env.DB.prepare('UPDATE master_lessons SET updated_at = ? WHERE master_lesson_id = ?').bind(now, row.master_lesson_id),
+    ...commitStmts(env.DB, res, size, now), dailyStmt(env.DB, now, 'texts'),
   ]);
-  return ok({ status: 'published', master_lesson_id: id, content_version: version, content_hash: hash });
+  return ok({ status: 'localized', ...now2 });
+}
+
+async function postTexts(env, request, cfg, who, now, id) {
+  const blocked = await gate(env, cfg, who, 'texts', now);
+  if (blocked) return blocked;
+  const row = await getLesson(env, id);
+  if (!visible(row)) return fail('not_found');
+  const { body, error } = await readJson(request, cfg.MAX_TEXTS_BYTES + 4096);
+  if (error) return fail(error);
+  if (Number(body.content_version) !== row.content_version) return fail('version_conflict', { content_version: row.content_version });
+  const v = validateTexts(cfg, String(body.support || ''), body.texts);
+  return v.error ? fail(v.error, { reason: v.reason, fields: v.fields }) : addTexts(env, cfg, who, now, row, v);
+}
+
+async function withdraw(env, who, now, id) {
+  const row = await getLesson(env, id);
+  if (!who.install || !visible(row)) return fail('not_found');
+  if (row.contributor_hash !== who.install) return fail('forbidden', { reason: 'not_owner' });
+  await env.DB.batch([
+    env.DB.prepare("UPDATE master_lessons SET status = 'hidden', updated_at = ? WHERE master_lesson_id = ?").bind(now, id),
+    env.DB.prepare("INSERT INTO library_moderation_log (action, target_type, target_id, actor, created_at) VALUES ('withdraw', 'master', ?, 'contributor', ?)").bind(id, now),
+  ]);
+  return ok({ status: 'hidden' });
 }
 
 function ftsQuery(q) {
@@ -284,166 +246,113 @@ function ftsQuery(q) {
   return toks.slice(0, 6).map((t) => '"' + t.replace(/"/g, '') + '"*').join(' ');
 }
 
-async function search(env, url, cfg) {
-  const p = url.searchParams;
-  const locale = p.get('locale') || '';
-  if (!isLocale(locale)) return fail('invalid_locale', { reason: 'locale' });
+const AUDIO_N = "(SELECT COUNT(*) FROM localized_audio a WHERE a.master_lesson_id = m.master_lesson_id AND a.support_lang = ? AND a.status = 'published')";
+
+async function search(env, url) {
+  const p = url.searchParams, support = p.get('support') || '', region = p.get('region') || '';
+  if (!isLocale(support)) return fail('invalid_locale', { reason: 'support' });
+  if (!isRegion(region)) return fail('invalid_locale', { reason: 'region' });
   const limit = Math.max(1, Math.min(30, Number(p.get('limit')) || 20));
-  const where = ["m.status = 'published'", 'm.source_support_lang = ?'];
-  const args = [locale];
-  const type = p.get('type') || '';
-  if (type) { if (!CONTENT_TYPES[type]) return fail('invalid_request', { reason: 'type' }); where.push('m.content_type = ?'); args.push(type); }
+  const where = ["m.status = 'published'", 'm.learning_lang = ?', 'm.target_locale = ?'], args = [LEARNING, region];
   const cefr = (p.get('cefr') || '').toUpperCase();
   if (cefr) { if (!LEVELS.includes(cefr)) return fail('invalid_request', { reason: 'cefr' }); where.push('m.cefr = ?'); args.push(cefr); }
-  const cat = cleanText(p.get('category'), 60);
-  if (cat) { where.push('m.category = ?'); args.push(cat); }
-  const learning = p.get('learning') || '';
-  if (learning) { if (!isLearning(learning)) return fail('invalid_locale'); where.push('m.learning_lang = ?'); args.push(learning); }
   const fts = ftsQuery(p.get('q'));
   if (fts) { where.push('m.master_lesson_id IN (SELECT master_lesson_id FROM master_search WHERE master_search MATCH ?)'); args.push(fts); }
   if (p.get('has_image') === '1') where.push('m.image_count > 0');
-  if (p.get('has_image') === '0') where.push('m.image_count = 0');
-  const audioExists = "EXISTS (SELECT 1 FROM localized_audio a WHERE a.master_lesson_id = m.master_lesson_id AND a.support_lang = m.source_support_lang AND a.status = 'published')";
-  if (p.get('has_audio') === '1') where.push(audioExists);
-  if (p.get('missing') === '1') where.push(`(m.image_count = 0 OR NOT ${audioExists})`);
-  const cursor = String(p.get('cursor') || '');
-  if (cursor) {
-    const [ts, cid] = cursor.split('~');
-    if (Number(ts) && /^master_[a-z0-9_]+$/.test(cid || '')) { where.push('(m.published_at < ? OR (m.published_at = ? AND m.master_lesson_id < ?))'); args.push(Number(ts), Number(ts), cid); }
-  }
-  const sql = `SELECT m.*,
-      (SELECT COUNT(*) FROM localized_audio a WHERE a.master_lesson_id = m.master_lesson_id AND a.support_lang = m.source_support_lang AND a.status = 'published') AS audio_n,
-      (SELECT s.asset_id FROM master_assets s WHERE s.master_lesson_id = m.master_lesson_id AND s.status = 'published' ORDER BY CASE s.asset_slot WHEN 'cover_image' THEN 0 WHEN 'main_illustration' THEN 1 ELSE 2 END, s.created_at LIMIT 1) AS cover_id
-    FROM master_lessons m
-    WHERE ${where.join(' AND ')}
-    ORDER BY m.published_at DESC, m.master_lesson_id DESC LIMIT ?`;
-  const r = await env.DB.prepare(sql).bind(...args, limit + 1).all();
+  if (p.get('has_audio') === '1') { where.push(AUDIO_N + ' > 0'); args.push(support); }
+  if (p.get('ready') === '1') { where.push("EXISTS (SELECT 1 FROM localized_lessons l WHERE l.master_lesson_id = m.master_lesson_id AND l.support_lang = ? AND l.status = 'published')"); args.push(support); }
+  const [ts, cid] = String(p.get('cursor') || '').split('~');
+  if (Number(ts) && LESSON_ID.test(cid || '')) { where.push('(m.published_at < ? OR (m.published_at = ? AND m.master_lesson_id < ?))'); args.push(Number(ts), Number(ts), cid); }
+  const r = await env.DB.prepare(`SELECT m.*, ${AUDIO_N} AS audio_n, l.title AS l_title, l.summary AS l_summary,
+      (SELECT s.asset_id FROM master_assets s WHERE s.master_lesson_id = m.master_lesson_id AND s.status = 'published' ORDER BY s.created_at LIMIT 1) AS cover_id
+    FROM master_lessons m LEFT JOIN localized_lessons l ON l.master_lesson_id = m.master_lesson_id AND l.support_lang = ? AND l.source_content_version = m.content_version AND l.status = 'published'
+    WHERE ${where.join(' AND ')} ORDER BY m.published_at DESC, m.master_lesson_id DESC LIMIT ?`).bind(support, support, ...args, limit + 1).all();
   const rows = r.results || [];
-  const items = rows.slice(0, limit).map((row) => masterPublic(row, {
-    audio_status: audioNeeded(row.content_type) ? (row.audio_n > 0 ? 'complete' : 'missing_audio') : 'not_needed',
-    resource_status: resourceStatus(row, row.audio_n, false),
-    cover_url: row.cover_id ? `/v1/library/blob/asset/${row.cover_id}` : '',
+  const items = rows.slice(0, limit).map((row) => lessonPublic(row, {
+    local_title: row.l_title || '', local_goal: row.l_summary || '', has_texts: row.l_title !== null, has_audio: row.audio_n > 0, cover_url: row.cover_id ? `/v1/library/blob/asset/${row.cover_id}` : '',
   }));
   const last = rows.length > limit ? items[items.length - 1] : null;
-  return ok({ items, locale, next_cursor: last ? `${last.published_at}~${last.master_lesson_id}` : null });
+  return ok({ items, next_cursor: last ? `${last.published_at}~${last.id}` : null });
 }
 
-const MAX_EXCLUDE = 5000;
-
-async function randomPick(env, request, cfg, locale) {
-  if (!isLocale(locale)) return fail('invalid_locale');
-  const { body, error } = await readJson(request, 200 * 1024);
-  if (error) return fail(error);
-  const type = String(body.type || '');
-  if (!CONTENT_TYPES[type]) return fail('invalid_request', { reason: 'type' });
-  const cefr = String(body.cefr || '').toUpperCase();
-  if (!LEVELS.includes(cefr)) return fail('invalid_request', { reason: 'cefr' });
-  const exclude = new Set((Array.isArray(body.exclude) ? body.exclude : []).slice(0, MAX_EXCLUDE).map(String));
-  const r = await env.DB.prepare(`SELECT m.master_lesson_id AS id,
-      (SELECT COUNT(*) FROM localized_audio a WHERE a.master_lesson_id = m.master_lesson_id AND a.support_lang = m.source_support_lang AND a.status = 'published') AS audio_n
-    FROM master_lessons m WHERE m.status = 'published' AND m.source_support_lang = ? AND m.content_type = ? AND m.cefr = ?`).bind(locale, type, cefr).all();
-  const fresh = (r.results || []).filter((x) => !exclude.has(x.id));
-  const needAudio = audioNeeded(type);
-  const ready = needAudio ? fresh.filter((x) => x.audio_n > 0) : fresh;
-  const pool = ready.length ? ready : fresh;
-  if (!pool.length) return ok({ item: null, remaining: 0, total: (r.results || []).length });
-  const pick = pool[Math.floor(Math.random() * pool.length)];
-  const row = await getMaster(env, pick.id);
-  const text = await r2Text(env, row.object_key);
-  if (text == null) return fail('not_found', { reason: 'object' });
-  const m = await manifestFor(env, row, locale);
-  return new Response(`{"ok":true,"remaining":${fresh.length - 1},"total":${(r.results || []).length},"item":{"master":${JSON.stringify(m.master)},"manifest":${JSON.stringify(m)},"content":${text}}}`,
-    { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...CORS } });
-}
-
-async function manifestFor(env, row, locale) {
-  const assets = await env.DB.prepare("SELECT asset_id, asset_type, asset_slot, mime_type, size_bytes, content_hash, version, created_at FROM master_assets WHERE master_lesson_id = ? AND status = 'published' ORDER BY asset_slot").bind(row.master_lesson_id).all();
-  let audio = [];
-  if (locale && locale === row.source_support_lang) {
-    const a = await env.DB.prepare("SELECT audio_id, support_lang, learning_lang, localization_id, audio_script_hash, voice_profile, tts_model_version, cache_key, mime_type, size_bytes, timeline_bytes, duration_ms, content_hash, audio_version, created_at FROM localized_audio WHERE master_lesson_id = ? AND support_lang = ? AND status = 'published' ORDER BY created_at DESC").bind(row.master_lesson_id, locale).all();
-    audio = (a.results || []).map((x) => ({ ...x, voice_profile: safeParse(x.voice_profile, {}), url: `/v1/library/blob/audio/${x.audio_id}`, timeline_url: x.timeline_bytes ? `/v1/library/blob/timeline/${x.audio_id}` : '' }));
-  }
-  const pending = await env.DB.prepare("SELECT COUNT(*) AS n FROM library_reservations WHERE master_lesson_id = ? AND kind IN ('asset', 'audio') AND state IN ('reserved', 'uploading', 'uploaded')").bind(row.master_lesson_id).first();
-  const assetList = (assets.results || []).map((x) => ({ ...x, url: `/v1/library/blob/asset/${x.asset_id}` }));
-  const etagSrc = [row.content_version, row.asset_manifest_version, audio.map((x) => x.audio_id).join(',')].join('|');
+async function manifest(env, row, support) {
+  const id = row.master_lesson_id;
+  const assets = await env.DB.prepare("SELECT asset_id, asset_slot, mime_type, size_bytes, content_hash FROM master_assets WHERE master_lesson_id = ? AND status = 'published' ORDER BY asset_slot").bind(id).all();
+  const audio = await env.DB.prepare("SELECT audio_id, target_locale, audio_script_hash AS text_hash, voice_profile, tts_model_version AS voice_version, mime_type, size_bytes, timeline_bytes, duration_ms, content_hash FROM localized_audio WHERE master_lesson_id = ? AND support_lang = ? AND status = 'published' ORDER BY created_at DESC LIMIT 5").bind(id, support).all();
+  const supports = await env.DB.prepare("SELECT support_lang FROM localized_lessons WHERE master_lesson_id = ? AND source_content_version = ? AND status = 'published' ORDER BY created_at, rowid").bind(id, row.content_version).all();
   return {
-    master: masterPublic(row, { resource_status: resourceStatus(row, audio.length, (pending && pending.n) > 0) }),
-    assets: assetList,
-    audio,
-    etag: '"' + (await sha256Hex(etagSrc)).slice(0, 24) + '"',
+    lesson: lessonPublic(row), supports: (supports.results || []).map((x) => x.support_lang),
+    assets: (assets.results || []).map((x) => ({ ...x, url: `/v1/library/blob/asset/${x.asset_id}` })),
+    audio: (audio.results || []).map((x) => ({ ...x, voice_profile: safeParse(x.voice_profile, {}), url: `/v1/library/blob/audio/${x.audio_id}`, timeline_url: x.timeline_bytes ? `/v1/library/blob/timeline/${x.audio_id}` : '' })),
   };
 }
 
-const safeParse = (s, d) => { try { return JSON.parse(s); } catch (_) { return d; } };
-
-async function manifest(env, request, url, id) {
-  const row = await getMaster(env, id);
+async function lessonDetail(env, request, url, id) {
+  const row = await getLesson(env, id);
   if (!visible(row)) return fail(row && row.status === 'pending_review' ? 'pending_review' : 'not_found');
-  const locale = isLocale(url.searchParams.get('locale') || '') ? url.searchParams.get('locale') : '';
-  if (locale && locale !== row.source_support_lang) return fail('not_found', { reason: 'other_locale' });
-  const m = await manifestFor(env, row, locale || row.source_support_lang);
-  if (request.headers.get('if-none-match') === m.etag) return new Response(null, { status: 304, headers: { etag: m.etag, ...CORS } });
-  return ok(m, 200, { etag: m.etag });
+  const want = url.searchParams.get('support') || '';
+  if (!isLocale(want)) return fail('invalid_locale', { reason: 'support' });
+  const m = await manifest(env, row, want);
+  const etag = '"' + (await sha256Hex([row.content_version, row.asset_manifest_version, want, m.supports.join(), m.audio.map((x) => x.audio_id).join()].join('|'))).slice(0, 24) + '"';
+  if (request.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers: { etag, ...CORS } });
+  if (url.searchParams.get('content') === '0') return ok(m, 200, { etag });
+  const support = m.supports.includes(want) ? want : m.supports.includes('en') ? 'en' : m.supports[0] || '';
+  const content = await r2Text(env, row.object_key), texts = support ? await r2Text(env, `lessons/${id}/v${row.content_version}/texts/${support}.json`) : null;
+  if (content == null || texts == null) return fail('not_found', { reason: 'object' });
+  return new Response(`{"ok":true,"manifest":${JSON.stringify(m)},"support":${JSON.stringify(support)},"content":${content},"texts":${texts}}`,
+    { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', etag, ...CORS } });
 }
-
-async function masterDetail(env, id) {
-  const row = await getMaster(env, id);
-  if (!visible(row)) return fail(row && row.status === 'pending_review' ? 'pending_review' : 'not_found');
-  const text = await r2Text(env, row.object_key);
-  if (text == null) return fail('not_found', { reason: 'object' });
-  const body = `{"ok":true,"master":${JSON.stringify(masterPublic(row))},"content":${text}}`;
-  return new Response(body, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', etag: `"${row.content_hash.slice(0, 24)}"`, ...CORS } });
-}
-
-async function localeLesson(env, request, url, locale, id) {
-  if (!isLocale(locale)) return fail('invalid_locale');
-  const row = await getMaster(env, id);
-  if (!visible(row)) return fail(row && row.status === 'pending_review' ? 'pending_review' : 'not_found');
-  if (row.source_support_lang !== locale) return fail('not_found', { reason: 'other_locale' });
-  const m = await manifestFor(env, row, locale);
-  const withContent = url.searchParams.get('content') !== '0';
-  const parts = [`"ok":true`, `"manifest":${JSON.stringify(m)}`, `"source_locale":true`, `"localization":null`];
-  if (withContent) {
-    const mt = await r2Text(env, row.object_key);
-    if (mt == null) return fail('not_found', { reason: 'object' });
-    parts.push(`"content":${mt}`);
-  }
-  return new Response('{' + parts.join(',') + '}', { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', etag: m.etag, ...CORS } });
-}
-
-function validSha(s) { return /^[a-f0-9]{64}$/.test(String(s || '')); }
 
 async function reserveAsset(env, request, cfg, who, now, id) {
   const blocked = await gate(env, cfg, who, 'reserve', now);
   if (blocked) return blocked;
-  const row = await getMaster(env, id);
+  const row = await getLesson(env, id);
   if (!visible(row)) return fail('not_found');
   const { body, error } = await readJson(request, 4096);
   if (error) return fail(error);
-  const slot = String(body.asset_slot || '');
+  const slot = String(body.asset_slot || ''), mime = String(body.mime_type || ''), size = Math.floor(Number(body.size_bytes) || 0), version = Number(body.asset_manifest_version);
   if (!ASSET_SLOTS.test(slot)) return fail('invalid_request', { reason: 'asset_slot' });
-  const mime = String(body.mime_type || '');
   if (!IMAGE_MIME.includes(mime)) return fail('invalid_content', { reason: 'mime_type' });
-  const size = Math.floor(Number(body.size_bytes) || 0);
   if (size < 512) return fail('invalid_content', { reason: 'size' });
   if (size > cfg.MAX_IMAGE_BYTES) return fail('too_large');
   if (!validSha(body.sha256)) return fail('invalid_request', { reason: 'sha256' });
   const filled = await env.DB.prepare("SELECT asset_id FROM master_assets WHERE master_lesson_id = ? AND asset_slot = ? AND status = 'published'").bind(id, slot).first();
-  if (filled) return fail('already_filled', { manifest: await manifestFor(env, row, '') });
-  const assetId = randomId('a_');
-  const ext = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' }[mime];
-  const key = `global/assets/${id}/${slot}/${assetId}.${ext}`;
-  const rid = randomId('r_');
+  if (filled) return fail('already_filled', { asset_manifest_version: row.asset_manifest_version });
+  if (version !== row.asset_manifest_version) return fail('version_conflict', { asset_manifest_version: row.asset_manifest_version });
+  const assetId = randomId('a_'), ext = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' }[mime], rid = randomId('r_');
   const r = await reserve(env, cfg, {
-    sets: [['total'], [localeKey(row.source_support_lang)]], bytes: size,
-    reservation: { reservation_id: rid, kind: 'asset', master_lesson_id: id, slot_key: `asset:${id}:${slot}`, install_hash: who.install, object_key: key, mime_type: mime, sha256: body.sha256,
-      meta: { asset_id: assetId, slot, contributor: who.install } },
+    keys: ['total', LESSON_KEY], bytes: size,
+    reservation: { reservation_id: rid, kind: 'asset', master_lesson_id: id, slot_key: `asset:${id}:${slot}`, install_hash: who.install, object_key: `lessons/${id}/assets/${slot}/${assetId}.${ext}`, mime_type: mime, sha256: body.sha256,
+      meta: { asset_id: assetId, slot, version, contributor: who.install } },
   }, now);
-  if (!r.ok) {
-    if (r.error === 'slot_busy') return fail('slot_busy', { reason: 'another_upload' });
-    return fail(r.error, { reason: r.key });
+  if (!r.ok) return fail(r.error, { reason: r.key || 'another_upload' });
+  return ok({ status: 'reserved', reservation_id: rid, upload_url: `/v1/library/upload/${rid}`, expires_at: now + cfg.RESERVATION_TTL_MS });
+}
+
+async function contributeAsset(env, request, cfg, who, now, id) {
+  const blocked = await gate(env, cfg, who, 'asset', now);
+  if (blocked) return blocked;
+  const { body, error } = await readJson(request, 2048);
+  if (error) return fail(error);
+  const res = await getReservation(env.DB, String(body.reservation_id || ''));
+  if (!res || res.kind !== 'asset' || res.master_lesson_id !== id || res.install_hash !== who.install) return fail('not_found');
+  if (res.state !== 'uploaded') return fail('invalid_request', { reason: 'state', state: res.state });
+  const drop = async (code, extra) => { await removeObjects(env, [res.object_key]); await release(env, res, now); return fail(code, extra); };
+  const row = await getLesson(env, id), m = JSON.parse(res.meta || '{}'), db = env.DB;
+  if (!visible(row)) return drop('not_found');
+  if (row.asset_manifest_version !== m.version) return drop('version_conflict', { asset_manifest_version: row.asset_manifest_version });
+  try {
+    await db.batch([
+      db.prepare(`INSERT INTO master_assets (asset_id, master_lesson_id, asset_type, asset_slot, object_key, mime_type, size_bytes, content_hash, version, quota_keys, status, contributor_hash, created_at)
+        VALUES (?, ?, 'image', ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`).bind(m.asset_id, id, m.slot, res.object_key, res.mime_type, res.bytes, res.sha256, m.version + 1, res.quota_keys, m.contributor, now),
+      db.prepare('UPDATE master_lessons SET image_count = image_count + 1, asset_manifest_version = asset_manifest_version + 1, updated_at = ? WHERE master_lesson_id = ?').bind(now, id),
+      ...commitStmts(db, res, Number(res.bytes) || 0, now), dailyStmt(db, now, 'asset', Number(res.bytes) || 0),
+    ]);
+  } catch (e) {
+    if (/UNIQUE/i.test(String((e && e.message) || e))) return drop('already_filled', { asset_manifest_version: (await getLesson(env, id)).asset_manifest_version });
+    return fail('server_error', { reason: 'finalize_pending' });
   }
-  return ok({ status: 'reserved', reservation_id: rid, upload_url: `/v1/library/upload/${rid}`, expires_at: now + cfg.RESERVATION_TTL_MS, asset_id: assetId });
+  return ok({ status: 'published', asset_id: m.asset_id, asset_manifest_version: m.version + 1 });
 }
 
 async function upload(env, request, cfg, who, now, rid) {
@@ -487,156 +396,78 @@ async function cancelUpload(env, cfg, who, now, rid) {
   return ok({ status: 'released' });
 }
 
-async function contributeAsset(env, request, cfg, who, now, id) {
-  const blocked = await gate(env, cfg, who, 'asset', now);
-  if (blocked) return blocked;
-  const { body, error } = await readJson(request, 2048);
-  if (error) return fail(error);
-  const res = await getReservation(env.DB, String(body.reservation_id || ''));
-  if (!res || res.kind !== 'asset' || res.master_lesson_id !== id || res.install_hash !== who.install) return fail('not_found');
-  if (res.state !== 'uploaded') return fail('invalid_request', { reason: 'state', state: res.state });
-  const row = await getMaster(env, id);
-  if (!visible(row)) {
-    try { await env.BUCKET.delete(res.object_key); } catch (_) {}
-    await release(env, res, now);
-    return fail('not_found');
-  }
-  const m = JSON.parse(res.meta || '{}');
-  const db = env.DB;
-  try {
-    await db.batch([
-      db.prepare(`INSERT INTO master_assets (asset_id, master_lesson_id, asset_type, asset_slot, object_key, mime_type, size_bytes, content_hash, version, quota_keys, status, contributor_hash, created_at)
-        VALUES (?, ?, 'image', ?, ?, ?, ?, ?, 1, ?, 'published', ?, ?)`).bind(m.asset_id, id, m.slot, res.object_key, res.mime_type, res.bytes, res.sha256, res.quota_keys, m.contributor, now),
-      db.prepare('UPDATE master_lessons SET image_count = image_count + 1, asset_manifest_version = asset_manifest_version + 1, updated_at = ? WHERE master_lesson_id = ?').bind(now, id),
-      db.prepare('INSERT INTO library_contributions (kind, master_lesson_id, support_lang, ref_id, contributor_hash, bytes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)').bind('image', id, '', m.asset_id, m.contributor, res.bytes, now),
-      ...commitStmts(db, res, Number(res.bytes) || 0, now),
-      dailyStmt(db, now, 'asset', Number(res.bytes) || 0),
-    ]);
-  } catch (e) {
-    if (/UNIQUE/i.test(String((e && e.message) || e))) {
-      try { await env.BUCKET.delete(res.object_key); } catch (_) {}
-      await release(env, res, now);
-      return fail('already_filled', { manifest: await manifestFor(env, await getMaster(env, id), '') });
-    }
-    return fail('server_error', { reason: 'finalize_pending' });
-  }
-  return ok({ status: 'published', asset_id: m.asset_id, manifest: await manifestFor(env, await getMaster(env, id), '') });
-}
-
-function sourceLocalizationId(row) { return `source~${row.source_support_lang}~v${row.content_version}`; }
-
-async function reserveAudio(env, request, cfg, who, now, locale, id) {
-  if (!isLocale(locale)) return fail('invalid_locale');
+async function reserveAudio(env, request, cfg, who, now, id, support) {
+  if (!isLocale(support)) return fail('invalid_locale');
   const blocked = await gate(env, cfg, who, 'reserve', now);
   if (blocked) return blocked;
-  const row = await getMaster(env, id);
+  const row = await getLesson(env, id);
   if (!visible(row)) return fail('not_found');
   const { body, error } = await readJson(request, 8192);
   if (error) return fail(error);
-  if (locale !== row.source_support_lang) return fail('invalid_locale', { reason: 'other_locale' });
-  const learning = String(body.learning_lang || row.learning_lang);
-  if (learning !== row.learning_lang) return fail('invalid_locale', { reason: 'learning_lang' });
-  const lid = sourceLocalizationId(row);
-  const script = String(body.audio_script_hash || '');
-  if (!validSha(script)) return fail('invalid_request', { reason: 'audio_script_hash' });
-  const voice = body.voice_profile && typeof body.voice_profile === 'object' ? body.voice_profile : null;
-  if (!voice) return fail('invalid_request', { reason: 'voice_profile' });
-  const voiceText = canonical(voice);
-  if (byteLength(voiceText) > 2048) return fail('too_large');
-  const model = cleanText(body.tts_model_version, 80);
-  if (!model) return fail('invalid_request', { reason: 'tts_model_version' });
-  const mime = String(body.mime_type || '');
+  if (body.target_locale !== row.target_locale) return fail('invalid_locale', { reason: 'target_locale' });
+  const texts = await env.DB.prepare('SELECT localization_id FROM localized_lessons WHERE localization_id = ?').bind(textsId(row, support)).first();
+  if (!texts) return fail('invalid_locale', { reason: 'support' });
+  const voice = body.voice_profile && typeof body.voice_profile === 'object' ? canonical(body.voice_profile) : '', model = cleanText(body.voice_version, 80), mime = String(body.mime_type || '');
+  if (!/^[a-f0-9]{16,64}$/.test(String(body.text_hash || ''))) return fail('invalid_request', { reason: 'text_hash' });
+  if (!voice || byteLength(voice) > 2048) return fail('invalid_request', { reason: 'voice_profile' });
+  if (!model) return fail('invalid_request', { reason: 'voice_version' });
   if (!AUDIO_MIME.includes(mime)) return fail('invalid_content', { reason: 'mime_type' });
-  const size = Math.floor(Number(body.size_bytes) || 0);
+  const size = Math.floor(Number(body.size_bytes) || 0), tl = Math.floor(Number(body.timeline_bytes) || 0);
   if (size < 1024) return fail('invalid_content', { reason: 'size' });
-  if (size > cfg.MAX_AUDIO_BYTES) return fail('too_large');
+  if (size > cfg.MAX_AUDIO_BYTES || tl > cfg.MAX_TIMELINE_BYTES) return fail('too_large');
+  if (tl < 2) return fail('invalid_content', { reason: 'timeline' });
   if (!validSha(body.sha256)) return fail('invalid_request', { reason: 'sha256' });
-  const tl = Math.max(0, Math.floor(Number(body.timeline_bytes) || 0));
-  if (tl > cfg.MAX_TIMELINE_BYTES) return fail('too_large', { reason: 'timeline' });
-  const cacheKey = await sha256Hex(canonical({ id, locale, learning, lid, script, voice, model }));
-  const have = await env.DB.prepare("SELECT * FROM localized_audio WHERE cache_key = ? AND status = 'published'").bind(cacheKey).first();
-  if (have) return fail('duplicate', { audio: { ...have, voice_profile: safeParse(have.voice_profile, {}), url: `/v1/library/blob/audio/${have.audio_id}`, timeline_url: have.timeline_bytes ? `/v1/library/blob/timeline/${have.audio_id}` : '' } });
-  const audioId = randomId('au_');
-  const ext = { 'audio/wav': 'wav', 'audio/ogg': 'ogg', 'audio/webm': 'webm', 'audio/mpeg': 'mp3', 'audio/mp4': 'm4a' }[mime];
-  const dir = `locales/${locale}/audio/${id}/${cacheKey.slice(0, 24)}`;
-  const rid = randomId('r_');
+  const cacheKey = await sha256Hex(canonical({ id, support, region: row.target_locale, text: body.text_hash, voice, model }));
+  const have = await env.DB.prepare("SELECT audio_id FROM localized_audio WHERE cache_key = ? AND status = 'published'").bind(cacheKey).first();
+  if (have) return fail('duplicate', { audio_id: have.audio_id });
+  const audioId = randomId('au_'), ext = { 'audio/wav': 'wav', 'audio/ogg': 'ogg', 'audio/webm': 'webm', 'audio/mpeg': 'mp3', 'audio/mp4': 'm4a' }[mime], dir = `lessons/${id}/audio/${support}/${cacheKey.slice(0, 24)}`, rid = randomId('r_');
   const r = await reserve(env, cfg, {
-    sets: [['total'], [localeKey(locale)]], bytes: size + tl,
-    reservation: { reservation_id: rid, kind: 'audio', master_lesson_id: id, support_lang: locale, slot_key: 'audio:' + cacheKey, install_hash: who.install,
-      object_key: `${dir}/lesson_audio.${ext}`, extra_key: tl ? `${dir}/timeline.json` : '', extra_bytes: tl, mime_type: mime, sha256: body.sha256,
-      meta: { audio_id: audioId, lid, learning, script, voice: voiceText, model, cache_key: cacheKey, duration_ms: Math.max(0, Math.floor(Number(body.duration_ms) || 0)), size, contributor: who.install } },
+    keys: ['total', localeKey(support)], bytes: size + tl,
+    reservation: { reservation_id: rid, kind: 'audio', master_lesson_id: id, support_lang: support, slot_key: 'audio:' + cacheKey, install_hash: who.install,
+      object_key: `${dir}/audio.${ext}`, extra_key: `${dir}/timeline.json`, extra_bytes: tl, mime_type: mime, sha256: body.sha256,
+      meta: { audio_id: audioId, lid: texts.localization_id, region: row.target_locale, text: body.text_hash, voice, model, cache_key: cacheKey, duration_ms: Math.max(0, Math.floor(Number(body.duration_ms) || 0)), size, contributor: who.install } },
   }, now);
-  if (!r.ok) {
-    if (r.error === 'slot_busy') return fail('slot_busy', { reason: 'another_upload' });
-    return fail(r.error, { reason: r.key });
-  }
-  return ok({ status: 'reserved', reservation_id: rid, upload_url: `/v1/library/upload/${rid}`, expires_at: now + cfg.RESERVATION_TTL_MS, audio_id: audioId, cache_key: cacheKey });
+  if (!r.ok) return fail(r.error, { reason: r.key || 'another_upload' });
+  return ok({ status: 'reserved', reservation_id: rid, upload_url: `/v1/library/upload/${rid}`, expires_at: now + cfg.RESERVATION_TTL_MS });
 }
 
-async function publishAudio(env, request, cfg, who, now, locale, id) {
-  if (!isLocale(locale)) return fail('invalid_locale');
+async function publishAudio(env, request, cfg, who, now, id, support) {
   const blocked = await gate(env, cfg, who, 'audio', now);
   if (blocked) return blocked;
   const { body, error } = await readJson(request, cfg.MAX_TIMELINE_BYTES + 4096);
   if (error) return fail(error);
-  const res0 = await getReservation(env.DB, String(body.reservation_id || ''));
-  if (!res0 || res0.kind !== 'audio' || res0.master_lesson_id !== id || res0.support_lang !== locale || res0.install_hash !== who.install) return fail('not_found');
-  if (res0.state !== 'uploaded') return fail('invalid_request', { reason: 'state', state: res0.state });
-  const m = JSON.parse(res0.meta || '{}');
-  let tlBytes = 0;
-  if (res0.extra_key) {
-    const tl = body.timeline;
-    if (!tl || typeof tl !== 'object') return fail('invalid_content', { reason: 'timeline' });
-    const tlText = JSON.stringify(tl);
-    tlBytes = byteLength(tlText);
-    if (tlBytes > Number(res0.extra_bytes)) return fail('too_large', { reason: 'timeline' });
-    try { await putJson(env, res0.extra_key, tlText, await sha256Hex(tlText)); } catch (_) { return fail('upload_failed', { reason: 'timeline' }); }
-  }
-  const row = await getMaster(env, id);
-  if (!visible(row)) {
-    try { await env.BUCKET.delete([res0.object_key, res0.extra_key].filter(Boolean)); } catch (_) {}
-    await release(env, res0, now);
-    return fail('not_found');
-  }
-  const db = env.DB;
-  const actual = (Number(m.size) || 0) + tlBytes;
+  const res = await getReservation(env.DB, String(body.reservation_id || ''));
+  if (!res || res.kind !== 'audio' || res.master_lesson_id !== id || res.support_lang !== support || res.install_hash !== who.install) return fail('not_found');
+  if (res.state !== 'uploaded') return fail('invalid_request', { reason: 'state', state: res.state });
+  const m = JSON.parse(res.meta || '{}'), db = env.DB, tl = body.timeline;
+  const drop = async (code, reason) => { await removeObjects(env, [res.object_key, res.extra_key]); await release(env, res, now); return fail(code, { reason }); };
+  const text = JSON.stringify(tl || {}), bytes = byteLength(text);
+  if (!tl || !Array.isArray(tl.segments) || tl.hash !== m.text || bytes > Number(res.extra_bytes)) return drop('invalid_content', 'timeline');
+  if (!visible(await getLesson(env, id))) return drop('not_found');
+  try { await putJson(env, res.extra_key, text, await sha256Hex(text)); } catch (_) { return fail('upload_failed', { reason: 'timeline' }); }
+  const actual = (Number(m.size) || 0) + bytes;
   try {
     await db.batch([
-      db.prepare(`INSERT INTO localized_audio (audio_id, master_lesson_id, support_lang, learning_lang, localization_id, audio_script_hash, voice_profile, tts_model_version, cache_key, object_key, timeline_key, mime_type, size_bytes, timeline_bytes, duration_ms, content_hash, audio_version, quota_keys, status, contributor_hash, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, 'published', ?, ?)`).bind(
-        m.audio_id, id, locale, m.learning, m.lid, m.script, m.voice, m.model, m.cache_key, res0.object_key, tlBytes ? res0.extra_key : '', res0.mime_type, m.size, tlBytes, m.duration_ms, res0.sha256, res0.quota_keys, m.contributor, now),
-      db.prepare('INSERT INTO library_contributions (kind, master_lesson_id, support_lang, ref_id, contributor_hash, bytes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)').bind('audio', id, locale, m.audio_id, m.contributor, actual, now),
-      db.prepare('UPDATE master_lessons SET updated_at = ? WHERE master_lesson_id = ?').bind(now, id),
-      ...commitStmts(db, res0, actual, now),
-      dailyStmt(db, now, 'audio', actual),
+      db.prepare(`INSERT INTO localized_audio (audio_id, master_lesson_id, support_lang, learning_lang, target_locale, localization_id, audio_script_hash, voice_profile, tts_model_version, cache_key, object_key, timeline_key, mime_type, size_bytes, timeline_bytes, duration_ms, content_hash, quota_keys, status, contributor_hash, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`).bind(
+        m.audio_id, id, support, LEARNING, m.region, m.lid, m.text, m.voice, m.model, m.cache_key, res.object_key, res.extra_key, res.mime_type, m.size, bytes, m.duration_ms, res.sha256, res.quota_keys, m.contributor, now),
+      ...commitStmts(db, res, actual, now), dailyStmt(db, now, 'audio', actual),
     ]);
   } catch (e) {
-    if (/UNIQUE/i.test(String((e && e.message) || e))) {
-      try { await env.BUCKET.delete([res0.object_key, res0.extra_key].filter(Boolean)); } catch (_) {}
-      await release(env, res0, now);
-      return fail('duplicate', { reason: 'cache_key' });
-    }
-    return fail('server_error', { reason: 'finalize_pending' });
+    if (!/UNIQUE/i.test(String((e && e.message) || e))) return fail('server_error', { reason: 'finalize_pending' });
+    await release(env, res, now);
+    return fail('duplicate', { reason: 'cache_key' });
   }
-  return ok({ status: 'published', audio_id: m.audio_id, cache_key: m.cache_key, url: `/v1/library/blob/audio/${m.audio_id}`, timeline_url: tlBytes ? `/v1/library/blob/timeline/${m.audio_id}` : '' });
-}
-
-async function listAudio(env, locale, id) {
-  if (!isLocale(locale)) return fail('invalid_locale');
-  const row = await getMaster(env, id);
-  if (!visible(row)) return fail('not_found');
-  if (row.source_support_lang !== locale) return fail('not_found', { reason: 'other_locale' });
-  const m = await manifestFor(env, row, locale);
-  if (!m.audio.length) return fail('missing_audio', { manifest: m });
-  return ok({ audio: m.audio, master: m.master });
+  return ok({ status: 'published', audio_id: m.audio_id });
 }
 
 async function blob(env, request, kind, id) {
-  let row;
-  if (kind === 'asset') row = await env.DB.prepare("SELECT a.object_key AS k, a.mime_type AS mime, a.content_hash AS h FROM master_assets a JOIN master_lessons m ON m.master_lesson_id = a.master_lesson_id WHERE a.asset_id = ? AND a.status = 'published' AND m.status = 'published'").bind(id).first();
-  else if (kind === 'audio') row = await env.DB.prepare("SELECT a.object_key AS k, a.mime_type AS mime, a.content_hash AS h FROM localized_audio a JOIN master_lessons m ON m.master_lesson_id = a.master_lesson_id WHERE a.audio_id = ? AND a.status = 'published' AND m.status = 'published'").bind(id).first();
-  else if (kind === 'wordaudio') row = WORD_KEY.test(id) ? await env.DB.prepare("SELECT object_key AS k, mime_type AS mime, content_hash AS h FROM word_audio WHERE audio_key = ? AND status = 'published'").bind(id).first() : null;
-  else if (kind === 'timeline') row = await env.DB.prepare("SELECT a.timeline_key AS k, 'application/json' AS mime, a.content_hash AS h FROM localized_audio a JOIN master_lessons m ON m.master_lesson_id = a.master_lesson_id WHERE a.audio_id = ? AND a.status = 'published' AND m.status = 'published' AND a.timeline_key <> ''").bind(id).first();
+  const joined = (table, key, mime, idCol) => env.DB.prepare(`SELECT a.${key} AS k, ${mime} AS mime, a.content_hash AS h FROM ${table} a JOIN master_lessons m ON m.master_lesson_id = a.master_lesson_id WHERE a.${idCol} = ? AND a.status = 'published' AND m.status = 'published'`).bind(id).first();
+  let row = null;
+  if (kind === 'asset') row = await joined('master_assets', 'object_key', 'a.mime_type', 'asset_id');
+  else if (kind === 'audio') row = await joined('localized_audio', 'object_key', 'a.mime_type', 'audio_id');
+  else if (kind === 'timeline') row = await joined('localized_audio', 'timeline_key', "'application/json'", 'audio_id');
+  else if (kind === 'wordaudio' && WORD_KEY.test(id)) row = await env.DB.prepare("SELECT object_key AS k, mime_type AS mime, content_hash AS h FROM word_audio WHERE audio_key = ? AND status = 'published'").bind(id).first();
   if (!row) return fail('not_found');
   const etag = `"${String(row.h).slice(0, 24)}${kind === 'timeline' ? 't' : ''}"`;
   const headers = { 'content-type': row.mime, 'cache-control': 'public, max-age=31536000, immutable', etag, ...CORS };
@@ -647,117 +478,19 @@ async function blob(env, request, kind, id) {
   return new Response(obj.body, { status: 200, headers });
 }
 
-async function download(env, cfg, who, now, id) {
-  if (!who.install) return fail('forbidden');
-  const row = await getMaster(env, id);
-  if (!visible(row)) return fail('not_found');
-  if (!(await dailyOk(env, cfg, now, 'download'))) return ok({ counted: false });
-  const db = env.DB;
-  const ins = await db.prepare('INSERT OR IGNORE INTO library_downloads (master_lesson_id, install_hash, created_at) VALUES (?, ?, ?)').bind(id, who.install, now).run();
-  if ((ins.meta && ins.meta.changes) > 0) {
-    await db.batch([db.prepare('UPDATE master_lessons SET downloads = downloads + 1 WHERE master_lesson_id = ?').bind(id), dailyStmt(db, now, 'download')]);
-    return ok({ counted: true, downloads: row.downloads + 1 });
-  }
-  return ok({ counted: false, downloads: row.downloads });
-}
-
-const WORD_ID = /^[A-Za-z0-9_.-]{1,48}$/;
-
-async function publishVocab(env, request, cfg, who, now, locale) {
-  if (!isLocale(locale)) return fail('invalid_locale');
-  const blocked = await gate(env, cfg, who, 'vocab', now);
-  if (blocked) return blocked;
-  const { body, error } = await readJson(request, 20 * (cfg.MAX_VOCAB_BYTES + 256) + 1024);
-  if (error) return fail(error);
-  const learning = String(body.learning_lang || 'es');
-  if (!isLearning(learning)) return fail('invalid_locale', { reason: 'learning_lang' });
-  const items = Array.isArray(body.items) ? body.items.slice(0, 20) : [];
-  if (!items.length) return fail('invalid_request', { reason: 'items' });
-  const rejected = [], fresh = [];
-  for (const it of items) {
-    const wid = String((it && it.word_id) || '');
-    const version = Math.max(1, Math.floor(Number(it && it.version) || 1));
-    const c = it && it.content;
-    if (!WORD_ID.test(wid) || !c || typeof c !== 'object' || Array.isArray(c)) { rejected.push({ word_id: wid, reason: 'invalid' }); continue; }
-    const text = canonical({ word_id: wid, support_lang: locale, learning_lang: learning, version, content: c });
-    if (byteLength(text) > cfg.MAX_VOCAB_BYTES) { rejected.push({ word_id: wid, reason: 'too_large' }); continue; }
-    const vals = allStrings(c);
-    const sc = scriptOk(locale, (LOCALES[locale] || {}).script, vals, 1);
-    if (!sc.ok) { rejected.push({ word_id: wid, reason: sc.reason }); continue; }
-    if (privateHits(vals.join('\n')).length) { rejected.push({ word_id: wid, reason: 'private_data' }); continue; }
-    fresh.push({ wid, version, text, id: `${wid}~${locale}~${learning}~${version}` });
-  }
-  if (!fresh.length) return ok({ published: [], duplicate: [], rejected });
-  const ph = fresh.map(() => '?').join(',');
-  const have = await env.DB.prepare(`SELECT vocab_id FROM localized_vocab WHERE vocab_id IN (${ph}) AND status = 'published'`).bind(...fresh.map((f) => f.id)).all();
-  const exists = new Set((have.results || []).map((r) => r.vocab_id));
-  const todo = fresh.filter((f) => !exists.has(f.id));
-  const duplicate = fresh.filter((f) => exists.has(f.id)).map((f) => f.wid);
-  if (!todo.length) return ok({ published: [], duplicate, rejected });
-  for (const f of todo) f.hash = await sha256Hex(f.text);
-  const bytes = todo.reduce((s, f) => s + byteLength(f.text), 0);
-  const rid = randomId('r_');
-  const r = await reserve(env, cfg, {
-    sets: [['total'], [localeKey(locale)]], bytes, countKey: `vocab:${locale}:${learning}`, count: todo.length,
-    reservation: { reservation_id: rid, kind: 'vocab', support_lang: locale, state: 'uploading', install_hash: who.install, meta: { count: todo.length } },
-  }, now);
-  if (!r.ok) return fail(r.error, { reason: r.key });
-  const done = [];
-  for (const f of todo) {
-    const key = `locales/${locale}/vocab/${f.wid}/v${f.version}.json`;
-    try { await putJson(env, key, f.text, f.hash); done.push({ ...f, key }); } catch (_) { rejected.push({ word_id: f.wid, reason: 'upload_failed' }); }
-  }
-  const res = await getReservation(env.DB, rid);
-  const db = env.DB;
-  const used = done.reduce((s, f) => s + byteLength(f.text), 0);
-  const stmts = done.map((f) => db.prepare(`INSERT OR IGNORE INTO localized_vocab (vocab_id, word_id, support_lang, learning_lang, version, object_key, content_hash, size_bytes, quota_keys, count_key, status, contributor_hash, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`).bind(f.id, f.wid, locale, learning, f.version, f.key, f.hash, byteLength(f.text), res.quota_keys, res.count_key, who.install, now));
-  const keys = JSON.parse(res.quota_keys || '[]');
-  stmts.push(db.prepare(`UPDATE library_quota_usage SET reserved_bytes = MAX(0, reserved_bytes - ?), used_bytes = used_bytes + ?, updated_at = ? WHERE quota_key IN (${keys.map(() => '?').join(',')})`).bind(res.bytes, used, now, ...keys));
-  stmts.push(db.prepare('UPDATE library_quota_usage SET reserved_count = MAX(0, reserved_count - ?), used_count = used_count + ?, updated_at = ? WHERE quota_key = ?').bind(todo.length, done.length, now, res.count_key));
-  stmts.push(db.prepare("UPDATE library_reservations SET state = 'published', updated_at = ? WHERE reservation_id = ?").bind(now, rid));
-  stmts.push(dailyStmt(db, now, 'vocab'));
-  await db.batch(stmts);
-  return ok({ published: done.map((f) => f.wid), duplicate, rejected });
-}
-
-async function getVocab(env, url, locale) {
-  if (!isLocale(locale)) return fail('invalid_locale');
-  const learning = url.searchParams.get('learning') || 'es';
-  const ids = String(url.searchParams.get('ids') || '').split(',').filter((x) => WORD_ID.test(x)).slice(0, 20);
-  if (!ids.length) return fail('invalid_request', { reason: 'ids' });
-  const r = await env.DB.prepare(`SELECT word_id, object_key, version FROM localized_vocab WHERE support_lang = ? AND learning_lang = ? AND status = 'published' AND word_id IN (${ids.map(() => '?').join(',')}) ORDER BY version DESC`).bind(locale, learning, ...ids).all();
-  const items = {};
-  for (const row of r.results || []) {
-    if (items[row.word_id]) continue;
-    const t = await r2Text(env, row.object_key);
-    const d = t ? safeParse(t, null) : null;
-    if (d) items[row.word_id] = { version: d.version, content: d.content };
-  }
-  return ok({ items, missing: ids.filter((i) => !items[i]) });
-}
-
-const WORD_KEY = /^(d\d{3}|t\d{2})(us|uk)([0-9a-f]{12})$/;
-const DAY_AUDIO = { maxWords: 30, maxMs: 180000, maxNumber: 999, bytes: 'MAX_WORD_AUDIO_BYTES', mime: ['audio/wav'] };
-const TOPIC_AUDIO = { maxWords: 200, maxMs: 900000, maxNumber: 30, bytes: 'MAX_TOPIC_AUDIO_BYTES', mime: ['audio/ogg', 'audio/wav'] };
-const WORD_AUDIO_EXT = { 'audio/ogg': 'ogg', 'audio/wav': 'wav' };
-const isTopicKey = (key) => key[0] === 't';
+const WORD_KEY = /^d(\d{2})-(es-MX|es-ES)-([A-Za-z]{2,20})-([0-9a-f]{12})$/;
+const WORD_ID = /^w-[a-z0-9-]{1,48}$/;
+const WORD_AUDIO = { maxWords: 30, maxMs: 180000, ext: { 'audio/ogg': 'ogg', 'audio/wav': 'wav' } };
 
 function wordAudioPublic(row) {
   return {
-    key: row.audio_key, day: isTopicKey(row.audio_key) ? 0 : row.plan_day, topic: isTopicKey(row.audio_key) ? row.plan_day : 0, accent: row.accent, learning_lang: row.learning_lang, word_ids: safeParse(row.word_ids, []), segs: safeParse(row.segs, []),
-    voice: row.voice, tts_model: row.tts_model, mime_type: row.mime_type, size_bytes: row.size_bytes, duration_ms: row.duration_ms, content_hash: row.content_hash,
-    url: `/v1/library/blob/wordaudio/${row.audio_key}`,
+    key: row.audio_key, day: row.plan_day, target_locale: row.accent, word_ids: safeParse(row.word_ids, []), segs: safeParse(row.segs, []), voice: row.voice,
+    mime_type: row.mime_type, size_bytes: row.size_bytes, duration_ms: row.duration_ms, content_hash: row.content_hash, url: `/v1/library/blob/wordaudio/${row.audio_key}`,
   };
 }
 
 async function getWordAudio(env, key) {
   return env.DB.prepare("SELECT * FROM word_audio WHERE audio_key = ? AND status = 'published'").bind(key).first();
-}
-
-async function topicAudioIndex(env) {
-  const r = await env.DB.prepare("SELECT audio_key, plan_day, accent, mime_type, size_bytes, content_hash FROM word_audio WHERE status = 'published' AND audio_key >= 't' AND audio_key < 'u' ORDER BY audio_key LIMIT 500").all();
-  return ok({ items: (r.results || []).map((x) => ({ key: x.audio_key, topic: x.plan_day, accent: x.accent, mime_type: x.mime_type, size_bytes: x.size_bytes, content_hash: x.content_hash })) });
 }
 
 async function wordAudioDetail(env, key) {
@@ -768,53 +501,43 @@ async function wordAudioDetail(env, key) {
 
 async function validWordAudio(cfg, key, b) {
   const mk = WORD_KEY.exec(key);
-  if (!mk) return { error: 'invalid_request', reason: 'key' };
-  const rule = isTopicKey(key) ? TOPIC_AUDIO : DAY_AUDIO;
-  const number = Number(mk[1].slice(1));
-  if (number < 1 || number > rule.maxNumber) return { error: 'invalid_request', reason: 'key' };
-  const ids = Array.isArray(b.word_ids) ? b.word_ids.map(String) : [];
-  if (!ids.length || ids.length > rule.maxWords || !ids.every((x) => WORD_ID.test(x)) || new Set(ids).size !== ids.length) return { error: 'invalid_content', reason: 'word_ids' };
-  if ((await sha256Hex(ids.join(','))).slice(0, 12) !== mk[3]) return { error: 'invalid_content', reason: 'key_mismatch' };
+  if (!mk || Number(mk[1]) < 1) return { error: 'invalid_request', reason: 'key' };
+  const ids = Array.isArray(b.word_ids) ? b.word_ids.map(String) : [], source = String(b.source || '');
+  if (!ids.length || ids.length > WORD_AUDIO.maxWords || !ids.every((x) => WORD_ID.test(x)) || new Set(ids).size !== ids.length) return { error: 'invalid_content', reason: 'word_ids' };
+  if (source.length > 8000 || (await sha256Hex(source)).slice(0, 12) !== mk[4] || !ids.every((x) => source.includes(x))) return { error: 'invalid_content', reason: 'key_mismatch' };
   const dur = Math.floor(Number(b.duration_ms) || 0);
-  if (dur < 1000 || dur > rule.maxMs) return { error: 'invalid_content', reason: 'duration_ms' };
+  if (dur < 1000 || dur > WORD_AUDIO.maxMs) return { error: 'invalid_content', reason: 'duration_ms' };
   const segs = Array.isArray(b.segs) ? b.segs : [];
-  if (segs.length !== ids.length) return { error: 'invalid_content', reason: 'segs' };
   let last = -1;
-  for (const sg of segs) {
-    if (!Array.isArray(sg) || sg.length !== 2 || !sg.every((x) => Number.isInteger(x))) return { error: 'invalid_content', reason: 'segs' };
-    const [a, e] = sg;
-    if (a < last || e - a < 60 || e - a > 4000 || e > dur + 50) return { error: 'invalid_content', reason: 'segs' };
-    last = e;
-  }
-  const mime = String(b.mime_type || '');
-  if (!rule.mime.includes(mime)) return { error: 'invalid_content', reason: 'mime_type' };
-  const size = Math.floor(Number(b.size_bytes) || 0);
+  const good = segs.length === ids.length && segs.every((sg) => {
+    if (!Array.isArray(sg) || sg.length !== 2 || !sg.every(Number.isInteger) || sg[0] < last || sg[1] - sg[0] < 60 || sg[1] - sg[0] > 4000 || sg[1] > dur + 50) return false;
+    last = sg[1];
+    return true;
+  });
+  if (!good) return { error: 'invalid_content', reason: 'segs' };
+  const mime = String(b.mime_type || ''), size = Math.floor(Number(b.size_bytes) || 0);
+  if (!WORD_AUDIO.ext[mime]) return { error: 'invalid_content', reason: 'mime_type' };
   if (size < 1024) return { error: 'invalid_content', reason: 'size' };
-  if (size > cfg[rule.bytes]) return { error: 'too_large' };
+  if (size > cfg.MAX_WORD_AUDIO_BYTES) return { error: 'too_large' };
   if (!validSha(b.sha256)) return { error: 'invalid_request', reason: 'sha256' };
-  return { number, accent: mk[2], ids, segs, dur, mime, size, voice: cleanText(b.voice, 40), model: cleanText(b.tts_model, 80) || 'unknown' };
+  return { day: Number(mk[1]), region: mk[2], voice: mk[3], ids, segs, dur, mime, size };
 }
 
 async function reserveWordAudio(env, request, cfg, who, now, key) {
   const blocked = await gate(env, cfg, who, 'reserve', now);
   if (blocked) return blocked;
-  const { body, error } = await readJson(request, 16384);
+  const { body, error } = await readJson(request, 32768);
   if (error) return fail(error);
   const v = await validWordAudio(cfg, key, body);
-  if (v.error) return fail(v.error, v.reason ? { reason: v.reason } : {});
-  const have = await getWordAudio(env, key);
-  if (have) return fail('duplicate', { audio: wordAudioPublic(have) });
+  if (v.error) return fail(v.error, { reason: v.reason });
+  if (await getWordAudio(env, key)) return fail('duplicate', { key });
   const rid = randomId('r_');
   const r = await reserve(env, cfg, {
-    sets: [['total'], [WORD_AUDIO_KEY]], bytes: v.size,
-    reservation: { reservation_id: rid, kind: 'wordaudio', master_lesson_id: '', slot_key: 'wordaudio:' + key, install_hash: who.install,
-      object_key: `shared/word-audio/${key}.${WORD_AUDIO_EXT[v.mime]}`, mime_type: v.mime, sha256: body.sha256,
-      meta: { key, number: v.number, accent: v.accent, ids: v.ids, segs: v.segs, duration_ms: v.dur, voice: v.voice, model: v.model, size: v.size, contributor: who.install } },
+    keys: ['total', WORD_AUDIO_KEY], bytes: v.size,
+    reservation: { reservation_id: rid, kind: 'wordaudio', slot_key: 'wordaudio:' + key, install_hash: who.install, object_key: `word-audio/${v.region}/${key}.${WORD_AUDIO.ext[v.mime]}`, mime_type: v.mime, sha256: body.sha256,
+      meta: { day: v.day, region: v.region, voice: v.voice, ids: v.ids, segs: v.segs, duration_ms: v.dur, size: v.size, contributor: who.install } },
   }, now);
-  if (!r.ok) {
-    if (r.error === 'slot_busy') return fail('slot_busy', { reason: 'another_upload' });
-    return fail(r.error, { reason: r.key });
-  }
+  if (!r.ok) return fail(r.error, { reason: r.key || 'another_upload' });
   return ok({ status: 'reserved', reservation_id: rid, upload_url: `/v1/library/upload/${rid}`, expires_at: now + cfg.RESERVATION_TTL_MS });
 }
 
@@ -826,27 +549,17 @@ async function publishWordAudio(env, request, cfg, who, now, key) {
   const res = await getReservation(env.DB, String(body.reservation_id || ''));
   if (!res || res.kind !== 'wordaudio' || res.slot_key !== 'wordaudio:' + key || res.install_hash !== who.install) return fail('not_found');
   if (res.state !== 'uploaded') return fail('invalid_request', { reason: 'state', state: res.state });
-  const m = JSON.parse(res.meta || '{}');
-  const db = env.DB;
+  const m = JSON.parse(res.meta || '{}'), db = env.DB;
   try {
     await db.batch([
-      db.prepare(`INSERT INTO word_audio (audio_key, plan_day, accent, learning_lang, word_ids, segs, voice, tts_model, object_key, mime_type, size_bytes, duration_ms, content_hash, quota_keys, status, contributor_hash, created_at)
-        VALUES (?, ?, ?, 'es', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`).bind(
-        key, m.number, m.accent, JSON.stringify(m.ids), JSON.stringify(m.segs), m.voice || '', m.model || '', res.object_key, res.mime_type, m.size, m.duration_ms, res.sha256, res.quota_keys, m.contributor, now),
-      db.prepare('INSERT INTO library_contributions (kind, master_lesson_id, support_lang, ref_id, contributor_hash, bytes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)').bind('word_audio', '', '', key, m.contributor, m.size, now),
-      ...commitStmts(db, res, Number(m.size) || 0, now),
-      dailyStmt(db, now, 'audio', Number(m.size) || 0),
+      db.prepare(`INSERT OR REPLACE INTO word_audio (audio_key, plan_day, accent, learning_lang, word_ids, segs, voice, object_key, mime_type, size_bytes, duration_ms, content_hash, quota_keys, status, contributor_hash, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`).bind(key, m.day, m.region, LEARNING, JSON.stringify(m.ids), JSON.stringify(m.segs), m.voice, res.object_key, res.mime_type, m.size, m.duration_ms, res.sha256, res.quota_keys, m.contributor, now),
+      ...commitStmts(db, res, Number(m.size) || 0, now), dailyStmt(db, now, 'audio', Number(m.size) || 0),
     ]);
-  } catch (e) {
-    if (/UNIQUE|PRIMARY KEY/i.test(String((e && e.message) || e))) {
-      try { await env.BUCKET.delete(res.object_key); } catch (_) {}
-      await release(env, res, now);
-      const have = await getWordAudio(env, key);
-      return fail('duplicate', have ? { audio: wordAudioPublic(have) } : { reason: 'key' });
-    }
+  } catch (_) {
     return fail('server_error', { reason: 'finalize_pending' });
   }
-  return ok({ status: 'published', audio: wordAudioPublic(await getWordAudio(env, key)) });
+  return ok({ status: 'published', key });
 }
 
 async function report(env, request, cfg, who, now) {
@@ -855,7 +568,7 @@ async function report(env, request, cfg, who, now) {
   const { body, error } = await readJson(request, 4096);
   if (error) return fail(error);
   const tt = String(body.target_type || '');
-  if (!['master', 'asset', 'audio', 'vocab'].includes(tt)) return fail('invalid_request', { reason: 'target_type' });
+  if (!['master', 'asset', 'audio', 'texts', 'word_audio'].includes(tt)) return fail('invalid_request', { reason: 'target_type' });
   const tid = cleanText(body.target_id, 160);
   const mid = cleanText(body.master_lesson_id || (tt === 'master' ? tid : ''), 100);
   const reason = String(body.reason || '');
@@ -878,54 +591,26 @@ async function report(env, request, cfg, who, now) {
   return ok({ status });
 }
 
-async function quotaView(env, cfg, locale) {
-  const budgets = localeBudgets(cfg);
-  const keys = ['total'];
-  if (locale) keys.push(localeKey(locale), `vocab:${locale}:en`);
-  else keys.push(...Object.keys(budgets).map(localeKey), WORD_AUDIO_KEY);
-  const counts = [];
-  if (locale) for (const t of Object.keys(CONTENT_TYPES)) for (const l of LEVELS) counts.push(countKey(locale, t, l));
-  const rows = await readRows(env.DB, keys.concat(counts));
+async function quotaView(env, cfg) {
+  const budgets = localeBudgets(cfg), shared = ['total', LESSON_KEY, WORD_AUDIO_KEY], locales = Object.keys(budgets).map(localeKey);
+  const counts = Object.keys(CONTENT_TYPES).flatMap((t) => LEVELS.map((l) => countKey(t, l)));
+  const rows = await readRows(env.DB, shared.concat(locales, counts));
   const view = (k) => {
-    const r = rows[k] || {};
-    const lim = limitFor(cfg, k);
-    const used = (r.used_bytes || 0), reserved = (r.reserved_bytes || 0);
-    return { used_bytes: used, reserved_bytes: reserved, limit_bytes: lim.bytes, used_count: r.used_count || 0, limit_count: lim.count, warn: lim.bytes ? (used + reserved) / lim.bytes >= cfg.WARN_RATIO : (lim.count ? ((r.used_count || 0) / lim.count >= cfg.WARN_RATIO) : false), full: lim.bytes ? used + reserved >= lim.bytes : (lim.count ? (r.used_count || 0) >= lim.count : false) };
+    const r = rows[k] || {}, lim = limitFor(cfg, k), used = (r.used_bytes || 0) + (r.reserved_bytes || 0), n = (r.used_count || 0) + (r.reserved_count || 0);
+    return lim.count ? { used: n, limit: lim.count, full: n >= lim.count } : { used_bytes: r.used_bytes || 0, reserved_bytes: r.reserved_bytes || 0, limit_bytes: lim.bytes, warn: used >= lim.bytes * cfg.WARN_RATIO, full: used >= lim.bytes };
   };
-  const out = {
-    budget: { free_plan_bytes: cfg.FREE_PLAN_R2_BYTES, other_r2_usage_bytes: cfg.OTHER_R2_USAGE_BYTES, safety_reserve_bytes: cfg.SAFETY_RESERVE_BYTES, library_budget_bytes: cfg.LIBRARY_BUDGET_BYTES, effective_budget_bytes: cfg.EFFECTIVE_BUDGET_BYTES, locale_budgets_bytes: sumLocaleBudgets(cfg) },
-    total: view('total'),
-    paused: cfg.PAUSED,
+  return {
+    budget: { free_plan_bytes: cfg.FREE_PLAN_R2_BYTES, other_r2_usage_bytes: cfg.OTHER_R2_USAGE_BYTES, effective_budget_bytes: cfg.EFFECTIVE_BUDGET_BYTES, planned_bytes: sumLocaleBudgets(cfg) },
+    total: view('total'), lessons: view(LESSON_KEY), word_audio: view(WORD_AUDIO_KEY), paused: cfg.PAUSED,
+    locales: Object.fromEntries(Object.keys(budgets).map((l) => [l, { tier: localeTier(l), ...view(localeKey(l)) }])),
+    levels: Object.fromEntries(Object.keys(CONTENT_TYPES).map((t) => [t, Object.fromEntries(LEVELS.map((l) => [l, view(countKey(t, l))]))])),
   };
-  if (locale) {
-    out.locale = { code: locale, tier: localeTier(locale), storage: view(localeKey(locale)), vocab: view(`vocab:${locale}:en`) };
-    out.cefr = {};
-    for (const t of Object.keys(CONTENT_TYPES)) {
-      out.cefr[t] = {};
-      for (const l of LEVELS) { const v = view(countKey(locale, t, l)); out.cefr[t][l] = { used: v.used_count, limit: v.limit_count, full: v.limit_count === 0 || v.full }; }
-    }
-  } else {
-    out.locales = {};
-    for (const l of Object.keys(budgets)) out.locales[l] = { tier: localeTier(l), ...view(localeKey(l)) };
-    out.theoretical_max_items_per_locale = theoreticalMaxItems(cfg.QUOTAS);
-    out.word_audio = view(WORD_AUDIO_KEY);
-  }
-  return ok(out);
 }
 
 function configView(cfg) {
   return ok({
-    content_types: Object.keys(CONTENT_TYPES),
-    resources: RESOURCES,
-    levels: LEVELS,
-    locales: LOCALES,
-    learning_langs: LEARNING_LANGS,
-    limits: { max_master_bytes: cfg.MAX_MASTER_BYTES, max_image_bytes: cfg.MAX_IMAGE_BYTES, max_audio_bytes: cfg.MAX_AUDIO_BYTES, max_timeline_bytes: cfg.MAX_TIMELINE_BYTES, reservation_ttl_ms: cfg.RESERVATION_TTL_MS, min_quality: MIN_QUALITY },
-    image_mime: IMAGE_MIME,
-    audio_mime: AUDIO_MIME,
-    locale_budgets: localeBudgets(cfg),
-    libraries: 'per_locale',
-    paused: cfg.PAUSED,
+    service: 'vozneli-community-library', learning_langs: LEARNING_LANGS, target_locales: TARGET_LOCALES, content_types: Object.keys(CONTENT_TYPES), resources: RESOURCES, levels: LEVELS,
+    limits: { max_master_bytes: cfg.MAX_MASTER_BYTES, max_image_bytes: cfg.MAX_IMAGE_BYTES, max_audio_bytes: cfg.MAX_AUDIO_BYTES, max_word_audio_bytes: cfg.MAX_WORD_AUDIO_BYTES }, paused: cfg.PAUSED,
   }, 200, { 'cache-control': 'public, max-age=3600' });
 }
 
@@ -946,74 +631,59 @@ async function removeObjects(env, keys) {
   }
 }
 
-export async function removeMaster(env, row, now) {
-  const db = env.DB;
-  let freed = 0;
-  const keys = [];
-  const versions = [];
-  for (let v = 1; v <= row.content_version; v++) versions.push(`global/masters/${row.master_lesson_id}/v${v}/content.json`);
-  keys.push(...versions);
-  const stmts = [db.prepare("UPDATE master_lessons SET status = 'removed', updated_at = ? WHERE master_lesson_id = ?").bind(now, row.master_lesson_id), ...freeStmts(db, row.quota_keys, row.count_key, row.size_bytes, now)];
-  freed += row.size_bytes;
-  const assets = await db.prepare("SELECT * FROM master_assets WHERE master_lesson_id = ? AND status = 'published'").bind(row.master_lesson_id).all();
-  for (const a of assets.results || []) { stmts.push(db.prepare("UPDATE master_assets SET status = 'removed' WHERE asset_id = ?").bind(a.asset_id), ...freeStmts(db, a.quota_keys, '', a.size_bytes, now)); keys.push(a.object_key); freed += a.size_bytes; }
-  const audio = await db.prepare("SELECT * FROM localized_audio WHERE master_lesson_id = ? AND status = 'published'").bind(row.master_lesson_id).all();
-  for (const x of audio.results || []) { stmts.push(db.prepare("UPDATE localized_audio SET status = 'removed' WHERE audio_id = ?").bind(x.audio_id), ...freeStmts(db, x.quota_keys, '', x.size_bytes + x.timeline_bytes, now)); keys.push(x.object_key, x.timeline_key); freed += x.size_bytes + x.timeline_bytes; }
-  stmts.push(db.prepare('DELETE FROM master_search WHERE master_lesson_id = ?').bind(row.master_lesson_id));
+async function removeLesson(env, row, now) {
+  const db = env.DB, id = row.master_lesson_id, keys = [row.object_key], stmts = [db.prepare("UPDATE master_lessons SET status = 'removed', updated_at = ? WHERE master_lesson_id = ?").bind(now, id), ...freeStmts(db, row.quota_keys, row.count_key, row.size_bytes, now)];
+  let freed = row.size_bytes;
+  for (const [table, idCol, cols] of [['localized_lessons', 'localization_id', ['localized_content_key']], ['master_assets', 'asset_id', ['object_key']], ['localized_audio', 'audio_id', ['object_key', 'timeline_key']]]) {
+    const r = await db.prepare(`SELECT * FROM ${table} WHERE master_lesson_id = ? AND status = 'published'`).bind(id).all();
+    for (const x of r.results || []) {
+      const size = x.size_bytes + (x.timeline_bytes || 0);
+      stmts.push(db.prepare(`UPDATE ${table} SET status = 'removed' WHERE ${idCol} = ?`).bind(x[idCol]), ...freeStmts(db, x.quota_keys, '', size, now));
+      keys.push(...cols.map((c) => x[c])); freed += size;
+    }
+  }
+  stmts.push(db.prepare('DELETE FROM master_search WHERE master_lesson_id = ?').bind(id));
   await db.batch(stmts);
   await removeObjects(env, keys);
   return freed;
 }
 
+const REMOVABLE = {
+  asset: ['master_assets', 'asset_id', ['object_key']], audio: ['localized_audio', 'audio_id', ['object_key', 'timeline_key']],
+  texts: ['localized_lessons', 'localization_id', ['localized_content_key']], word_audio: ['word_audio', 'audio_key', ['object_key']],
+};
+
 async function moderate(env, request, now) {
   const { body, error } = await readJson(request, 4096);
   if (error) return fail(error);
-  const action = String(body.action || '');
-  const tt = String(body.target_type || '');
-  const tid = String(body.target_id || '');
-  const note = cleanText(body.note, 300);
-  const db = env.DB;
-  let freed = 0, result = '';
-  if (tt === 'master') {
-    const row = await getMaster(env, tid);
+  const action = String(body.action || ''), type = String(body.target_type || ''), id = String(body.target_id || ''), db = env.DB;
+  let freed = 0, status = 'removed';
+  if (type === 'master') {
+    const row = await getLesson(env, id);
     if (!row) return fail('not_found');
-    if (action === 'hide') { await db.prepare("UPDATE master_lessons SET status = 'hidden', updated_at = ? WHERE master_lesson_id = ? AND status <> 'removed'").bind(now, tid).run(); result = 'hidden'; }
-    else if (action === 'restore') { await db.prepare("UPDATE master_lessons SET status = 'published', updated_at = ? WHERE master_lesson_id = ? AND status <> 'removed'").bind(now, tid).run(); await db.prepare("UPDATE library_reports SET status = 'dismissed' WHERE master_lesson_id = ? AND status = 'open'").bind(tid).run(); result = 'published'; }
-    else if (action === 'remove') { if (row.status === 'removed') return ok({ status: 'removed', bytes_freed: 0 }); freed = await removeMaster(env, row, now); await db.prepare("UPDATE library_reports SET status = 'resolved' WHERE master_lesson_id = ?").bind(tid).run(); result = 'removed'; }
-    else return fail('invalid_request', { reason: 'action' });
-  } else if (tt === 'asset') {
-    const a = await db.prepare("SELECT * FROM master_assets WHERE asset_id = ? AND status = 'published'").bind(tid).first();
-    if (!a) return fail('not_found');
+    if (!['hide', 'restore', 'remove'].includes(action)) return fail('invalid_request', { reason: 'action' });
+    if (row.status !== 'removed') {
+      if (action === 'remove') freed = await removeLesson(env, row, now);
+      else { status = action === 'hide' ? 'hidden' : 'published'; await db.prepare('UPDATE master_lessons SET status = ?, updated_at = ? WHERE master_lesson_id = ?').bind(status, now, id).run(); }
+      if (action !== 'hide') await db.prepare("UPDATE library_reports SET status = ? WHERE master_lesson_id = ? AND status = 'open'").bind(action === 'remove' ? 'resolved' : 'dismissed', id).run();
+    }
+  } else if (REMOVABLE[type]) {
     if (action !== 'remove') return fail('invalid_request', { reason: 'action' });
-    await db.batch([db.prepare("UPDATE master_assets SET status = 'removed' WHERE asset_id = ?").bind(tid), db.prepare('UPDATE master_lessons SET image_count = MAX(0, image_count - 1), asset_manifest_version = asset_manifest_version + 1, updated_at = ? WHERE master_lesson_id = ?').bind(now, a.master_lesson_id), ...freeStmts(db, a.quota_keys, '', a.size_bytes, now)]);
-    await removeObjects(env, [a.object_key]);
-    freed = a.size_bytes; result = 'removed';
-  } else if (tt === 'audio') {
-    const x = await db.prepare("SELECT * FROM localized_audio WHERE audio_id = ? AND status = 'published'").bind(tid).first();
+    const [table, idCol, cols] = REMOVABLE[type];
+    const x = await db.prepare(`SELECT * FROM ${table} WHERE ${idCol} = ? AND status = 'published'`).bind(id).first();
     if (!x) return fail('not_found');
-    if (action !== 'remove') return fail('invalid_request', { reason: 'action' });
-    await db.batch([db.prepare("UPDATE localized_audio SET status = 'removed' WHERE audio_id = ?").bind(tid), ...freeStmts(db, x.quota_keys, '', x.size_bytes + x.timeline_bytes, now)]);
-    await removeObjects(env, [x.object_key, x.timeline_key]);
-    freed = x.size_bytes + x.timeline_bytes; result = 'removed';
-  } else if (tt === 'word_audio') {
-    const x = await getWordAudio(env, tid);
-    if (!x) return fail('not_found');
-    if (action !== 'remove') return fail('invalid_request', { reason: 'action' });
-    await db.batch([db.prepare("UPDATE word_audio SET status = 'removed' WHERE audio_key = ?").bind(tid), ...freeStmts(db, x.quota_keys, '', x.size_bytes, now)]);
-    await removeObjects(env, [x.object_key]);
-    freed = x.size_bytes; result = 'removed';
-  } else if (tt === 'vocab') {
-    const x = await db.prepare("SELECT * FROM localized_vocab WHERE vocab_id = ? AND status = 'published'").bind(tid).first();
-    if (!x) return fail('not_found');
-    await db.batch([db.prepare("UPDATE localized_vocab SET status = 'removed' WHERE vocab_id = ?").bind(tid), ...freeStmts(db, x.quota_keys, x.count_key, x.size_bytes, now)]);
-    await removeObjects(env, [x.object_key]);
-    freed = x.size_bytes; result = 'removed';
+    freed = x.size_bytes + (x.timeline_bytes || 0);
+    const stmts = [db.prepare(`UPDATE ${table} SET status = 'removed' WHERE ${idCol} = ?`).bind(id), ...freeStmts(db, x.quota_keys, '', freed, now)];
+    if (type === 'asset') stmts.push(db.prepare('UPDATE master_lessons SET image_count = MAX(0, image_count - 1), asset_manifest_version = asset_manifest_version + 1, updated_at = ? WHERE master_lesson_id = ?').bind(now, x.master_lesson_id));
+    if (type === 'texts') stmts.push(db.prepare('DELETE FROM localized_lessons WHERE localization_id = ?').bind(id), db.prepare('DELETE FROM master_search WHERE master_lesson_id = ? AND support_lang = ?').bind(x.master_lesson_id, x.support_lang));
+    await db.batch(stmts);
+    await removeObjects(env, cols.map((c) => x[c]));
   } else return fail('invalid_request', { reason: 'target_type' });
-  await db.prepare('INSERT INTO library_moderation_log (action, target_type, target_id, note, actor, bytes_freed, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(action, tt, tid, note, 'admin', freed, now).run();
-  return ok({ status: result, bytes_freed: freed });
+  await db.prepare('INSERT INTO library_moderation_log (action, target_type, target_id, note, actor, bytes_freed, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(action, type, id, cleanText(body.note, 300), 'admin', freed, now).run();
+  return ok({ status, bytes_freed: freed });
 }
 
-const SETTABLE = ['OTHER_R2_USAGE_BYTES', 'LIBRARY_BUDGET_BYTES', 'WORD_AUDIO_BUDGET_BYTES', 'SAFETY_RESERVE_BYTES', 'LOCALE_BUDGET_MAIN_BYTES', 'LOCALE_BUDGET_FULL_BYTES', 'LOCALE_BUDGET_PARTIAL_BYTES', 'D1_DAILY_WRITE_BUDGET', 'LOCALE_CAPS', 'PAUSED', 'CEFR_QUOTAS_JSON'];
+const SETTABLE = ['OTHER_R2_USAGE_BYTES', 'LIBRARY_BUDGET_BYTES', 'LESSON_BUDGET_BYTES', 'WORD_AUDIO_BUDGET_BYTES', 'SAFETY_RESERVE_BYTES', 'LOCALE_BUDGET_MAIN_BYTES', 'LOCALE_BUDGET_FULL_BYTES', 'LOCALE_BUDGET_PARTIAL_BYTES', 'D1_DAILY_WRITE_BUDGET', 'LOCALE_CAPS', 'PAUSED', 'CEFR_QUOTAS_JSON'];
 
 async function adminSettings(env, request, now) {
   const { body, error } = await readJson(request, 16384);
@@ -1038,25 +708,17 @@ async function adminSettings(env, request, now) {
 }
 
 async function adminUsage(env, cfg, now) {
-  const q = await quotaView(env, cfg, '');
-  const data = await q.json();
+  const data = await quotaView(env, cfg);
   const daily = await env.DB.prepare('SELECT * FROM library_daily ORDER BY day DESC LIMIT 14').all();
-  const perLocale = await env.DB.prepare("SELECT source_support_lang AS locale, COUNT(*) AS n FROM master_lessons WHERE status = 'published' GROUP BY source_support_lang").all();
-  const stats = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM master_lessons WHERE status = 'published') AS masters, (SELECT COUNT(*) FROM master_assets WHERE status = 'published') AS images, (SELECT COUNT(*) FROM localized_audio WHERE status = 'published') AS audio, (SELECT COUNT(*) FROM localized_vocab WHERE status = 'published') AS vocab, (SELECT COUNT(*) FROM library_reservations WHERE state IN ('reserved', 'uploading', 'uploaded')) AS active_reservations, (SELECT COUNT(*) FROM library_reports WHERE status = 'open') AS open_reports").first();
-  const today = (daily.results || []).find((d) => d.day === dayKey(now)) || { writes: 0 };
-  const warnings = [];
+  const stats = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM master_lessons WHERE status = 'published') AS lessons, (SELECT COUNT(*) FROM localized_lessons WHERE status = 'published') AS texts, (SELECT COUNT(*) FROM master_assets WHERE status = 'published') AS images, (SELECT COUNT(*) FROM localized_audio WHERE status = 'published') AS audio, (SELECT COUNT(*) FROM word_audio WHERE status = 'published') AS word_audio, (SELECT COUNT(*) FROM library_reservations WHERE state IN ('reserved', 'uploading', 'uploaded')) AS active_reservations, (SELECT COUNT(*) FROM library_reports WHERE status = 'open') AS open_reports").first();
+  const today = (daily.results || []).find((d) => d.day === dayKey(now)) || { writes: 0 }, d1 = Number(cfg.settings.d1_size_bytes) || 0, warnings = [];
   if (data.total.warn) warnings.push('r2_total_near_limit');
+  if (data.lessons.warn) warnings.push('lessons_near_limit');
   for (const [l, v] of Object.entries(data.locales)) if (v.warn) warnings.push('locale_near_limit:' + l);
   if (sumLocaleBudgets(cfg) > cfg.EFFECTIVE_BUDGET_BYTES) warnings.push('locale_budgets_exceed_total');
   if (today.writes >= cfg.D1_DAILY_WRITE_BUDGET * cfg.WARN_RATIO) warnings.push('d1_writes_near_daily_budget');
-  const d1 = Number(cfg.settings.d1_size_bytes) || 0;
   if (d1 >= cfg.D1_BUDGET_BYTES * cfg.WARN_RATIO) warnings.push('d1_size_near_budget');
-  return ok({
-    ...data, stats, daily: daily.results || [], lessons_per_locale: perLocale.results || [], d1_size_bytes: d1, d1_budget_bytes: cfg.D1_BUDGET_BYTES,
-    r2_measured_bytes: Number(cfg.settings.r2_measured_bytes) || null, r2_drift_bytes: Number(cfg.settings.r2_drift_bytes) || 0,
-    free_plan: { r2_storage_bytes: cfg.FREE_PLAN_R2_BYTES, r2_class_a_month: 1000000, r2_class_b_month: 10000000, d1_rows_read_day: 5000000, d1_rows_written_day: 100000, d1_db_bytes: 500000000, workers_requests_day: 100000, workers_cpu_ms: 10 },
-    warnings,
-  });
+  return ok({ ...data, stats, daily: daily.results || [], d1_size_bytes: d1, d1_budget_bytes: cfg.D1_BUDGET_BYTES, r2_measured_bytes: Number(cfg.settings.r2_measured_bytes) || null, r2_drift_bytes: Number(cfg.settings.r2_drift_bytes) || 0, warnings });
 }
 
 async function adminReports(env, url) {
@@ -1065,16 +727,12 @@ async function adminReports(env, url) {
   return ok({ reports: r.results || [] });
 }
 
-export async function handle(request, env, now = Date.now(), ctx = null) {
+export async function handle(request, env, now = Date.now()) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-  const url = new URL(request.url);
-  const path = url.pathname.replace(/\/+$/, '') || '/';
-  if (path === '/' || path === '/health') return ok({ service: 'eat-community-library', db: !!env.DB, bucket: !!env.BUCKET, salt: !!env.INSTALL_SALT, admin: String(env.ADMIN_TOKEN || '').length >= 24 });
+  const url = new URL(request.url), path = url.pathname.replace(/\/+$/, '') || '/', m = request.method;
+  if (path === '/' || path === '/health') return ok({ service: 'vozneli-community-library', db: !!env.DB, bucket: !!env.BUCKET, salt: !!env.INSTALL_SALT, admin: String(env.ADMIN_TOKEN || '').length >= 24 });
   if (!env.DB || !env.BUCKET) return fail('server_error', { reason: 'bindings' });
-  const cfg = await configFor(env);
-  const who = await identity(request, env);
-  const seg = path.split('/').filter(Boolean).map(decodeURIComponent);
-  const m = request.method;
+  const cfg = await configFor(env), who = await identity(request, env), seg = path.split('/').filter(Boolean).map(decodeURIComponent);
   if (seg[0] === 'v1' && seg[1] === 'admin') {
     if (!(await isAdmin(request, env))) return fail('forbidden');
     if (m === 'GET' && seg[2] === 'usage') return adminUsage(env, cfg, now);
@@ -1085,63 +743,39 @@ export async function handle(request, env, now = Date.now(), ctx = null) {
     return fail('not_found');
   }
   if (seg[0] !== 'v1' || seg[1] !== 'library') return fail('not_found');
-  const s = seg.slice(2);
-  if (m === 'GET' && s[0] === 'config' && s.length === 1) return configView(cfg);
-  if (m === 'GET' && s[0] === 'quota' && s.length === 1) return quotaView(env, cfg, isLocale(url.searchParams.get('locale') || '') ? url.searchParams.get('locale') : '');
-  if (m === 'POST' && s[0] === 'report' && s.length === 1) return report(env, request, cfg, who, now);
-  if (s[0] === 'upload' && s[1]) {
-    if (m === 'PUT' && s.length === 2) return upload(env, request, cfg, who, now, s[1]);
-    if (m === 'POST' && s[2] === 'cancel') return cancelUpload(env, cfg, who, now, s[1]);
-  }
-  if (m === 'GET' && s[0] === 'blob' && s.length === 3) return blob(env, request, s[1], s[2]);
-  if (s[0] === 'wordaudio' && s.length === 1 && m === 'GET') return topicAudioIndex(env);
-  if (s[0] === 'wordaudio' && s[1]) {
-    if (m === 'GET' && s.length === 2) return wordAudioDetail(env, s[1]);
-    if (m === 'POST' && s[2] === 'reserve' && s.length === 3) return idempotent(env, request, who, 'word_audio_reserve', now, () => reserveWordAudio(env, request, cfg, who, now, s[1]));
-    if (m === 'POST' && s[2] === 'publish' && s.length === 3) return idempotent(env, request, who, 'word_audio', now, () => publishWordAudio(env, request, cfg, who, now, s[1]));
+  const s = seg.slice(2), n = s.length, once = (op, fn) => idempotent(env, request, who, op, now, fn);
+  if (m === 'GET') {
+    if (s[0] === 'config' && n === 1) return configView(cfg);
+    if (s[0] === 'quota' && n === 1) return ok(await quotaView(env, cfg));
+    if (s[0] === 'lessons' && n === 1) return search(env, url);
+    if (s[0] === 'lessons' && n === 2) return lessonDetail(env, request, url, s[1]);
+    if (s[0] === 'blob' && n === 3) return blob(env, request, s[1], s[2]);
+    if (s[0] === 'wordaudio' && n === 2) return wordAudioDetail(env, s[1]);
     return fail('not_found');
   }
-  if (s[0] === 'master') {
-    if (m === 'POST' && s[1] === 'publish' && s.length === 2) return idempotent(env, request, who, 'master', now, () => publishMaster(env, request, cfg, who, now));
-    if (m === 'GET' && s[1] === 'search' && s.length === 2) return search(env, url, cfg);
-    const id = s[1] || '';
-    if (m === 'GET' && s.length === 2) return masterDetail(env, id);
-    if (m === 'GET' && s[2] === 'manifest') return manifest(env, request, url, id);
-    if (m === 'GET' && s[2] === 'assets') { const row = await getMaster(env, id); if (!visible(row)) return fail('not_found'); const mf = await manifestFor(env, row, ''); return ok({ assets: mf.assets, asset_manifest_version: row.asset_manifest_version }); }
-    if (m === 'POST' && s[2] === 'assets' && s[3] === 'reserve') return idempotent(env, request, who, 'asset_reserve', now, () => reserveAsset(env, request, cfg, who, now, id));
-    if (m === 'POST' && s[2] === 'assets' && s[3] === 'contribute') return idempotent(env, request, who, 'asset', now, () => contributeAsset(env, request, cfg, who, now, id));
-    if (m === 'POST' && s[2] === 'download') return download(env, cfg, who, now, id);
-    if (m === 'POST' && s[2] === 'revise') return idempotent(env, request, who, 'revise', now, () => reviseMaster(env, request, cfg, who, now, id));
-    return fail('not_found');
-  }
-  const locale = s[0];
-  if (!isLocale(locale)) return fail('invalid_locale');
-  if (m === 'GET' && s[1] === 'quota' && s.length === 2) return quotaView(env, cfg, locale);
-  if (m === 'POST' && s[1] === 'random' && s.length === 2) return randomPick(env, request, cfg, locale);
-  if (s[1] === 'vocab' && s.length === 2) {
-    if (m === 'GET') return getVocab(env, url, locale);
-    if (m === 'POST') return idempotent(env, request, who, 'vocab', now, () => publishVocab(env, request, cfg, who, now, locale));
-  }
-  if (s[1] === 'lessons' && s[2]) {
-    const id = s[2];
-    if (m === 'GET' && s.length === 3) return localeLesson(env, request, url, locale, id);
-    if (s[3] === 'audio') {
-      if (m === 'GET' && s.length === 4) return listAudio(env, locale, id);
-      if (m === 'POST' && s[4] === 'reserve') return idempotent(env, request, who, 'audio_reserve', now, () => reserveAudio(env, request, cfg, who, now, locale, id));
-      if (m === 'POST' && s[4] === 'publish') return idempotent(env, request, who, 'audio', now, () => publishAudio(env, request, cfg, who, now, locale, id));
-    }
-  }
+  if (m === 'PUT' && s[0] === 'upload' && n === 2) return upload(env, request, cfg, who, now, s[1]);
+  if (m !== 'POST') return fail('not_found');
+  if (s[0] === 'upload' && s[2] === 'cancel' && n === 3) return cancelUpload(env, cfg, who, now, s[1]);
+  if (s[0] === 'report' && n === 1) return report(env, request, cfg, who, now);
+  if (s[0] === 'wordaudio' && s[2] === 'reserve' && n === 3) return once('word_audio_reserve', () => reserveWordAudio(env, request, cfg, who, now, s[1]));
+  if (s[0] === 'wordaudio' && s[2] === 'publish' && n === 3) return once('word_audio', () => publishWordAudio(env, request, cfg, who, now, s[1]));
+  if (s[0] !== 'lessons') return fail('not_found');
+  if (n === 1) return once('master', () => publishLesson(env, request, cfg, who, now));
+  if (s[2] === 'texts' && n === 3) return once('texts', () => postTexts(env, request, cfg, who, now, s[1]));
+  if (s[2] === 'withdraw' && n === 3) return withdraw(env, who, now, s[1]);
+  if (s[2] === 'assets' && s[3] === 'reserve' && n === 4) return once('asset_reserve', () => reserveAsset(env, request, cfg, who, now, s[1]));
+  if (s[2] === 'assets' && s[3] === 'contribute' && n === 4) return once('asset', () => contributeAsset(env, request, cfg, who, now, s[1]));
+  if (s[2] === 'audio' && s[4] === 'reserve' && n === 5) return once('audio_reserve', () => reserveAudio(env, request, cfg, who, now, s[1], s[3]));
+  if (s[2] === 'audio' && s[4] === 'publish' && n === 5) return once('audio', () => publishAudio(env, request, cfg, who, now, s[1], s[3]));
   return fail('not_found');
 }
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     try {
-      return await handle(request, env, Date.now(), ctx);
+      return await handle(request, env, Date.now());
     } catch (e) {
-      const msg = String((e && e.message) || e);
-      if (/D1_ERROR|daily|limit exceeded/i.test(msg)) return fail('daily_limit', { reason: 'd1' });
-      return fail('server_error');
+      return fail(/D1_ERROR|daily|limit exceeded/i.test(String((e && e.message) || e)) ? 'daily_limit' : 'server_error');
     }
   },
   async scheduled(event, env, ctx) {

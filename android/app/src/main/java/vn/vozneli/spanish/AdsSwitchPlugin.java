@@ -14,7 +14,7 @@ public class AdsSwitchPlugin extends Plugin {
     @PluginMethod
     public void getState(PluginCall call) {
         JSObject ret = new JSObject();
-        ret.put("enabled", false);
+        ret.put("enabled", getContext().getResources().getBoolean(R.bool.ads_enabled));
         ret.put("debug", (getContext().getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0);
         call.resolve(ret);
     }

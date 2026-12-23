@@ -68,11 +68,11 @@ function makeApp() {
   const r2 = await p2;
   check(r2 && r2.result && r2.result.ok === 1 && clock.timers.size === before, 'phản hồi kịp → resolve và hủy hẹn giờ');
 
-  Server.http({ method: 'GET', url: '/api/v6/state' }).catch(() => {});
+  Server.http({ method: 'GET', url: '/api/words/state' }).catch(() => {});
   check([...clock.timers.values()].pop().ms === 180000, 'http mặc định 180 s');
   Server.http({ method: 'POST', url: '/api/vip/lesson/submit' }).catch(() => {});
   check([...clock.timers.values()].pop().ms === 300000, 'API tạo bài (/api/vip/lesson/submit) được 300 s');
-  Server.http({ method: 'POST', url: '/api/v6/word/abc/enrich' }).catch(() => {});
+  Server.http({ method: 'POST', url: '/api/words/audio/part' }).catch(() => {});
   check([...clock.timers.values()].pop().ms === 300000, 'API AI 6000 từ (/enrich) được 300 s');
   Server.update({ kind: 'message', text: 'hi' }).catch(() => {});
   check([...clock.timers.values()].pop().ms === 300000, 'update (tin chat/lệnh có AI) 300 s');

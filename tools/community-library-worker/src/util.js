@@ -16,6 +16,7 @@ export function json(obj, status = 200, extra = {}) {
 export const STATUS = {
   duplicate: 409,
   already_filled: 409,
+  version_conflict: 409,
   slot_busy: 409,
   published: 200,
   quota_full: 507,
@@ -23,14 +24,11 @@ export const STATUS = {
   level_quota_full: 507,
   locale_quota_full: 507,
   audio_quota_full: 507,
-  image_quota_full: 507,
   invalid_content: 400,
   invalid_locale: 400,
   invalid_request: 400,
   too_large: 413,
   pending_review: 409,
-  missing_image: 404,
-  missing_audio: 404,
   not_found: 404,
   forbidden: 403,
   rate_limited: 429,
@@ -68,44 +66,28 @@ export function randomId(prefix = '') {
   return prefix + [...a].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export function slug(s, max = 24) {
-  const t = String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase()
-    .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, max).replace(/_+$/g, '');
-  return t || 'general';
+export function spanishText(doc) {
+  const parts = [doc.title && doc.title.es, doc.goal && doc.goal.es];
+  for (const s of doc.segments || []) if (s.kind === 'dialogue') parts.push(s.text);
+  for (const w of doc.glossary || []) parts.push(w.text);
+  for (const i of Object.values(doc.items || {})) parts.push(...(i.choices || []), i.model, ...(i.accept || []));
+  for (const n of Object.values((doc.roleplay && doc.roleplay.nodes) || {})) parts.push(n.say);
+  return parts.filter((x) => typeof x === 'string').join(' ');
 }
 
-export function isSupportKey(k) {
-  return typeof k === 'string' && /_vi$/.test(k);
+const COMMON = {
+  es: 'no a o si ha el la los las un una de del que y en es por para con su se lo al como más pero muy sí mi me te le hay está están estoy soy qué cómo dónde cuánto cuándo quién este esta esto usted gracias favor buenos buenas días tardes hola aquí también quiero quisiera puedo tengo tiene son vale claro bien',
+  en: 'the an and of to in is are was were it you your i my we she they this that these those for with on at be have do does did not can could would should will what where when how who which please thanks thank hello yes there here from about just want need like okay sure',
+};
+const BAG = Object.fromEntries(Object.entries(COMMON).map(([k, v]) => [k, new Set(v.split(' '))]));
+
+export function isSpanish(text) {
+  const words = String(text || '').toLowerCase().normalize('NFC').match(/[\p{L}]+/gu) || [];
+  const n = (k) => words.filter((w) => BAG[k].has(w)).length;
+  return words.length >= 20 && n('es') >= words.length * 0.12 && n('es') > n('en') * 3;
 }
 
-export function localizablePaths(doc) {
-  const out = {};
-  const walk = (v, path, inSupport) => {
-    if (typeof v === 'string') {
-      if (inSupport && v.trim()) out[path] = v;
-      return;
-    }
-    if (Array.isArray(v)) { v.forEach((x, i) => walk(x, path ? path + '.' + i : String(i), inSupport)); return; }
-    if (v && typeof v === 'object') {
-      for (const k of Object.keys(v)) walk(v[k], path ? path + '.' + k : k, inSupport || isSupportKey(k));
-    }
-  };
-  walk(doc, '', false);
-  return out;
-}
-
-export function learningText(doc) {
-  const parts = [];
-  const walk = (v, inSupport) => {
-    if (typeof v === 'string') { if (!inSupport) parts.push(v); return; }
-    if (Array.isArray(v)) { v.forEach((x) => walk(x, inSupport)); return; }
-    if (v && typeof v === 'object') for (const k of Object.keys(v)) walk(v[k], inSupport || isSupportKey(k));
-  };
-  walk(doc, false);
-  return parts.join(' ');
-}
-
-const STOP = new Set(['the', 'a', 'an', 'and', 'or', 'to', 'of', 'in', 'on', 'at', 'is', 'are', 'i', 'you', 'it', 'for', 'with', 'be', 'this', 'that', 'do', 'can', 'my', 'your', 'we', 'he', 'she', 'they']);
+const STOP = new Set('el la los las un una de del que y en es por para con su se lo al a o no me te le sí si'.split(' '));
 
 function fnv(str, seed) {
   let h = seed >>> 0;
@@ -114,7 +96,7 @@ function fnv(str, seed) {
 }
 
 export function simhash(text) {
-  const words = String(text || '').toLowerCase().match(/[a-z']{2,}/g) || [];
+  const words = String(text || '').toLowerCase().normalize('NFC').match(/[\p{L}]{2,}/gu) || [];
   const toks = words.filter((w) => !STOP.has(w));
   const feats = new Map();
   for (let i = 0; i < toks.length; i++) {
@@ -200,10 +182,8 @@ export function scriptOk(locale, script, values, minLen = 4) {
     const hit = list.filter((v) => rx.test(v)).length;
     if (hit / list.length < 0.6) return { ok: false, reason: 'wrong_script' };
   }
-  if (locale !== 'vi') {
-    const vi = list.filter((v) => VI_MARKS.test(v)).length;
-    if (vi / list.length > 0.2) return { ok: false, reason: 'mixed_language' };
-  }
+  const vi = list.filter((v) => VI_MARKS.test(v)).length / list.length;
+  if (locale === 'vi' ? vi < 0.5 : vi > 0.2) return { ok: false, reason: 'mixed_language' };
   return { ok: true };
 }
 

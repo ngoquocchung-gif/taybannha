@@ -58,19 +58,18 @@ def raw(sql, args=()):
 
 
 def reinit():
-    from system import teacher_memory, learning_hub, vocab6000
+    from system import teacher_memory, learning_hub, words
     learner._DB_INITIALIZED = False
     teacher_memory._SCHEMA_READY = False
     learning_hub._SCHEMA_READY = False
-    vocab6000._INIT = False
     learner.init_db()
-    vocab6000.init_db()
+    words.init_db()
 
 
 print('\n— Database / migration')
 learner.init_db()
-from system import learning_hub as hub, vocab6000 as v6, teacher_memory as tm
-v6.init_db()
+from system import learning_hub as hub, words, teacher_memory as tm
+words.init_db()
 learner.get_student(U)
 tables = {r['name'] for r in raw("SELECT name FROM sqlite_master WHERE type='table'")}
 NEW = {'learning_activity_events', 'learning_module_state', 'learning_plans', 'learning_plan_tasks', 'learning_plan_settings'}
@@ -94,7 +93,7 @@ reinit(); reinit()
 check(schema_sql() == s1, 'chạy migration thêm 2 lần: schema giống hệt (không nhân bản bảng/index)')
 hub.ensure_schema(); hub.ensure_schema()
 check(schema_sql() == s1, 'ensure_schema() gọi nhiều lần không lỗi, không đổi schema')
-check(not re.search(r'DROP|ALTER\s+TABLE\s+\w+\s+(RENAME|DROP)|DELETE\s+FROM\s+(students|vocab|v6_|skill_)', hub.SCHEMA, re.I),
+check(not re.search(r'DROP|ALTER\s+TABLE\s+\w+\s+(RENAME|DROP)|DELETE\s+FROM\s+(students|vocab|words_|skill_)', hub.SCHEMA, re.I),
       'SCHEMA mới không có lệnh phá hủy (DROP/RENAME/DELETE bảng cũ)')
 
 print('\n— Event ingestion')
@@ -154,9 +153,9 @@ finally:
     hub._link_event_to_task = orig
 
 print('\n— Review Center')
-raw('INSERT OR REPLACE INTO v6_progress(chat_id,word_id,reviews,next_review,interval_days,updated_at) VALUES(?,?,?,?,?,?)', (U, 'w1', 2, now - 86400 * 2, 1, now))
-raw('INSERT OR REPLACE INTO v6_progress(chat_id,word_id,reviews,next_review,interval_days,updated_at) VALUES(?,?,?,?,?,?)', (U, 'w2', 1, now - 60, 1, now))
-raw('INSERT OR REPLACE INTO v6_progress(chat_id,word_id,reviews,next_review,interval_days,updated_at) VALUES(?,?,?,?,?,?)', (U, 'w3', 1, now + 86400, 1, now))
+raw('INSERT OR REPLACE INTO words_progress(chat_id,word_id,reviews,next_review,interval_days) VALUES(?,?,?,?,?)', (U, 'w-hola', 2, now - 86400 * 2, 1))
+raw('INSERT OR REPLACE INTO words_progress(chat_id,word_id,reviews,next_review,interval_days) VALUES(?,?,?,?,?)', (U, 'w-adios', 1, now - 60, 1))
+raw('INSERT OR REPLACE INTO words_progress(chat_id,word_id,reviews,next_review,interval_days) VALUES(?,?,?,?,?)', (U, 'w-agua', 1, now + 86400, 1))
 hub.save_module_state(U, 'grammar', {'items': [
     {'id': 'g-a1-be', 'title': 'Động từ to be', 'level': 'A1', 'm': 60, 'next': (now - 86400) * 1000, 'last': (now - 3 * 86400) * 1000, 'n': 2},
     {'id': 'g-a2-past', 'title': 'Quá khứ đơn', 'level': 'A2', 'm': 30, 'next': (now + 3 * 86400) * 1000, 'last': now * 1000, 'n': 1},
@@ -165,26 +164,26 @@ raw("INSERT INTO mistake_patterns(chat_id,pattern_key,label,error_type,occurrenc
     "VALUES(?,?,?,?,?,?,?,?,?)", (U, 'th-sound', 'Âm /θ/', 'pronunciation', 4, 'active', now - 100, '', ''))
 raw("INSERT INTO lesson_review_queue(chat_id,lesson_id,skill,topic,reason,priority,due_at,status,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
     (U, 0, 'listening', 'x', 'wrong_answer', 50, now - 10, 'due', now - 3600))
-srs_before = (raw('SELECT word_id,next_review,interval_days FROM v6_progress ORDER BY word_id'), raw('SELECT word,next_review FROM vocab'),
+srs_before = (raw('SELECT word_id,next_review,interval_days FROM words_progress ORDER BY word_id'), raw('SELECT word,next_review FROM vocab'),
               raw('SELECT id,next_review_at FROM mistake_patterns'))
 q = hub.get_review_queue(U)
 ids = [i['item_id'] for i in q['items']]
 mods = {i['source_module'] for i in q['items']}
-check({'vocab6000', 'grammar', 'review', 'teacher_live', 'lesson'} <= mods, f'gộp item từ nhiều nguồn ({", ".join(sorted(mods))})')
-v6i = next(i for i in q['items'] if i['item_id'] == 'vocab6000:due')
+check({'words', 'grammar', 'review', 'teacher_live', 'lesson'} <= mods, f'gộp item từ nhiều nguồn ({", ".join(sorted(mods))})')
+v6i = next(i for i in q['items'] if i['item_id'] == 'words:due')
 check(v6i['count'] == 2, '6000 từ: đếm đúng 2 từ đến hạn (không tính từ chưa tới hạn)')
 check('grammar:g-a1-be' in ids and next(i for i in q['items'] if i['item_id'] == 'grammar:g-a2-past')['reason'] == 'weak_area',
       'Ngữ pháp: chủ điểm quá hạn = due, chủ điểm yếu (30%) = weak_area; id sai bị bỏ')
 check(len(ids) == len(set(ids)), 'không có item trùng')
-LINK_RX = re.compile(r'^(/webapp/(tu6000/#/(review|learn)|grammar(\?topic=[a-z0-9\-]+|#/review)?|practica\?mode=(review|speak|quick)(&(goal|skill)=[a-z_]+)?|leccion\?id=es-[a-z0-9\-]+|profesor)|cmd:/ontap|tile:menu:(speaking|listening|writing|vocab|lesson|grammar|roleplay|quiz))$')
+LINK_RX = re.compile(r'^(/webapp/(palabras\?go=(review|learn)|grammar(\?topic=[a-z0-9\-]+|#/review)?|practica\?mode=(review|speak|quick)(&(goal|skill)=[a-z_]+)?|leccion\?id=es-[a-z0-9\-]+|profesor)|cmd:/ontap|tile:menu:(speaking|listening|writing|vocab|lesson|grammar|roleplay|quiz))$')
 check(all(LINK_RX.match(i['deep_link']) for i in q['items']), 'mọi deep link thuộc danh sách route đã xác minh')
 reasons = [i['reason'] for i in q['items']]
 first_non_due = next((k for k, r in enumerate(reasons) if r != 'due'), len(reasons))
 check(all(r == 'due' for r in reasons[:first_non_due]) and 'due' not in reasons[first_non_due:], 'thứ tự: mọi mục đến hạn đứng trước mục cần cải thiện/đề xuất')
 check(q['total_due'] >= 2 + 1 + 1 and q['groups']['due'] >= 3, f"tổng đến hạn = {q['total_due']}, nhóm due/improve/recommended có số liệu")
-srs_after = (raw('SELECT word_id,next_review,interval_days FROM v6_progress ORDER BY word_id'), raw('SELECT word,next_review FROM vocab'),
+srs_after = (raw('SELECT word_id,next_review,interval_days FROM words_progress ORDER BY word_id'), raw('SELECT word,next_review FROM vocab'),
              raw('SELECT id,next_review_at FROM mistake_patterns'))
-check(srs_before == srs_after, 'đọc Review Center không đổi lịch SRS/FSRS (v6_progress, vocab, mistake_patterns giữ nguyên)')
+check(srs_before == srs_after, 'đọc Review Center không đổi lịch SRS/FSRS (words_progress, vocab, mistake_patterns giữ nguyên)')
 bad = list(hub.REVIEW_SOURCES) + [('broken', lambda c, n: 1 / 0)]
 q2 = hub.get_review_queue(U, sources=bad)
 check(q2['sources']['broken'] == 'error' and 'broken' in q2['errors'] and len(q2['items']) == len(q['items']),

@@ -6,29 +6,13 @@ export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 export const CONTENT_TYPES = {
   lesson: { A1: 2000, A2: 1600, B1: 1200, B2: 800, C1: 400, C2: 200 },
-  listening: { A1: 1200, A2: 1000, B1: 800, B2: 600, C1: 400, C2: 200 },
-  speaking: { A1: 2000, A2: 1600, B1: 1200, B2: 800, C1: 400, C2: 200 },
-  writing: { A1: 1500, A2: 1200, B1: 900, B2: 700, C1: 400, C2: 200 },
-  grammar: { A1: 2000, A2: 1600, B1: 1200, B2: 800, C1: 400, C2: 200 },
-  quiz: { A1: 2500, A2: 2000, B1: 1500, B2: 1000, C1: 600, C2: 300 },
-  dialogue: { A1: 1500, A2: 1200, B1: 900, B2: 600, C1: 300, C2: 150 },
-  exam: { A1: 0, A2: 0, B1: 300, B2: 600, C1: 800, C2: 800 },
 };
 
-export const RESOURCES = {
-  lesson: ['image', 'audio'],
-  listening: ['audio'],
-  speaking: ['audio'],
-  dialogue: ['image', 'audio'],
-  writing: [],
-  grammar: [],
-  quiz: [],
-  exam: [],
-};
+export const RESOURCES = { lesson: ['image', 'audio'] };
 
 export const MIN_QUALITY = 50;
 
-export const ASSET_SLOTS = /^(cover_image|main_illustration|dialogue_scene_\d{2}|vocabulary_image_\d{2}|situation_image_\d{2})$/;
+export const ASSET_SLOTS = /^cover_image$/;
 export const IMAGE_MIME = ['image/webp', 'image/jpeg', 'image/png'];
 export const AUDIO_MIME = ['audio/wav', 'audio/ogg', 'audio/webm', 'audio/mpeg', 'audio/mp4'];
 
@@ -37,19 +21,18 @@ export const DEFAULTS = {
   LIBRARY_BUDGET_BYTES: 8 * GB,
   OTHER_R2_USAGE_BYTES: 0,
   SAFETY_RESERVE_BYTES: 2 * GB,
-  LOCALE_BUDGET_MAIN_BYTES: 1 * GB,
-  LOCALE_BUDGET_FULL_BYTES: 350 * MB,
-  LOCALE_BUDGET_PARTIAL_BYTES: 50 * MB,
+  LESSON_BUDGET_BYTES: 1800 * MB,
+  LOCALE_BUDGET_MAIN_BYTES: 1100 * MB,
+  LOCALE_BUDGET_FULL_BYTES: 200 * MB,
+  LOCALE_BUDGET_PARTIAL_BYTES: 30 * MB,
   WORD_AUDIO_BUDGET_BYTES: 250 * MB,
-  VOCAB_PER_LOCALE: 6000,
   D1_BUDGET_BYTES: 350 * MB,
   D1_DAILY_WRITE_BUDGET: 80000,
   MAX_MASTER_BYTES: 262144,
-  MAX_VOCAB_BYTES: 4096,
+  MAX_TEXTS_BYTES: 65536,
   MAX_IMAGE_BYTES: 1500000,
   MAX_AUDIO_BYTES: 15000000,
   MAX_WORD_AUDIO_BYTES: 3000000,
-  MAX_TOPIC_AUDIO_BYTES: 8000000,
   MAX_TIMELINE_BYTES: 65536,
   RESERVATION_TTL_MS: 15 * 60000,
   INSTALL_WRITES_PER_HOUR: 40,
@@ -95,7 +78,7 @@ export function readConfig(env, settings = {}) {
   return c;
 }
 
-export const MAIN_LOCALES = ['vi'];
+export const MAIN_LOCALES = ['vi', 'en'];
 
 export function localeTier(locale) {
   if (MAIN_LOCALES.includes(locale)) return 'main';
@@ -121,7 +104,7 @@ export function localeBudgets(c) {
 }
 
 export function sumLocaleBudgets(c) {
-  return Object.values(localeBudgets(c)).reduce((s, n) => s + n, 0);
+  return Object.values(localeBudgets(c)).reduce((s, n) => s + n, c.LESSON_BUDGET_BYTES + c.WORD_AUDIO_BUDGET_BYTES);
 }
 
 export function theoreticalMaxItems(quotas = CONTENT_TYPES) {

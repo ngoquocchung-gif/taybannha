@@ -71,10 +71,10 @@ for (const compress of [true, false]) {
 
 {
   const db = new Uint8Array(4096); db.set(new TextEncoder().encode('SQLite format 3\0'));
-  const dump = { json: { name: 'vocab6000', version: 1, stores: { kv: { keyPath: null, autoIncrement: false, indexes: [], records: [{ k: 'state', v: { a: 1 } }] } } }, bins: [], count: 1 };
+  const dump = { json: { name: 'vozneli_lesson_files', version: 1, stores: { kv: { keyPath: null, autoIncrement: false, indexes: [], records: [{ k: 'state', v: { a: 1 } }] } } }, bins: [], count: 1 };
   const out = await EB.pack({ db, idb: [dump], localStorage: { vz_name: 'A', vz_gemini_keys: 'lọt vào' }, build: 'b1', includeAudio: false });
   const pkg = await EB.unpack(out);
-  check(pkg.manifest.format === 'vozbackup' && pkg.manifest.productId === 'vozneli' && pkg.manifest.target === 'es' && pkg.manifest.format_version === 1 && pkg.manifest.build === 'b1' && pkg.manifest.counts['idb/vocab6000'] === 1, 'manifest.json có định dạng, phiên bản, build, số bản ghi từng phần');
+  check(pkg.manifest.format === 'vozbackup' && pkg.manifest.productId === 'vozneli' && pkg.manifest.target === 'es' && pkg.manifest.format_version === 1 && pkg.manifest.build === 'b1' && pkg.manifest.counts['idb/vozneli_lesson_files'] === 1, 'manifest.json có định dạng, phiên bản, build, số bản ghi từng phần');
   check(EB.isSqlite(pkg.db) && pkg.idb.length === 1 && pkg.idb[0].stores.kv.records[0].k === 'state', 'vozneli.db và dump IndexedDB đọc lại đúng');
   check(pkg.localStorage && pkg.localStorage.vz_name === 'A' && !('vz_gemini_keys' in pkg.localStorage), 'khi nhập cũng loại key bí mật nếu file bị sửa tay');
   const fake = await EB.zip([{ name: 'manifest.json', data: '{"format":"khác"}' }]);

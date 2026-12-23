@@ -1067,6 +1067,15 @@
     "en": "That choice does not fit the situation.",
     "es": "Esa opción no encaja en la situación."
    }
+  },
+  "formality": {
+   "verdict": "correct_usage",
+   "skill": "register",
+   "message": {
+    "vi": "Ở nơi làm việc, hãy dùng usted với khách. Tú nghe quá thân mật.",
+    "en": "At work, use usted with customers. Tú sounds too familiar here.",
+    "es": "En el trabajo, trata de usted al cliente. Aquí el tú suena demasiado cercano."
+   }
   }
  },
  "texts": {
@@ -1139,5 +1148,55 @@
   "empty",
   "unsure",
   "wrong_choice"
- ]
+ ],
+ "tuteo": {
+  "tú": "usted",
+  "te": "le",
+  "ti": "usted",
+  "contigo": "con usted",
+  "tu": "su",
+  "tus": "sus",
+  "puedes": "puede",
+  "podrías": "podría",
+  "quieres": "quiere",
+  "tienes": "tiene",
+  "necesitas": "necesita",
+  "prefieres": "prefiere",
+  "deseas": "desea",
+  "das": "da",
+  "dices": "dice",
+  "vas": "va",
+  "sabes": "sabe",
+  "estás": "está",
+  "eres": "es",
+  "pagas": "paga",
+  "quedas": "queda",
+  "vienes": "viene",
+  "permites": "permite",
+  "debes": "debe",
+  "perdona": "perdone",
+  "disculpa": "disculpe",
+  "sígueme": "sígame",
+  "dame": "deme",
+  "dime": "dígame",
+  "ven": "venga",
+  "darte": "darle",
+  "ayudarte": "ayudarle",
+  "ofrecerte": "ofrecerle",
+  "decirte": "decirle",
+  "recomendarte": "recomendarle",
+  "servirte": "servirle",
+  "enviarte": "enviarle",
+  "atenderte": "atenderle",
+  "vosotros": "ustedes",
+  "queréis": "quieren",
+  "tenéis": "tienen",
+  "preferís": "prefieren",
+  "sois": "son",
+  "seguidme": "síganme",
+  "esperad": "esperen",
+  "os": "les",
+  "vuestra": "su",
+  "vuestro": "su"
+ }
 }

@@ -165,7 +165,7 @@ if (APP / 'www').exists():
     need = ['webapp/leccion.html', 'webapp/crear.html', 'webapp/lesson_files.js', 'webapp/vip_lesson_core.js', 'webapp/practica.html', 'webapp/grammar.html', 'webapp/es_content.js', 'webapp/es_grader.js', 'webapp/es_ui.js', 'product.js']
     check(all(n in names for n in need), 'www/ có trang bài học, luyện tập, ngữ pháp và nội dung', [n for n in need if n not in names])
     features = json.loads((APP / 'bot' / 'product.json').read_text(encoding='utf-8'))['features']
-    pages = {'vocab': r'vocab6000|word_audio', 'teacher': r'profesor|live_teacher', 'career': 'career', 'interpreter': r'interprete\.|live_interpreter|interpreter_facts', 'speaking': 'speaking', 'listening': 'listening',
+    pages = {'vocab': r'palabras|word_audio', 'teacher': r'profesor|live_teacher', 'career': 'career', 'interpreter': r'interprete\.|live_interpreter|interpreter_facts', 'speaking': 'speaking', 'listening': 'listening',
              'writing': 'writing', 'quiz': 'quiz', 'ads': r'ads\.js', 'pro': 'premium', 'community': 'community'}
     off = '|'.join(['hoc_homnay', 'taobai'] + [rx for f, rx in pages.items() if features[f] is not True])
     hidden = [n for n in names if re.search(off, n)]
@@ -178,7 +178,7 @@ if (APP / 'www').exists():
     old = []
     for n in names:
         if n.endswith(('.js', '.html', '.json', '.css')) and not n.startswith('vendor/'):
-            if re.search(r'engmio|leolily|englishcoach|english ai tutor|ca-app-pub|appl_|goog_[A-Za-z]{8}|AIza[0-9A-Za-z_-]{30}', (W / n).read_text(encoding='utf-8', errors='replace'), re.I):
+            if re.search(r'engmio|leolily|englishcoach|english ai tutor|ca-app-pub-(?!3940256099942544)|appl_|goog_[A-Za-z]{8}|AIza[0-9A-Za-z_-]{30}', (W / n).read_text(encoding='utf-8', errors='replace'), re.I):
                 old.append(n)
     check(not old, 'www/ không còn tên, mã ứng dụng cũ hay khóa', old)
     check(product['stage'] == 'internal' and '"stage":"internal"' in (W / 'product.js').read_text(encoding='utf-8') and 'vz.internal' in (W / 'app.js').read_text(encoding='utf-8'), 'bản dựng mang nhãn thử nội bộ')

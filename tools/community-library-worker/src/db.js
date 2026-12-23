@@ -3,8 +3,9 @@ import { dayKey } from './util.js';
 
 export const ACTIVE = ['reserved', 'uploading', 'uploaded'];
 export const WORD_AUDIO_KEY = 'shared:word_audio';
+export const LESSON_KEY = 'shared:lessons';
 
-export const WRITE_COST = { master: 14, revise: 8, asset: 10, audio: 10, vocab: 6, report: 4, download: 3, reserve: 6 };
+export const WRITE_COST = { master: 18, texts: 10, asset: 10, audio: 10, report: 4, reserve: 6 };
 
 export async function loadSettings(db) {
   const out = {};
@@ -26,11 +27,11 @@ export function limitFor(cfg, key) {
   if (key === 'total') return { bytes: cfg.EFFECTIVE_BUDGET_BYTES, count: 0 };
   if (key.startsWith('locale:')) return { bytes: localeBudget(cfg, key.slice(7)), count: 0 };
   if (key === WORD_AUDIO_KEY) return { bytes: cfg.WORD_AUDIO_BUDGET_BYTES, count: 0 };
+  if (key === LESSON_KEY) return { bytes: cfg.LESSON_BUDGET_BYTES, count: 0 };
   if (key.startsWith('count:')) {
-    const [, , type, cefr] = key.split(':');
+    const [, type, cefr] = key.split(':');
     return { bytes: 0, count: (cfg.QUOTAS[type] && cfg.QUOTAS[type][cefr]) || 0 };
   }
-  if (key.startsWith('vocab:')) return { bytes: 0, count: cfg.VOCAB_PER_LOCALE };
   return { bytes: 0, count: 0 };
 }
 
@@ -53,7 +54,7 @@ export async function readRows(db, keys) {
 export function errorForKey(key, cfg) {
   if (key === 'total' || key === 'd1') return 'quota_full';
   if (key === WORD_AUDIO_KEY) return 'audio_quota_full';
-  if (key.startsWith('locale:') || key.startsWith('vocab:')) return 'locale_quota_full';
+  if (key.startsWith('locale:')) return 'locale_quota_full';
   if (key.startsWith('count:')) return limitFor(cfg, key).count > 0 ? 'level_quota_full' : 'category_quota_full';
   return 'quota_full';
 }
@@ -67,31 +68,16 @@ function fits(row, cfg, key, bytes, count) {
   return true;
 }
 
-export function candidateSets(sets) {
-  let out = [[]];
-  for (const choices of sets) {
-    const next = [];
-    for (const base of out) for (const c of choices) next.push([...base, c]);
-    out = next;
-  }
-  return out;
-}
-
 export async function reserve(env, cfg, plan, now) {
   const db = env.DB;
-  const all = [...new Set([...plan.sets.flat(), ...(plan.countKey ? [plan.countKey] : [])])];
+  const pick = plan.keys, all = [...pick, ...(plan.countKey ? [plan.countKey] : [])];
   for (let attempt = 0; attempt < 2; attempt++) {
     const rows = await readRows(db, all);
     if (plan.countKey && !fits(rows[plan.countKey], cfg, plan.countKey, 0, plan.count || 1)) {
       return { ok: false, error: errorForKey(plan.countKey, cfg), key: plan.countKey };
     }
-    const cands = candidateSets(plan.sets);
-    const pick = cands.find((keys) => keys.every((k) => fits(rows[k], cfg, k, plan.bytes, 0)));
-    if (!pick) {
-      const first = cands[0].find((k) => !fits(rows[k], cfg, k, plan.bytes, 0)) || 'total';
-      const blocking = cands.every((keys) => keys.includes('total')) && !fits(rows.total, cfg, 'total', plan.bytes, 0) ? 'total' : first;
-      return { ok: false, error: errorForKey(blocking, cfg), key: blocking };
-    }
+    const blocking = pick.find((k) => !fits(rows[k], cfg, k, plan.bytes, 0));
+    if (blocking) return { ok: false, error: errorForKey(blocking, cfg), key: blocking };
     const stmts = [];
     for (const k of pick) stmts.push(upsertLimit(db, cfg, k, now));
     if (plan.countKey) stmts.push(upsertLimit(db, cfg, plan.countKey, now));
@@ -101,8 +87,6 @@ export async function reserve(env, cfg, plan, now) {
     if (plan.countKey) {
       stmts.push(db.prepare('UPDATE library_quota_usage SET reserved_count = reserved_count + ?, updated_at = ? WHERE quota_key = ?').bind(plan.count || 1, now, plan.countKey));
     }
-    const seqAt = plan.seq ? stmts.length : -1;
-    if (plan.seq) stmts.push(db.prepare("UPDATE library_seq SET n = n + 1 WHERE name = 'master' RETURNING n"));
     const r = plan.reservation;
     stmts.push(db.prepare(`INSERT INTO library_reservations (reservation_id, kind, master_lesson_id, support_lang, slot_key, state, bytes, extra_bytes, quota_keys, count_key, object_key, extra_key, mime_type, sha256, meta, install_hash, created_at, updated_at, expires_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
@@ -110,9 +94,8 @@ export async function reserve(env, cfg, plan, now) {
       r.extra_bytes || 0, JSON.stringify(pick), plan.countKey || '', r.object_key || '', r.extra_key || '', r.mime_type || '', r.sha256 || '',
       JSON.stringify(r.meta || {}), r.install_hash || '', now, now, now + cfg.RESERVATION_TTL_MS));
     try {
-      const res = await db.batch(stmts);
-      const seq = seqAt >= 0 ? Number(((res[seqAt] && res[seqAt].results) || [])[0]?.n || 0) : 0;
-      return { ok: true, keys: pick, seq };
+      await db.batch(stmts);
+      return { ok: true };
     } catch (e) {
       const msg = String((e && e.message) || e);
       if (/library_reservations_slot|UNIQUE constraint failed: library_reservations\.slot_key/i.test(msg)) return { ok: false, error: 'slot_busy' };
@@ -173,7 +156,7 @@ export async function getReservation(db, id) {
 
 export function dailyStmt(db, now, op, bytes = 0) {
   const cost = WRITE_COST[op] || 4;
-  const pub = ['master', 'vocab'].includes(op) ? 1 : 0;
+  const pub = ['master', 'texts'].includes(op) ? 1 : 0;
   const up = ['asset', 'audio'].includes(op) ? 1 : 0;
   return db.prepare(`INSERT INTO library_daily (day, writes, publishes, uploads, upload_bytes) VALUES (?, ?, ?, ?, ?)
     ON CONFLICT(day) DO UPDATE SET writes = writes + excluded.writes, publishes = publishes + excluded.publishes, uploads = uploads + excluded.uploads, upload_bytes = upload_bytes + excluded.upload_bytes`)

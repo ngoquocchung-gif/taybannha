@@ -30,7 +30,7 @@ const dec = (b64) => JSON.parse(Buffer.from(b64, 'base64').toString('utf8'));
 
 check(P.available() && !P.ready(), 'có Filesystem nhưng chưa "arm" → chưa được ghi');
 check((await P.saveKeys({ gemini: ['AIzaOLD'] })) === false && files.size === 0, 'chưa arm: saveKeys không ghi (tránh đè bản cũ bằng dữ liệu rỗng lúc vừa cài lại)');
-check((await P.loadKeys()) === null && (await P.loadContent()) === null && (await P.loadQuota()) === null, 'chưa có file: đọc trả null');
+check((await P.loadKeys()) === null && (await P.loadContent()) === null, 'chưa có file: đọc trả null');
 
 P.arm();
 check(P.ready(), 'arm xong → sẵn sàng');
@@ -46,13 +46,6 @@ check(await P.saveKeys({ gemini: [] }), 'người dùng xóa hết key → ghi d
 const empty = await P.loadKeys();
 check(empty && empty.gemini.length === 0, 'cài lại sẽ thấy danh sách rỗng, không "hồi sinh" key đã xóa');
 
-check((await P.saveQuota()) === false, 'chưa có vz_pro_quota_v1 → không ghi');
-const q = { start: 1700000000000, used: { teacher: 3, voice: 10, interp: 1 }, refunds: 1, lastSeen: 1700000500000 };
-store.set('vz_pro_quota_v1', JSON.stringify(q));
-await P.saveQuota();
-const ql = await P.loadQuota();
-check(ql && ql.used.voice === 10 && ql.used.teacher === 3 && ql.start === q.start, 'bộ đếm lượt miễn phí lưu và đọc lại đúng');
-
 check(P.due(), 'chưa từng sao lưu nội dung → đến hạn');
 const pack = new Uint8Array(4 * 1048576 + 17); for (let i = 0; i < pack.length; i++) pack[i] = (i * 31) & 255;
 const r = await P.saveContent(pack);
@@ -67,10 +60,10 @@ const huge = await P.saveContent({ length: P.MAX_PACK + 1 });
 check(!huge.ok && huge.reason === 'too_big' && files.get('vozneli_persist/content.vozbackup') === before, 'gói quá lớn (> 18 MB, sát giới hạn 25 MB của Google) → bỏ qua, giữ bản cũ');
 check(!(await P.saveContent(new Uint8Array(0))).ok, 'gói rỗng → bỏ qua');
 
-check(bs.has('keys') && JSON.parse(bs.get('keys')).gemini.length === 0 && bs.has('quota'), 'key và bộ đếm cũng được ghi vào Block Store (sống sót khi gỡ app)');
+check(bs.has('keys') && JSON.parse(bs.get('keys')).gemini.length === 0, 'key cũng được ghi vào Block Store (sống sót khi gỡ app)');
 files.clear();
 const afterWipe = await P.loadKeys();
-check(afterWipe && afterWipe.gemini.length === 0 && (await P.loadQuota()).used.voice === 10, 'mất hết file (gỡ app) nhưng Block Store còn → vẫn đọc lại được key và bộ đếm');
+check(afterWipe && afterWipe.gemini.length === 0, 'mất hết file (gỡ app) nhưng Block Store còn → vẫn đọc lại được key');
 await P.saveKeys({ gemini: ['AIzaNEW1', 'AIzaNEW2'] });
 files.clear();
 check((await P.loadKeys()).gemini.join() === 'AIzaNEW1,AIzaNEW2', 'cài lại: lấy lại đúng danh sách key mới nhất từ Block Store');

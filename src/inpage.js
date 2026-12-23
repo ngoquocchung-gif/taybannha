@@ -16,7 +16,6 @@
   const user = { id: uid, first_name: name, language_code: 'vi', is_premium: false };
   const initData = 'app-local&user=' + encodeURIComponent(JSON.stringify(user));
 
-  try { if (localStorage.getItem('vz_v6_consent') === null) localStorage.setItem('vz_v6_consent', 'true'); } catch (_) {}
 
   const noop = () => {};
   const btn = () => { const b = { isVisible: false, text: '', show() { b.isVisible = true; return b; }, hide() { b.isVisible = false; return b; }, onClick: noop, offClick: noop, setText(t) { b.text = t; return b; }, enable: noop, disable: noop, showProgress: noop, hideProgress: noop, setParams: noop }; return b; };
@@ -98,10 +97,7 @@
     report(model, ok, status, category, message) { try { host && host.models && host.models.report(model, ok, status, category, message); } catch (_) {} },
     ready() { try { return !!(host && host.models && host.models.ready()); } catch (_) { return false; } },
   };
-  window.AppWebView.session = {
-    status(feature) { try { if (host && host.sessionStatus) return host.sessionStatus(String(feature || '')); } catch (_) {} return null; },
-    ensure(feature) { try { if (host && host.ensureSession) return Promise.resolve(host.ensureSession(String(feature || ''))).then((ok) => !!ok, () => false); } catch (_) {} return Promise.resolve(true); },
-  };
+  window.AppWebView.session = host && host.session ? host.session : { admit: () => Promise.resolve({ ticket: '' }), commit() {}, release() {} };
   window.AppWebView.keys = {
     count() {
       try { if (host && host.keyCount) return Number(host.keyCount()) || 0; } catch (_) {}
@@ -115,11 +111,7 @@
   window.AppWebView.usage = {
     count(feature, model, ok) { try { host && host.usage && host.usage.count(feature, model, ok); } catch (_) {} },
   };
-  window.AppWebView.community = {
-    state() { try { if (host && host.community) return host.community.state(); } catch (_) {} return { enabled: false, consent: 'granted' }; },
-    call(name, ...args) { try { if (host && host.community) return Promise.resolve(host.community.call(String(name || ''), ...args)); } catch (_) {} return Promise.resolve({ ok: false, error: 'disabled' }); },
-    sync() { try { if (host && host.community) return Promise.resolve(host.community.sync()); } catch (_) {} return Promise.resolve({ ran: false }); },
-  };
+  if (host && host.community) window.AppWebView.community = host.community;
 
   window.AppWebView.wordAudio = (function () {
     const W = host && host.wordAudio;
@@ -177,7 +169,7 @@
     locked(feature) { try { const P = window.parent.AppPro; return !!(host && P && P.isLocked && P.isLocked(String(feature || ''))); } catch (_) { return false; } },
     status() { try { const P = window.parent.AppPro; return host && P && P.status ? P.status() : null; } catch (_) { return null; } },
     openPaywall(ctx) { try { const P = window.parent.AppPro; if (P) { P.openPaywall(Object.assign({ source: 'page' }, ctx || {})); return true; } } catch (_) {} return false; },
-    onChange(fn) { try { const P = window.parent.AppPro; if (P && P.onChange && typeof fn === 'function') return P.onChange(fn); } catch (_) {} return () => {}; },
+    onChange(fn) { try { const P = window.parent.AppPro; if (P && P.onChange && typeof fn === 'function') { const off = P.onChange(fn); window.addEventListener('pagehide', off); return off; } } catch (_) {} return () => {}; },
   };
   const SWAP_ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
   function swapName(s) {
@@ -390,9 +382,7 @@
     const AISTUDIO = 'https://aistudio.google.com/apikey';
     const path = String(location.pathname || '');
     let cfg = null;
-    if (/\/career_english\.html$/.test(path)) cfg = { name: Lx('inpage.common.career_english'), desc: Lx('inpage.common.career_english_desc') };
-    else if (/\/crear\.html$/.test(path)) cfg = { name: Lx('vz.c.title'), desc: Lx('vz.c.need_key') };
-    else if (/\/vocab6000\/(index\.html)?$/.test(path)) cfg = { name: Lx('inpage.common.hoc_6000_tu'), desc: Lx('inpage.common.hoc_tu_on_tap_va_mindmap'), closable: true };
+    if (/\/crear\.html$/.test(path)) cfg = { name: Lx('vz.c.title'), desc: Lx('vz.c.need_key') };
     if (!cfg || typeof document === 'undefined') return;
     const keys = window.AppWebView.keys;
     const DISMISS = 'vz_keyban_hide';

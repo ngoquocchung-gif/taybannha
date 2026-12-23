@@ -61,7 +61,7 @@ for p in APP.rglob('*'):
     if OLD.search(p.read_text(encoding='utf-8', errors='replace')):
         hits.append(rel.as_posix())
 check(not hits, 'mã nguồn không còn mã ứng dụng, mã quảng cáo hay tên app cũ', hits[:10])
-for w in ('community-library-worker', 'pro-quota-worker'):
+for w in ('community-library-worker',):
     toml = read(f'tools/{w}/wrangler.toml')
     check('vozneli' in toml and not re.search(r'database_id\s*=\s*"[0-9a-f]{8}-', toml), f'{w}: không trỏ tới máy chủ của app cũ')
 secret = re.compile(r'AIza[0-9A-Za-z_\-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY|gsk_[A-Za-z0-9]{20}|goog_[A-Za-z0-9]{20}')

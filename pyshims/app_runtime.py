@@ -358,41 +358,9 @@ async def ensure_pillow():
     return bool(_PILLOW['ok'])
 
 
-_V6_CACHE = {}
-V6_DATA_URL_PATH = 'webapp/vocab6000/data/'
-
-
-def _v6_reader(orig_json, data_dir):
-    from pathlib import Path
-
-    def _json(name):
-        if name in _V6_CACHE:
-            return _V6_CACHE[name]
-        local = Path(data_dir) / name
-        if local.is_file():
-            data = orig_json(name)
-        else:
-            base = STATE.get('www') or ''
-            if not base:
-                raise FileNotFoundError(str(local))
-            from pyodide.http import open_url
-            data = json.loads(open_url(base + V6_DATA_URL_PATH + str(name)).read())
-        _V6_CACHE[name] = data
-        return data
-    _json.__wrapped__ = orig_json
-    return _json
-
-
 def _apply_patches():
     import subprocess
     subprocess.run = _fake_run
-
-    try:
-        from system import vocab6000 as _v6
-        if not hasattr(_v6._json, '__wrapped__'):
-            _v6._json = _v6_reader(_v6._json, _v6.DATA_DIR)
-    except Exception as e:
-        print('[app] patch vocab6000._json failed:', e)
 
     try:
         from system import vip_lesson as _vl
@@ -416,7 +384,7 @@ def _apply_patches():
         return res
     asyncio.to_thread = to_thread
 
-    from system import config, billing, ai, image, live_audio, learner, live_webapp, vocab6000_web
+    from system import config, billing, ai, image, live_audio, learner, live_webapp, words_web
 
     config.LOCAL_USER_ID = LOCAL_USER_ID
     config.LOCAL_USER_NAME = STATE['first_name']
@@ -1087,11 +1055,11 @@ def _build_dispatcher():
         DP, BOT = Dispatcher(), appchat.Bot('local')
         return
     from commands import (home, lesson, speaking, writing, listening, roleplay, vocab, grammar, quiz,
-                          settings, chat, review, vocab6000 as v6cmd)
+                          settings, chat, review)
     from system.middleware import ChatContextMiddleware
     dp = Dispatcher()
     dp.include_router(_app_router())
-    for mod in (home, lesson, speaking, writing, listening, roleplay, v6cmd, vocab, grammar, quiz, settings):
+    for mod in (home, lesson, speaking, writing, listening, roleplay, vocab, grammar, quiz, settings):
         dp.include_router(mod.router)
     dp.include_router(review.router)
     dp.include_router(chat.router)
@@ -1108,7 +1076,7 @@ def _build_dispatcher():
 
 
 ROUTE_FEATURES = (
-    ('/api/v6/', 'vocab'), ('/api/career', 'career'), ('/api/vip/career', 'career'), ('/api/community/', 'community'), ('/api/practice/', 'speaking'),
+    ('/api/words/', 'vocab'), ('/api/career/', 'career'), ('/api/community/', 'community'), ('/api/practice/', 'speaking'),
     ('/api/vip/translator/', 'interpreter'), ('/api/vip/lesson/', 'ai_lessons'), ('/api/vip/', 'teacher'),
 )
 
@@ -1145,7 +1113,7 @@ def boot(meta_json):
     STATE['www'] = str(meta.get('www') or '')
     for k, v in _APP_ENV.items():
         os.environ[k] = v
-    os.environ['REVIEW_TZ_OFFSET'] = os.environ['VOCAB6000_TZ_OFFSET'] = str(meta.get('tz_offset', 7))
+    os.environ['REVIEW_TZ_OFFSET'] = str(meta.get('tz_offset', 7))
     sys.path[:0] = ['/app/shims', BOT_ROOT]
     os.chdir(BOT_ROOT)
     from system import i18n
@@ -1153,7 +1121,7 @@ def boot(meta_json):
     i18n.set_locale(lang.get('ui') or '', lang.get('support') or '', lang.get('native') or '', lang.get('targetLocale') or '')
     import appchat.types as T
     _apply_patches()
-    from system import learner, billing, teacher_memory, vocab6000, vocab6000_smart, translator_history
+    from system import learner, billing, teacher_memory, words, translator_history
     learner.init_db()
     reg = _registry()
     if reg:
@@ -1164,9 +1132,7 @@ def boot(meta_json):
         _registry_apply()
     billing.init_db()
     teacher_memory.ensure_schema()
-    vocab6000.init_db()
-    vocab6000_smart.init_db()
-    vocab6000.ensure_push_default(LOCAL_USER_ID)
+    words.init_db()
     global TRANSPORT
     TRANSPORT = Transport(learner)
     T.TRANSPORT = TRANSPORT
@@ -1358,7 +1324,7 @@ _TASKS = []
 
 def start_background():
     from system import backup, transcript_analysis
-    from commands import review as review_commands, vocab6000 as v6cmd
+    from commands import review as review_commands
     if _TASKS:
         return 'already'
     loop = asyncio.get_event_loop()
@@ -1375,8 +1341,6 @@ def start_background():
     _TASKS.append(loop.create_task(guarded('db-backup', backup.run_loop)))
     if _product().enabled('chat'):
         _TASKS.append(loop.create_task(guarded('review-reminders', lambda: review_commands.reminder_loop(bots))))
-    if _product().enabled('vocab') and _product().enabled('chat'):
-        _TASKS.append(loop.create_task(guarded('vocab6000-daily-push', lambda: v6cmd.push_loop(bots))))
     if _product().enabled('teacher') and transcript_analysis.enabled():
         _TASKS.append(loop.create_task(guarded('transcript-analysis', transcript_analysis.run_loop)))
     _TASKS.append(loop.create_task(guarded('model-registry', _model_registry_loop)))
@@ -1411,10 +1375,10 @@ def notification_plan():
     try:
         if not _product().enabled('vocab'):
             raise LookupError('vocab')
-        from system import vocab6000 as v6
-        st = v6.get_push(LOCAL_USER_ID)
-        if st and st.get('enabled') and st.get('time'):
-            out['push'] = {'time': st.get('time'), 'tz_offset': v6.TZ_OFFSET_HOURS, 'last_sent_day': st.get('last_sent_day')}
+        from system import clock, words
+        at = words.reminder(LOCAL_USER_ID)
+        if at:
+            out['push'] = {**at, 'tz_offset': clock.offset_minutes() / 60}
     except LookupError:
         out['push'] = None
     except Exception as exc:
@@ -1431,7 +1395,7 @@ def notification_plan():
 
 
 def dashboard():
-    from system import learner, learning_hub, review_coach, vocab6000 as v6
+    from system import learner, learning_hub, review_coach, words
     out = {'name': STATE['first_name']}
     try:
         st = learner.progress(LOCAL_USER_ID)
@@ -1446,12 +1410,9 @@ def dashboard():
         out['due'] = {'total': 0}
     if _product().enabled('vocab'):
         try:
-            t = v6.today_session(LOCAL_USER_ID)
-            rows = v6.progress_rows(LOCAL_USER_ID)
-            out['v6'] = {'learned_today': t['learned_today'], 'quota': t['new_quota'], 'goal': t['goal'], 'due': len(t['due']),
-                         'plan_day': t['plan_day'], 'started': sum(1 for r in rows if r['reviews'])}
+            out['words'] = words.snapshot(LOCAL_USER_ID)
         except Exception as exc:
-            out['v6'] = {'error': str(exc)}
+            out['words'] = {'error': str(exc)}
     return _json(out)
 
 
@@ -1545,14 +1506,12 @@ def _reset_schema_flags():
 
 
 def _run_schema_init():
-    from system import learner, billing, teacher_memory, vocab6000, vocab6000_smart, translator_history
+    from system import learner, billing, teacher_memory, words, translator_history
     _reset_schema_flags()
     learner.init_db()
     billing.init_db()
     teacher_memory.ensure_schema()
-    vocab6000.init_db()
-    vocab6000_smart.init_db()
-    vocab6000.ensure_push_default(LOCAL_USER_ID)
+    words.init_db()
     translator_history.ensure_schema()
     c = learner.db()
     try:
