@@ -1,0 +1,31 @@
+{
+ "a1_vi_mx": {
+  "support": "vi", "locale": "es-MX", "level": "A1", "topic": "cafe",
+  "lines": [
+   {"r": "T", "t": "Chào em! Mình tập gọi đồ uống nhé. Em nói: Quiero un café, por favor."},
+   {"r": "L", "t": "Quiero una café, por favor."},
+   {"r": "T", "t": "Em gọi rất lịch sự. Café đi với un hay una nhỉ?"},
+   {"r": "L", "t": "Un. Quiero un café, por favor."},
+   {"r": "T", "t": "Eso es. Giờ em muốn trà. Em nói thế nào?"},
+   {"r": "L", "t": "Quiero un té."}
+  ],
+  "analysis": {"mistakes": [{"learner_said": "Quiero una café, por favor.", "corrected": "Quiero un café, por favor.", "error_type": "article", "pattern": "gender agreement", "explanation": "Café là danh từ giống đực.", "impact": "noticeable", "self_corrected": true},
+    {"learner_said": "Quiero una té.", "corrected": "Quiero un té.", "error_type": "article", "pattern": "gender agreement", "explanation": "", "impact": "minor", "self_corrected": false}],
+   "vocabulary": [], "learning_events": [{"event": "used_in_new_context", "target": "gender agreement", "learner_sentence": "Quiero un té."}], "skills": [],
+   "summary": {"topics_discussed": ["Gọi đồ uống"], "skills_practiced": ["speaking_fluency"], "did_well": "Gọi đồ rất lịch sự.", "remaining_weaknesses": "un và una", "recommended_next_objective": "Hỏi giá tiền"}}
+ },
+ "b2_en_es": {
+  "support": "en", "locale": "es-ES", "level": "B2", "topic": "landlord",
+  "lines": [
+   {"r": "T", "t": "Dígame, ¿qué necesitaba?"},
+   {"r": "L", "t": "Quiero que no sube el alquiler."},
+   {"r": "T", "t": "Le entiendo. After quiero que, which form of subir do you need?"},
+   {"r": "L", "t": "Quiero que no suba el alquiler."},
+   {"r": "T", "t": "Muy bien. ¿Y cómo se lo pediría con más tacto a su dueño?"},
+   {"r": "L", "t": "¿Le importaría que habláramos del precio?"}
+  ],
+  "analysis": {"mistakes": [{"learner_said": "Quiero que no sube el alquiler.", "corrected": "Quiero que no suba el alquiler.", "error_type": "grammar", "pattern": "subjunctive after querer que", "explanation": "Querer que takes the subjunctive.", "impact": "noticeable", "self_corrected": true}],
+   "vocabulary": [], "learning_events": [], "skills": [{"skill": "speaking_fluency", "outcome": "independent", "estimated_level": "B2", "note": "polite request"}],
+   "summary": {"topics_discussed": ["Negotiating rent"], "skills_practiced": ["speaking_fluency"], "did_well": "A very polite request.", "remaining_weaknesses": "subjunctive", "recommended_next_objective": "Disagree politely"}}
+ }
+}

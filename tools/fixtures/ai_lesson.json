@@ -1,0 +1,443 @@
+{
+ "texts": {
+  "vi": {
+   "title": "Mua trái cây ở chợ",
+   "goal": "Bạn hỏi giá, chọn số lượng và trả tiền ở một quầy trái cây.",
+   "s1": "Hỏi giá",
+   "s2": "Chọn số lượng",
+   "s3": "Trả tiền",
+   "g1": "Hãy để ý câu khách dùng để hỏi giá.",
+   "g2": "Hãy nghe cách khách nói số lượng.",
+   "g3": "Hãy để ý cách hỏi tổng số tiền.",
+   "s1t1": "Chào cô. Xoài giá bao nhiêu ạ?",
+   "s1t2": "Hai mươi peso một ký.",
+   "s1t3": "Được ạ, cảm ơn cô.",
+   "s2t1": "Chị muốn bao nhiêu ký?",
+   "s2t2": "Tôi muốn hai ký, làm ơn.",
+   "s2t3": "Đây ạ. Chị dùng gì nữa không?",
+   "s3t1": "Không ạ, cảm ơn. Tổng cộng bao nhiêu?",
+   "s3t2": "Bốn mươi peso ạ.",
+   "s3t3": "Của cô đây. Tạm biệt cô.",
+   "w1": "bao nhiêu tiền (nhiều thứ)",
+   "w2": "quả xoài",
+   "w3": "một ký",
+   "w4": "tôi muốn",
+   "w5": "tổng cộng",
+   "n1": "Dùng cuesta cho một món.",
+   "c1": "Một ký xoài giá bao nhiêu?",
+   "c2": "Khách mua mấy ký?",
+   "c3": "Khách phải trả bao nhiêu?",
+   "y1": "Người bán nói giá là veinte pesos.",
+   "y2": "Khách nói quiero dos kilos.",
+   "y3": "Người bán nói cuarenta pesos.",
+   "p1": "Bạn muốn mua xoài. Hãy hỏi giá.",
+   "p2": "Bạn ở tiệm bánh. Hãy hỏi giá bánh mì.",
+   "p3": "Hãy nói bạn muốn hai ký.",
+   "p4": "Hãy nói không cần gì nữa và cảm ơn.",
+   "q1": "Bắt đầu bằng ¿Cuánto…?",
+   "q2": "Bánh mì là một món nên dùng cuesta.",
+   "q3": "Dùng quiero rồi nói số lượng.",
+   "q4": "Có thể dùng nada más.",
+   "rp": "Bạn là khách ở chợ"
+  },
+  "en": {
+   "title": "Buying fruit at the market",
+   "goal": "You ask the price, choose how much you want and pay at a fruit stall.",
+   "s1": "Asking the price",
+   "s2": "Choosing how much",
+   "s3": "Paying",
+   "g1": "Notice the phrase the customer uses to ask the price.",
+   "g2": "Notice how the customer says the amount.",
+   "g3": "Notice how to ask for the total.",
+   "s1t1": "Good morning. How much are the mangoes?",
+   "s1t2": "They are twenty pesos a kilo.",
+   "s1t3": "That is fine, thank you.",
+   "s2t1": "How many kilos do you want?",
+   "s2t2": "I want two kilos, please.",
+   "s2t3": "Here you are. Would you like anything else?",
+   "s3t1": "No, thank you. How much is it in total?",
+   "s3t2": "That is forty pesos.",
+   "s3t3": "Here you are. Goodbye.",
+   "w1": "how much are they",
+   "w2": "mangoes",
+   "w3": "a kilo",
+   "w4": "I want",
+   "w5": "in total",
+   "n1": "Use cuesta for one thing.",
+   "c1": "How much is a kilo of mangoes?",
+   "c2": "How many kilos does the customer buy?",
+   "c3": "How much does the customer pay?",
+   "y1": "The seller says the price is veinte pesos.",
+   "y2": "The customer says quiero dos kilos.",
+   "y3": "The seller says cuarenta pesos.",
+   "p1": "You want to buy mangoes. Ask for the price.",
+   "p2": "You are in a bakery. Ask how much the bread is.",
+   "p3": "Say that you want two kilos.",
+   "p4": "Say that you do not want anything else and thank the seller.",
+   "q1": "Start with ¿Cuánto…?",
+   "q2": "Bread is one thing, so use cuesta.",
+   "q3": "Use quiero and then the amount.",
+   "q4": "You can use nada más.",
+   "rp": "You are the customer at the market"
+  },
+  "fr": {
+   "title": "Acheter des fruits au marché",
+   "goal": "Tu demandes le prix, tu choisis la quantité et tu paies à un étal de fruits.",
+   "s1": "Demander le prix",
+   "s2": "Choisir la quantité",
+   "s3": "Payer",
+   "g1": "Remarque la phrase que le client utilise pour demander le prix.",
+   "g2": "Écoute comment la cliente dit la quantité.",
+   "g3": "Remarque comment demander le total.",
+   "s1t1": "Bonjour. Combien coûtent les mangues ?",
+   "s1t2": "Elles coûtent vingt pesos le kilo.",
+   "s1t3": "C'est très bien, merci.",
+   "s2t1": "Combien de kilos est-ce que vous voulez ?",
+   "s2t2": "Je veux deux kilos, s'il vous plaît.",
+   "s2t3": "Voilà. Vous voulez autre chose ?",
+   "s3t1": "Non merci. C'est combien en tout ?",
+   "s3t2": "Ça fait quarante pesos.",
+   "s3t3": "Voilà pour vous. Au revoir.",
+   "w1": "combien coûtent-ils",
+   "w2": "les mangues",
+   "w3": "un kilo",
+   "w4": "je veux",
+   "w5": "en tout",
+   "n1": "On utilise cuesta pour une seule chose.",
+   "c1": "Combien coûte un kilo de mangues ?",
+   "c2": "Combien de kilos est-ce que la cliente achète ?",
+   "c3": "Combien est-ce que la cliente paie ?",
+   "y1": "La vendeuse dit que le prix est veinte pesos.",
+   "y2": "La cliente dit quiero dos kilos.",
+   "y3": "La vendeuse dit cuarenta pesos.",
+   "p1": "Tu veux acheter des mangues. Demande le prix.",
+   "p2": "Tu es dans une boulangerie. Demande le prix du pain.",
+   "p3": "Dis que tu veux deux kilos.",
+   "p4": "Dis que tu ne veux rien de plus et remercie la vendeuse.",
+   "q1": "Commence par ¿Cuánto…?",
+   "q2": "Le pain est une seule chose, donc cuesta.",
+   "q3": "Utilise quiero et puis la quantité.",
+   "q4": "Tu peux utiliser nada más.",
+   "rp": "Tu es le client au marché"
+  },
+  "pt-BR": {
+   "title": "Comprar frutas na feira",
+   "goal": "Você pergunta o preço, escolhe a quantidade e paga em uma banca de frutas.",
+   "s1": "Perguntar o preço",
+   "s2": "Escolher a quantidade",
+   "s3": "Pagar",
+   "g1": "Observe a frase que o cliente usa para perguntar o preço.",
+   "g2": "Veja como a cliente fala a quantidade.",
+   "g3": "Observe como perguntar o total.",
+   "s1t1": "Bom dia. Quanto custam as mangas?",
+   "s1t2": "Custam vinte pesos o quilo.",
+   "s1t3": "Está bem, obrigado.",
+   "s2t1": "Quantos quilos você quer?",
+   "s2t2": "Eu quero dois quilos, por favor.",
+   "s2t3": "Aqui está. Você quer mais alguma coisa?",
+   "s3t1": "Não, obrigada. Quanto é o total?",
+   "s3t2": "São quarenta pesos.",
+   "s3t3": "Aqui está. Até logo.",
+   "w1": "quanto custam",
+   "w2": "as mangas",
+   "w3": "um quilo",
+   "w4": "eu quero",
+   "w5": "no total",
+   "n1": "Use cuesta para uma coisa só.",
+   "c1": "Quanto custa um quilo de mangas?",
+   "c2": "Quantos quilos a cliente compra?",
+   "c3": "Quanto a cliente paga?",
+   "y1": "A vendedora diz que o preço é veinte pesos.",
+   "y2": "A cliente diz quiero dos kilos.",
+   "y3": "A vendedora diz cuarenta pesos.",
+   "p1": "Você quer comprar mangas. Pergunte o preço.",
+   "p2": "Você está em uma padaria. Pergunte o preço do pão.",
+   "p3": "Diga que você quer dois quilos.",
+   "p4": "Diga que você não quer mais nada e agradeça.",
+   "q1": "Comece com ¿Cuánto…?",
+   "q2": "O pão é uma coisa só, então use cuesta.",
+   "q3": "Use quiero e depois a quantidade.",
+   "q4": "Você pode usar nada más.",
+   "rp": "Você é o cliente na feira"
+  },
+  "es": {
+   "title": "Comprar fruta en el mercado",
+   "goal": "Preguntas el precio, eliges la cantidad y pagas en un puesto de fruta.",
+   "s1": "Preguntar el precio",
+   "s2": "Elegir la cantidad",
+   "s3": "Pagar",
+   "g1": "Fíjate en la frase para preguntar el precio.",
+   "g2": "Mira cómo la clienta dice la cantidad.",
+   "g3": "Fíjate en cómo se pregunta el total.",
+   "s1t1": "",
+   "s1t2": "",
+   "s1t3": "",
+   "s2t1": "",
+   "s2t2": "",
+   "s2t3": "",
+   "s3t1": "",
+   "s3t2": "",
+   "s3t3": "",
+   "w1": "pregunta por el precio de varias cosas",
+   "w2": "una fruta dulce y amarilla",
+   "w3": "mil gramos",
+   "w4": "digo lo que deseo",
+   "w5": "todo junto",
+   "n1": "Con una cosa es cuesta.",
+   "c1": "¿Cuánto cuesta un kilo de mangos?",
+   "c2": "¿Cuántos kilos compra la clienta?",
+   "c3": "¿Cuánto paga la clienta?",
+   "y1": "La vendedora dice veinte pesos.",
+   "y2": "La clienta dice quiero dos kilos.",
+   "y3": "La vendedora dice cuarenta pesos.",
+   "p1": "Quieres comprar mangos. Pregunta el precio.",
+   "p2": "Estás en una panadería. Pregunta el precio del pan.",
+   "p3": "Di que quieres dos kilos.",
+   "p4": "Di que no quieres nada más y da las gracias.",
+   "q1": "Empieza con ¿Cuánto…?",
+   "q2": "El pan es una cosa: cuesta.",
+   "q3": "Usa quiero y la cantidad.",
+   "q4": "Puedes usar nada más.",
+   "rp": "Eres el cliente en el mercado"
+  }
+ },
+ "draft": {
+  "schemaVersion": 1,
+  "target": "es",
+  "targetLocale": "es-MX",
+  "support": "@@",
+  "level": "A1",
+  "title": {
+   "target": "Comprar fruta en el mercado",
+   "support": "@title"
+  },
+  "goal": {
+   "target": "Preguntas el precio, eliges la cantidad y pagas en un puesto de fruta.",
+   "support": "@goal"
+  },
+  "imageScene": "A cheerful fruit stall in a street market, a woman selling mangoes to a customer.",
+  "characters": [
+   {
+    "id": "a",
+    "name": "Rosa",
+    "gender": "female",
+    "role": "vendedora",
+    "style": "warm, quick"
+   },
+   {
+    "id": "b",
+    "name": "Mateo",
+    "gender": "male",
+    "role": "cliente",
+    "style": "calm"
+   },
+   {
+    "id": "c",
+    "name": "Lucía",
+    "gender": "female",
+    "role": "clienta",
+    "style": "friendly"
+   }
+  ],
+  "scenes": [
+   {
+    "id": "s1",
+    "title": {
+     "target": "Preguntar el precio",
+     "support": "@s1"
+    },
+    "guide": "@g1",
+    "turns": [
+     {
+      "id": "s1t1",
+      "speaker": "b",
+      "targetText": "Buenos días. ¿Cuánto cuestan los mangos?",
+      "supportText": "@s1t1"
+     },
+     {
+      "id": "s1t2",
+      "speaker": "a",
+      "targetText": "Cuestan veinte pesos el kilo.",
+      "supportText": "@s1t2"
+     },
+     {
+      "id": "s1t3",
+      "speaker": "b",
+      "targetText": "Está bien, gracias.",
+      "supportText": "@s1t3"
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": {
+     "target": "Elegir la cantidad",
+     "support": "@s2"
+    },
+    "guide": "@g2",
+    "turns": [
+     {
+      "id": "s2t1",
+      "speaker": "a",
+      "targetText": "¿Cuántos kilos quiere?",
+      "supportText": "@s2t1"
+     },
+     {
+      "id": "s2t2",
+      "speaker": "c",
+      "targetText": "Quiero dos kilos, por favor.",
+      "supportText": "@s2t2"
+     },
+     {
+      "id": "s2t3",
+      "speaker": "a",
+      "targetText": "Aquí tiene. ¿Quiere algo más?",
+      "supportText": "@s2t3"
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": {
+     "target": "Pagar",
+     "support": "@s3"
+    },
+    "guide": "@g3",
+    "turns": [
+     {
+      "id": "s3t1",
+      "speaker": "c",
+      "targetText": "No, gracias. ¿Cuánto es en total?",
+      "supportText": "@s3t1"
+     },
+     {
+      "id": "s3t2",
+      "speaker": "a",
+      "targetText": "Son cuarenta pesos.",
+      "supportText": "@s3t2"
+     },
+     {
+      "id": "s3t3",
+      "speaker": "c",
+      "targetText": "Aquí tiene. Hasta luego.",
+      "supportText": "@s3t3"
+     }
+    ]
+   }
+  ],
+  "vocabulary": [
+   {
+    "targetText": "¿Cuánto cuestan?",
+    "supportText": "@w1",
+    "note": "@n1"
+   },
+   {
+    "targetText": "los mangos",
+    "supportText": "@w2",
+    "note": ""
+   },
+   {
+    "targetText": "un kilo",
+    "supportText": "@w3",
+    "note": ""
+   },
+   {
+    "targetText": "quiero",
+    "supportText": "@w4",
+    "note": ""
+   },
+   {
+    "targetText": "en total",
+    "supportText": "@w5",
+    "note": ""
+   }
+  ],
+  "choices": [
+   {
+    "question": "@c1",
+    "options": [
+     "Veinte pesos",
+     "Treinta pesos",
+     "Dos pesos"
+    ],
+    "answer": "Veinte pesos",
+    "evidence": "s1t2",
+    "why": "@y1"
+   },
+   {
+    "question": "@c2",
+    "options": [
+     "Un kilo",
+     "Dos kilos",
+     "Cinco kilos"
+    ],
+    "answer": "Dos kilos",
+    "evidence": "s2t2",
+    "why": "@y2"
+   },
+   {
+    "question": "@c3",
+    "options": [
+     "Veinte pesos",
+     "Diez pesos",
+     "Cuarenta pesos"
+    ],
+    "answer": "Cuarenta pesos",
+    "evidence": "s3t2",
+    "why": "@y3"
+   }
+  ],
+  "writing": [
+   {
+    "task": "@p1",
+    "model": "¿Cuánto cuestan los mangos?",
+    "accept": [
+     "¿Qué precio tienen los mangos?",
+     "¿A cuánto están los mangos?"
+    ],
+    "cue": "@q1"
+   }
+  ],
+  "transfer": [
+   {
+    "task": "@p2",
+    "model": "¿Cuánto cuesta el pan?",
+    "accept": [
+     "¿Qué precio tiene el pan?"
+    ],
+    "cue": "@q2"
+   }
+  ],
+  "roleplay": {
+   "title": "@rp",
+   "steps": [
+    {
+     "speaker": "a",
+     "say": "¿Cuántos kilos quiere?",
+     "task": "@p3",
+     "model": "Quiero dos kilos, por favor.",
+     "accept": [
+      "Dos kilos, por favor.",
+      "Me da dos kilos, por favor."
+     ],
+     "cue": "@q3"
+    },
+    {
+     "speaker": "a",
+     "say": "¿Algo más?",
+     "task": "@p4",
+     "model": "Nada más, gracias.",
+     "accept": [
+      "No, gracias.",
+      "Es todo, gracias."
+     ],
+     "cue": "@q4"
+    }
+   ],
+   "closing": {
+    "speaker": "a",
+    "say": "Son cuarenta pesos. ¡Gracias!"
+   }
+  }
+ }
+}
