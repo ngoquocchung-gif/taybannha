@@ -4,6 +4,8 @@ test-shots/
 __pycache__/
 *.pyc
 bot/vozneli_data/
+bot/logs/
+bot/temp/
 android/.gradle/
 android/build/
 android/app/build/
