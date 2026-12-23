@@ -54,9 +54,13 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 - Thêm chủ đề Nấu ăn và nhà hàng: 200 mục A2, năm ngôn ngữ, ghi khác biệt Mexico và Tây Ban Nha. Tổng 600 mục trong 30 ngày; ID và ngày của 400 mục cũ giữ nguyên.
 - `gen_vocab.py`: số nhiều của từ tận cùng -ú (`menús`) và động từ -ír (`freír`).
 
+## 23/12/2026 · Từ vựng nhà cửa và việc nhà (S23)
+
+- Thêm chủ đề Nhà cửa và việc nhà: 200 mục A2, năm ngôn ngữ, có động từ phản thân của sinh hoạt hằng ngày. Tổng 800 mục trong 40 ngày; ID và ngày của 600 mục cũ giữ nguyên.
+
 ## Chưa xác minh
 
-- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 600 mục từ vựng chưa có giáo viên duyệt.
+- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 800 mục từ vựng chưa có giáo viên duyệt.
 
 - Cài và mở APK, cài cạnh Engmio. GitHub đã build, kiểm APK và đưa bản debug 0.1.15 (21 MB) lên Releases ngày 23/12/2026; chưa có kết quả thử trên máy thật.
 - Tên Vozneli chưa tra cứu xong nhãn hiệu; quyền dùng ảnh Lily, Leo chưa được chủ dự án xác nhận.
