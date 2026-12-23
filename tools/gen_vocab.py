@@ -85,7 +85,12 @@ def plural(word):
         return word + 's'
     if word.endswith('z'):
         return word[:-1] + 'ces'
-    base = word
+    base, parts = word, syllables(word)
+    if word[-1] == 'n' and len(parts) > 1 and not any(c in TILDE for c in word):
+        at = len(parts) - 2
+        vowel = re.search(r'[aeo]|[iu](?!.*[aeoiu])', parts[at])
+        parts[at] = parts[at][:vowel.start()] + 'áéíóú'['aeiou'.index(vowel[0])] + parts[at][vowel.end():]
+        base = ''.join(parts)
     if re.search(r'(^|[^aeo])[áéíóú][ns]$', word):
         base = word[:-2] + plain(word[-2]) + word[-1]
     return base + 'es'
