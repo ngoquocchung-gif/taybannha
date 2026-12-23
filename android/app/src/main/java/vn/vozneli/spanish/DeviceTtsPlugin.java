@@ -22,7 +22,7 @@ import java.util.Set;
 @CapacitorPlugin(name = "DeviceTts")
 public class DeviceTtsPlugin extends Plugin {
     private static final int STARTING = 0, READY = 1, FAILED = -1;
-    private static final String[] PREFERRED = { "en-US", "en-GB" };
+    private static final String[] PREFERRED = { "es-MX", "es-US", "es-ES" };
 
     private volatile TextToSpeech tts;
     private volatile int state = STARTING;
@@ -117,7 +117,7 @@ public class DeviceTtsPlugin extends Plugin {
                 try {
                     t.setLanguage(Locale.forLanguageTag(lang));
                     Voice v = t.getVoice();
-                    if (v != null) preferred.put(lang, v.getName());
+                    if (v != null && v.getLocale() != null && "es".equals(v.getLocale().getLanguage())) preferred.put(lang, v.getName());
                 } catch (Exception ignored) {
                 }
             }
@@ -147,7 +147,7 @@ public class DeviceTtsPlugin extends Plugin {
     public void isLanguageSupported(PluginCall call) {
         whenReady(call, () -> {
             JSObject ret = new JSObject();
-            ret.put("supported", tts.isLanguageAvailable(Locale.forLanguageTag(call.getString("lang", "en-US"))) >= TextToSpeech.LANG_AVAILABLE);
+            ret.put("supported", tts.isLanguageAvailable(Locale.forLanguageTag(call.getString("lang", "es-MX"))) >= TextToSpeech.LANG_AVAILABLE);
             call.resolve(ret);
         });
     }
@@ -157,7 +157,10 @@ public class DeviceTtsPlugin extends Plugin {
         whenReady(call, () -> {
             TextToSpeech t = tts;
             String voice = call.getString("voice", "");
-            t.setLanguage(Locale.forLanguageTag(call.getString("lang", "en-US")));
+            if (t.setLanguage(Locale.forLanguageTag(call.getString("lang", "es-MX"))) < TextToSpeech.LANG_AVAILABLE) {
+                call.reject("language_unavailable");
+                return;
+            }
             if (voice != null && !voice.isEmpty()) {
                 boolean applied = false;
                 Set<Voice> voices = t.getVoices();
