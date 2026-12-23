@@ -39,7 +39,7 @@ def grade(jobs):
 bank = career.bank()
 lessons = bank['lessons']
 print('Nội dung')
-check(gen_career.build((APP / 'tools' / 'career_src' / 'a2_trabajo.txt').read_text(encoding='utf-8')) == bank, 'career.json khớp bản nguồn')
+check(gen_career.build((APP / 'tools' / 'career_src' / 'a2_trabajo.txt').read_text(encoding='utf-8')) == json.loads((APP / 'bot/content/es/career.json').read_text(encoding='utf-8')), 'career.json khớp bản nguồn')
 check([(f['id'], len(f['lessons'])) for f in bank['fields']] == [('hotel', 3), ('restaurante', 3), ('clientes', 3)], 'ba ngành, mỗi ngành ba tình huống')
 kinds = ('choice', 'open', 'usted', 'transfer')
 thin = [i for i, x in lessons.items() if any(sum(a['type'] == k for a in x['activities']) < n for k, n in zip(kinds, (2, 2, 2, 1))) or len(x['roleplay']['nodes']) < 4 or not x['case'] or len(x['glossary']) < 6]

@@ -101,6 +101,7 @@ body.vz{font:400 var(--vz-fs)/1.55 var(--font);overflow-wrap:break-word}
 .vz-bub button.ln{display:block;width:100%;padding:4px 0;border:0;background:none;text-align:start;font-size:17px;line-height:1.4}
 .vz-bub .mean{display:block;margin-top:2px;color:var(--c-text-2);font-size:15px}
 .vz-word{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--c-border)}
+.vz-word p.flip{flex:1;margin:0;padding:14px 0}
 .vz-word button.flip{flex:1;min-width:0;min-height:56px;padding:10px 0;border:0;background:none;text-align:start}
 .vz-word b{display:block;font-size:17px}
 .vz-word small{display:block;color:var(--c-muted);font-size:14.5px}

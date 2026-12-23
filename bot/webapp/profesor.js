@@ -9,7 +9,7 @@
   const keys = () => store.get('vz_gemini_keys', []).map((k) => String(k || '').trim()).filter(Boolean);
   const active = () => !!(s.client && s.client.active);
   const topics = () => C.topics.map((x) => Object.assign({ tag: x.kind }, x)).concat(C.grammar.topics.map((g) => ({ id: g.id, icon: g.icon, level: g.level, kind: 'grammar', tag: 'grammar', title: g.title, goal: g.goal, grammar: g,
-    phrases: g.examples.map((x) => ({ es: x.es, vi: x.gloss.vi, en: x.gloss.en })), dialogue: [], questions: [] })));
+    phrases: g.examples.map((x) => Object.assign({}, x.gloss, { es: x.es })), dialogue: [], questions: [] })));
   const find = (id) => topics().find((x) => x.id === id);
   const fits = (x) => ORDER.indexOf(x.level) <= ORDER.indexOf(Level.get()) + 1;
   const h1 = (title, sub) => `<h1 tabindex="-1">${esc(title)}</h1>${sub ? `<p class="vz-muted">${esc(sub)}</p>` : ''}`;

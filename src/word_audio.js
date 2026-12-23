@@ -1,7 +1,7 @@
 'use strict';
 (function () {
   const DB_NAME = 'vozneli_word_audio';
-  const KEY_RE = /^d(\d{2})-(es-MX|es-ES)-([A-Za-z]{2,20})-([0-9a-f]{12})$/;
+  const KEY_RE = /^d(\d{2,3})-(es-MX|es-ES)-([A-Za-z]{2,20})-([0-9a-f]{12})$/;
   const RATE = 24000;
   const OPUS_BITRATE = 32000;
   const DECODED_MAX = 3;

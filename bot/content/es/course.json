@@ -1,0 +1,3934 @@
+{
+ "schemaVersion": 1,
+ "version": 1,
+ "source": "Vozneli tự soạn 12/2026 theo khung đề xuất nội bộ. Chưa có giáo viên bản ngữ duyệt. Không gắn với kỳ thi hay chứng chỉ nào.",
+ "rights": "Vozneli",
+ "levels": [
+  {
+   "level": "A1",
+   "reviewed": false,
+   "goals": [
+    {
+     "id": "a1-presentarse",
+     "title": {
+      "vi": "Tự giới thiệu",
+      "en": "Introduce yourself",
+      "fr": "Se présenter",
+      "pt-BR": "Apresentar-se",
+      "es": "Presentarte"
+     },
+     "tasks": [
+      {
+       "id": "a1-presentarse:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Ở lớp học mới, nói tên và nơi bạn đến.",
+        "en": "In a new class, say your name and where you are from.",
+        "fr": "Dans une nouvelle classe, dis ton nom et d'où tu viens.",
+        "pt-BR": "Em uma turma nova, diga seu nome e de onde você é.",
+        "es": "En una clase nueva, di tu nombre y de dónde eres."
+       },
+       "model": "Hola, me llamo Lan y soy de Vietnam.",
+       "alt": "Soy Lan. Vengo de Vietnam.",
+       "keys": [
+        [
+         "me llamo",
+         "soy",
+         "mi nombre es"
+        ],
+        [
+         "soy de",
+         "vengo de"
+        ]
+       ],
+       "min": 2,
+       "cue": {
+        "es": "Me llamo… y soy de…"
+       }
+      },
+      {
+       "id": "a1-presentarse:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Giới thiệu một người bạn với đồng nghiệp.",
+        "en": "Introduce a friend to a coworker.",
+        "fr": "Présente un ami à un collègue.",
+        "pt-BR": "Apresente um amigo a um colega de trabalho.",
+        "es": "Presenta a un amigo a tu compañera."
+       },
+       "model": "Él es Bruno, mi amigo. Es de Chile.",
+       "alt": "Te presento a Bruno. Es mi amigo de Chile.",
+       "keys": [
+        [
+         "el es",
+         "ella es",
+         "este es",
+         "esta es",
+         "te presento",
+         "le presento"
+        ],
+        [
+         "amig"
+        ]
+       ],
+       "min": 2,
+       "cue": {
+        "es": "Él es… / Te presento a…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "a1-presentarse:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Tự giới thiệu",
+       "en": "Introduce yourself",
+       "fr": "Se présenter",
+       "pt-BR": "Apresentar-se",
+       "es": "Presentarte"
+      },
+      "choices": [
+       "Me llamo es Ana y soy Perú.",
+       "Me llamo Ana y soy de Perú.",
+       "Tengo Ana de Perú."
+      ],
+      "correct": 1
+     }
+    },
+    {
+     "id": "a1-pedir",
+     "title": {
+      "vi": "Gọi món",
+      "en": "Order food and drink",
+      "fr": "Commander à manger et à boire",
+      "pt-BR": "Pedir comida e bebida",
+      "es": "Pedir algo de comer y beber"
+     },
+     "tasks": [
+      {
+       "id": "a1-pedir:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Ở quán cà phê, gọi một đồ uống.",
+        "en": "In a café, order a drink.",
+        "fr": "Au café, commande une boisson.",
+        "pt-BR": "Em um café, peça uma bebida.",
+        "es": "En una cafetería, pide una bebida."
+       },
+       "model": "Quiero un té, por favor.",
+       "alt": "¿Me da un té, por favor?",
+       "keys": [
+        [
+         "quiero",
+         "quisiera",
+         "me da",
+         "me pone",
+         "me trae",
+         "para mi",
+         "por favor"
+        ],
+        [
+         "te",
+         "cafe",
+         "agua",
+         "jugo",
+         "zumo",
+         "cerveza",
+         "leche",
+         "refresco",
+         "vino",
+         "chocolate"
+        ]
+       ],
+       "min": 2,
+       "cue": {
+        "es": "Quiero un…, por favor."
+       }
+      },
+      {
+       "id": "a1-pedir:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Ở tiệm bánh, mua hai ổ bánh mì.",
+        "en": "At a bakery, buy two loaves of bread.",
+        "fr": "À la boulangerie, achète deux pains.",
+        "pt-BR": "Na padaria, compre dois pães.",
+        "es": "En la panadería, compra dos panes."
+       },
+       "model": "Quisiera dos panes, por favor.",
+       "alt": "¿Me da dos barras de pan?",
+       "keys": [
+        [
+         "quiero",
+         "quisiera",
+         "me da",
+         "me pone",
+         "deme",
+         "por favor"
+        ],
+        [
+         "dos"
+        ],
+        [
+         "pan",
+         "barras"
+        ]
+       ],
+       "min": 2,
+       "cue": {
+        "es": "Quisiera dos…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "a1-pedir:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Gọi món",
+       "en": "Order food and drink",
+       "fr": "Commander à manger et à boire",
+       "pt-BR": "Pedir comida e bebida",
+       "es": "Pedir algo de comer y beber"
+      },
+      "choices": [
+       "Yo quiere un café.",
+       "Quiero una café, por favor.",
+       "Quiero un café, por favor."
+      ],
+      "correct": 2
+     }
+    },
+    {
+     "id": "a1-lugar",
+     "title": {
+      "vi": "Hỏi vị trí",
+      "en": "Ask where something is",
+      "fr": "Demander où est un lieu",
+      "pt-BR": "Perguntar onde fica um lugar",
+      "es": "Preguntar dónde está un lugar"
+     },
+     "tasks": [
+      {
+       "id": "a1-lugar:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Trên phố, hỏi trạm tàu điện ngầm ở đâu.",
+        "en": "In the street, ask where the subway station is.",
+        "fr": "Dans la rue, demande où est la station de métro.",
+        "pt-BR": "Na rua, pergunte onde fica a estação de metrô.",
+        "es": "En la calle, pregunta por la estación de metro."
+       },
+       "model": "Disculpe, ¿dónde está la estación de metro?",
+       "alt": "Perdón, ¿cómo llego al metro?",
+       "keys": [
+        [
+         "donde esta",
+         "donde queda",
+         "como llego",
+         "como voy"
+        ],
+        [
+         "metro",
+         "estacion"
+        ]
+       ],
+       "min": 2,
+       "cue": {
+        "es": "¿Dónde está…?"
+       }
+      },
+      {
+       "id": "a1-lugar:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Bạn cần rút tiền. Hỏi gần đây có máy ATM không.",
+        "en": "You need cash. Ask whether there is an ATM nearby.",
+        "fr": "Il te faut des espèces. Demande s'il y a un distributeur près d'ici.",
+        "pt-BR": "Você precisa de dinheiro. Pergunte se há um caixa eletrônico por perto.",
+        "es": "Necesitas dinero. Pregunta si hay un cajero cerca."
+       },
+       "model": "¿Hay un cajero cerca de aquí?",
+       "alt": "Perdón, ¿hay algún cajero por aquí?",
+       "keys": [
+        [
+         "hay"
+        ],
+        [
+         "cajero",
+         "banco"
+        ]
+       ],
+       "min": 2,
+       "cue": {
+        "es": "¿Hay un…?"
+       }
+      }
+     ],
+     "pick": {
+      "id": "a1-lugar:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Hỏi vị trí",
+       "en": "Ask where something is",
+       "fr": "Demander où est un lieu",
+       "pt-BR": "Perguntar onde fica um lugar",
+       "es": "Preguntar dónde está un lugar"
+      },
+      "choices": [
+       "¿Dónde está el baño?",
+       "¿Dónde es el baño?",
+       "¿Dónde hay el baño?"
+      ],
+      "correct": 0
+     }
+    },
+    {
+     "id": "a1-edad",
+     "title": {
+      "vi": "Nói về gia đình và tuổi",
+      "en": "Talk about family and age",
+      "fr": "Parler de la famille et de l'âge",
+      "pt-BR": "Falar da família e da idade",
+      "es": "Hablar de la familia y la edad"
+     },
+     "tasks": [
+      {
+       "id": "a1-edad:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Nói bạn bao nhiêu tuổi.",
+        "en": "Say how old you are.",
+        "fr": "Dis quel âge tu as.",
+        "pt-BR": "Diga quantos anos você tem.",
+        "es": "Di cuántos años tienes."
+       },
+       "model": "Tengo treinta años.",
+       "alt": "Tengo treinta y dos.",
+       "keys": [
+        [
+         "tengo"
+        ]
+       ],
+       "min": 2,
+       "cue": {
+        "es": "Tengo … años."
+       }
+      },
+      {
+       "id": "a1-edad:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Kể về một người trong gia đình: tên và tuổi.",
+        "en": "Tell about one relative: name and age.",
+        "fr": "Parle d'une personne de ta famille : nom et âge.",
+        "pt-BR": "Fale de um parente: nome e idade.",
+        "es": "Habla de un familiar: su nombre y su edad."
+       },
+       "model": "Mi madre se llama Rosa y tiene sesenta años.",
+       "alt": "Tengo un hermano, Luis. Tiene ocho años.",
+       "keys": [
+        [
+         "mi ",
+         "tengo un",
+         "tengo una"
+        ],
+        [
+         "tiene"
+        ]
+       ],
+       "min": 2,
+       "cue": {
+        "es": "Mi… se llama… y tiene…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "a1-edad:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Nói về gia đình và tuổi",
+       "en": "Talk about family and age",
+       "fr": "Parler de la famille et de l'âge",
+       "pt-BR": "Falar da família e da idade",
+       "es": "Hablar de la familia y la edad"
+      },
+      "choices": [
+       "Mi hermana es diez años.",
+       "Mi hermana tiene diez años.",
+       "Mi hermana está diez años."
+      ],
+      "correct": 1
+     }
+    },
+    {
+     "id": "a1-gustos",
+     "title": {
+      "vi": "Nói điều mình thích",
+      "en": "Say what you like",
+      "fr": "Dire ce qu'on aime",
+      "pt-BR": "Dizer do que gosta",
+      "es": "Decir lo que te gusta"
+     },
+     "tasks": [
+      {
+       "id": "a1-gustos:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Nói một món ăn bạn thích.",
+        "en": "Say one food you like.",
+        "fr": "Dis un plat que tu aimes.",
+        "pt-BR": "Diga uma comida de que você gosta.",
+        "es": "Di una comida que te gusta."
+       },
+       "model": "Me gusta el arroz con pollo.",
+       "alt": "Me encantan las naranjas.",
+       "keys": [
+        [
+         "me gusta",
+         "me encanta"
+        ]
+       ],
+       "min": 2,
+       "cue": {
+        "es": "Me gusta… / Me gustan…"
+       }
+      },
+      {
+       "id": "a1-gustos:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Nói điều bạn không thích làm vào cuối tuần.",
+        "en": "Say something you do not like doing at the weekend.",
+        "fr": "Dis ce que tu n'aimes pas faire le week-end.",
+        "pt-BR": "Diga algo que não gosta de fazer no fim de semana.",
+        "es": "Di algo que no te gusta hacer el fin de semana."
+       },
+       "model": "No me gusta trabajar los sábados.",
+       "alt": "El domingo no me gusta limpiar la casa.",
+       "keys": [
+        [
+         "no me gusta"
+        ]
+       ],
+       "min": 2,
+       "cue": {
+        "es": "No me gusta + verbo"
+       }
+      }
+     ],
+     "pick": {
+      "id": "a1-gustos:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Nói điều mình thích",
+       "en": "Say what you like",
+       "fr": "Dire ce qu'on aime",
+       "pt-BR": "Dizer do que gosta",
+       "es": "Decir lo que te gusta"
+      },
+      "choices": [
+       "Me gusta los gatos.",
+       "Yo gusto los gatos.",
+       "Me gustan los gatos."
+      ],
+      "correct": 2
+     }
+    },
+    {
+     "id": "a1-rutina",
+     "title": {
+      "vi": "Kể một ngày thường",
+      "en": "Describe a normal day",
+      "fr": "Décrire une journée normale",
+      "pt-BR": "Descrever um dia normal",
+      "es": "Contar un día normal"
+     },
+     "tasks": [
+      {
+       "id": "a1-rutina:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Nói bạn thức dậy lúc mấy giờ.",
+        "en": "Say what time you get up.",
+        "fr": "Dis à quelle heure tu te lèves.",
+        "pt-BR": "Diga a que horas você se levanta.",
+        "es": "Di a qué hora te levantas."
+       },
+       "model": "Me levanto a las siete.",
+       "alt": "Normalmente me despierto a las seis y media.",
+       "keys": [
+        [
+         "me levanto",
+         "me despierto"
+        ],
+        [
+         "a las",
+         "a la una"
+        ]
+       ],
+       "min": 2,
+       "cue": {
+        "es": "Me levanto a las…"
+       }
+      },
+      {
+       "id": "a1-rutina:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Nói hai việc bạn làm vào buổi tối.",
+        "en": "Say two things you do in the evening.",
+        "fr": "Dis deux choses que tu fais le soir.",
+        "pt-BR": "Diga duas coisas que você faz à noite.",
+        "es": "Di dos cosas que haces por la noche."
+       },
+       "model": "Por la noche ceno y leo un poco.",
+       "alt": "Hago la cena y después veo una serie.",
+       "keys": [
+        [
+         "y",
+         "despues",
+         "luego"
+        ],
+        [
+         "ceno",
+         "leo",
+         "veo",
+         "estudio",
+         "cocino",
+         "hablo",
+         "duermo",
+         "escucho",
+         "hago",
+         "como",
+         "juego",
+         "tomo",
+         "salgo",
+         "descanso",
+         "trabajo"
+        ]
+       ],
+       "min": 2,
+       "cue": {
+        "es": "Por la noche… y…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "a1-rutina:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Kể một ngày thường",
+       "en": "Describe a normal day",
+       "fr": "Décrire une journée normale",
+       "pt-BR": "Descrever um dia normal",
+       "es": "Contar un día normal"
+      },
+      "choices": [
+       "Trabajo de lunes a viernes.",
+       "Yo trabajar de lunes a viernes.",
+       "Trabajas de lunes a viernes yo."
+      ],
+      "correct": 0
+     }
+    }
+   ],
+   "text": [
+    "Hola, soy Marta.",
+    "Vivo en Sevilla con mi hijo.",
+    "Trabajo en una farmacia por la mañana.",
+    "Por la tarde estudio inglés.",
+    "Los domingos comemos con mis padres."
+   ],
+   "question": {
+    "id": "a1:q",
+    "mode": "choice",
+    "prompt": {
+     "vi": "Buổi chiều Marta làm gì?",
+     "en": "What does Marta do in the afternoon?",
+     "fr": "Que fait Marta l'après-midi ?",
+     "pt-BR": "O que Marta faz à tarde?",
+     "es": "¿Qué hace Marta por la tarde?"
+    },
+    "choices": [
+     "Trabaja en una farmacia",
+     "Estudia inglés",
+     "Come con sus padres"
+    ],
+    "correct": 1
+   },
+   "final": {
+    "id": "a1:f",
+    "mode": "keys",
+    "selfCheck": true,
+    "prompt": {
+     "vi": "Bạn đến một bữa tiệc và không quen ai. Hãy chào, nói tên, nơi ở và một điều bạn thích.",
+     "en": "You are at a party and know nobody. Say hello, your name, where you live and one thing you like.",
+     "fr": "Tu es à une fête et tu ne connais personne. Salue, dis ton nom, où tu habites et une chose que tu aimes.",
+     "pt-BR": "Você está em uma festa e não conhece ninguém. Cumprimente, diga seu nome, onde mora e uma coisa de que gosta.",
+     "es": "Estás en una fiesta y no conoces a nadie. Saluda, di tu nombre, dónde vives y algo que te gusta."
+    },
+    "model": "¡Hola! Me llamo Lan. Vivo en Hanói y me gusta mucho bailar.",
+    "alt": "Buenas noches, soy Lan. Vivo cerca de aquí. Me encanta la música.",
+    "keys": [
+     [
+      "hola",
+      "buenas",
+      "buenos"
+     ],
+     [
+      "me llamo",
+      "soy",
+      "mi nombre"
+     ],
+     [
+      "vivo"
+     ],
+     [
+      "me gusta",
+      "me encanta"
+     ]
+    ],
+    "min": 8,
+    "cue": {
+     "es": "Hola… Me llamo… Vivo en… Me gusta…"
+    },
+    "fail": "Hola, Lan. Bailar.",
+    "why": {
+     "vi": "Mới có từ rời, chưa thành câu về nơi ở và sở thích.",
+     "en": "These are single words, not sentences about where you live and what you like.",
+     "fr": "Ce sont des mots isolés, pas des phrases sur ton lieu de vie et tes goûts.",
+     "pt-BR": "São palavras soltas, não frases sobre onde você mora e do que gosta.",
+     "es": "Son palabras sueltas, no frases sobre dónde vives y qué te gusta."
+    }
+   }
+  },
+  {
+   "level": "A2",
+   "reviewed": false,
+   "goals": [
+    {
+     "id": "a2-pasado",
+     "title": {
+      "vi": "Kể việc đã làm",
+      "en": "Say what you did",
+      "fr": "Raconter ce qu'on a fait",
+      "pt-BR": "Contar o que fez",
+      "es": "Contar lo que hiciste"
+     },
+     "tasks": [
+      {
+       "id": "a2-pasado:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Kể cuối tuần trước bạn đi đâu và làm gì.",
+        "en": "Say where you went last weekend and what you did.",
+        "fr": "Dis où tu es allé le week-end dernier et ce que tu as fait.",
+        "pt-BR": "Diga aonde foi no fim de semana passado e o que fez.",
+        "es": "Cuenta adónde fuiste el fin de semana pasado y qué hiciste."
+       },
+       "model": "El sábado fui a la playa y comí pescado.",
+       "alt": "Estuve en casa de mis padres y vimos una película.",
+       "keys": [
+        [
+         "fui",
+         "fuimos",
+         "estuve",
+         "estuvimos",
+         "viaje",
+         "visite",
+         "sali",
+         "salimos",
+         "he ido",
+         "hemos ido"
+        ]
+       ],
+       "min": 4,
+       "cue": {
+        "es": "Fui a… y…"
+       }
+      },
+      {
+       "id": "a2-pasado:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Bạn đến muộn. Kể chuyện gì đã xảy ra.",
+        "en": "You are late. Say what happened.",
+        "fr": "Tu es en retard. Raconte ce qui s'est passé.",
+        "pt-BR": "Você chegou atrasado. Conte o que aconteceu.",
+        "es": "Llegas tarde. Cuenta qué pasó."
+       },
+       "model": "Perdón, perdí el autobús y vine a pie.",
+       "alt": "Lo siento, el metro se paró veinte minutos.",
+       "keys": [
+        [
+         "perdon",
+         "lo siento",
+         "disculp"
+        ],
+        [
+         "perdi",
+         "paro",
+         "llego",
+         "sali",
+         "rompio",
+         "olvide",
+         "tuve",
+         "hubo",
+         "dormi",
+         "he perdido",
+         "se ha"
+        ]
+       ],
+       "min": 4,
+       "cue": {
+        "es": "Perdón, perdí…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "a2-pasado:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Kể việc đã làm",
+       "en": "Say what you did",
+       "fr": "Raconter ce qu'on a fait",
+       "pt-BR": "Contar o que fez",
+       "es": "Contar lo que hiciste"
+      },
+      "choices": [
+       "Ayer voy al cine con Luis.",
+       "Ayer fui al cine con Luis.",
+       "Ayer iré al cine con Luis."
+      ],
+      "correct": 1
+     }
+    },
+    {
+     "id": "a2-reservar",
+     "title": {
+      "vi": "Đặt phòng, đặt bàn",
+      "en": "Book a room or a table",
+      "fr": "Réserver une chambre ou une table",
+      "pt-BR": "Reservar um quarto ou uma mesa",
+      "es": "Reservar una habitación o una mesa"
+     },
+     "tasks": [
+      {
+       "id": "a2-reservar:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Gọi khách sạn đặt phòng đôi hai đêm.",
+        "en": "Call a hotel and book a double room for two nights.",
+        "fr": "Appelle un hôtel et réserve une chambre double pour deux nuits.",
+        "pt-BR": "Ligue para um hotel e reserve um quarto duplo por duas noites.",
+        "es": "Llama a un hotel y reserva una habitación doble por dos noches."
+       },
+       "model": "Buenas tardes, quisiera reservar una habitación doble para dos noches.",
+       "alt": "Hola, ¿tienen una habitación doble libre? Es para dos noches.",
+       "keys": [
+        [
+         "reservar",
+         "tienen",
+         "quisiera",
+         "quiero",
+         "necesito"
+        ],
+        [
+         "doble"
+        ],
+        [
+         "dos noches"
+        ]
+       ],
+       "min": 4,
+       "cue": {
+        "es": "Quisiera reservar…"
+       }
+      },
+      {
+       "id": "a2-reservar:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Đặt bàn cho bốn người lúc chín giờ tối.",
+        "en": "Book a table for four at nine in the evening.",
+        "fr": "Réserve une table pour quatre à neuf heures du soir.",
+        "pt-BR": "Reserve uma mesa para quatro às nove da noite.",
+        "es": "Reserva una mesa para cuatro a las nueve de la noche."
+       },
+       "model": "Quería una mesa para cuatro a las nueve.",
+       "alt": "¿Puedo reservar una mesa a las nueve? Somos cuatro.",
+       "keys": [
+        [
+         "mesa"
+        ],
+        [
+         "cuatro"
+        ],
+        [
+         "nueve"
+        ]
+       ],
+       "min": 4,
+       "cue": {
+        "es": "Una mesa para… a las…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "a2-reservar:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Đặt phòng, đặt bàn",
+       "en": "Book a room or a table",
+       "fr": "Réserver une chambre ou une table",
+       "pt-BR": "Reservar um quarto ou uma mesa",
+       "es": "Reservar una habitación o una mesa"
+      },
+      "choices": [
+       "Quisiera reservo una mesa para dos.",
+       "Quiere reservar una mesa yo.",
+       "Quisiera reservar una mesa para dos."
+      ],
+      "correct": 2
+     }
+    },
+    {
+     "id": "a2-ayuda",
+     "title": {
+      "vi": "Nhờ giúp lịch sự",
+      "en": "Ask for help politely",
+      "fr": "Demander de l'aide poliment",
+      "pt-BR": "Pedir ajuda com educação",
+      "es": "Pedir ayuda con cortesía"
+     },
+     "tasks": [
+      {
+       "id": "a2-ayuda:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Trên tàu, nhờ một người lạ cất vali giúp.",
+        "en": "On a train, ask a stranger to help with your suitcase.",
+        "fr": "Dans un train, demande à un inconnu de t'aider avec ta valise.",
+        "pt-BR": "No trem, peça a um desconhecido ajuda com a mala.",
+        "es": "En el tren, pide a un desconocido ayuda con la maleta."
+       },
+       "model": "Disculpe, ¿me puede ayudar con la maleta?",
+       "alt": "Perdone, ¿podría ayudarme con esta maleta?",
+       "keys": [
+        [
+         "puede",
+         "podria",
+         "le importa"
+        ],
+        [
+         "ayud",
+         "subir"
+        ],
+        [
+         "maleta"
+        ]
+       ],
+       "min": 4,
+       "cue": {
+        "es": "¿Me puede ayudar con…?"
+       }
+      },
+      {
+       "id": "a2-ayuda:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Nhờ bạn cùng phòng mua giúp sữa.",
+        "en": "Ask your roommate to buy milk for you.",
+        "fr": "Demande à ton colocataire d'acheter du lait.",
+        "pt-BR": "Peça ao seu colega de casa para comprar leite.",
+        "es": "Pide a tu compañero de piso que compre leche."
+       },
+       "model": "¿Puedes comprar leche, por favor?",
+       "alt": "Oye, ¿me compras leche cuando salgas?",
+       "keys": [
+        [
+         "puedes",
+         "podrias",
+         "me compras",
+         "me traes",
+         "compra"
+        ],
+        [
+         "leche"
+        ]
+       ],
+       "min": 4,
+       "cue": {
+        "es": "¿Puedes…, por favor?"
+       }
+      }
+     ],
+     "pick": {
+      "id": "a2-ayuda:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Nhờ giúp lịch sự",
+       "en": "Ask for help politely",
+       "fr": "Demander de l'aide poliment",
+       "pt-BR": "Pedir ajuda com educação",
+       "es": "Pedir ayuda con cortesía"
+      },
+      "choices": [
+       "¿Me puede ayudar con la maleta?",
+       "¿Puede ayudar yo con la maleta?",
+       "¿Me ayudar con la maleta?"
+      ],
+      "correct": 0
+     }
+    },
+    {
+     "id": "a2-comparar",
+     "title": {
+      "vi": "So sánh và chọn",
+      "en": "Compare and choose",
+      "fr": "Comparer et choisir",
+      "pt-BR": "Comparar e escolher",
+      "es": "Comparar y elegir"
+     },
+     "tasks": [
+      {
+       "id": "a2-comparar:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "So sánh sống ở thành phố và ở làng.",
+        "en": "Compare living in a city and in a village.",
+        "fr": "Compare la vie en ville et au village.",
+        "pt-BR": "Compare morar na cidade e no interior.",
+        "es": "Compara vivir en la ciudad y en un pueblo."
+       },
+       "model": "La ciudad es más divertida, pero el pueblo es más tranquilo.",
+       "alt": "Un pueblo es menos caro que una ciudad.",
+       "keys": [
+        [
+         "mas",
+         "menos",
+         "tan",
+         "mejor",
+         "peor"
+        ],
+        [
+         "ciudad",
+         "pueblo"
+        ]
+       ],
+       "min": 4,
+       "cue": {
+        "es": "… es más… que…"
+       }
+      },
+      {
+       "id": "a2-comparar:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Trong cửa hàng, nói bạn chọn áo nào và vì sao.",
+        "en": "In a shop, say which shirt you choose and why.",
+        "fr": "Dans un magasin, dis quelle chemise tu choisis et pourquoi.",
+        "pt-BR": "Em uma loja, diga que camisa você escolhe e por quê.",
+        "es": "En una tienda, di qué camisa eliges y por qué."
+       },
+       "model": "Prefiero la azul porque es más barata.",
+       "alt": "Me llevo la blanca, es más bonita que la otra.",
+       "keys": [
+        [
+         "prefiero",
+         "me llevo",
+         "quiero",
+         "elijo",
+         "me gusta mas"
+        ],
+        [
+         "mas",
+         "menos",
+         "mejor",
+         "porque"
+        ]
+       ],
+       "min": 4,
+       "cue": {
+        "es": "Prefiero… porque…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "a2-comparar:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "So sánh và chọn",
+       "en": "Compare and choose",
+       "fr": "Comparer et choisir",
+       "pt-BR": "Comparar e escolher",
+       "es": "Comparar y elegir"
+      },
+      "choices": [
+       "El tren es más rápido de el autobús.",
+       "El tren es más rápido que el autobús.",
+       "El tren está más rápido como el autobús."
+      ],
+      "correct": 1
+     }
+    },
+    {
+     "id": "a2-salud",
+     "title": {
+      "vi": "Nói về sức khỏe",
+      "en": "Say how you feel physically",
+      "fr": "Parler de sa santé",
+      "pt-BR": "Falar da saúde",
+      "es": "Explicar un problema de salud"
+     },
+     "tasks": [
+      {
+       "id": "a2-salud:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Nói với dược sĩ bạn đau bụng từ hôm qua.",
+        "en": "Tell the pharmacist you have had a stomachache since yesterday.",
+        "fr": "Dis au pharmacien que tu as mal au ventre depuis hier.",
+        "pt-BR": "Diga ao farmacêutico que está com dor de barriga desde ontem.",
+        "es": "Di en la farmacia que te duele el estómago desde ayer."
+       },
+       "model": "Me duele el estómago desde ayer.",
+       "alt": "Tengo dolor de estómago desde ayer.",
+       "keys": [
+        [
+         "duele",
+         "dolor"
+        ],
+        [
+         "estomago",
+         "barriga",
+         "tripa"
+        ],
+        [
+         "desde ayer"
+        ]
+       ],
+       "min": 4,
+       "cue": {
+        "es": "Me duele… desde…"
+       }
+      },
+      {
+       "id": "a2-salud:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Gọi cho sếp: hôm nay bạn ốm và không đi làm được.",
+        "en": "Call your boss: you are ill and cannot come to work today.",
+        "fr": "Appelle ton chef : tu es malade et tu ne peux pas venir aujourd'hui.",
+        "pt-BR": "Ligue para o chefe: você está doente e não pode ir trabalhar hoje.",
+        "es": "Llama a tu jefa: estás enfermo y hoy no puedes ir a trabajar."
+       },
+       "model": "Buenos días, estoy enfermo y hoy no puedo ir a trabajar.",
+       "alt": "Hola, tengo fiebre. No puedo ir hoy.",
+       "keys": [
+        [
+         "enferm",
+         "fiebre",
+         "me siento mal",
+         "me encuentro mal",
+         "gripe"
+        ],
+        [
+         "no puedo",
+         "no voy"
+        ]
+       ],
+       "min": 4,
+       "cue": {
+        "es": "Estoy… y no puedo…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "a2-salud:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Nói về sức khỏe",
+       "en": "Say how you feel physically",
+       "fr": "Parler de sa santé",
+       "pt-BR": "Falar da saúde",
+       "es": "Explicar un problema de salud"
+      },
+      "choices": [
+       "Mi duele la cabeza desde ayer.",
+       "Me duelo la cabeza desde ayer.",
+       "Me duele la cabeza desde ayer."
+      ],
+      "correct": 2
+     }
+    },
+    {
+     "id": "a2-planes",
+     "title": {
+      "vi": "Hẹn và rủ bạn",
+      "en": "Make plans with someone",
+      "fr": "Prévoir quelque chose avec quelqu'un",
+      "pt-BR": "Combinar algo com alguém",
+      "es": "Quedar con alguien"
+     },
+     "tasks": [
+      {
+       "id": "a2-planes:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Rủ một người bạn đi ăn tối thứ sáu.",
+        "en": "Invite a friend to dinner on Friday.",
+        "fr": "Invite un ami à dîner vendredi.",
+        "pt-BR": "Convide um amigo para jantar na sexta.",
+        "es": "Invita a una amiga a cenar el viernes."
+       },
+       "model": "¿Quieres cenar conmigo el viernes?",
+       "alt": "¿Te apetece ir a cenar el viernes?",
+       "keys": [
+        [
+         "quieres",
+         "te apetece",
+         "vamos",
+         "puedes",
+         "te gustaria",
+         "te late",
+         "que tal"
+        ],
+        [
+         "cen"
+        ],
+        [
+         "viernes"
+        ]
+       ],
+       "min": 4,
+       "cue": {
+        "es": "¿Quieres… el viernes?"
+       }
+      },
+      {
+       "id": "a2-planes:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Bạn không đi được. Từ chối nhẹ nhàng và đề nghị ngày khác.",
+        "en": "You cannot go. Decline kindly and suggest another day.",
+        "fr": "Tu ne peux pas y aller. Refuse gentiment et propose un autre jour.",
+        "pt-BR": "Você não pode ir. Recuse com gentileza e sugira outro dia.",
+        "es": "No puedes ir. Di que no con amabilidad y propón otro día."
+       },
+       "model": "Lo siento, el viernes no puedo. ¿Qué tal el domingo?",
+       "alt": "Gracias, pero tengo que trabajar. ¿Podemos ir el sábado?",
+       "keys": [
+        [
+         "lo siento",
+         "gracias",
+         "que pena",
+         "perdon"
+        ],
+        [
+         "no puedo",
+         "tengo que",
+         "no voy a poder"
+        ],
+        [
+         "que tal",
+         "podemos",
+         "mejor",
+         "y el",
+         "quieres",
+         "vamos"
+        ]
+       ],
+       "min": 4,
+       "cue": {
+        "es": "Lo siento, no puedo. ¿Qué tal…?"
+       }
+      }
+     ],
+     "pick": {
+      "id": "a2-planes:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Hẹn và rủ bạn",
+       "en": "Make plans with someone",
+       "fr": "Prévoir quelque chose avec quelqu'un",
+       "pt-BR": "Combinar algo com alguém",
+       "es": "Quedar con alguien"
+      },
+      "choices": [
+       "¿Vamos al cine el sábado?",
+       "¿Vamos ir al cine el sábado?",
+       "¿Voy a cine nosotros el sábado?"
+      ],
+      "correct": 0
+     }
+    }
+   ],
+   "text": [
+    "El año pasado viajé a México con mi hermana.",
+    "Primero estuvimos tres días en la capital.",
+    "Después fuimos a la costa en autobús.",
+    "El viaje fue largo, pero el mar era precioso.",
+    "El último día perdí el teléfono y una señora me lo devolvió."
+   ],
+   "question": {
+    "id": "a2:q",
+    "mode": "choice",
+    "prompt": {
+     "vi": "Chuyện gì xảy ra vào ngày cuối?",
+     "en": "What happened on the last day?",
+     "fr": "Que s'est-il passé le dernier jour ?",
+     "pt-BR": "O que aconteceu no último dia?",
+     "es": "¿Qué pasó el último día?"
+    },
+    "choices": [
+     "Perdió el autobús a la costa",
+     "Su hermana volvió antes",
+     "Perdió el teléfono y se lo devolvieron"
+    ],
+    "correct": 2
+   },
+   "final": {
+    "id": "a2:f",
+    "mode": "keys",
+    "selfCheck": true,
+    "prompt": {
+     "vi": "Phòng khách sạn của bạn không có nước nóng. Gọi lễ tân: nói vấn đề, từ khi nào, và nhờ giúp.",
+     "en": "Your hotel room has no hot water. Call reception: say the problem, since when, and ask for help.",
+     "fr": "Il n'y a pas d'eau chaude dans ta chambre. Appelle la réception : dis le problème, depuis quand, et demande de l'aide.",
+     "pt-BR": "Seu quarto de hotel está sem água quente. Ligue para a recepção: diga o problema, desde quando, e peça ajuda.",
+     "es": "En tu habitación no hay agua caliente. Llama a recepción: di el problema, desde cuándo, y pide ayuda."
+    },
+    "model": "Buenas noches, llamo de la habitación doce. No hay agua caliente desde esta mañana. ¿Puede venir alguien, por favor?",
+    "alt": "Hola, tengo un problema: el agua sale fría desde ayer. ¿Me pueden ayudar?",
+    "keys": [
+     [
+      "agua"
+     ],
+     [
+      "no hay",
+      "no tengo",
+      "fria",
+      "no funciona",
+      "no sale"
+     ],
+     [
+      "desde"
+     ],
+     [
+      "puede",
+      "podria",
+      "pueden",
+      "me ayud"
+     ]
+    ],
+    "min": 12,
+    "cue": {
+     "es": "No hay… desde… ¿Puede…?"
+    },
+    "fail": "Agua caliente no. Ayuda.",
+    "why": {
+     "vi": "Người nghe đoán được vấn đề nhưng chưa biết từ khi nào, và lời nhờ chưa thành câu.",
+     "en": "The listener can guess the problem, but not since when, and the request is not a sentence.",
+     "fr": "On devine le problème, mais pas depuis quand, et la demande n'est pas une phrase.",
+     "pt-BR": "Dá para adivinhar o problema, mas não desde quando, e o pedido não é uma frase.",
+     "es": "Se adivina el problema, pero no desde cuándo, y la petición no es una frase."
+    }
+   }
+  },
+  {
+   "level": "B1",
+   "reviewed": false,
+   "goals": [
+    {
+     "id": "b1-narrar",
+     "title": {
+      "vi": "Kể chuyện có bối cảnh",
+      "en": "Tell a story with background",
+      "fr": "Raconter une histoire avec son contexte",
+      "pt-BR": "Contar uma história com contexto",
+      "es": "Contar una historia con contexto"
+     },
+     "tasks": [
+      {
+       "id": "b1-narrar:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Kể lúc bạn nhận một tin bất ngờ: bạn đang làm gì, chuyện gì xảy ra.",
+        "en": "Tell about receiving surprising news: what you were doing and what happened.",
+        "fr": "Raconte une nouvelle surprenante : ce que tu faisais et ce qui s'est passé.",
+        "pt-BR": "Conte quando recebeu uma notícia inesperada: o que estava fazendo e o que aconteceu.",
+        "es": "Cuenta cuándo recibiste una noticia inesperada: qué hacías y qué pasó."
+       },
+       "model": "Estaba cenando cuando me llamó mi hermana y me dijo que esperaba un bebé.",
+       "alt": "Yo dormía y de repente sonó el teléfono: había ganado un viaje.",
+       "keys": [
+        [
+         "estaba",
+         "era",
+         "dormia",
+         "iba",
+         "trabajaba",
+         "hacia",
+         "tenia",
+         "vivia",
+         "caminaba",
+         "estudiaba",
+         "veia",
+         "leia",
+         "cenaba"
+        ],
+        [
+         "cuando",
+         "de repente",
+         "entonces"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Estaba… cuando…"
+       }
+      },
+      {
+       "id": "b1-narrar:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Kể một kỷ niệm thời thơ ấu: thường làm gì và một ngày đặc biệt.",
+        "en": "Tell a childhood memory: what you usually did and one special day.",
+        "fr": "Raconte un souvenir d'enfance : ce que tu faisais souvent et un jour spécial.",
+        "pt-BR": "Conte uma lembrança da infância: o que costumava fazer e um dia especial.",
+        "es": "Cuenta un recuerdo de tu infancia: qué hacías normalmente y un día especial."
+       },
+       "model": "De niño iba al río todos los veranos. Un día mi abuelo me enseñó a pescar.",
+       "alt": "Cuando era pequeña jugábamos en la calle, pero una vez rompimos una ventana.",
+       "keys": [
+        [
+         "de nin",
+         "de pequen",
+         "cuando era",
+         "cuando tenia"
+        ],
+        [
+         "un dia",
+         "una vez",
+         "una tarde",
+         "aquel dia",
+         "un verano",
+         "una noche"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "De niño… Un día…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "b1-narrar:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Kể chuyện có bối cảnh",
+       "en": "Tell a story with background",
+       "fr": "Raconter une histoire avec son contexte",
+       "pt-BR": "Contar uma história com contexto",
+       "es": "Contar una historia con contexto"
+      },
+      "choices": [
+       "Llovió mucho cuando salíamos ayer una vez.",
+       "Llovía mucho cuando salimos del cine.",
+       "Llueve mucho cuando salimos ayer."
+      ],
+      "correct": 1
+     }
+    },
+    {
+     "id": "b1-consejo",
+     "title": {
+      "vi": "Khuyên một người bạn",
+      "en": "Give advice",
+      "fr": "Donner un conseil",
+      "pt-BR": "Dar um conselho",
+      "es": "Dar un consejo"
+     },
+     "tasks": [
+      {
+       "id": "b1-consejo:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Bạn của bạn ngủ rất ít. Khuyên bạn ấy và nói lý do.",
+        "en": "Your friend sleeps very little. Give advice and a reason.",
+        "fr": "Ton ami dort très peu. Donne un conseil et une raison.",
+        "pt-BR": "Seu amigo dorme muito pouco. Dê um conselho e um motivo.",
+        "es": "Tu amigo duerme muy poco. Aconséjale y di por qué."
+       },
+       "model": "Deberías acostarte antes, porque sin dormir no puedes trabajar bien.",
+       "alt": "Te recomiendo que apagues el móvil a las diez, así vas a dormir mejor.",
+       "keys": [
+        [
+         "deberias",
+         "tienes que",
+         "te recomiendo",
+         "te aconsejo",
+         "yo que tu",
+         "es mejor que",
+         "por que no",
+         "intenta"
+        ],
+        [
+         "porque",
+         "asi",
+         "para",
+         "ya que"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Deberías… porque…"
+       }
+      },
+      {
+       "id": "b1-consejo:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Đồng nghiệp muốn học tiếng Tây Ban Nha. Đưa hai lời khuyên.",
+        "en": "A colleague wants to learn Spanish. Give two pieces of advice.",
+        "fr": "Un collègue veut apprendre l'espagnol. Donne deux conseils.",
+        "pt-BR": "Um colega quer aprender espanhol. Dê dois conselhos.",
+        "es": "Una compañera quiere aprender español. Dale dos consejos."
+       },
+       "model": "Escucha canciones todos los días y habla aunque cometas errores.",
+       "alt": "Te recomiendo que veas series y también que practiques con alguien.",
+       "keys": [
+        [
+         "y",
+         "tambien",
+         "ademas"
+        ],
+        [
+         "escucha",
+         "habla",
+         "lee",
+         "practica",
+         "ve ",
+         "veas",
+         "leas",
+         "hables",
+         "escuches",
+         "practiques",
+         "deberias",
+         "tienes que",
+         "te recomiendo"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Te recomiendo que… y también…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "b1-consejo:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Khuyên một người bạn",
+       "en": "Give advice",
+       "fr": "Donner un conseil",
+       "pt-BR": "Dar um conselho",
+       "es": "Dar un consejo"
+      },
+      "choices": [
+       "Deberías descansas un poco.",
+       "Debes que descansar un poco.",
+       "Deberías descansar un poco."
+      ],
+      "correct": 2
+     }
+    },
+    {
+     "id": "b1-opinion",
+     "title": {
+      "vi": "Nêu ý kiến và lý do",
+      "en": "Give an opinion with reasons",
+      "fr": "Donner son avis avec des raisons",
+      "pt-BR": "Dar uma opinião com motivos",
+      "es": "Dar tu opinión con razones"
+     },
+     "tasks": [
+      {
+       "id": "b1-opinion:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Bạn nghĩ gì về việc làm việc ở nhà?",
+        "en": "What do you think about working from home?",
+        "fr": "Que penses-tu du télétravail ?",
+        "pt-BR": "O que você acha de trabalhar em casa?",
+        "es": "¿Qué opinas de trabajar desde casa?"
+       },
+       "model": "Creo que es cómodo porque no pierdes tiempo en el transporte.",
+       "alt": "En mi opinión es difícil, ya que hablas poco con tus compañeros.",
+       "keys": [
+        [
+         "creo que",
+         "pienso que",
+         "en mi opinion",
+         "para mi",
+         "me parece"
+        ],
+        [
+         "porque",
+         "ya que",
+         "por eso",
+         "puesto que"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Creo que… porque…"
+       }
+      },
+      {
+       "id": "b1-opinion:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Bạn không đồng ý rằng mọi trẻ em nên có điện thoại. Hãy nói.",
+        "en": "You do not agree that every child should have a phone. Say so.",
+        "fr": "Tu n'es pas d'accord pour que tous les enfants aient un téléphone. Dis-le.",
+        "pt-BR": "Você não concorda que toda criança deva ter celular. Diga isso.",
+        "es": "No estás de acuerdo con que todos los niños tengan teléfono. Dilo."
+       },
+       "model": "No creo que sea bueno, porque los niños necesitan jugar juntos.",
+       "alt": "No estoy de acuerdo. Me parece que son demasiado pequeños para eso.",
+       "keys": [
+        [
+         "no creo que",
+         "no estoy de acuerdo",
+         "no me parece",
+         "no pienso que"
+        ],
+        [
+         "porque",
+         "ya que",
+         "demasiado",
+         "necesit",
+         "me parece"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "No creo que… porque…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "b1-opinion:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Nêu ý kiến và lý do",
+       "en": "Give an opinion with reasons",
+       "fr": "Donner son avis avec des raisons",
+       "pt-BR": "Dar uma opinião com motivos",
+       "es": "Dar tu opinión con razones"
+      },
+      "choices": [
+       "Creo que es una buena idea.",
+       "Creo que sea una buena idea.",
+       "No creo que es una buena idea."
+      ],
+      "correct": 0
+     }
+    },
+    {
+     "id": "b1-deseo",
+     "title": {
+      "vi": "Nói mong muốn cho người khác",
+      "en": "Say what you want others to do",
+      "fr": "Dire ce qu'on souhaite des autres",
+      "pt-BR": "Dizer o que você quer que os outros façam",
+      "es": "Decir qué quieres que hagan otros"
+     },
+     "tasks": [
+      {
+       "id": "b1-deseo:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Bạn tổ chức sinh nhật. Nói bạn muốn mọi người mang gì.",
+        "en": "You are having a birthday party. Say what you want people to bring.",
+        "fr": "Tu organises ton anniversaire. Dis ce que tu veux que les gens apportent.",
+        "pt-BR": "Você vai fazer uma festa de aniversário. Diga o que quer que as pessoas tragam.",
+        "es": "Organizas tu cumpleaños. Di qué quieres que traiga la gente."
+       },
+       "model": "Quiero que cada uno traiga una bebida y que vengáis con ganas de bailar.",
+       "alt": "Me gustaría que trajeran algo de comer.",
+       "keys": [
+        [
+         "quiero que",
+         "me gustaria que",
+         "espero que",
+         "prefiero que",
+         "necesito que"
+        ],
+        [
+         "trai",
+         "traj"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Quiero que traigan…"
+       }
+      },
+      {
+       "id": "b1-deseo:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Con bạn đi xa. Nói hai điều bạn mong.",
+        "en": "Your child is travelling far away. Say two things you hope.",
+        "fr": "Ton enfant part loin. Dis deux choses que tu espères.",
+        "pt-BR": "Seu filho vai viajar para longe. Diga duas coisas que você espera.",
+        "es": "Tu hijo se va lejos. Di dos cosas que esperas."
+       },
+       "model": "Espero que lo pases bien y que me llames todos los domingos.",
+       "alt": "Ojalá tengas suerte y conozcas a buena gente.",
+       "keys": [
+        [
+         "espero que",
+         "ojala",
+         "deseo que",
+         "quiero que"
+        ],
+        [
+         "y",
+         "tambien"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Espero que… y que…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "b1-deseo:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Nói mong muốn cho người khác",
+       "en": "Say what you want others to do",
+       "fr": "Dire ce qu'on souhaite des autres",
+       "pt-BR": "Dizer o que você quer que os outros façam",
+       "es": "Decir qué quieres que hagan otros"
+      },
+      "choices": [
+       "Quiero que vienes a mi casa.",
+       "Quiero que vengas a mi casa.",
+       "Quiero tú venir a mi casa."
+      ],
+      "correct": 1
+     }
+    },
+    {
+     "id": "b1-resolver",
+     "title": {
+      "vi": "Giải quyết rắc rối khi đi lại",
+      "en": "Solve a travel problem",
+      "fr": "Régler un problème de voyage",
+      "pt-BR": "Resolver um problema de viagem",
+      "es": "Resolver un problema de viaje"
+     },
+     "tasks": [
+      {
+       "id": "b1-resolver:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Chuyến bay bị hủy. Giải thích và xin chuyến khác.",
+        "en": "Your flight was cancelled. Explain and ask for another one.",
+        "fr": "Ton vol est annulé. Explique et demande un autre vol.",
+        "pt-BR": "Seu voo foi cancelado. Explique e peça outro.",
+        "es": "Han cancelado tu vuelo. Explícalo y pide otro."
+       },
+       "model": "Han cancelado mi vuelo a Bogotá y necesito llegar mañana. ¿Hay otro vuelo hoy?",
+       "alt": "Mi vuelo se canceló. ¿Me puede cambiar el billete para esta tarde?",
+       "keys": [
+        [
+         "cancel"
+        ],
+        [
+         "otro",
+         "cambiar",
+         "siguiente",
+         "proximo",
+         "alternativa"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Han cancelado… ¿Hay otro…?"
+       }
+      },
+      {
+       "id": "b1-resolver:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Vali của bạn không tới. Tả vali và để lại số liên lạc.",
+        "en": "Your suitcase did not arrive. Describe it and say how to contact you.",
+        "fr": "Ta valise n'est pas arrivée. Décris-la et dis comment te joindre.",
+        "pt-BR": "Sua mala não chegou. Descreva a mala e diga como falar com você.",
+        "es": "Tu maleta no ha llegado. Descríbela y di cómo contactarte."
+       },
+       "model": "Mi maleta no ha llegado. Es roja, bastante grande, y pueden llamarme a mi celular.",
+       "alt": "No encuentro mi maleta. Es negra y pequeña. Les dejo mi número.",
+       "keys": [
+        [
+         "maleta",
+         "equipaje"
+        ],
+        [
+         "es ",
+         "tiene",
+         "roj",
+         "negr",
+         "azul",
+         "gris",
+         "verde"
+        ],
+        [
+         "llam",
+         "numero",
+         "telefono",
+         "correo",
+         "contact",
+         "hotel",
+         "direccion"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Mi maleta… Es… Pueden llamarme…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "b1-resolver:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Giải quyết rắc rối khi đi lại",
+       "en": "Solve a travel problem",
+       "fr": "Régler un problème de voyage",
+       "pt-BR": "Resolver um problema de viagem",
+       "es": "Resolver un problema de viaje"
+      },
+      "choices": [
+       "Mi vuelo cancelaron yo. ¿Qué puedo hacer?",
+       "Me ha cancelado los vuelos. ¿Qué puedo hago?",
+       "Me han cancelado el vuelo. ¿Qué puedo hacer?"
+      ],
+      "correct": 2
+     }
+    },
+    {
+     "id": "b1-futuro",
+     "title": {
+      "vi": "Nói về kế hoạch và điều kiện",
+      "en": "Talk about plans and conditions",
+      "fr": "Parler de projets et de conditions",
+      "pt-BR": "Falar de planos e condições",
+      "es": "Hablar de planes y condiciones"
+     },
+     "tasks": [
+      {
+       "id": "b1-futuro:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Nói bạn sẽ làm gì nếu cuối tuần trời mưa.",
+        "en": "Say what you will do if it rains at the weekend.",
+        "fr": "Dis ce que tu feras s'il pleut ce week-end.",
+        "pt-BR": "Diga o que vai fazer se chover no fim de semana.",
+        "es": "Di qué harás si llueve el fin de semana."
+       },
+       "model": "Si llueve, me quedaré en casa y cocinaré algo rico.",
+       "alt": "Voy a ir a un museo si llueve el sábado.",
+       "keys": [
+        [
+         "si llueve",
+         "si hace mal"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Si llueve,…"
+       }
+      },
+      {
+       "id": "b1-futuro:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Kể dự định cho năm tới và khi nào bạn làm.",
+        "en": "Tell a plan for next year and when you will do it.",
+        "fr": "Parle d'un projet pour l'an prochain et dis quand.",
+        "pt-BR": "Conte um plano para o ano que vem e quando vai fazê-lo.",
+        "es": "Cuenta un plan para el próximo año y cuándo lo harás."
+       },
+       "model": "Cuando termine el curso, buscaré trabajo en otra ciudad.",
+       "alt": "El año que viene voy a estudiar cocina en cuanto ahorre dinero.",
+       "keys": [
+        [
+         "cuando",
+         "en cuanto",
+         "el ano que viene",
+         "el proximo ano"
+        ],
+        [
+         "voy a",
+         "~are ",
+         "~ere ",
+         "~ire ",
+         "pienso",
+         "quiero"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Cuando termine…, voy a…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "b1-futuro:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Nói về kế hoạch và điều kiện",
+       "en": "Talk about plans and conditions",
+       "fr": "Parler de projets et de conditions",
+       "pt-BR": "Falar de planos e condições",
+       "es": "Hablar de planes y condiciones"
+      },
+      "choices": [
+       "Si tengo tiempo, te llamaré.",
+       "Si tendré tiempo, te llamo.",
+       "Si tenga tiempo, te llamaré."
+      ],
+      "correct": 0
+     }
+    }
+   ],
+   "text": [
+    "Cuando llegué al pueblo ya era de noche y no había nadie en la calle.",
+    "Buscaba el hostal cuando un perro empezó a seguirme.",
+    "Al principio tuve miedo, pero el animal parecía tranquilo.",
+    "Me llevó hasta una puerta azul: era el hostal.",
+    "La dueña se rio y me dijo que lo hacía con todos los turistas."
+   ],
+   "question": {
+    "id": "b1:q",
+    "mode": "choice",
+    "prompt": {
+     "vi": "Vì sao con chó đi theo người kể?",
+     "en": "Why did the dog follow the narrator?",
+     "fr": "Pourquoi le chien a-t-il suivi la personne ?",
+     "pt-BR": "Por que o cachorro seguiu quem conta a história?",
+     "es": "¿Por qué el perro siguió a la persona?"
+    },
+    "choices": [
+     "Guiaba a los turistas al hostal",
+     "Buscaba comida en la calle",
+     "Quería asustar a la gente"
+    ],
+    "correct": 0
+   },
+   "final": {
+    "id": "b1:f",
+    "mode": "keys",
+    "selfCheck": true,
+    "prompt": {
+     "vi": "Bạn thuê một căn hộ và máy giặt hỏng tuần thứ hai liên tiếp. Nhắn cho chủ nhà: kể chuyện, nói ảnh hưởng, và đề nghị cách giải quyết.",
+     "en": "You rent a flat and the washing machine has broken for the second week running. Write to the landlady: what happened, how it affects you, and a proposed solution.",
+     "fr": "Tu loues un appartement et le lave-linge est en panne pour la deuxième semaine. Écris à la propriétaire : les faits, les conséquences et une solution.",
+     "pt-BR": "Você aluga um apartamento e a máquina de lavar quebrou pela segunda semana seguida. Escreva à proprietária: o que houve, como isso afeta você e uma solução.",
+     "es": "Alquilas un piso y la lavadora falla por segunda semana. Escribe a la dueña: qué pasó, cómo te afecta y qué solución propones."
+    },
+    "model": "Hola, Carmen. La lavadora se paró otra vez el lunes mientras lavaba la ropa. Tengo dos niños y así no puedo lavar en casa. ¿Le parece bien que llame a un técnico y le envíe la factura?",
+    "alt": "Buenos días. Le escribo porque la lavadora no funciona desde el lunes. Por eso tengo que ir a una lavandería cada día. Me gustaría que viniera un técnico esta semana.",
+    "keys": [
+     [
+      "lavadora"
+     ],
+     [
+      "paro",
+      "rompio",
+      "no funciona",
+      "estropeo",
+      "averio",
+      "descompuso",
+      "fallo",
+      "dejo de"
+     ],
+     [
+      "por eso",
+      "asi",
+      "no puedo",
+      "tengo que",
+      "porque"
+     ],
+     [
+      "le parece",
+      "me gustaria que",
+      "podria",
+      "podemos",
+      "propongo",
+      "quiero que",
+      "necesito que"
+     ]
+    ],
+    "min": 25,
+    "cue": {
+     "es": "La lavadora… Por eso… ¿Le parece bien que…?"
+    },
+    "fail": "La lavadora no funciona. Es muy mal. Quiero solución.",
+    "why": {
+     "vi": "Có nêu vấn đề nhưng chưa kể chuyện gì xảy ra, chưa nói ảnh hưởng và chưa đề nghị cụ thể.",
+     "en": "It names the problem, but not what happened, how it affects you, or a concrete proposal.",
+     "fr": "Le problème est nommé, mais pas les faits, ni les conséquences, ni une proposition précise.",
+     "pt-BR": "Diz o problema, mas não conta o que houve, nem o efeito, nem uma proposta concreta.",
+     "es": "Dice el problema, pero no qué pasó, ni cómo afecta, ni una propuesta concreta."
+    }
+   }
+  },
+  {
+   "level": "B2",
+   "reviewed": false,
+   "goals": [
+    {
+     "id": "b2-argumentar",
+     "title": {
+      "vi": "Tranh luận có nhượng bộ",
+      "en": "Argue with a concession",
+      "fr": "Argumenter avec une concession",
+      "pt-BR": "Argumentar fazendo uma concessão",
+      "es": "Argumentar cediendo en algo"
+     },
+     "tasks": [
+      {
+       "id": "b2-argumentar:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Bảo vệ việc cấm ô tô ở trung tâm, và thừa nhận một nhược điểm.",
+        "en": "Defend banning cars downtown and admit one drawback.",
+        "fr": "Défends l'interdiction des voitures au centre et admets un inconvénient.",
+        "pt-BR": "Defenda a proibição de carros no centro e admita uma desvantagem.",
+        "es": "Defiende prohibir los coches en el centro y admite un inconveniente."
+       },
+       "model": "Aunque perjudique a algunas tiendas, prohibir los coches mejoraría el aire que respiramos.",
+       "alt": "Es verdad que algunos vecinos tendrían problemas; sin embargo, la ciudad sería más segura.",
+       "keys": [
+        [
+         "aunque",
+         "es verdad que",
+         "es cierto que",
+         "si bien",
+         "a pesar de",
+         "reconozco"
+        ],
+        [
+         "mejor",
+         "segur",
+         "aire",
+         "ruido",
+         "sin embargo",
+         "pero",
+         "salud",
+         "limpi"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Aunque…, … / Es cierto que…; sin embargo…"
+       }
+      },
+      {
+       "id": "b2-argumentar:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Phản biện ý kiến rằng thư viện không còn cần thiết.",
+        "en": "Reply to the claim that libraries are no longer needed.",
+        "fr": "Réponds à l'idée que les bibliothèques ne servent plus.",
+        "pt-BR": "Responda à ideia de que as bibliotecas não são mais necessárias.",
+        "es": "Responde a quien dice que las bibliotecas ya no hacen falta."
+       },
+       "model": "Entiendo lo que dices, pero mucha gente no tiene en casa un lugar tranquilo para estudiar.",
+       "alt": "Puede que se lean menos libros en papel; aun así, las bibliotecas ofrecen mucho más que libros.",
+       "keys": [
+        [
+         "entiendo",
+         "comprendo",
+         "puede que",
+         "es verdad",
+         "es cierto",
+         "aunque",
+         "si bien"
+        ],
+        [
+         "pero",
+         "aun asi",
+         "sin embargo",
+         "no obstante",
+         "ofrecen",
+         "tambien"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Entiendo lo que dices, pero…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "b2-argumentar:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Tranh luận có nhượng bộ",
+       "en": "Argue with a concession",
+       "fr": "Argumenter avec une concession",
+       "pt-BR": "Argumentar fazendo uma concessão",
+       "es": "Argumentar cediendo en algo"
+      },
+      "choices": [
+       "Aunque es caro, pero vale la pena.",
+       "Aunque es caro, vale la pena.",
+       "A pesar es caro, vale la pena."
+      ],
+      "correct": 1
+     }
+    },
+    {
+     "id": "b2-hipotesis",
+     "title": {
+      "vi": "Nói điều giả định",
+      "en": "Talk about unreal situations",
+      "fr": "Parler de situations imaginaires",
+      "pt-BR": "Falar de situações hipotéticas",
+      "es": "Hablar de situaciones hipotéticas"
+     },
+     "tasks": [
+      {
+       "id": "b2-hipotesis:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Nếu được làm thị trưởng một ngày, bạn sẽ đổi điều gì?",
+        "en": "If you were mayor for a day, what would you change?",
+        "fr": "Si tu étais maire pour un jour, que changerais-tu ?",
+        "pt-BR": "Se você fosse prefeito por um dia, o que mudaria?",
+        "es": "Si fueras alcalde por un día, ¿qué cambiarías?"
+       },
+       "model": "Si fuera alcaldesa, pondría más parques y bajaría el precio del transporte.",
+       "alt": "Yo construiría viviendas baratas si pudiera decidir por un día.",
+       "keys": [
+        [
+         "si fuera",
+         "si fuese",
+         "si pudiera",
+         "si pudiese"
+        ],
+        [
+         "~ria"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Si fuera…, … + -ría"
+       }
+      },
+      {
+       "id": "b2-hipotesis:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Nói một điều bạn đã làm khác đi trong quá khứ nếu biết trước.",
+        "en": "Say something you would have done differently if you had known.",
+        "fr": "Dis ce que tu aurais fait autrement si tu avais su.",
+        "pt-BR": "Diga algo que teria feito diferente se soubesse.",
+        "es": "Di algo que habrías hecho de otra manera si lo hubieras sabido."
+       },
+       "model": "Si hubiera sabido que era tan difícil, habría empezado antes.",
+       "alt": "Habría estudiado otra carrera si alguien me hubiera aconsejado.",
+       "keys": [
+        [
+         "si hub",
+         "hubiera",
+         "hubiese"
+        ],
+        [
+         "habria",
+         "hubiera"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Si hubiera sabido…, habría…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "b2-hipotesis:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Nói điều giả định",
+       "en": "Talk about unreal situations",
+       "fr": "Parler de situations imaginaires",
+       "pt-BR": "Falar de situações hipotéticas",
+       "es": "Hablar de situaciones hipotéticas"
+      },
+      "choices": [
+       "Si tendría dinero, viajaría más.",
+       "Si tuviera dinero, viajaba más ahora.",
+       "Si tuviera dinero, viajaría más."
+      ],
+      "correct": 2
+     }
+    },
+    {
+     "id": "b2-negociar",
+     "title": {
+      "vi": "Thương lượng",
+      "en": "Negotiate",
+      "fr": "Négocier",
+      "pt-BR": "Negociar",
+      "es": "Negociar"
+     },
+     "tasks": [
+      {
+       "id": "b2-negociar:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Bạn muốn giảm giá thuê nhà. Đưa đề nghị có điều kiện.",
+        "en": "You want a lower rent. Make a conditional offer.",
+        "fr": "Tu veux un loyer plus bas. Fais une offre sous condition.",
+        "pt-BR": "Você quer um aluguel menor. Faça uma proposta com condição.",
+        "es": "Quieres un alquiler más bajo. Haz una oferta con una condición."
+       },
+       "model": "Si nos rebajara cincuenta euros, firmaríamos por dos años.",
+       "alt": "Estaría dispuesto a pagar tres meses por adelantado siempre que bajara el precio.",
+       "keys": [
+        [
+         "si ",
+         "siempre que",
+         "a cambio",
+         "con la condicion",
+         "a condicion"
+        ],
+        [
+         "rebaj",
+         "baj",
+         "descuento",
+         "menos",
+         "precio"
+        ],
+        [
+         "ano",
+         "mes",
+         "firm",
+         "alquil",
+         "adelant",
+         "contrato"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Si nos rebajara…, firmaríamos…"
+       }
+      },
+      {
+       "id": "b2-negociar:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Đồng nghiệp muốn giao thêm việc cho bạn. Chấp nhận một phần.",
+        "en": "A colleague wants to give you more work. Accept part of it.",
+        "fr": "Un collègue veut te donner plus de travail. Accepte une partie.",
+        "pt-BR": "Um colega quer passar mais trabalho para você. Aceite uma parte.",
+        "es": "Un compañero quiere darte más trabajo. Acepta solo una parte."
+       },
+       "model": "Puedo encargarme del informe, siempre que tú prepares la presentación.",
+       "alt": "Acepto los correos, pero a cambio necesito una semana más para el proyecto.",
+       "keys": [
+        [
+         "puedo",
+         "acepto",
+         "me encargo",
+         "de acuerdo",
+         "podria"
+        ],
+        [
+         "siempre que",
+         "a cambio",
+         "pero",
+         "si ",
+         "con tal de que"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Puedo…, siempre que…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "b2-negociar:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Thương lượng",
+       "en": "Negotiate",
+       "fr": "Négocier",
+       "pt-BR": "Negociar",
+       "es": "Negociar"
+      },
+      "choices": [
+       "¿Qué le parece si lo dejamos en mil?",
+       "¿Qué le parece si lo dejemos en mil?",
+       "¿Le parece que dejarlo si mil?"
+      ],
+      "correct": 0
+     }
+    },
+    {
+     "id": "b2-impersonal",
+     "title": {
+      "vi": "Giải thích quy trình khách quan",
+      "en": "Explain a process impersonally",
+      "fr": "Expliquer un processus de façon impersonnelle",
+      "pt-BR": "Explicar um processo de forma impessoal",
+      "es": "Explicar un proceso de forma impersonal"
+     },
+     "tasks": [
+      {
+       "id": "b2-impersonal:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Giải thích cách làm một món ăn quê bạn, dùng se.",
+        "en": "Explain how a dish from your country is made, using se.",
+        "fr": "Explique comment on prépare un plat de ton pays, avec se.",
+        "pt-BR": "Explique como se faz um prato do seu país, usando se.",
+        "es": "Explica cómo se prepara un plato de tu país, con se."
+       },
+       "model": "Primero se corta la carne y después se cocina con arroz durante una hora.",
+       "alt": "Se mezclan las verduras, se añade sal y se sirve muy caliente.",
+       "keys": [
+        [
+         "se"
+        ],
+        [
+         "primero",
+         "despues",
+         "luego",
+         "y",
+         "finalmente",
+         "por ultimo"
+        ],
+        [
+         "cort",
+         "cocin",
+         "mezcl",
+         "anad",
+         "frie",
+         "hierv",
+         "sirv",
+         "cuec",
+         "prepar",
+         "agreg",
+         "asa",
+         "pica"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Primero se… y después se…"
+       }
+      },
+      {
+       "id": "b2-impersonal:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Giải thích ở nơi bạn ở phải làm gì để thuê nhà.",
+        "en": "Explain what people have to do to rent a home where you live.",
+        "fr": "Explique ce qu'il faut faire pour louer un logement chez toi.",
+        "pt-BR": "Explique o que se faz para alugar uma casa onde você mora.",
+        "es": "Explica qué hay que hacer para alquilar una casa donde vives."
+       },
+       "model": "Se busca en internet, hay que visitar la casa y se paga un mes de depósito.",
+       "alt": "Normalmente se firma un contrato de un año y se piden dos nóminas.",
+       "keys": [
+        [
+         "se"
+        ],
+        [
+         "hay que",
+         "normalmente",
+         "contrato",
+         "pag",
+         "firm",
+         "pid"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Se… y hay que…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "b2-impersonal:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Giải thích quy trình khách quan",
+       "en": "Explain a process impersonally",
+       "fr": "Expliquer un processus de façon impersonnelle",
+       "pt-BR": "Explicar um processo de forma impessoal",
+       "es": "Explicar un proceso de forma impersonal"
+      },
+      "choices": [
+       "Se necesita dos documentos.",
+       "Se necesitan dos documentos.",
+       "Se necesitan dos documentos por ellos."
+      ],
+      "correct": 1
+     }
+    },
+    {
+     "id": "b2-quejarse",
+     "title": {
+      "vi": "Phàn nàn kiên quyết và lịch sự",
+      "en": "Complain firmly but politely",
+      "fr": "Se plaindre avec fermeté et politesse",
+      "pt-BR": "Reclamar com firmeza e educação",
+      "es": "Quejarte con firmeza y cortesía"
+     },
+     "tasks": [
+      {
+       "id": "b2-quejarse:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Bạn nhận hàng sai lần thứ hai. Viết cho cửa hàng.",
+        "en": "You received the wrong item for the second time. Write to the shop.",
+        "fr": "Tu as reçu le mauvais article pour la deuxième fois. Écris au magasin.",
+        "pt-BR": "Você recebeu o produto errado pela segunda vez. Escreva para a loja.",
+        "es": "Has recibido un producto equivocado por segunda vez. Escribe a la tienda."
+       },
+       "model": "Es la segunda vez que me envían un producto equivocado. Les agradecería que lo solucionaran esta semana.",
+       "alt": "Les escribo porque han vuelto a equivocarse con mi pedido. Exijo que me devuelvan el dinero.",
+       "keys": [
+        [
+         "segunda vez",
+         "vuelto a",
+         "de nuevo",
+         "otra vez"
+        ],
+        [
+         "agradeceria",
+         "exijo",
+         "solicito",
+         "espero que",
+         "les pido",
+         "ruego"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Es la segunda vez que… Les agradecería que…"
+       }
+      },
+      {
+       "id": "b2-quejarse:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Hàng xóm mở nhạc sau nửa đêm. Nói chuyện với họ.",
+        "en": "Your neighbour plays music after midnight. Talk to them.",
+        "fr": "Ton voisin met de la musique après minuit. Parle-lui.",
+        "pt-BR": "Seu vizinho põe música depois da meia-noite. Fale com ele.",
+        "es": "Tu vecino pone música después de medianoche. Habla con él."
+       },
+       "model": "Perdone que le moleste, pero se oye mucho la música y mañana madrugo. ¿Le importaría bajarla?",
+       "alt": "Entiendo que es una fiesta, pero ya son las doce. Le pediría que bajara el volumen.",
+       "keys": [
+        [
+         "perdon",
+         "disculp",
+         "entiendo",
+         "siento molest"
+        ],
+        [
+         "musica",
+         "volumen",
+         "ruido"
+        ],
+        [
+         "importaria",
+         "pediria",
+         "podria",
+         "agradeceria"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Perdone, pero… ¿Le importaría…?"
+       }
+      }
+     ],
+     "pick": {
+      "id": "b2-quejarse:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Phàn nàn kiên quyết và lịch sự",
+       "en": "Complain firmly but politely",
+       "fr": "Se plaindre avec fermeté et politesse",
+       "pt-BR": "Reclamar com firmeza e educação",
+       "es": "Quejarte con firmeza y cortesía"
+      },
+      "choices": [
+       "Le agradecería que me devuelven el dinero.",
+       "Le agradecería devolvieran me el dinero.",
+       "Le agradecería que me devolvieran el dinero."
+      ],
+      "correct": 2
+     }
+    },
+    {
+     "id": "b2-informar",
+     "title": {
+      "vi": "Thuật lại lời người khác",
+      "en": "Report what someone said",
+      "fr": "Rapporter les paroles de quelqu'un",
+      "pt-BR": "Relatar o que alguém disse",
+      "es": "Contar lo que dijo otra persona"
+     },
+     "tasks": [
+      {
+       "id": "b2-informar:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Thuật lại lời bác sĩ: bà ấy khuyên bạn nghỉ hai ngày.",
+        "en": "Report what the doctor said: she advised two days' rest.",
+        "fr": "Rapporte les paroles du médecin : elle a conseillé deux jours de repos.",
+        "pt-BR": "Conte o que a médica disse: ela aconselhou dois dias de descanso.",
+        "es": "Cuenta lo que dijo la doctora: te aconsejó descansar dos días."
+       },
+       "model": "La doctora me recomendó que descansara dos días.",
+       "alt": "Me dijo que tenía que descansar dos días y beber mucha agua.",
+       "keys": [
+        [
+         "dijo",
+         "recomendo",
+         "aconsejo",
+         "pidio"
+        ],
+        [
+         "descans"
+        ],
+        [
+         "dos dias"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Me recomendó que…"
+       }
+      },
+      {
+       "id": "b2-informar:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Sếp hỏi bạn có làm thứ bảy được không. Thuật lại cho đồng nghiệp.",
+        "en": "Your boss asked whether you could work on Saturday. Tell a colleague.",
+        "fr": "Ton chef a demandé si tu pouvais travailler samedi. Raconte-le à un collègue.",
+        "pt-BR": "Seu chefe perguntou se você podia trabalhar no sábado. Conte a um colega.",
+        "es": "Tu jefa te preguntó si podías trabajar el sábado. Cuéntaselo a un compañero."
+       },
+       "model": "La jefa me preguntó si podía trabajar el sábado y le contesté que no.",
+       "alt": "Quería saber si yo estaba libre el sábado.",
+       "keys": [
+        [
+         "pregunto",
+         "queria saber"
+        ],
+        [
+         "si"
+        ],
+        [
+         "sabado"
+        ]
+       ],
+       "min": 7,
+       "cue": {
+        "es": "Me preguntó si…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "b2-informar:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Thuật lại lời người khác",
+       "en": "Report what someone said",
+       "fr": "Rapporter les paroles de quelqu'un",
+       "pt-BR": "Relatar o que alguém disse",
+       "es": "Contar lo que dijo otra persona"
+      },
+      "choices": [
+       "Me dijo que vendría a las ocho.",
+       "Me dijo que vendrá a las ocho ayer.",
+       "Me dijo vendría a las ocho."
+      ],
+      "correct": 0
+     }
+    }
+   ],
+   "text": [
+    "Cada vez más ciudades limitan los pisos turísticos.",
+    "Quienes los defienden sostienen que generan empleo y dan vida a los barrios.",
+    "Sin embargo, muchos vecinos denuncian que los alquileres se han duplicado.",
+    "Una solución intermedia sería autorizar solo un número fijo por calle.",
+    "Está por ver si los ayuntamientos se atreverán a aplicarla."
+   ],
+   "question": {
+    "id": "b2:q",
+    "mode": "choice",
+    "prompt": {
+     "vi": "Tác giả gợi ý giải pháp nào?",
+     "en": "What solution does the author suggest?",
+     "fr": "Quelle solution l'auteur propose-t-il ?",
+     "pt-BR": "Que solução o autor sugere?",
+     "es": "¿Qué solución propone el texto?"
+    },
+    "choices": [
+     "Prohibir todos los pisos turísticos",
+     "Permitir un número limitado por calle",
+     "Bajar los alquileres por ley"
+    ],
+    "correct": 1
+   },
+   "final": {
+    "id": "b2:f",
+    "mode": "keys",
+    "selfCheck": true,
+    "prompt": {
+     "vi": "Công ty muốn mọi người đi làm lại cả năm ngày. Viết cho giám đốc: thừa nhận một lợi ích, phản đối có lý do, và đề nghị một phương án có điều kiện.",
+     "en": "Your company wants everyone back in the office five days a week. Write to the director: concede one benefit, object with reasons, and propose a conditional alternative.",
+     "fr": "Ton entreprise veut un retour au bureau cinq jours par semaine. Écris à la directrice : concède un avantage, oppose-toi avec des raisons et propose une alternative sous condition.",
+     "pt-BR": "A empresa quer todos de volta ao escritório cinco dias por semana. Escreva à diretora: reconheça uma vantagem, discorde com motivos e proponha uma alternativa com condição.",
+     "es": "La empresa quiere que todos vuelvan cinco días a la oficina. Escribe a la directora: reconoce una ventaja, oponte con razones y propón una alternativa con condición."
+    },
+    "model": "Estimada directora: es cierto que en la oficina nos coordinamos mejor. Sin embargo, muchos perderíamos dos horas diarias en el transporte. Si mantuviéramos dos días en casa, seguiríamos cumpliendo los plazos y el equipo estaría más motivado.",
+    "alt": "Aunque vernos cada día facilita algunas cosas, la medida perjudicaría a quienes cuidan de sus hijos. Propongo que vengamos tres días, siempre que las reuniones importantes sean presenciales.",
+    "keys": [
+     [
+      "es cierto",
+      "es verdad",
+      "aunque",
+      "reconozco",
+      "si bien"
+     ],
+     [
+      "sin embargo",
+      "pero",
+      "no obstante",
+      "perjudic",
+      "perder"
+     ],
+     [
+      "propongo",
+      "si ",
+      "siempre que",
+      "alternativa"
+     ]
+    ],
+    "min": 28,
+    "cue": {
+     "es": "Es cierto que… Sin embargo… Si…, … -ría"
+    },
+    "fail": "Es bueno ir a la oficina pero no me gusta. Mejor en casa. Gracias.",
+    "why": {
+     "vi": "Có hai phía nhưng thiếu lý do, và đề nghị chưa có điều kiện nào.",
+     "en": "It shows two sides, but gives no reasons and the proposal has no condition.",
+     "fr": "Il y a deux points de vue, mais aucune raison, et la proposition n'a pas de condition.",
+     "pt-BR": "Mostra dois lados, mas sem motivos, e a proposta não tem condição.",
+     "es": "Hay dos posturas, pero sin razones, y la propuesta no tiene ninguna condición."
+    }
+   }
+  },
+  {
+   "level": "C1",
+   "reviewed": false,
+   "goals": [
+    {
+     "id": "c1-suavizar",
+     "title": {
+      "vi": "Nói giảm nhẹ",
+      "en": "Soften a message",
+      "fr": "Adoucir un message",
+      "pt-BR": "Suavizar uma mensagem",
+      "es": "Suavizar un mensaje"
+     },
+     "tasks": [
+      {
+       "id": "c1-suavizar:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Nói với đồng nghiệp rằng bài trình bày của anh ấy quá dài.",
+        "en": "Tell a colleague that his presentation is too long.",
+        "fr": "Dis à un collègue que sa présentation est trop longue.",
+        "pt-BR": "Diga a um colega que a apresentação dele está longa demais.",
+        "es": "Dile a un compañero que su presentación es demasiado larga."
+       },
+       "model": "Está muy trabajada; quizá ganaría fuerza si la recortaras un poco.",
+       "alt": "Me ha gustado el enfoque, aunque tal vez se podría resumir la segunda parte.",
+       "keys": [
+        [
+         "quiza",
+         "tal vez",
+         "a lo mejor",
+         "convendria",
+         "podria",
+         "podrias",
+         "ganaria"
+        ],
+        [
+         "recort",
+         "resum",
+         "larg",
+         "brev",
+         "cort"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Quizá ganaría si…"
+       }
+      },
+      {
+       "id": "c1-suavizar:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Từ chối lời mời của khách hàng quan trọng mà không làm mất lòng.",
+        "en": "Turn down an important client's invitation without offending.",
+        "fr": "Refuse l'invitation d'un client important sans le froisser.",
+        "pt-BR": "Recuse o convite de um cliente importante sem ofender.",
+        "es": "Rechaza la invitación de un cliente importante sin ofenderlo."
+       },
+       "model": "Le agradezco muchísimo la invitación; lamentablemente ese día me resulta imposible, pero me encantaría que buscáramos otra fecha.",
+       "alt": "Me halaga que haya pensado en mí. Me temo que no podré asistir, si bien espero que coincidamos pronto.",
+       "keys": [
+        [
+         "agradezco",
+         "halaga",
+         "honor",
+         "gracias"
+        ],
+        [
+         "lamentablemente",
+         "me temo",
+         "desgraciadamente",
+         "por desgracia",
+         "imposible"
+        ],
+        [
+         "otra",
+         "pronto",
+         "encantaria",
+         "espero"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Le agradezco… Me temo que…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "c1-suavizar:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Nói giảm nhẹ",
+       "en": "Soften a message",
+       "fr": "Adoucir un message",
+       "pt-BR": "Suavizar uma mensagem",
+       "es": "Suavizar un mensaje"
+      },
+      "choices": [
+       "Quizá conviniera revisas este punto.",
+       "Quizá convendría revisar este punto.",
+       "Tienes que cambiar esto, que está fatal."
+      ],
+      "correct": 1
+     }
+    },
+    {
+     "id": "c1-matizar",
+     "title": {
+      "vi": "Làm rõ sắc thái",
+      "en": "Qualify a statement",
+      "fr": "Nuancer une affirmation",
+      "pt-BR": "Matizar uma afirmação",
+      "es": "Matizar una afirmación"
+     },
+     "tasks": [
+      {
+       "id": "c1-matizar:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Ai đó nói mạng xã hội chỉ có hại. Hãy làm rõ thêm.",
+        "en": "Someone says social media only does harm. Qualify it.",
+        "fr": "Quelqu'un dit que les réseaux sociaux ne font que du mal. Nuance.",
+        "pt-BR": "Alguém diz que as redes sociais só fazem mal. Matize.",
+        "es": "Alguien dice que las redes sociales solo hacen daño. Matízalo."
+       },
+       "model": "No es que sean dañinas en sí, sino que dependen del uso que hagamos de ellas.",
+       "alt": "Hasta cierto punto es así; ahora bien, también han dado voz a mucha gente.",
+       "keys": [
+        [
+         "no es que",
+         "hasta cierto punto",
+         "en parte",
+         "ahora bien",
+         "depend",
+         "no tanto"
+        ],
+        [
+         "sino",
+         "ahora bien",
+         "tambien",
+         "aunque",
+         "mas bien",
+         "como"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "No es que…, sino que…"
+       }
+      },
+      {
+       "id": "c1-matizar:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Báo viết rằng giới trẻ không đọc nữa. Bình luận có sắc thái.",
+        "en": "A headline says young people no longer read. Comment with nuance.",
+        "fr": "Un titre dit que les jeunes ne lisent plus. Commente avec nuance.",
+        "pt-BR": "Uma manchete diz que os jovens não leem mais. Comente com nuance.",
+        "es": "Un titular dice que los jóvenes ya no leen. Coméntalo con matices."
+       },
+       "model": "Más que dejar de leer, los jóvenes leen de otra manera, a menudo en pantallas.",
+       "alt": "El titular me parece exagerado: cabría preguntarse qué entendemos por leer.",
+       "keys": [
+        [
+         "mas que",
+         "mas bien",
+         "exagerad",
+         "cabria",
+         "no tanto",
+         "matiz",
+         "hasta cierto punto",
+         "depend"
+        ],
+        [
+         "leer",
+         "leen",
+         "lectura"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Más que…, … / Cabría preguntarse…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "c1-matizar:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Làm rõ sắc thái",
+       "en": "Qualify a statement",
+       "fr": "Nuancer une affirmation",
+       "pt-BR": "Matizar uma afirmação",
+       "es": "Matizar una afirmación"
+      },
+      "choices": [
+       "No es que es falso, pero que es incompleto.",
+       "No es que sea falso, si no que es incompleto.",
+       "No es que sea falso, sino que es incompleto."
+      ],
+      "correct": 2
+     }
+    },
+    {
+     "id": "c1-conectar",
+     "title": {
+      "vi": "Nối ý trong bài nói",
+      "en": "Link ideas in a talk",
+      "fr": "Relier les idées d'un exposé",
+      "pt-BR": "Ligar ideias em uma fala",
+      "es": "Enlazar ideas en una exposición"
+     },
+     "tasks": [
+      {
+       "id": "c1-conectar:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Trình bày hai hệ quả của việc dân số già đi.",
+        "en": "Present two consequences of an ageing population.",
+        "fr": "Présente deux conséquences du vieillissement de la population.",
+        "pt-BR": "Apresente duas consequências do envelhecimento da população.",
+        "es": "Expón dos consecuencias del envejecimiento de la población."
+       },
+       "model": "En primer lugar, aumenta el gasto en salud; asimismo, faltan trabajadores en muchos sectores.",
+       "alt": "Por una parte crece la demanda de cuidados y, por otra, disminuye la población activa.",
+       "keys": [
+        [
+         "en primer lugar",
+         "por una parte",
+         "por un lado",
+         "ante todo"
+        ],
+        [
+         "asimismo",
+         "ademas",
+         "por otra",
+         "por otro",
+         "en segundo lugar"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "En primer lugar…; asimismo…"
+       }
+      },
+      {
+       "id": "c1-conectar:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Kết luận một bài nói về nước sạch bằng một lời kêu gọi.",
+        "en": "Close a talk about clean water with a call to action.",
+        "fr": "Conclus un exposé sur l'eau potable par un appel à agir.",
+        "pt-BR": "Conclua uma fala sobre água limpa com um apelo.",
+        "es": "Cierra una charla sobre el agua con una llamada a la acción."
+       },
+       "model": "En definitiva, el agua no es un lujo; de ahí que debamos exigir medidas desde hoy.",
+       "alt": "Para concluir, cuidar el agua depende de todos, por lo que les invito a empezar en casa.",
+       "keys": [
+        [
+         "en definitiva",
+         "para concluir",
+         "en resumen",
+         "en suma",
+         "para terminar"
+        ],
+        [
+         "de ahi que",
+         "por lo que",
+         "por eso",
+         "por tanto",
+         "asi pues",
+         "invito",
+         "debamos"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "En definitiva…; de ahí que…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "c1-conectar:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Nối ý trong bài nói",
+       "en": "Link ideas in a talk",
+       "fr": "Relier les idées d'un exposé",
+       "pt-BR": "Ligar ideias em uma fala",
+       "es": "Enlazar ideas en una exposición"
+      },
+      "choices": [
+       "Por un lado ahorra tiempo; por otro, exige formación.",
+       "Por un lado ahorra tiempo; en otro, exige formación.",
+       "De un lado ahorra tiempo; pero de por otro exige."
+      ],
+      "correct": 0
+     }
+    },
+    {
+     "id": "c1-registro",
+     "title": {
+      "vi": "Đổi giọng theo người nghe",
+      "en": "Adapt to your listener",
+      "fr": "S'adapter à son interlocuteur",
+      "pt-BR": "Adaptar-se a quem ouve",
+      "es": "Adaptar el registro"
+     },
+     "tasks": [
+      {
+       "id": "c1-registro:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Xin lỗi một người bạn thân vì quên gọi, giọng thân mật.",
+        "en": "Apologise to a close friend for forgetting to call, informally.",
+        "fr": "Excuse-toi auprès d'un ami proche d'avoir oublié d'appeler, familièrement.",
+        "pt-BR": "Peça desculpas a um amigo próximo por esquecer de ligar, informalmente.",
+        "es": "Discúlpate con una amiga por olvidar llamarla, en tono familiar."
+       },
+       "model": "¡Ay, perdona! Se me pasó por completo llamarte. Te invito a un café y te cuento.",
+       "alt": "Lo siento un montón, se me fue de la cabeza. ¿Te llamo luego?",
+       "keys": [
+        [
+         "perdona",
+         "lo siento"
+        ],
+        [
+         "se me paso",
+         "se me olvido",
+         "se me fue"
+        ],
+        [
+         "te"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Perdona, se me pasó…"
+       }
+      },
+      {
+       "id": "c1-registro:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Cùng việc đó, viết cho một vị giám đốc bạn chưa gặp.",
+        "en": "The same situation, now to a director you have never met.",
+        "fr": "La même situation, mais à une directrice que tu n'as jamais rencontrée.",
+        "pt-BR": "A mesma situação, agora para uma diretora que você não conhece.",
+        "es": "La misma situación, ahora a una directora que no conoces."
+       },
+       "model": "Le ruego que disculpe que no la llamara ayer. Quedo a su disposición para hablar cuando le convenga.",
+       "alt": "Lamento no haberme puesto en contacto con usted ayer. ¿Le vendría bien que la llamara hoy?",
+       "keys": [
+        [
+         "ruego",
+         "lamento",
+         "disculpe",
+         "mis disculpas"
+        ],
+        [
+         "le ",
+         "la llam",
+         "usted",
+         "su"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Le ruego que disculpe…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "c1-registro:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Đổi giọng theo người nghe",
+       "en": "Adapt to your listener",
+       "fr": "S'adapter à son interlocuteur",
+       "pt-BR": "Adaptar-se a quem ouve",
+       "es": "Adaptar el registro"
+      },
+      "choices": [
+       "Oye, perdona, que se me fue el santo al cielo, señor ministro.",
+       "Le ruego que disculpe el retraso.",
+       "Le ruego que disculpa el retraso."
+      ],
+      "correct": 1
+     }
+    },
+    {
+     "id": "c1-inferir",
+     "title": {
+      "vi": "Hiểu và diễn đạt hàm ý",
+      "en": "Read and express implied meaning",
+      "fr": "Comprendre et exprimer l'implicite",
+      "pt-BR": "Entender e expressar o implícito",
+      "es": "Entender y expresar lo implícito"
+     },
+     "tasks": [
+      {
+       "id": "c1-inferir:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Đối tác trả lời: “Lo estudiaremos”. Giải thích điều đó có thể có nghĩa gì.",
+        "en": "A partner answers “Lo estudiaremos”. Explain what it may mean.",
+        "fr": "Un partenaire répond « Lo estudiaremos ». Explique ce que cela peut vouloir dire.",
+        "pt-BR": "Um parceiro responde “Lo estudiaremos”. Explique o que pode querer dizer.",
+        "es": "Un socio contesta: “Lo estudiaremos”. Explica qué puede querer decir."
+       },
+       "model": "Probablemente no estén convencidos; suele ser una forma educada de decir que no.",
+       "alt": "Da la impresión de que quieren ganar tiempo sin comprometerse.",
+       "keys": [
+        [
+         "probablemente",
+         "quiza",
+         "tal vez",
+         "da la impresion",
+         "puede que",
+         "suele",
+         "sera que",
+         "seguramente",
+         "parece"
+        ],
+        [
+         "convenc",
+         "compromet",
+         "ganar tiempo",
+         "decir que no",
+         "interes",
+         "cortes",
+         "educad",
+         "rechaz",
+         "dudas"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Da la impresión de que…"
+       }
+      },
+      {
+       "id": "c1-inferir:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Một người bạn không trả lời tin nhắn ba ngày. Nêu hai khả năng.",
+        "en": "A friend has not answered for three days. Give two possible reasons.",
+        "fr": "Un ami ne répond pas depuis trois jours. Donne deux explications possibles.",
+        "pt-BR": "Um amigo não responde há três dias. Dê duas possibilidades.",
+        "es": "Una amiga lleva tres días sin contestar. Plantea dos posibilidades."
+       },
+       "model": "Estará muy ocupada, o puede que se haya molestado por algo que dije.",
+       "alt": "Tal vez haya perdido el móvil; también cabe la posibilidad de que necesite estar sola.",
+       "keys": [
+        [
+         "estara",
+         "habra",
+         "tendra",
+         "puede que",
+         "tal vez",
+         "quiza"
+        ],
+        [
+         "o ",
+         "tambien",
+         "o bien"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Estará… o puede que…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "c1-inferir:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Hiểu và diễn đạt hàm ý",
+       "en": "Read and express implied meaning",
+       "fr": "Comprendre et exprimer l'implicite",
+       "pt-BR": "Entender e expressar o implícito",
+       "es": "Entender y expresar lo implícito"
+      },
+      "choices": [
+       "Será que no le gustará la propuesta ayer.",
+       "Está siendo no gustar la propuesta.",
+       "Será que no le ha gustado la propuesta."
+      ],
+      "correct": 2
+     }
+    },
+    {
+     "id": "c1-reformular",
+     "title": {
+      "vi": "Diễn đạt lại cho dễ hiểu",
+      "en": "Rephrase to clarify",
+      "fr": "Reformuler pour clarifier",
+      "pt-BR": "Reformular para esclarecer",
+      "es": "Reformular para aclarar"
+     },
+     "tasks": [
+      {
+       "id": "c1-reformular:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Giải thích “lạm phát” cho một đứa trẻ mười tuổi.",
+        "en": "Explain “inflation” to a ten-year-old.",
+        "fr": "Explique « inflation » à un enfant de dix ans.",
+        "pt-BR": "Explique “inflação” a uma criança de dez anos.",
+        "es": "Explica qué es la inflación a un niño de diez años."
+       },
+       "model": "Es cuando las cosas suben de precio; es decir, con la misma moneda compras menos caramelos.",
+       "alt": "Imagina que ayer un helado costaba uno y hoy cuesta dos: tu dinero vale menos, o sea, te alcanza para menos.",
+       "keys": [
+        [
+         "es decir",
+         "o sea",
+         "dicho de otro modo",
+         "en otras palabras",
+         "imagina",
+         "es como si"
+        ],
+        [
+         "precio",
+         "cuesta",
+         "cuestan",
+         "vale",
+         "sube",
+         "suben"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Es decir,… / O sea,…"
+       }
+      },
+      {
+       "id": "c1-reformular:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Người nghe hiểu sai ý bạn. Đính chính mà không đổ lỗi.",
+        "en": "Your listener misunderstood you. Clarify without blaming.",
+        "fr": "On t'a mal compris. Clarifie sans accuser.",
+        "pt-BR": "Entenderam você errado. Esclareça sem culpar.",
+        "es": "Te han entendido mal. Acláralo sin culpar a nadie."
+       },
+       "model": "Quizá no me he explicado bien: lo que quería decir es que necesitamos más tiempo, no más dinero.",
+       "alt": "Déjame decirlo de otra manera: no rechazo la idea, solo propongo aplazarla.",
+       "keys": [
+        [
+         "no me he explicado",
+         "no me explique",
+         "no me expres",
+         "dejame decirlo",
+         "lo que queria decir",
+         "me refer"
+        ],
+        [
+         "sino",
+         "no ",
+         "solo",
+         "mas bien"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Quizá no me he explicado bien: lo que quería decir es…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "c1-reformular:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Diễn đạt lại cho dễ hiểu",
+       "en": "Rephrase to clarify",
+       "fr": "Reformuler pour clarifier",
+       "pt-BR": "Reformular para esclarecer",
+       "es": "Reformular para aclarar"
+      },
+      "choices": [
+       "Dicho de otro modo, gastamos más de lo que tenemos.",
+       "Dicho en otra moda, gastamos más de que tenemos.",
+       "Es decir que otro modo, gastamos más."
+      ],
+      "correct": 0
+     }
+    }
+   ],
+   "text": [
+    "Dicen que viajar abre la mente, y algo de cierto habrá.",
+    "Ahora bien, conozco a quien ha dado la vuelta al mundo sin salir de sí mismo.",
+    "Fotografía mercados, colecciona sellos en el pasaporte y vuelve con los mismos prejuicios, solo que mejor iluminados.",
+    "Tal vez lo que abre la mente no sea la distancia, sino la disposición a que nos lleven la contraria."
+   ],
+   "question": {
+    "id": "c1:q",
+    "mode": "choice",
+    "prompt": {
+     "vi": "Tác giả muốn nói điều gì?",
+     "en": "What is the author suggesting?",
+     "fr": "Que veut dire l'auteur ?",
+     "pt-BR": "O que o autor sugere?",
+     "es": "¿Qué sugiere el autor?"
+    },
+    "choices": [
+     "Quien viaja mucho pierde los prejuicios",
+     "Las fotos ayudan a comprender otras culturas",
+     "Lo decisivo es la actitud, no los kilómetros"
+    ],
+    "correct": 2
+   },
+   "final": {
+    "id": "c1:f",
+    "mode": "keys",
+    "selfCheck": true,
+    "prompt": {
+     "vi": "Bạn chủ trì buổi họp về việc đóng cửa một chợ cũ. Mở đầu: nêu cả hai phía công bằng, làm rõ một hiểu lầm, và mời mọi người nói với giọng trang trọng.",
+     "en": "You chair a meeting about closing an old market. Open it: present both sides fairly, clear up a misunderstanding, and invite people to speak in a formal tone.",
+     "fr": "Tu présides une réunion sur la fermeture d'un vieux marché. Ouvre-la : présente les deux positions avec équité, dissipe un malentendu et invite à parler, sur un ton soutenu.",
+     "pt-BR": "Você preside uma reunião sobre o fechamento de um mercado antigo. Abra: apresente os dois lados com justiça, esclareça um mal-entendido e convide todos a falar, em tom formal.",
+     "es": "Presides una reunión sobre el cierre de un mercado antiguo. Ábrela: presenta ambas posturas con justicia, aclara un malentendido e invita a hablar, en tono formal."
+    },
+    "model": "Buenas tardes y gracias por asistir. Por una parte, hay quienes consideran que el edificio ya no es seguro; por otra, los comerciantes temen perder su medio de vida. Quisiera aclarar, no obstante, que no se ha tomado ninguna decisión. Les invito, pues, a exponer su punto de vista.",
+    "alt": "Les agradezco su presencia. Si bien el ayuntamiento alega razones de seguridad, no son pocos los vecinos que defienden el valor del mercado. Conviene precisar que hoy no se vota nada. Tienen ustedes la palabra.",
+    "keys": [
+     [
+      "gracias",
+      "agradezco",
+      "bienvenid"
+     ],
+     [
+      "por una parte",
+      "por un lado",
+      "si bien",
+      "hay quienes",
+      "mientras que"
+     ],
+     [
+      "aclarar",
+      "precisar",
+      "no se ha",
+      "malentendido"
+     ],
+     [
+      "les ",
+      "ustedes"
+     ]
+    ],
+    "min": 30,
+    "cue": {
+     "es": "Por una parte… por otra… Quisiera aclarar que… Les invito a…"
+    },
+    "fail": "Hola a todos. Unos quieren cerrar y otros no. Hablad ya.",
+    "why": {
+     "vi": "Có hai phía nhưng không nêu lý do, thiếu phần đính chính, và giọng quá thân mật.",
+     "en": "Two sides appear without their reasons, the clarification is missing, and the tone is too casual.",
+     "fr": "Les deux positions apparaissent sans raisons, la clarification manque et le ton est trop familier.",
+     "pt-BR": "Os dois lados aparecem sem motivos, falta o esclarecimento e o tom é informal demais.",
+     "es": "Aparecen dos posturas sin razones, falta la aclaración y el tono es demasiado informal."
+    }
+   }
+  },
+  {
+   "level": "C2",
+   "reviewed": false,
+   "goals": [
+    {
+     "id": "c2-ironia",
+     "title": {
+      "vi": "Dùng mỉa mai nhẹ",
+      "en": "Use gentle irony",
+      "fr": "Manier l'ironie légère",
+      "pt-BR": "Usar ironia leve",
+      "es": "Usar la ironía con mesura"
+     },
+     "tasks": [
+      {
+       "id": "c2-ironia:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Bạn bè hứa giúp chuyển nhà rồi không ai tới. Bình luận mỉa mai nhẹ.",
+        "en": "Friends promised to help you move and nobody came. Comment with light irony.",
+        "fr": "Des amis ont promis de t'aider à déménager et personne n'est venu. Commente avec ironie.",
+        "pt-BR": "Amigos prometeram ajudar na mudança e ninguém apareceu. Comente com ironia leve.",
+        "es": "Tus amigos prometieron ayudarte con la mudanza y no vino nadie. Coméntalo con ironía."
+       },
+       "model": "Menos mal que tengo tantos amigos: entre todos no han movido ni una silla.",
+       "alt": "Un detalle que me avisaran con cero minutos de antelación; así da gusto mudarse.",
+       "keys": [
+        [
+         "menos mal",
+         "que detalle",
+         "un detalle",
+         "da gusto",
+         "que suerte",
+         "vaya",
+         "que bien",
+         "gracias a",
+         "que amables"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Menos mal que… / Qué detalle…"
+       }
+      },
+      {
+       "id": "c2-ironia:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Chính phủ công bố “đơn giản hóa” với mẫu đơn 40 trang. Viết một câu cho chuyên mục báo.",
+        "en": "The government announces a “simplification” with a 40-page form. Write one line for a column.",
+        "fr": "Le gouvernement annonce une « simplification » avec un formulaire de 40 pages. Écris une phrase de chronique.",
+        "pt-BR": "O governo anuncia uma “simplificação” com um formulário de 40 páginas. Escreva uma frase de coluna.",
+        "es": "El gobierno anuncia una “simplificación” con un formulario de 40 páginas. Escribe una frase para una columna."
+       },
+       "model": "Por fin un trámite sencillo: bastan cuarenta páginas para demostrar que uno existe.",
+       "alt": "Tanto han simplificado el formulario que ahora solo hace falta una semana de vacaciones para rellenarlo.",
+       "keys": [
+        [
+         "por fin",
+         "tanto",
+         "solo",
+         "bastan",
+         "basta",
+         "apenas",
+         "menos mal",
+         "que alivio"
+        ],
+        [
+         "pagina",
+         "formulario",
+         "tramite",
+         "papel"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Por fin… / Tanto… que…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "c2-ironia:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Dùng mỉa mai nhẹ",
+       "en": "Use gentle irony",
+       "fr": "Manier l'ironie légère",
+       "pt-BR": "Usar ironia leve",
+       "es": "Usar la ironía con mesura"
+      },
+      "choices": [
+       "Qué puntual es porque llega a la hora.",
+       "Qué puntual: solo una hora tarde.",
+       "Llega tarde una hora, es impuntual."
+      ],
+      "correct": 1
+     }
+    },
+    {
+     "id": "c2-idiomatica",
+     "title": {
+      "vi": "Dùng thành ngữ đúng chỗ",
+      "en": "Use idioms aptly",
+      "fr": "Employer les expressions à propos",
+      "pt-BR": "Usar expressões no lugar certo",
+      "es": "Usar expresiones con acierto"
+     },
+     "tasks": [
+      {
+       "id": "c2-idiomatica:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Kể một lần bạn nói lỡ lời, dùng meter la pata.",
+        "en": "Tell about a time you put your foot in it, using meter la pata.",
+        "fr": "Raconte une gaffe, avec meter la pata.",
+        "pt-BR": "Conte uma gafe, usando meter la pata.",
+        "es": "Cuenta una vez que metiste la pata, usando esa expresión."
+       },
+       "model": "Metí la pata hasta el fondo: felicité a mi jefa por un embarazo que no existía.",
+       "alt": "En la cena metí la pata al preguntar por su marido, que ya era su exmarido.",
+       "keys": [
+        [
+         "meti la pata",
+         "he metido la pata",
+         "meter la pata"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Metí la pata…"
+       }
+      },
+      {
+       "id": "c2-idiomatica:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Khuyên một người đừng lo xa, dùng một thành ngữ.",
+        "en": "Tell someone not to worry too early, using an idiom.",
+        "fr": "Dis à quelqu'un de ne pas s'inquiéter trop tôt, avec une expression.",
+        "pt-BR": "Diga a alguém para não se preocupar antes da hora, com uma expressão.",
+        "es": "Dile a alguien que no se preocupe antes de tiempo, con una expresión."
+       },
+       "model": "No te ahogues en un vaso de agua: ya cruzaremos ese puente cuando lleguemos.",
+       "alt": "Tranquilo, que no llegue la sangre al río; esperemos a ver qué dicen.",
+       "keys": [
+        [
+         "vaso de agua",
+         "ese puente",
+         "la sangre al rio",
+         "poner la venda",
+         "ponerte la venda",
+         "tiempo al tiempo",
+         "curarse en salud"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "No te ahogues en un vaso de agua…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "c2-idiomatica:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Dùng thành ngữ đúng chỗ",
+       "en": "Use idioms aptly",
+       "fr": "Employer les expressions à propos",
+       "pt-BR": "Usar expressões no lugar certo",
+       "es": "Usar expresiones con acierto"
+      },
+      "choices": [
+       "Me costó una oreja de la cara.",
+       "Me costó un ojo de la cabeza mía.",
+       "Me costó un ojo de la cara."
+      ],
+      "correct": 2
+     }
+    },
+    {
+     "id": "c2-sintetizar",
+     "title": {
+      "vi": "Tóm lược ý kiến trái chiều",
+      "en": "Synthesise opposing views",
+      "fr": "Synthétiser des avis opposés",
+      "pt-BR": "Sintetizar visões opostas",
+      "es": "Sintetizar posturas opuestas"
+     },
+     "tasks": [
+      {
+       "id": "c2-sintetizar:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Một chuyên gia khen AI trong trường học, người kia lo ngại. Tóm hai ý trong một câu.",
+        "en": "One expert praises AI in schools, another is worried. Sum up both in one sentence.",
+        "fr": "Une experte vante l'IA à l'école, une autre s'inquiète. Résume les deux en une phrase.",
+        "pt-BR": "Um especialista elogia a IA na escola, outro se preocupa. Resuma os dois em uma frase.",
+        "es": "Un experto elogia la IA en las aulas y otro la teme. Resume ambas posturas en una frase."
+       },
+       "model": "Mientras el primero celebra la enseñanza a medida, el segundo advierte que nadie aprende a pensar por encargo.",
+       "alt": "Los dos admiten que la herramienta es útil; discrepan en quién debe llevar las riendas.",
+       "keys": [
+        [
+         "mientras",
+         "en tanto que",
+         "discrepan",
+         "coinciden",
+         "si bien",
+         "frente a",
+         "los dos",
+         "ambos"
+        ],
+        [
+         "advierte",
+         "teme",
+         "segundo",
+         "otro",
+         "discrepan",
+         "quien",
+         "alerta"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Mientras uno…, el otro… / Discrepan en…"
+       }
+      },
+      {
+       "id": "c2-sintetizar:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Kết lại một cuộc tranh luận mà không ngả về bên nào.",
+        "en": "Close a debate without taking sides.",
+        "fr": "Conclus un débat sans prendre parti.",
+        "pt-BR": "Encerre um debate sem tomar partido.",
+        "es": "Cierra un debate sin tomar partido."
+       },
+       "model": "Quede cada cual con su convicción; lo que nadie discute es que la pregunta merecía hacerse.",
+       "alt": "Más que un vencedor, este debate deja una pregunta mejor planteada.",
+       "keys": [
+        [
+         "cada cual",
+         "mas que",
+         "nadie discute",
+         "pregunta",
+         "ni unos ni otros",
+         "queda abiert",
+         "ambas"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Más que…, … / Quede cada cual con…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "c2-sintetizar:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Tóm lược ý kiến trái chiều",
+       "en": "Synthesise opposing views",
+       "fr": "Synthétiser des avis opposés",
+       "pt-BR": "Sintetizar visões opostas",
+       "es": "Sintetizar posturas opuestas"
+      },
+      "choices": [
+       "Ambos coinciden en el diagnóstico, no en el remedio.",
+       "Ambos coinciden en el diagnóstico, sino en el remedio.",
+       "Ambos coincide al diagnóstico, no del remedio."
+      ],
+      "correct": 0
+     }
+    },
+    {
+     "id": "c2-variedad",
+     "title": {
+      "vi": "Đổi vùng và giọng văn",
+      "en": "Shift region and style",
+      "fr": "Changer de région et de style",
+      "pt-BR": "Mudar de região e de estilo",
+      "es": "Cambiar de variedad y de estilo"
+     },
+     "tasks": [
+      {
+       "id": "c2-variedad:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Mời một nhóm bạn đi uống: một câu kiểu Tây Ban Nha, một câu kiểu Mexico.",
+        "en": "Invite a group of friends for a drink: one sentence as in Spain, one as in Mexico.",
+        "fr": "Invite des amis à boire un verre : une phrase d'Espagne, une du Mexique.",
+        "pt-BR": "Convide amigos para beber algo: uma frase como na Espanha, outra como no México.",
+        "es": "Invita a unos amigos a tomar algo: una frase como en España y otra como en México."
+       },
+       "model": "En España diría: ¿os apetece tomar unas cañas? En México: ¿se les antoja una chela?",
+       "alt": "¿Queréis tomar algo? O bien: ¿quieren ir por unas chelas?",
+       "keys": [
+        [
+         "os ",
+         "quereis",
+         "venis",
+         "vamos"
+        ],
+        [
+         "les ",
+         "quieren",
+         "vienen",
+         "ustedes"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "¿Os apetece…? / ¿Se les antoja…?"
+       }
+      },
+      {
+       "id": "c2-variedad:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Viết lại “hết tiền rồi” theo giọng một báo cáo tài chính.",
+        "en": "Rewrite “we're broke” in the style of a financial report.",
+        "fr": "Réécris « on n'a plus un sou » dans le style d'un rapport financier.",
+        "pt-BR": "Reescreva “estamos sem dinheiro” no estilo de um relatório financeiro.",
+        "es": "Reescribe “no nos queda un duro” en el estilo de un informe financiero."
+       },
+       "model": "La entidad presenta, a día de hoy, una liquidez insuficiente para atender sus compromisos.",
+       "alt": "Se constata el agotamiento de los fondos disponibles al cierre del ejercicio.",
+       "keys": [
+        [
+         "liquidez",
+         "fondos",
+         "recursos",
+         "solvencia",
+         "tesoreria",
+         "deficit"
+        ],
+        [
+         "insuficien",
+         "agot",
+         "presenta",
+         "constata",
+         "registra",
+         "carec"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Se constata… / La entidad presenta…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "c2-variedad:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Đổi vùng và giọng văn",
+       "en": "Shift region and style",
+       "fr": "Changer de région et de style",
+       "pt-BR": "Mudar de região e de estilo",
+       "es": "Cambiar de variedad y de estilo"
+      },
+      "choices": [
+       "¿Os antoja tomar algo ustedes?",
+       "¿Os apetece tomar algo? / ¿Se les antoja tomar algo?",
+       "¿Les apetecéis tomar algo?"
+      ],
+      "correct": 1
+     }
+    },
+    {
+     "id": "c2-evocar",
+     "title": {
+      "vi": "Gợi hình, gợi cảm xúc",
+      "en": "Evoke a scene",
+      "fr": "Évoquer une scène",
+      "pt-BR": "Evocar uma cena",
+      "es": "Evocar una escena"
+     },
+     "tasks": [
+      {
+       "id": "c2-evocar:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Gợi lại bếp nhà bà trong hai câu, không dùng từ “đẹp”.",
+        "en": "Evoke your grandmother's kitchen in two sentences without the word bonito.",
+        "fr": "Évoque la cuisine de ta grand-mère en deux phrases, sans le mot bonito.",
+        "pt-BR": "Evoque a cozinha da sua avó em duas frases, sem a palavra bonito.",
+        "es": "Evoca la cocina de tu abuela en dos frases, sin la palabra bonito."
+       },
+       "model": "Olía a canela y a leña húmeda. En aquella cocina el tiempo hervía despacio, como los frijoles.",
+       "alt": "La luz entraba de puntillas y se quedaba en las ollas. Mi abuela tarareaba para que no se enfriara la sopa.",
+       "keys": [
+        [
+         "olia",
+         "sonaba",
+         "sabia",
+         "luz",
+         "sombra",
+         "silencio",
+         "como"
+        ],
+        [
+         "cocina",
+         "abuela",
+         "olla",
+         "sopa",
+         "pan",
+         "canela",
+         "fuego"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "Olía a… / Como…"
+       }
+      },
+      {
+       "id": "c2-evocar:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Tả một thành phố lúc bình minh bằng một phép so sánh mới.",
+        "en": "Describe a city at dawn with a fresh comparison.",
+        "fr": "Décris une ville à l'aube avec une comparaison neuve.",
+        "pt-BR": "Descreva uma cidade ao amanhecer com uma comparação original.",
+        "es": "Describe una ciudad al amanecer con una comparación original."
+       },
+       "model": "La ciudad se despereza como un gato viejo que aún no ha decidido si el día merece la pena.",
+       "alt": "Amanece y las persianas se abren una a una, igual que párpados con sueño atrasado.",
+       "keys": [
+        [
+         "como",
+         "igual que",
+         "cual",
+         "parece",
+         "dirias"
+        ],
+        [
+         "ciudad",
+         "aman",
+         "alba",
+         "calle",
+         "persiana",
+         "dia"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "…como… / …igual que…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "c2-evocar:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Gợi hình, gợi cảm xúc",
+       "en": "Evoke a scene",
+       "fr": "Évoquer une scène",
+       "pt-BR": "Evocar uma cena",
+       "es": "Evocar una escena"
+      },
+      "choices": [
+       "La casa olía de pan y en domingo.",
+       "La casa tenía olor, era domingo.",
+       "La casa olía a pan y a domingo."
+      ],
+      "correct": 2
+     }
+    },
+    {
+     "id": "c2-precisar",
+     "title": {
+      "vi": "Chọn từ chính xác",
+      "en": "Choose the exact word",
+      "fr": "Choisir le mot juste",
+      "pt-BR": "Escolher a palavra exata",
+      "es": "Elegir la palabra exacta"
+     },
+     "tasks": [
+      {
+       "id": "c2-precisar:s1",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Phân biệt terco và constante bằng ví dụ.",
+        "en": "Explain the difference between terco and constante with an example.",
+        "fr": "Explique la différence entre terco et constante avec un exemple.",
+        "pt-BR": "Explique a diferença entre terco e constante com um exemplo.",
+        "es": "Explica la diferencia entre terco y constante con un ejemplo."
+       },
+       "model": "El constante insiste mientras aprende; el terco repite el mismo error y lo llama carácter.",
+       "alt": "Llamamos constante a quien admiramos y terco a quien nos lleva la contraria con idéntica energía.",
+       "keys": [
+        [
+         "constante"
+        ],
+        [
+         "terco",
+         "terca"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "El constante…; el terco…"
+       }
+      },
+      {
+       "id": "c2-precisar:s2",
+       "mode": "keys",
+       "selfCheck": true,
+       "prompt": {
+        "vi": "Sửa câu “el informe es malo” để nói chính xác vấn đề gì.",
+        "en": "Sharpen “el informe es malo” so it says exactly what is wrong.",
+        "fr": "Précise « el informe es malo » pour dire exactement ce qui ne va pas.",
+        "pt-BR": "Torne “el informe es malo” mais exato, dizendo o que está errado.",
+        "es": "Precisa la frase “el informe es malo” para decir exactamente qué falla."
+       },
+       "model": "El informe peca de impreciso: afirma mucho, documenta poco y no cita ninguna fuente.",
+       "alt": "Al informe le sobran adjetivos y le faltan datos verificables.",
+       "keys": [
+        [
+         "informe"
+        ],
+        [
+         "peca",
+         "falta",
+         "faltan",
+         "carece",
+         "adolece",
+         "sobra",
+         "omite",
+         "impreciso",
+         "datos",
+         "fuente"
+        ]
+       ],
+       "min": 9,
+       "cue": {
+        "es": "El informe peca de… / carece de…"
+       }
+      }
+     ],
+     "pick": {
+      "id": "c2-precisar:r",
+      "mode": "choice",
+      "prompt": {
+       "vi": "Chọn từ chính xác",
+       "en": "Choose the exact word",
+       "fr": "Choisir le mot juste",
+       "pt-BR": "Escolher a palavra exata",
+       "es": "Elegir la palabra exacta"
+      },
+      "choices": [
+       "No lo prohibió: se limitó a desaconsejarlo.",
+       "No lo prohibió: se limitó en desaconsejar.",
+       "No lo prohibió, que lo desaconsejó limitado."
+      ],
+      "correct": 0
+     }
+    }
+   ],
+   "text": [
+    "De joven coleccionaba certezas como quien colecciona mariposas: las clavaba con un alfiler y les ponía nombre.",
+    "Hoy el armario está vacío, y no por robo ni por incendio.",
+    "Un día abrí la ventana, sin más, y me pareció una descortesía volver a cerrarla.",
+    "De vez en cuando alguna regresa, se posa un instante y finge no conocerme."
+   ],
+   "question": {
+    "id": "c2:q",
+    "mode": "choice",
+    "prompt": {
+     "vi": "“Tủ trống” nghĩa là gì?",
+     "en": "What does the empty cupboard stand for?",
+     "fr": "Que représente l'armoire vide ?",
+     "pt-BR": "O que representa o armário vazio?",
+     "es": "¿Qué representa el armario vacío?"
+    },
+    "choices": [
+     "Ha dejado ir sus certezas sin lamentarlo",
+     "Le robaron una colección valiosa",
+     "Ha perdido la memoria con los años"
+    ],
+    "correct": 0
+   },
+   "final": {
+    "id": "c2:f",
+    "mode": "keys",
+    "selfCheck": true,
+    "prompt": {
+     "vi": "Viết lời tưởng niệm ngắn cho một quán cà phê sắp đóng cửa: gợi một hình ảnh, một chút hài hước, và kết bằng ý tinh tế, không sáo rỗng.",
+     "en": "Write a short farewell to a café that is closing: evoke an image, add a touch of humour, and end on a subtle thought without clichés.",
+     "fr": "Écris un court adieu à un café qui ferme : évoque une image, une touche d'humour et finis sur une idée subtile, sans cliché.",
+     "pt-BR": "Escreva uma breve despedida a um café que vai fechar: evoque uma imagem, um toque de humor e termine com uma ideia sutil, sem clichês.",
+     "es": "Escribe una breve despedida a un café que cierra: evoca una imagen, añade un toque de humor y termina con una idea sutil, sin tópicos."
+    },
+    "model": "Mañana baja la persiana el Café Lisboa, donde el reloj atrasaba diez minutos por pura cortesía. Allí se arregló el mundo unas cuatro mil veces, siempre después del segundo café. No diremos que se acaba una época: las épocas no dejan migas en la mesa. Nosotros, en cambio, volveremos por costumbre a una puerta que ya no se abre.",
+    "alt": "Cierra el bar de la esquina, el único lugar donde mi soledad tenía mesa reservada. El café era malo, digámoslo ahora que no puede ofenderse; la conversación, en cambio, quitaba el sueño. Quedará un local en alquiler y, en algún sitio, una cucharilla que todavía da vueltas.",
+    "keys": [
+     [
+      "cafe",
+      "bar"
+     ],
+     [
+      "como",
+      "donde",
+      "reloj",
+      "mesa",
+      "olor",
+      "olia",
+      "persiana",
+      "taza",
+      "luz"
+     ],
+     [
+      "no diremos",
+      "en cambio",
+      "aunque",
+      "ahora que",
+      "por pura",
+      "malo",
+      "siempre",
+      "menos mal"
+     ],
+     [
+      "queda",
+      "volver",
+      "ya no",
+      "todavia",
+      "manana"
+     ]
+    ],
+    "min": 45,
+    "cue": {
+     "es": "Baja la persiana… / En cambio… / Quedará…"
+    },
+    "fail": "El café cierra. Es muy triste. Fue un lugar muy bonito y siempre lo recordaremos.",
+    "why": {
+     "vi": "Đúng ngữ pháp nhưng toàn lời sáo: không có hình ảnh riêng, không hài hước, và kết thúc ai cũng viết được.",
+     "en": "It is correct but made of clichés: no image of its own, no humour, and an ending anyone could write.",
+     "fr": "C'est correct mais fait de clichés : aucune image personnelle, pas d'humour, une fin que tout le monde écrirait.",
+     "pt-BR": "Está correto, mas é feito de clichês: nenhuma imagem própria, nenhum humor e um final que qualquer um escreveria.",
+     "es": "Es correcto, pero está hecho de tópicos: ninguna imagen propia, ningún humor y un final que cualquiera escribiría."
+    }
+   }
+  }
+ ]
+}

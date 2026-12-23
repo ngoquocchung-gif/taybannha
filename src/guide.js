@@ -11,6 +11,7 @@
   const SECTIONS = Lx.map([
     { id: 'start', ic: '🚀', c: '#9d2449', t: K('start'), s: K('start_s'), blocks: [{ steps: steps('start', 4) }, { acts: [['@@vz.home.t_lessons', 'webapp:/webapp/leccion']] }] },
     { id: 'lesson', ic: '📖', c: '#2563eb', t: K('lesson'), s: K('lesson_s'), blocks: [{ list: list('lesson', 1, 4) }] },
+    { id: 'path', ic: '🧭', c: '#1d4ed8', t: '@@vz.m.title', s: '@@vz.m.sub', blocks: [{ list: list('path', 1, 4) }, { acts: [['@@vz.m.title', 'webapp:/webapp/camino']] }] },
     { id: 'ai', ic: '✨', c: '#be185d', t: K('ai'), s: K('ai_s'), blocks: [{ list: list('ai', 1, 3) }, { acts: [['@@vz.c.title', 'webapp:/webapp/crear']] }] },
     { id: 'words', ic: '🧠', c: '#0369a1', t: K('words'), s: K('words_s'), blocks: [{ list: list('words', 1, 3) }, { acts: [['@@vz.w.title', 'webapp:/webapp/palabras']] }] },
     { id: 'skills', ic: '🎧', c: '#0f766e', t: K('skills'), s: K('skills_s'), blocks: [{ list: list('skills', 1, 3) }, { acts: [['@@vz.s.title', 'webapp:/webapp/sonidos']] }] },

@@ -155,7 +155,7 @@ class Grader:
         for i, word in enumerate(t):
             m = re.fullmatch(r'(gusta|encanta)(n?)', word)
             nxt = next((w for w in t[i + 1:] if w in self.d['articles']), None) if m else None
-            if not nxt:
+            if not nxt or any(re.search(r'[aei]r(se)?$', w) for w in t[i + 1:t.index(nxt, i + 1)]):
                 continue
             want = m.group(1) + ('n' if self.d['articles'][nxt][1] == 'p' else '')
             if want != word:

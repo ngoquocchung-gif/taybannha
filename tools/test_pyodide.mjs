@@ -118,7 +118,7 @@ app_runtime._run_schema_init = _boom`);
   let pilImportable = true; try { py.runPython('import PIL'); } catch (e) { pilImportable = false; }
   check(noPil && !pilImportable, 'Pillow KHÔNG nạp lúc boot (worker chỉ nạp sqlite3/ssl/requests)');
   const d = JSON.parse(rt.dashboard());
-  check(d.words && !d.words.error && d.words.total === 200 && d.words.days === 10, 'dashboard() có phần từ vựng', JSON.stringify(d.words));
+  check(d.words && !d.words.error && d.words.total === 400 && d.words.days === 20, 'dashboard() có phần từ vựng', JSON.stringify(d.words));
   const okPil = await rt.ensure_pillow();
   let pilNow = true; try { py.runPython('from PIL import Image'); } catch (e) { pilNow = false; }
   check(okPil === true && pilNow, 'ensure_pillow() nạp Pillow khi cần, sau đó import PIL được');
@@ -308,7 +308,7 @@ lt.build_system_instruction(1, ${JSON.stringify(channel)}, first_name='Chung', c
   check(a.saved && b.duplicate && q.items.length === 1 && q.items[0].item_id === 'error:age:ser_tener_age', 'lỗi vào lịch ôn, gửi lại không nhân đôi', JSON.stringify(q.items));
   check(!/[ạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữự]/.test(q.items[0].title + q.items[0].subtitle), 'chữ theo ngôn ngữ của yêu cầu', q.items[0].subtitle);
   const d = JSON.parse(rt.dashboard());
-  check(d.streak === 1 && d.words.total === 200 && d.words.started === 0 && d.due.total === 1, 'trang chủ đếm ngày học và mục ôn từ dữ liệu mới', JSON.stringify([d.streak, d.words, d.due]));
+  check(d.streak === 1 && d.words.total === 400 && d.words.started === 0 && d.due.total === 1, 'trang chủ đếm ngày học và mục ôn từ dữ liệu mới', JSON.stringify([d.streak, d.words, d.due]));
   const make = (kv) => { const x = py.runPython(`import sqlite3, os
 p='/tmp/other.db'
 os.path.exists(p) and os.remove(p)

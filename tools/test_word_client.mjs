@@ -57,7 +57,7 @@ console.log('Câu hỏi và tìm kiếm');
   check(first('nước', 'vi') === 'w-agua' && first('water', 'en') === 'w-agua' && first('nuoc', 'vi') === 'w-agua', 'tìm theo nghĩa', [first('nước', 'vi'), first('water', 'en'), first('nuoc', 'vi')].join());
   check(K.search(D.items, '', 'vi').length === 0 && K.search(D.items, 'xyzq', 'vi').length === 0, 'ô trống và từ lạ không trả bừa');
   let bad = [], kinds = new Set();
-  for (const locale of ['es-MX', 'es-ES']) for (const lang of ['vi', 'en', 'es']) D.items.forEach((x, i) => {
+  for (const locale of ['es-MX', 'es-ES']) for (const lang of ['vi', 'en', 'es', 'fr', 'pt-BR']) D.items.forEach((x, i) => {
     for (let n = 0; n < 5; n++) {
       const q = K.question(D.items, x, n, { locale, lang, sound: true });
       kinds.add(q.kind);

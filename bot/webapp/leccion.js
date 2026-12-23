@@ -98,7 +98,10 @@
     }).join('')}</section>`).join('')}`;
   }
   function wordsHtml() {
-    return `<p class="vz-muted">${esc(t('l.tap_word'))}</p>${L.glossary.map((w) => { const es = U.regional(w.text); return `<div class="vz-word"><button type="button" class="flip" aria-expanded="false"><b lang="es">${esc(es)}</b><small lang="${esc(U.support())}" hidden>${esc(say(w.gloss))}${w.note ? '. ' + esc(say(w.note)) : ''}</small></button>${U.sayBtn(es)}</div>`; }).join('')}`;
+    return `<p class="vz-muted">${esc(t('l.tap_word'))}</p>${L.glossary.map((w) => {
+      const es = U.regional(w.text), mean = [U.gloss(w.gloss), w.note && U.gloss(w.note)].filter(Boolean).join('. ');
+      return `<div class="vz-word">${mean ? `<button type="button" class="flip" aria-expanded="false"><b lang="es">${esc(es)}</b><small lang="${esc(U.support())}" hidden>${esc(mean)}</small></button>` : `<p class="flip"><b lang="es">${esc(es)}</b></p>`}${U.sayBtn(es)}</div>`;
+    }).join('')}`;
   }
   function caseHtml() {
     const c = who(L.case.character);
@@ -205,7 +208,7 @@
     if (x('[data-replay]')) { U.voice.stop(); player.restart(); return; }
     if (x('[data-audio]')) { location.href = 'crear.html?audio=' + encodeURIComponent(L.lessonId); return; }
     const ln = x('.ln'); if (ln) { flip(ln, ln.querySelector('.mean')); return; }
-    const f = x('.flip'); if (f) { flip(f, f.querySelector('small')); return; }
+    const f = x('button.flip'); if (f) { flip(f, f.querySelector('small')); return; }
     const m = x('#meaning');
     if (m) { const on = m.getAttribute('aria-pressed') !== 'true'; m.setAttribute('aria-pressed', String(on)); m.textContent = t(on ? 'l.hide_meaning' : 'l.show_meaning'); view.querySelectorAll('.ln').forEach((b) => { b.querySelector('.mean').hidden = !on; b.setAttribute('aria-expanded', String(on)); }); return; }
     const o = x('[data-open]'); if (o) { LV.open(o.dataset.open); return; }

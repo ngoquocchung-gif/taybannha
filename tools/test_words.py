@@ -30,6 +30,7 @@ learner._DB_INITIALIZED = False
 learner.init_db()
 from system import tts, words, words_audio as wa
 import gen_vocab
+import vocab_batches
 
 results = []
 
@@ -44,10 +45,11 @@ LOCALES = ('es-MX', 'es-ES')
 D = words.bank()
 ITEMS = D['items']
 by = {x['id']: x for x in ITEMS}
+TOTAL, LAST = 400, 20
 
 print('Kho từ')
 check(subprocess.run([sys.executable, str(APP / 'tools' / 'gen_vocab.py'), '--check']).returncode == 0, 'vocab.json khớp bản nguồn')
-check(D['count'] == len(ITEMS) == len(by) == 200 and [len(d) for d in D['days']] == [20] * 10, '200 mục duy nhất, 10 ngày, mỗi ngày 20 mục')
+check(D['count'] == len(ITEMS) == len(by) == TOTAL and [len(d) for d in D['days']] == [20] * LAST, f'{TOTAL} mục duy nhất, {LAST} ngày, mỗi ngày 20 mục')
 check(sorted(i for d in D['days'] for i in d) == sorted(by) and sorted(i for t in D['topics'] for b in t['branches'] for i in b['items']) == sorted(by), 'kế hoạch và nhánh phủ đủ, không trùng')
 check(all(re.fullmatch(r'w-[a-z0-9-]+', i) for i in by), 'ID ổn định theo mục từ')
 bad = [x['id'] for x in ITEMS if not all(x['gloss'].get(k) for k in ('vi', 'en', 'es')) or not x['ex']['vi'] or not x['ex']['en']]
@@ -68,7 +70,7 @@ for x in ITEMS:
         if hit.lower() not in [f.lower() for f in forms] or not re.search(r'[.?!]$', e['es']) or '*' in e['es'] or '~' in e['es']:
             bad.append((x['id'], hit))
 check(not bad, 'chỗ đánh dấu trong ví dụ đúng là mục đang học, ở cả hai vùng', bad)
-gl = [x['gloss'][k] for k in ('vi', 'en') for x in ITEMS]
+gl = [(k, x['gloss'][k]) for k in ('vi', 'en', 'fr', 'pt-BR') for x in ITEMS]
 dup = {g for g in gl if gl.count(g) > 1}
 check(not dup, 'nghĩa không trùng nhau nên trắc nghiệm chỉ có một đáp án', dup)
 w = lambda i, loc='es-MX': side(by[i]['noun'], loc)
@@ -85,11 +87,33 @@ check(not re.search(r'"ipa|zipf|frequency|CEFR-J|IELTS|6\.?000', raw, re.I) and 
 text = unicodedata.normalize('NFC', raw)
 check(text == raw, 'chữ có dấu ở dạng chuẩn')
 
+print('Lô và danh mục 30 chủ đề')
+book, report = gen_vocab.catalog(), vocab_batches.survey()
+check(len(book['topics']) == len({t['id'] for t in book['topics']}) == 30 and report['target'] == 6000 == 300 * D['perDay'], '30 chủ đề × 200 mục = 300 ngày × 20 mục')
+check(not report['problems'] and sum(b['active'] for b in report['batches']) == report['active'] == TOTAL, 'báo cáo lô: không trùng, không thiếu dịch, đủ nguồn và quyền', report['problems'][:5])
+check(all(b['read'] == b['active'] == b['unreviewed'] == 20 for b in report['batches']) and report['next']['topic'] == 'comida-cocina' and report['next']['batch'] == 1, 'mỗi lô 20 mục, ghi đúng số chưa duyệt và lô kế', report['next'])
+check(len({b['id'] for t in D['topics'] for b in t['branches']}) == len(report['batches']), 'mã nhánh không trùng giữa các chủ đề')
+broken = TMP / 'broken.txt'
+good = 'el puerto | noun | harbor | cảng | port | porto | Lugar para barcos. | El *puerto* es grande. | The harbor is big. | Cảng rất lớn. | Le port est grand. | O porto é grande. |'
+broken.write_text('@ id=comida-cocina level=A2 icon=🍳\n@ title.vi=Thử\n@ source=x\n@ rights=x\n# uno 🍳 | a | b | c\n' + good + '\n' + good.replace('el puerto', 'puerto') + '\n'
+                  + '# dos 🍳 | d | e | f\n' + good.replace('puerto', 'faro').replace('| harbor | cảng | port | porto', '| lighthouse | hải đăng | phare | farol') + '\n' + good.replace('puerto', 'tren'), encoding='utf-8')
+sick = vocab_batches.survey(gen_vocab.sources() + [broken])
+one, two = sick['batches'][-2:]
+check(one['read'] == 2 and one['rejected'] == 1 and one['active'] == 0 and two['active'] == 2 and two['same'] == 1, 'lô lỗi bị cách ly riêng, lô bên cạnh vẫn đọc được', (one, two))
+check(any('w-tren trùng từ' in p for p in sick['problems']) and any('broken.txt:7' in p for p in sick['problems']), 'báo đúng dòng sai và từ trùng với lô cũ', sick['problems'])
+first = json.loads(json.dumps(D))
+first['days'][0][0], first['days'][0][1] = first['days'][0][1], first['days'][0][0]
+check(len(gen_vocab.moved(first, D)) == 2 and gen_vocab.moved({'days': D['days'][:10]}, D) == [] and len(gen_vocab.moved(D, {'days': D['days'][:10]})) == 200, 'thêm vào cuối thì được; đổi ngày, đổi ID hay bớt mục đã phát hành thì bị chặn')
+opening = [i for day in D['days'][:10] for i in day]
+check(opening[:3] == ['w-hola', 'w-buenos-dias', 'w-buenas-tardes'] and opening[-1] == 'w-saber' and D['days'][10][0] == 'w-tren', '200 mục đầu giữ nguyên ID và ngày, chủ đề mới nối tiếp từ ngày 11')
+packs = wa.catalog()
+check(all([p['ids'] for p in packs[loc]] == D['days'] and len({p['key'] for p in packs[loc]}) == LAST for loc in packs), 'mỗi ngày ở mỗi vùng có đúng một mã gói âm thanh khớp danh sách mục')
+
 print('Lịch ôn')
 U = 910001
 T0 = clock.day_start('2026-12-01') + 9 * 3600
 s = words.session(U, T0)
-check(len(s['new']) == 20 and s['new'] == D['days'][0] and s['plan_day'] == 1 and not s['finished'] and s['total'] == 200, 'mặc định 20 mục mới, theo thứ tự ngày')
+check(len(s['new']) == 20 and s['new'] == D['days'][0] and s['plan_day'] == 1 and not s['finished'] and s['total'] == TOTAL, 'mặc định 20 mục mới, theo thứ tự ngày')
 r = words.answer(U, 'w-hola', 'good', now=T0)
 check(r['status'] == 'learning' and r['next_review'] == T0 + 86400 and words.session(U, T0 + 60)['learned_today'] == 1, 'nhớ lần đầu: ôn lại sau 1 ngày')
 r = words.answer(U, 'w-hola', 'good', now=T0 + 86400)
@@ -100,22 +124,26 @@ check(early['next_review'] == r['next_review'] and early['correct'] == 4, 'kiể
 wrong = words.answer(U, 'w-hola', 'again', 'quiz', T0 + 7 * 86400 + 120)
 check(wrong['next_review'] == T0 + 7 * 86400 + 720 and wrong['lapses'] == 1, 'sai: ôn lại sau 10 phút')
 V, now = 910002, T0
-for day in range(10):
-    now = T0 + day * 86400
+spent = 0
+while spent < 60 and not words.session(V, now)['finished']:
+    now = T0 + spent * 86400
+    spent += 1
     for i in words.session(V, now)['due']:
         words.answer(V, i, 'good', now=now)
     for i in words.session(V, now)['new']:
         words.answer(V, i, 'easy', now=now)
 s = words.session(V, now)
-check(s['started'] == 200 and s['finished'] and s['new'] == [] and s['plan_day'] == 10, 'hết ngày 10: học đủ 200 mục', s['started'])
-s = words.session(V, T0 + 10 * 86400)
-check(s['finished'] and s['new'] == [] and s['quota'] == 0 and len(s['due']) > 0 and s['days'] == 10, 'ngày 11: không có mục mới, không lỗi, còn lịch ôn')
-try:
-    words.day_items(11)
-    check(False, 'ngày 11 không có gói')
-except ValueError:
-    check(True, 'ngày 11 không có gói từ')
-check(words.streak(V, now) == 10 and words.streak(V, now + 2 * 86400) == 0, 'chuỗi ngày học')
+check(s['started'] == TOTAL and s['finished'] and s['new'] == [] and s['plan_day'] == LAST and spent >= LAST, f'học đủ {TOTAL} mục sau {spent} ngày học', (s['started'], spent))
+s = words.session(V, now + 86400)
+check(s['finished'] and s['new'] == [] and s['quota'] == 0 and len(s['due']) > 0 and s['days'] == LAST, 'học hết kho: không có mục mới, không lỗi, còn lịch ôn')
+refused = []
+for day in (LAST + 1, 300, 301, 0):
+    try:
+        words.day_items(day)
+    except ValueError:
+        refused.append(day)
+check(refused == [LAST + 1, 300, 301, 0], 'hỏi ngày chưa có dữ liệu, kể cả ngày 300: từ chối rõ ràng, không trả nhầm ngày', refused)
+check(words.streak(V, now) == spent and words.streak(V, now + 2 * 86400) == 0, 'chuỗi ngày học')
 check(words.quota(20, 61, 0, None)[0] == 0 and words.quota(20, 41, 0, None)[0] == 10 and words.quota(20, 0, 0, 0.6)[0] == 10 and words.quota(20, 5, 0, 0.9) == (20, ''), 'nhiều từ đến hạn hoặc hay quên thì giảm từ mới')
 N = 910003
 check(words.settings(N) == {'daily_goal': 20, 'remind': True, 'remind_at': '20:00'} and words.reminder(N) == {'time': '20:00'}, 'mặc định: 20 mục, nhắc lúc 20:00')
@@ -134,7 +162,8 @@ check(words.favorite(N, 'w-agua', True)['favorite'] and words.session(N, T0)['st
 print('Gói giọng đọc')
 cat = wa.catalog()
 keys = [d['key'] for loc in LOCALES for d in cat[loc]]
-check(len(keys) == len(set(keys)) == 20 and all(wa.KEY_RE.match(k) and wa.parse_key(k) for k in keys), 'mỗi ngày mỗi vùng một khóa riêng')
+check(len(keys) == len(set(keys)) == 2 * LAST and all(wa.KEY_RE.match(k) and wa.parse_key(k) for k in keys), 'mỗi ngày mỗi vùng một khóa riêng')
+check(all(wa.KEY_RE.match(keys[0].replace('d01', d)) for d in ('d99', 'd100', 'd300')) and '{2,3}' in (APP / 'src' / 'word_audio.js').read_text(encoding='utf-8'), 'mã gói âm thanh dùng được tới ngày 300 ở cả hai phía')
 k1 = cat['es-MX'][0]['key']
 i18n.set_locale('en', 'en', '', 'es-MX')
 wa.key_for.cache_clear()
@@ -220,7 +249,7 @@ words_web._json_body = _body
 call = lambda fn, body=None: asyncio.run(words_web._guard(fn)(Req('POST' if body is not None else 'GET', body)))
 read = lambda r: json.loads(r.text if isinstance(getattr(r, 'text', None), str) else r.body)
 st = read(call(words_web.state))
-check(st['ok'] and st['session']['total'] == 200 and st['settings']['daily_goal'] == 20, 'đọc trạng thái')
+check(st['ok'] and st['session']['total'] == TOTAL and st['settings']['daily_goal'] == 20, 'đọc trạng thái')
 a = read(call(words_web.answer, {'word_id': 'w-agua', 'grade': 'good', 'mode': 'card'}))
 check(a['record']['reviews'] == 1 and a['session']['learned_today'] == 1, 'lưu kết quả và trả lịch mới')
 check(call(words_web.answer, {'word_id': 'V01001', 'grade': 'good'}).status == 400 and call(words_web.settings, {'daily_goal': 999}).status == 400, 'dữ liệu lạ trả 400')

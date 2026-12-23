@@ -7,11 +7,13 @@ Tài liệu tổng quan cho người bảo trì. Hợp đồng chi tiết từng
 | Khái niệm | Ý nghĩa | Lưu ở đâu |
 |---|---|---|
 | Ngôn ngữ đích | Luôn là tiếng Tây Ban Nha, vùng `es-MX` hoặc `es-ES` | `bot/i18n/registry.json → target` |
-| Ngôn ngữ giải thích | Tách khỏi ngôn ngữ giao diện: vi, en hoặc es | xem `context/AI_CONTEXT_CORE.md` mục 0.3 |
+| Ngôn ngữ giải thích | Tách khỏi ngôn ngữ giao diện: en, vi, es, fr hoặc pt-BR | xem `context/AI_CONTEXT_CORE.md` mục 0.3 |
 
 ## 2. Ngôn ngữ hỗ trợ
 
-- **17 ngôn ngữ đầy đủ:** vi, en, es, pt-BR, fr, de, it, ja, ko, zh-Hans, zh-Hant, id, th, tr, ru, ar, hi. Có đủ mọi khóa `app.json` + `bot.json` và hồ sơ người học `l1/<code>.json`.
+Đang mở cho người dùng: en, vi, es, fr, pt-BR, đủ cả giao diện, câu Python và nội dung học (nhóm chuỗi chỉ dùng cho `chat` đang tắt thì lùi về tiếng Anh). Hai nhóm dưới đây là danh sách kế thừa trong registry, chưa mở; `python3 tools/test_l10n.py` in độ phủ thật.
+
+- **17 ngôn ngữ nhóm 1:** vi, en, es, pt-BR, fr, de, it, ja, ko, zh-Hans, zh-Hant, id, th, tr, ru, ar, hi. Có hồ sơ người học `l1/<code>.json`; 12 ngôn ngữ chưa mở mới dịch khoảng 72% giao diện và chưa có nội dung học.
 - **23 ngôn ngữ một phần:** pt-PT, nl, pl, uk, he, fa, ur, bn, ms, fil, sw, ro, el, cs, sv, da, no, fi, hu, bg, hr, sr, sk. Chỉ có bộ lõi 41 chuỗi; phần còn lại theo `fallback` (pt-PT → pt-BR → en, còn lại → en). Bảng chọn ngôn ngữ ghi "bản dịch một phần". AI vẫn giải thích bằng đúng ngôn ngữ đó.
 - Không bao giờ fallback về tiếng Việt. RTL: ar, he, fa, ur.
 - Nhận ngôn ngữ máy: `navigator.languages` theo thứ tự; zh-TW/HK/MO → zh-Hant, iw → he, nb/nn → no.

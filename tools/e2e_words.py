@@ -34,7 +34,7 @@ def speech(text):
 
 
 def count(text):
-    return re.search(r'(\d+)(?:/| of )200', text).group(1)
+    return re.search(r'(\d+)(?:/| of )400', text).group(1)
 
 
 class WordRun(Run):
@@ -82,7 +82,7 @@ def learn(run):
     f = run.words()
     run.shot('w-1-home')
     text = f.locator('#view').inner_text()
-    run.check('Trang chính: 200 mục, 10 ngày, 20 mục mới', '200' in text and f.locator('[data-day]').count() == 10 and '20' in f.locator('[data-a=learn]').inner_text(), text[:200])
+    run.check('Trang chính: 400 mục, 2 chủ đề, 20 ngày, 20 mục mới', '400' in text and f.locator('.pw-topic').count() == 2 and f.locator('[data-day]').count() == 20 and f.locator('[data-day]:visible').count() == 10 and '20' in f.locator('[data-a=learn]').inner_text(), text[:200])
     f.locator('[data-a=settings]').click()
     run.shot('w-2-settings')
     f.locator('#goal').select_option('5')
@@ -105,7 +105,7 @@ def learn(run):
     run.check('Học đủ 5 thẻ của hôm nay', len(set(seen)) == 5 and '5' in f.locator('.vz-end h1').inner_text(), seen)
     f.locator('[data-a=home]').click()
     run.wait(f, "!document.querySelector('[data-a=learn]')")
-    run.check('Đủ mục tiêu thì không mời học thêm, tiến độ 5/200', '5/200' in f.locator('.pw-top').inner_text(), f.locator('.pw-top').inner_text())
+    run.check('Đủ mục tiêu thì không mời học thêm, tiến độ 5/400', '5/400' in f.locator('.pw-top').inner_text(), f.locator('.pw-top').inner_text())
     run.close_app()
     run.shift = DAY + 60000
     p.evaluate("(n) => localStorage.setItem('__shift', n)", run.shift)
@@ -142,6 +142,10 @@ def look(run):
     p.wait_for_timeout(300)
     run.shot('w-6-map')
     run.check('Sơ đồ có 10 nhánh', f.locator('#map [data-node^="b:"], #map [data-id^="b:"]').count() == 10, f.locator('#map').inner_html()[:500])
+    f.locator('.pw-topics [data-topic=viajes]').click()
+    p.wait_for_timeout(300)
+    run.shot('w-6-map-viajes')
+    run.check('Đổi chủ đề trên sơ đồ', '200' in f.locator('#map').inner_text() and f.locator('.pw-topics [aria-pressed=true]').get_attribute('data-topic') == 'viajes')
     run.back()
     f.locator('[data-a=test]').click()
     kinds = []

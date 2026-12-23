@@ -52,22 +52,24 @@ dirs = {p.name for p in I18N.iterdir() if p.is_dir() and p.name != 'l1'}
 check(dirs <= set(codes), 'mọi thư mục catalog đều có trong registry (trừ l1/ – hồ sơ tiếng mẹ đẻ)', sorted(dirs - set(codes)))
 
 released, waiting = reg['uiReleased'], [c for c in full if c not in reg['uiReleased']]
-check(released == ['en', 'vi'] and reg['supportReleased'] == ['vi', 'en', 'es'], 'đang mở giao diện en/vi, giải thích vi/en/es', (released, reg['supportReleased']))
+check(sorted(released) == sorted(reg['supportReleased']) == ['en', 'es', 'fr', 'pt-BR', 'vi'], 'giao diện và lời giải thích cùng mở en, es, fr, pt-BR, vi', (released, reg['supportReleased']))
+CHAT_ONLY = re.compile(r'^bot\.(app_runtime\.text|chat|common|home|language\.settings_text|listening\.cb_menu|review_coach\.prompt_text|roleplay|settings|speaking\.start_picture|writing\.task_text|teacher\.guide_)')
+check(json.loads((APP / 'bot' / 'product.json').read_text(encoding='utf-8'))['features']['chat'] is False, 'gia sư chat đang tắt nên chuỗi riêng của nó được phép lùi về English')
 print('Bản dịch đang mở (đủ khóa, giữ placeholder / thẻ HTML / nút [[...]] / **)')
-OLD = re.compile(r'\bEnglish\b|tiếng Anh\b|IELTS|TOEIC|\bSAT\b|THPT|Engmio|LeoLily|eatbackup')
+OLD = re.compile(r'\bEnglish\b|tiếng Anh\b|IELTS|TOEIC|\bSAT\b|THPT|Engmio|LeoLily|eatbackup|anglais|inglés|inglês|6[ .]?000')
 for ns in ('app', 'bot'):
     vi, en = load('vi', ns), load('en', ns)
     for code in released:
         cat = load(code, ns)
-        missing, extra = sorted(set(vi) - set(cat)), sorted(set(cat) - set(vi))
+        missing, extra = sorted(k for k in set(vi) - set(cat) if not CHAT_ONLY.match(k)), sorted(set(cat) - set(vi))
         bad = [k for k in vi if k in cat and shape(cat[k])[0] != shape(vi[k])[0]]
         empty = [k for k, v in cat.items() if not str(v).strip()]
         check(not missing and not extra and not bad and not empty, f'{code}/{ns}: {len(cat)} khóa', f'thiếu {missing[:3]} thừa {extra[:3]} lệch {bad[:3]} rỗng {empty[:3]}')
-leak = [k for k, v in load('en', 'app').items() if k.startswith('vz.') and re.search('[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]', str(v))]
-check(not leak, 'bản tiếng Anh không lẫn tiếng Việt', leak[:5])
+leak = [f'{c}:{k}' for c in released if c != 'vi' for k, v in load(c, 'app').items() if k.startswith('vz.') and re.search('[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]', str(v))]
+check(not leak, 'các bản khác không lẫn tiếng Việt', leak[:5])
 www = APP / 'www' / 'i18n'
 if www.exists():
-    check(sorted(p.name for p in www.iterdir() if p.is_dir()) == released, 'www/ chỉ có bản dịch đang mở')
+    check(sorted(p.name for p in www.iterdir() if p.is_dir()) == sorted(released), 'www/ chỉ có bản dịch đang mở')
     old = [f'{c}:{k}' for c in released for k, v in json.loads((www / c / 'app.json').read_text(encoding='utf-8')).items() if OLD.search(str(v))]
     check(not old, 'chữ hiện trong app không nhắc môn tiếng Anh, đề thi hay tên app cũ', old[:8])
 print('Bản dịch chờ mở')

@@ -8,7 +8,7 @@ from system import config, i18n, tts, words
 
 VERSION = 1
 STYLE = 'clear neutral dictionary pronunciation, steady pace'
-KEY_RE = re.compile(r'^d(\d{2})-(es-MX|es-ES)-([A-Za-z]{2,20})-([0-9a-f]{12})$')
+KEY_RE = re.compile(r'^d(\d{2,3})-(es-MX|es-ES)-([A-Za-z]{2,20})-([0-9a-f]{12})$')
 LEAD_MS, GAP_MS, TAIL_MS = 200, 400, 300
 PAD_START_WIN, PAD_END_WIN = 5, 7
 MIN_GAP_WIN, MIN_CUT_WIN, BLIP_WIN = 8, 12, 4

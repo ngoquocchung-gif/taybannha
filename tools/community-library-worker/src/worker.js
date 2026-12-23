@@ -478,7 +478,7 @@ async function blob(env, request, kind, id) {
   return new Response(obj.body, { status: 200, headers });
 }
 
-const WORD_KEY = /^d(\d{2})-(es-MX|es-ES)-([A-Za-z]{2,20})-([0-9a-f]{12})$/;
+const WORD_KEY = /^d(\d{2,3})-(es-MX|es-ES)-([A-Za-z]{2,20})-([0-9a-f]{12})$/;
 const WORD_ID = /^w-[a-z0-9-]{1,48}$/;
 const WORD_AUDIO = { maxWords: 30, maxMs: 180000, ext: { 'audio/ogg': 'ogg', 'audio/wav': 'wav' } };
 

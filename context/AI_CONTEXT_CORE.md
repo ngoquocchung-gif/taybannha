@@ -12,7 +12,7 @@
 
 ### 0.2 Bật tắt tính năng
 
-- `features` trong `bot/product.json`: đang bật `lessons`, `ai_lessons`, `grammar`, `practice`, `speaking`, `listening`, `writing`, `quiz`, `teacher`, `voice`, `interpreter`, `vocab`, `career`, `community`, `ads`, `pro`, `progress`, `guide`, `backup`, `keys`. Chỉ `chat` đang tắt.
+- `features` trong `bot/product.json`: đang bật `lessons`, `ai_lessons`, `grammar`, `practice`, `speaking`, `listening`, `writing`, `quiz`, `teacher`, `voice`, `interpreter`, `vocab`, `career`, `course`, `community`, `ads`, `pro`, `progress`, `guide`, `backup`, `keys`. Chỉ `chat` đang tắt.
 - `check_live_gate()` trong `tools/build.py` dừng build khi `stage` khác `internal` mà có tính năng Live nhưng thiếu `ADMOB_REWARDED_ID`: chưa có video thưởng thật trước cuộc gọi.
 - Tắt một tính năng có tác dụng ở mọi tầng: `FEATURE_FILES`/`SHARED_FILES` trong `tools/build.py` không đóng tệp vào `www/`; `bot/system/product.py` chặn lệnh, liên kết (`link_enabled`) và gợi ý; `src/app.js` ẩn lối vào và từ chối route; khối `<!--feature:x-->…<!--/feature-->` trong `src/privacy.html`, `src/terms.html` bị cắt khi build.
 - Không bật cờ khi nội dung bên trong còn dạy tiếng Anh. Khi bật, chuyển test tương ứng ra khỏi `tools/pending/` (xem `tools/pending/README.md`).
@@ -21,8 +21,9 @@
 ### 0.3 Ngôn ngữ
 
 - `ui`, `support`, `native`, `target`, `targetLocale`, `mode`, `level` là các trường riêng. Nguồn: `bot/i18n/registry.json`; `src/i18n.js` và `bot/system/language.py` phải cho cùng kết quả trên `tools/fixtures/language_cases.json`.
-- `target` luôn là `es`; vùng `es-MX` (mặc định) hoặc `es-ES`. Build dừng nếu `target` khác `es`. Giao diện phát hành: en, vi. Lời giải thích: vi, en, es. Header nội bộ `x-vz-lang`, `x-vz-tz`.
+- `target` luôn là `es`; vùng `es-MX` (mặc định) hoặc `es-ES`. Build dừng nếu `target` khác `es`. Giao diện và lời giải thích phát hành: en, vi, es, fr, pt-BR (`uiReleased`, `supportReleased`); ngôn ngữ khác chỉ mở khi `tools/test_l10n.py` báo đủ 100%. Header nội bộ `x-vz-lang`, `x-vz-tz`.
 - Đổi `ui` hay `support` không đổi tiến độ, lịch ôn, giọng. Đổi vùng chỉ đổi nội dung phụ thuộc vùng.
+- Dữ liệu học viết sẵn vi, en; tiếng Pháp và Bồ Đào Nha nằm ở `bot/content/es/l10n/<mã>.json` (khóa là câu tiếng Anh, thêm `||câu tiếng Việt` khi một câu có hai nghĩa) hoặc ghi ngay trong mục. `es_content.load()` ghép lại; mọi nơi đọc dữ liệu học phải đi qua hàm này. Nội dung mới thiếu một ngôn ngữ thì test đỏ.
 - Chuỗi Python (`tr()`) chỉ đọc `bot.json`; chuỗi vỏ app và trang con đọc `app.json`. Bản build chỉ đóng khóa đang dùng.
 
 ### 0.4 Nội dung tiếng Tây Ban Nha
@@ -60,9 +61,16 @@
 
 ### 0.4e Từ vựng
 
-- 200 từ, 10 ngày, mỗi ngày 20 từ, ở `bot/content/es/vocab.json`; sinh bằng `tools/gen_vocab.py` từ `tools/vocab_src/`. ID từ không đổi khi sửa nghĩa.
+- 400 mục, hai chủ đề (`dia-a-dia` A1, `viajes` A2), 20 ngày, mỗi ngày 20 mục, ở `bot/content/es/vocab.json`; sinh bằng `tools/gen_vocab.py` từ `tools/vocab_src/*.txt`. Đích là 30 chủ đề × 200 mục, danh mục và thứ tự ở `tools/vocab_src/catalog.json`. Chưa đủ thì không ghi 6.000 ở bất cứ đâu.
+- Thêm lô: mỗi nhánh `#` là một lô 20 mục, dòng 13 cột `es | loại | en | vi | fr | pt-BR | giải thích es | ví dụ có *chỗ học* | en | vi | fr | pt-BR | thêm`. Chỉ nối vào cuối; `gen_vocab.py` dừng nếu mục đã phát hành đổi ID hoặc đổi ngày.
+- `python3 tools/vocab_batches.py` in số nhập, trùng, loại, chưa duyệt, chưa dịch, đang dùng của từng lô và lô kế.
 - Tiến độ, lịch ôn, mục tiêu ngày: `bot/system/words.py` (bảng `words_*`). Trang: `bot/webapp/palabras.html` với `palabras.js`, `palabras_core.js`, `palabras_map.js`.
 - Audio: một gói mỗi ngày, vùng và giọng, lưu ở IndexedDB `vozneli_word_audio` (`src/word_audio.js`). Chỉ tạo khi người học bấm. Mọi lượt tạo giọng, kể cả giọng đọc của bài, đi qua `src/tts_queue.js` để không vượt hạn mức ngày.
+
+### 0.4i Lộ trình A1–C2
+
+- `tools/course_src/mcer.txt` → `tools/gen_course.py` → `bot/content/es/course.json`: sáu trình độ, mỗi trình độ sáu mục tiêu, mười hai tình huống, một bài đọc hoặc nghe và một nhiệm vụ mới. Trang `camino.html`, tiến độ `vz_course` trên máy, chấm bằng `gradeKeys` của `es_grader.js`.
+- Trình độ có `reviewed: false` chỉ đóng gói ở `stage: internal`. Nội dung chưa có giáo viên duyệt; không ghi là chứng nhận trình độ.
 
 ### 0.4f Thư viện cộng đồng
 

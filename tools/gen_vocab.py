@@ -7,6 +7,7 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent
 SRC = APP / 'tools' / 'vocab_src'
+CATALOG = SRC / 'catalog.json'
 OUT = APP / 'bot' / 'content' / 'es' / 'vocab.json'
 LOCALES = ('es-MX', 'es-ES')
 POS = ('phrase', 'noun', 'adj', 'adv', 'verb')
@@ -14,7 +15,8 @@ PER_DAY = 20
 STRONG, WEAK, TILDE = 'aeoáéó', 'iuü', 'áéíóú'
 VOWEL = STRONG + WEAK + 'íú'
 ONSETS = {a + b for a in 'pbcgf' for b in 'rl'} | {'tr', 'dr', 'ch', 'll', 'rr', 'qu', 'gu'}
-EXTRA = {'pl', 'f', 'fem', 'ch', 'v', 'n.en', 'n.vi', 'hit'}
+EXTRA = {'pl', 'f', 'fem', 'ch', 'v', 'n.en', 'n.vi', 'n.fr', 'n.pt', 'hit'}
+EXPLAIN = ('vi', 'en', 'fr', 'pt-BR')
 
 
 def plain(text):
@@ -84,7 +86,7 @@ def plural(word):
     if word.endswith('z'):
         return word[:-1] + 'ces'
     base = word
-    if re.search(r'[áéíóú][ns]$', word):
+    if re.search(r'(^|[^aeo])[áéíóú][ns]$', word):
         base = word[:-2] + plain(word[-2]) + word[-1]
     return base + 'es'
 
@@ -126,7 +128,7 @@ def example(raw, own_hit):
     return merge(out)
 
 
-def parse(path):
+def parse(path, errors=None):
     meta, branches, items = {'title': {}}, [], []
     for n, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
         line = line.strip()
@@ -136,36 +138,47 @@ def parse(path):
             body = line[1:].strip()
             if re.match(r'(title|source|rights)', body):
                 k, v = body.split('=', 1)
-                (meta['title'] if k.startswith('title.') else meta)[k.split('.')[-1]] = v
+                (meta['title'] if k.startswith('title.') else meta)[k.split('.', 1)[-1]] = v
             else:
                 meta.update(p.split('=', 1) for p in body.split())
             continue
         if line.startswith('#'):
-            head, vi, en, es = [x.strip() for x in line[1:].split('|')]
+            head, *names = [x.strip() for x in line[1:].split('|')]
             slug, icon = head.split(' ', 1)
-            branches.append({'id': slug, 'icon': icon, 'name': {'vi': vi, 'en': en, 'es': es}, 'items': []})
+            branches.append({'id': slug, 'icon': icon, 'name': dict(zip(('vi', 'en', 'es', 'fr', 'pt-BR'), names)), 'items': []})
             continue
         cols = [x.strip() for x in line.split('|')]
         try:
-            if len(cols) != 9:
+            if len(cols) not in (9, 13):
                 raise ValueError(f'có {len(cols)} cột')
-            es, pos, en, vi, definition, ex, ex_en, ex_vi, more = cols
-            if pos not in POS or not all((es, en, vi, definition, ex, ex_en, ex_vi)):
+            half = (len(cols) - 5) // 2
+            es, pos, *gloss, definition, ex = cols[:4 + half]
+            told, more = cols[4 + half:-1], cols[-1]
+            if pos not in POS or not all(cols[:-1]):
                 raise ValueError('thiếu dữ liệu')
+            order = ('en', 'vi', 'fr', 'pt-BR')
+            gloss, told = dict(zip(order, gloss)), dict(zip(order, told))
             extra = dict(p.split('=', 1) for p in more.split(';') if p)
             if set(extra) - EXTRA:
                 raise ValueError(f'trường lạ {set(extra) - EXTRA}')
-            items.append(entry(es, pos, en, vi, definition, ex, ex_en, ex_vi, extra, branches[-1]['id'], meta))
+            items.append(entry(es, pos, gloss, definition, ex, told, extra, branches[-1]['id'], meta))
         except ValueError as exc:
-            raise SystemExit(f'{path.name}:{n}: {exc}')
+            if errors is None:
+                raise SystemExit(f'{path.name}:{n}: {exc}')
+            errors.append((branches[-1]['id'], n, str(exc)))
+            continue
         branches[-1]['items'].append(items[-1]['id'])
     return meta, branches, items
 
 
-def entry(es, pos, en, vi, definition, ex, ex_en, ex_vi, extra, branch, meta):
+def known(values):
+    return {k: values[k] for k in EXPLAIN if values.get(k)}
+
+
+def entry(es, pos, gloss, definition, ex, told, extra, branch, meta):
     two = sides(es)
-    item = {'id': '', 'pos': pos, 'branch': branch, 'level': meta['level'], 'es': merge(two), 'gloss': {'vi': vi, 'en': en, 'es': definition},
-            'ex': {'t': example(ex, extra.get('hit') == '1'), 'vi': ex_vi, 'en': ex_en}}
+    item = {'id': '', 'pos': pos, 'branch': branch, 'level': meta['level'], 'es': merge(two), 'gloss': {**known(gloss), 'es': definition},
+            'ex': {'t': example(ex, extra.get('hit') == '1'), **known(told)}}
     bare = two
     if pos == 'noun':
         forced = sides(extra['pl']) if 'pl' in extra else ['', '']
@@ -206,14 +219,28 @@ def entry(es, pos, en, vi, definition, ex, ex_en, ex_vi, extra, branch, meta):
     if ('n.en' in extra) != ('n.vi' in extra):
         raise ValueError('ghi chú phải có cả vi và en')
     if 'n.en' in extra:
-        item['note'] = {'vi': extra['n.vi'], 'en': extra['n.en']}
+        item['note'] = known({'vi': extra['n.vi'], 'en': extra['n.en'], 'fr': extra.get('n.fr'), 'pt-BR': extra.get('n.pt')})
     item['id'] = 'w-' + re.sub(r'[^a-z0-9]+', '-', plain(bare[0]).replace('ñ', 'n')).strip('-')
     return item
 
 
+def catalog():
+    return json.loads(CATALOG.read_text(encoding='utf-8'))
+
+
+def sources():
+    rank = {t['id']: i for i, t in enumerate(catalog()['topics'])}
+    return sorted(SRC.glob('*.txt'), key=lambda p: rank[re.search(r'^@.*\bid=(\S+)', p.read_text(encoding='utf-8'), re.M).group(1)])
+
+
+def moved(old, new):
+    before, after = ([i for day in x['days'] for i in day] for x in (old, new))
+    return [a for a, b in zip(before, after + [''] * len(before)) if a != b]
+
+
 def build():
     topics, items = [], []
-    for path in sorted(SRC.glob('*.txt')):
+    for path in sources():
         meta, branches, rows = parse(path)
         topics.append({**meta, 'branches': [{k: v for k, v in b.items()} for b in branches]})
         items += rows
@@ -237,8 +264,11 @@ def main():
     text = json.dumps(build(), ensure_ascii=False, separators=(',', ':')).replace('{"id":"w-', '\n{"id":"w-') + '\n'
     if '--check' in sys.argv:
         sys.exit(0 if OUT.read_text(encoding='utf-8') == text else 'vocab.json cũ, chạy lại tools/gen_vocab.py')
-    OUT.write_text(text, encoding='utf-8')
     data = json.loads(text)
+    shifted = moved(json.loads(OUT.read_text(encoding='utf-8')), data)
+    if shifted:
+        sys.exit(f'{len(shifted)} mục đã phát hành đổi ngày hoặc đổi ID, bắt đầu từ {shifted[0]}; chỉ được thêm vào cuối')
+    OUT.write_text(text, encoding='utf-8')
     print(f"{data['count']} mục, {len(data['days'])} ngày, {len(text) // 1024} KB")
 
 

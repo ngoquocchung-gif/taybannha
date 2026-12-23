@@ -9,6 +9,7 @@
 | Tên, ID, biểu tượng, cờ tính năng | `bot/product.json`, `bot/system/product.py`, `tools/build.py`, `tools/make_icons.py`, `android/app/build.gradle`, `capacitor.config.json` | `test_identity.py`, `test_commercial_config.py` |
 | Màn đầu, Hôm nay, Học tập, Tiến độ, Cá nhân | `src/index.html`, `src/app.js`, `src/app.css`, `src/tokens.css` | `test_ux.mjs`, `e2e_vozneli.py` |
 | Ngôn ngữ giao diện, giải thích, vùng | `bot/i18n/registry.json`, `src/i18n.js`, `bot/system/language.py`, `bot/system/i18n.py`, `src/inpage.js` | `test_language_context.py`, `test_i18n.py`, `test_i18n.mjs` |
+| Bản dịch nội dung học | `bot/content/es/l10n/{fr,pt-BR}.json`, `bot/system/es_content.py` | `test_l10n.py`, `e2e_language.py` |
 | Ngữ pháp và bảng động từ | `bot/content/es/grammar.json`, `bot/content/es/verbs.json`, `bot/webapp/grammar.html`, `bot/webapp/grammar.js`; trang gọi giáo viên đọc cùng dữ liệu | `test_es_content.py` |
 | Bài học ngoại tuyến | `bot/content/es/lessons/`, `bot/webapp/leccion.html`, `bot/webapp/leccion.js`, `bot/webapp/lesson_view.js` | `test_es_content.py`, `test_lesson_progress.js` |
 | Tạo bài bằng AI, đổi lời giảng | `bot/webapp/crear.js`, `bot/webapp/vip_lesson_core.js` (`createLesson`, `localizeLesson`, `createGemini`), `bot/webapp/lesson_files.js`, `bot/system/lesson_factory.py`, `bot/system/vip_lesson.py`, `bot/system/live_webapp.py` (`vip_lesson_*`), `bot/content/es/ideas.json` | `test_lesson_contract.py`, `test_lesson_create.mjs`, `e2e_ai_lesson.py` |
@@ -17,7 +18,8 @@
 | Luyện nói, nghe, viết, trắc nghiệm với AI | `bot/webapp/{speaking,listening,writing,quiz}.js`, `bot/webapp/practice_core.js`, `bot/system/practice_web.py` | `test_practice_web.py`, `e2e_skills.py` |
 | Gọi giáo viên | Mục 5.2 | `test_live_teacher.py`, `test_live_call.mjs`, `e2e_live.py` |
 | Phiên dịch | Mục 5.3 | `test_live_interpreter.mjs`, `test_interpreter_calls.mjs`, `test_interpreter_history.py`, `e2e_live.py` |
-| Từ vựng | `bot/content/es/vocab.json`, `tools/gen_vocab.py`, `tools/vocab_src/`, `bot/system/words.py`, `words_audio.py`, `words_web.py`, `bot/webapp/palabras*`, `src/word_audio.js`, `src/tts_queue.js`, `src/wav.js` | `test_words.py`, `test_word_client.mjs`, `e2e_words.py` |
+| Từ vựng | `bot/content/es/vocab.json`, `tools/gen_vocab.py`, `tools/vocab_batches.py`, `tools/vocab_src/`, `bot/system/words.py`, `words_audio.py`, `words_web.py`, `bot/webapp/palabras*`, `src/word_audio.js`, `src/tts_queue.js`, `src/wav.js` | `test_words.py`, `test_word_client.mjs`, `e2e_words.py` |
+| Lộ trình A1–C2 (`/webapp/camino`) | `tools/course_src/mcer.txt`, `tools/gen_course.py`, `bot/content/es/course.json`, `bot/webapp/camino.*`, `gradeKeys` trong `bot/webapp/es_grader.js` | `test_course.mjs`, `e2e_course.py` |
 | Thư viện cộng đồng | `src/community.js`, `bot/webapp/community_lib.js`, `bot/webapp/comunidad.html`, `comunidad.js`, `bot/system/community_library.py`, `community_web.py`, `tools/community-library-worker/` | `test_community_library.py`, `test_community_worker.mjs`, `e2e_community.py` |
 | Free, PRO, video thưởng | `bot/product.json` (`free`), `src/premium.js`, `src/ads.js`, `SessionGate` trong `src/app.js`, `bot/webapp/live_call.js`, `android/app/src/main/java/vn/vozneli/spanish/AdsSwitchPlugin.java` | `test_rewarded_sessions.mjs`, `test_pro_billing.mjs`, `test_ads_switch.mjs`, `e2e_pro.py` |
 | Tiếng Tây Ban Nha cho công việc | `tools/career_src/`, `tools/gen_career.py`, `bot/content/es/career.json`, `bot/system/career.py`, `career_web.py`, `bot/webapp/trabajo.html`, `trabajo.js`, `trabajo_api.js`, `leccion.js` | `test_career.py`, `e2e_pro.py` |
@@ -43,6 +45,8 @@ python3 tools/e2e_ai_lesson.py
 python3 tools/e2e_skills.py
 python3 tools/e2e_live.py
 python3 tools/e2e_words.py
+python3 tools/e2e_language.py
+python3 tools/e2e_course.py
 python3 tools/e2e_community.py
 python3 tools/e2e_pro.py
 ```

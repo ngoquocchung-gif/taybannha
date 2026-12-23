@@ -26,6 +26,7 @@ FEATURES = PRODUCT['features']
 FEATURE_FILES = {
     'vocab': ('palabras',),
     'career': ('trabajo',),
+    'course': ('camino',),
     'teacher': ('profesor.', 'live_teacher.js', 'leo_', 'lily_'),
     'interpreter': ('interprete.', 'interpreter_facts.js', 'live_interpreter.js'),
     'ai_lessons': ('crear.', 'vip_lesson_core.js'),
@@ -53,7 +54,7 @@ ROUTE_MAP = {
     'live-interpreter.js': 'live_interpreter.js',
     'live-teacher.js': 'live_teacher.js', 'vip-lesson-core.js': 'vip_lesson_core.js',
     'lesson-view.js': 'lesson_view.js', 'lesson-view.css': 'lesson_view.css',
-    'grammar': 'grammar.html', 'trabajo': 'trabajo.html',
+    'grammar': 'grammar.html', 'trabajo': 'trabajo.html', 'camino': 'camino.html',
     'speaking': 'speaking.html', 'listening': 'listening.html', 'writing': 'writing.html', 'quiz': 'quiz.html',
 }
 ROUTE_RX = re.compile(r"(['\"`])/webapp/(" + '|'.join(sorted((re.escape(k) for k in ROUTE_MAP), key=len, reverse=True)) + r")(?=['\"`?#])")
@@ -207,16 +208,21 @@ def build_i18n():
 
 
 def build_content():
-    src = SRC / 'content' / 'es'
-    data = {name: json.loads((src / f'{name}.json').read_text(encoding='utf-8')) for name in ('grading', 'verbs', 'bank', 'grammar', 'sounds')}
+    sys.path.insert(0, str(SRC))
+    from system import es_content
+    data = {name: es_content.load(name) for name in ('grading', 'verbs', 'bank', 'grammar', 'sounds')}
     if FEATURES.get('teacher') is True:
-        data['topics'] = json.loads((src / 'topics.json').read_text(encoding='utf-8'))['topics']
+        data['topics'] = es_content.load('topics')['topics']
     if FEATURES.get('ai_lessons') is True:
-        data['ideas'] = json.loads((src / 'ideas.json').read_text(encoding='utf-8'))['ideas']
-    data['lessons'] = sorted((json.loads(p.read_text(encoding='utf-8')) for p in (src / 'lessons').glob('*.json')), key=lambda x: x['order'])
+        data['ideas'] = es_content.load('ideas')['ideas']
+    data['lessons'] = es_content.lessons()
     if FEATURES.get('vocab') is True:
-        words = json.loads((src / 'vocab.json').read_text(encoding='utf-8'))
+        words = es_content.load('vocab')
         (WWW / 'webapp' / 'palabras_data.js').write_text('window.VOCAB=' + json.dumps(words, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+    if FEATURES.get('course') is True:
+        course = es_content.load('course')
+        levels = [x for x in course['levels'] if x['reviewed'] or PRODUCT['stage'] == 'internal']
+        (WWW / 'webapp' / 'camino_data.js').write_text('window.COURSE=' + json.dumps(levels, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
     (WWW / 'webapp' / 'es_content.js').write_text('window.ES_CONTENT=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
     log('nội dung tiếng Tây Ban Nha:', len(data['lessons']), 'bài,', len(data['grammar']['topics']), 'chủ điểm,', len(data['bank']['items']), 'câu')
 
@@ -232,7 +238,8 @@ def build_bot_zip():
                 z.write(p, 'bot/' + rel.as_posix())
         z.write(APP / 'bot' / 'product.json', 'bot/product.json')
         for p in sorted((SRC / 'content' / 'es').rglob('*.json')):
-            z.write(p, 'bot/' + p.relative_to(SRC).as_posix())
+            if p.name != 'course.json':
+                z.write(p, 'bot/' + p.relative_to(SRC).as_posix())
         if (SRC / 'models.json').exists():
             z.write(SRC / 'models.json', 'bot/models.json')
         released = json.loads((SRC / 'i18n' / 'registry.json').read_text(encoding='utf-8'))['uiReleased']
@@ -396,6 +403,7 @@ REMOVED = (
     'tools/pending/e2e_ads*.py',
     'tools/pending/e2e_community.py',
     'tools/pending/e2e_key_video.py',
+    'tools/pending/e2e_language.py',
     'tools/pending/e2e_live_pro.py',
     'tools/pending/e2e_pro_exploits.py',
     'tools/pending/e2e_rewarded_sessions.py',

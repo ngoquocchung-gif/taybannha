@@ -4,7 +4,7 @@ Các tệp ở đây đến từ app gốc và kiểm tra tính năng chưa chuy
 
 | Bước | Tệp |
 |---|---|
-| S21 thêm ngôn ngữ | `test_language_context_prompts.py`, `e2e_language.py`, `e2e_lang_scan.py`, `e2e_rtl.py` |
+| S21 thêm ngôn ngữ | `test_language_context_prompts.py`, `e2e_lang_scan.py`, `e2e_rtl.py` (cho các ngôn ngữ mở sau, gồm chữ viết từ phải sang) |
 | S24 rà soát toàn app | `e2e.py`, `e2e_back_steps.py`, `e2e_contrast.py`, `e2e_learning_hub.py`, `e2e_noauth.py`, `e2e_offline.py`, `e2e_page_races.py`, `e2e_sheets.py`, `e2e_swipe_nav.py`, `e2e_ux.py`, `crawl.py`, `measure.py`, `measure_boot.py` |
 | S26 phát hành | `e2e_play.py` |
 

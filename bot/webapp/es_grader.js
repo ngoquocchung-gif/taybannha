@@ -105,8 +105,8 @@
       for (let i = 0; i < t.length; i++) {
         const m = /^(gusta|encanta)(n?)$/.exec(t[i]);
         if (!m) continue;
-        const next = t.slice(i + 1).find((w) => D.articles[w]);
-        if (!next) continue;
+        const rest = t.slice(i + 1), cut = rest.findIndex((w) => D.articles[w]), next = rest[cut];
+        if (cut < 0 || rest.slice(0, cut).some((w) => /[aei]r(se)?$/.test(w))) continue;
         const want = m[1] + (D.articles[next][1] === 'p' ? 'n' : '');
         if (want !== t[i]) { errs.push({ code: 'gustar_number', found: t[i], fix: want }); t[i] = want; }
       }
@@ -213,6 +213,14 @@
       return result(words.length >= 8 && Object.values(marks).every(Boolean) ? 'accept' : 'unsure', { marks });
     }
 
+    function gradeKeys(item, raw) {
+      const body = normalize(raw), words = body.split(' ').filter(Boolean), text = ' ' + foldAll(words.join(' ')) + ' ';
+      const has = (k) => text.includes(k[0] === '~' ? foldAll(k.slice(1)) : ' ' + foldAll(k)), missing = item.keys.filter((g) => !g.some(has)).length, short = words.length < item.min;
+      if (missing || short) return result('unsure', { need: { short, n: item.min } });
+      const errs = agreement(body).errs.filter((e) => e.found.includes(' ') || e.code === 'gustar_number');
+      return errs.length ? withErrors(errs, 'done') : result('accept');
+    }
+
     function grade(itemOrId, answer, opts) {
       const item = typeof itemOrId === 'string' ? ITEMS[itemOrId] : itemOrId;
       opts = Object.assign({ locale: 'es-MX', channel: 'text', confidence: null }, opts || {});
@@ -224,6 +232,7 @@
       if (!normalize(answer)) return result('empty');
       if (opts.channel === 'speech' && opts.confidence != null && opts.confidence < D.minConfidence) return result('low_confidence');
       if (item.mode === 'reply') return gradeReply(item, answer);
+      if (item.mode === 'keys') return gradeKeys(item, answer);
       if (item.mode === 'sense') return item.senses.some((s) => foldAll(s) === foldAll(normalize(answer))) ? result('need_context') : result('unsure');
       if (item.mode === 'spelling') return gradeSpelling(item, answer);
       if (item.mode === 'conjugation') return gradeConjugation(item, answer);

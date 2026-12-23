@@ -47,7 +47,7 @@ noted = change(CAFE, lambda x: x['segments'][1].update(text='Hola [sonríe] *pau
 nobody = change(CAFE, lambda x: x['segments'][2].update(characterId='zz'))
 nogender = change(CAFE, lambda x: x['characters'][1].update(gender=''))
 long = change(CAFE, lambda x: x['segments'][2].update(text='muy largo ' * 1200))
-cases = [(CAFE, 'vi', 'es-MX'), (CAFE, 'en', 'es-ES'), (CAFE, 'es', 'es-MX'), (CAFE, 'fr', 'es-MX'), *((x, 'vi', 'es-MX') for x in LOCAL.values()),
+cases = [(CAFE, 'vi', 'es-MX'), (CAFE, 'en', 'es-ES'), (CAFE, 'es', 'es-MX'), (CAFE, 'de', 'es-MX'), *((x, 'vi', 'es-MX') for x in LOCAL.values()),
          *((ai(x), x, 'es-MX') for x in ('vi', 'en', 'fr', 'pt-BR', 'es')), (noted, 'vi', 'es-MX'), (nobody, 'vi', 'es-MX'), (nogender, 'vi', 'es-MX'), (long, 'vi', 'es-MX')]
 js = json.loads(subprocess.run(['node', str(APP / 'tools' / 'lesson_script_cli.mjs')], input=json.dumps(cases), capture_output=True, text=True, check=True).stdout)
 py = [la.build_main_script(*c) for c in cases]

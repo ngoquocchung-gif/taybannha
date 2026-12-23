@@ -72,7 +72,7 @@ console.log('Chọn tay, mở lại, đổi từng phần');
 console.log('Danh sách và bản dịch');
 {
   const { I } = await boot({ languages: ['vi-VN'] });
-  check(I.locales().map((l) => l.code).join() === 'en,vi' && I.supportLocales().map((l) => l.code).join() === 'vi,en,es' && I.target() === 'es', 'giao diện mở en/vi, giải thích mở vi/en/es, đích luôn là tiếng Tây Ban Nha');
+  check(I.locales().map((l) => l.code).join() === 'en,vi,es,fr,pt-BR' && I.supportLocales().map((l) => l.code).join() === 'vi,en,es,fr,pt-BR' && I.target() === 'es', 'giao diện và giải thích mở en, es, fr, pt-BR, vi, đích luôn là tiếng Tây Ban Nha');
   check(I.targetLocales().map((l) => l.code).join() === 'es-MX,es-ES' && I.targetLocales().every((l) => l.native), 'hai vùng Mexico và Tây Ban Nha có tên bản địa');
   check(I.t('app.lang.search') === VI['app.lang.search'] && I.t('vz.home.t_quick') === 'Luyện nhanh', 'chuỗi tiếng Việt');
   const miss = I.t('app.khong_co.khoa_nay');

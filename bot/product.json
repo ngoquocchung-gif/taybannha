@@ -37,6 +37,7 @@
     "quiz": true,
     "vocab": true,
     "career": true,
+    "course": true,
     "community": true,
     "chat": false,
     "ads": true,

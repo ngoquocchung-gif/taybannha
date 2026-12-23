@@ -34,7 +34,16 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 - **Nghề nghiệp (S20):** chín tình huống khách sạn, nhà hàng, chăm sóc khách hàng; luyện usted, đóng vai, xử lý sự cố có chấm bốn phần, ôn câu sai, lịch sử đọc được khi hết PRO. Bỏ khóa học tiếng Anh chuyên ngành cũ.
 - **Sửa lỗi:** gọi giáo viên trong vài giây đầu sau khi mở app thì không được mời xem video; app chặn địa chỉ thư viện workers.dev; tạo audio từ vựng trả lỗi máy chủ.
 
+## 23/12/2026 · Ngôn ngữ, lộ trình A1–C2, thêm từ vựng (S21–S23)
+
+- **Ngôn ngữ (S21):** mở thêm tiếng Tây Ban Nha, Pháp, Bồ Đào Nha (Brazil) cho giao diện, lời giải thích và nội dung học, cùng tiếng Việt và Anh. 35 ngôn ngữ còn lại chưa mở vì chưa dịch đủ.
+- **Lộ trình (S22):** trang mới cho A1 đến C2, mỗi trình độ sáu mục tiêu, mười hai tình huống, một bài đọc hoặc nghe, một nhiệm vụ mới có đáp án mẫu và ví dụ chưa đạt; bài tìm trình độ; ôn lỗi.
+- **Từ vựng (S23):** thêm chủ đề Du lịch và đi lại (200 mục A2), tổng 400 mục trong 20 ngày. Danh sách ngày và sơ đồ chia theo chủ đề. Có công cụ kiểm tra từng lô; mục đã phát hành không đổi ID hay ngày. Kế hoạch 6.000 mục chưa xong.
+- **Sửa lỗi:** câu đúng như "no me gusta trabajar los sábados" bị báo sai số; mã gói audio từ vựng chỉ nhận tới ngày 99; chính tả số nhiều "países".
+
 ## Chưa xác minh
+
+- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 400 mục từ vựng chưa có giáo viên duyệt.
 
 - Cài và mở APK, cài cạnh Engmio. GitHub đã build được APK debug 0.1.1, 19 MB, nhưng chưa tải về được do hết dung lượng artifact.
 - Máy Android thật: giọng đọc, nhận dạng tiếng nói, quyền micro, TalkBack, xoay máy, thông báo.

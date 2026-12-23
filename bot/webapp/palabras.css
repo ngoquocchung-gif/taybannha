@@ -1,6 +1,10 @@
 .pw-top{display:grid;gap:8px;margin:0 0 14px}
 .pw-top p{margin:0}
 .pw-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:14px 0 4px}
+.pw-topic{border-top:1px solid var(--c-border)}
+.pw-topic summary{min-height:56px;padding:12px 4px;font-size:17px}
+.pw-topic summary small{display:block;color:var(--c-muted);font-size:14.5px}
+.pw-topics{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .pw-art{color:var(--c-primary)}
 .pw-list{list-style:none;margin:0;padding:0}
 .pw-list li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--c-border)}

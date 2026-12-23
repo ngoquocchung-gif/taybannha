@@ -2,11 +2,11 @@
   'use strict';
   const U = window.EsUI, { esc } = U, K = window.WordCore, D = window.VOCAB, I = window.AppI18n, app = window.AppWebView, W = app.wordAudio, Q = new URLSearchParams(location.search);
   const t = (k, v) => U.t('w.' + k, v), view = document.getElementById('view'), API = '/api/words/', QUIZ = 10;
-  const byId = new Map(D.items.map((x) => [x.id, x])), topic = D.topics[0], branches = D.topics.flatMap((x) => x.branches);
+  const byId = new Map(D.items.map((x) => [x.id, x])), branches = D.topics.flatMap((x) => x.branches);
   const s = { at: 'home', stack: [], data: null, failed: false, day: 1, run: null, playing: 0, turn: 0, sound: new Audio(), busy: false, note: '' };
   const lang = () => U.support(), loc = () => U.locale(), es = (x) => K.text(x, loc()), noun = (x) => x.noun && K.side(x.noun, loc()), gloss = (x) => x.gloss[lang()] || x.gloss.en;
   const rec = (id) => (s.data ? s.data.map.get(id) : null), status = (id) => (rec(id) || {}).status || 'new';
-  const branchOf = (id) => branches.find((b) => b.items.includes(id)), name = (o) => o[I.ui()] || o.en;
+  const topicOf = (id) => D.topics.find((x) => x.branches.some((b) => b.items.includes(id))), branchOf = (id) => branches.find((b) => b.items.includes(id)), name = (o) => o[I.ui()] || o.en;
   const h1 = (title, sub) => `<h1 tabindex="-1">${esc(title)}</h1>${sub ? `<p class="vz-muted">${esc(sub)}</p>` : ''}`;
   const btn = (a, text, cls, more) => `<button type="button" class="vz-btn ${cls || ''}" data-a="${a}"${more || ''}>${esc(text)}</button>`;
 
@@ -43,15 +43,24 @@
   const line = (x) => `<li data-row="${x.id}"><button type="button" class="open" data-word="${x.id}"><b lang="es">${word(x)}</b><small>${esc(gloss(x))}</small></button><span class="st ${status(x.id)}" title="${esc(t('st_' + status(x.id)))}"></span>${ear(x)}</li>`;
   const list = (items) => `<ul class="pw-list">${items.map(line).join('')}</ul>`;
 
+  function dayRow(ids, i) {
+    const b = branchOf(ids[0]), n = ids.filter((x) => (rec(x) || {}).reviews).length;
+    return `<li><button type="button" class="vz-row" data-day="${i + 1}"><span class="ic" aria-hidden="true">${b.icon}</span><span class="tx"><b>${esc(t('day_name', { n: i + 1, name: name(b.name) }))}</b><small>${esc(t('day_sub', { n, total: ids.length }))}</small></span>${n === ids.length ? '<span class="vz-tag">✓</span>' : ''}</button></li>`;
+  }
+  function topicRows(x) {
+    const rows = D.days.map((ids, i) => (topicOf(ids[0]) === x ? dayRow(ids, i) : '')).join(''), all = x.branches.flatMap((b) => b.items);
+    return `<details class="pw-topic" data-topic="${x.id}"${x === now() ? ' open' : ''}><summary><b>${esc(x.icon)} ${esc(name(x.title))}</b><small>${esc(x.level)} · ${esc(t('day_sub', { n: all.filter((i) => (rec(i) || {}).reviews).length, total: all.length }))}</small></summary><ul class="vz-rows">${rows}</ul></details>`;
+  }
+  const now = () => topicOf(D.days[((s.data && s.data.session.plan_day) || 1) - 1][0]);
   function home() {
     const d = s.data, q = d && d.session, learned = q ? q.started : 0;
     const main = !q ? `<p class="vz-muted" role="status">${esc(t(s.failed ? 'no_state' : 'loading'))}</p>${s.failed ? `<div class="vz-acts">${btn('reload', t('retry'))}</div>` : ''}`
       : `<div class="vz-start">${q.due.length ? btn('review', t('review_n', { n: q.due.length }), 'pri') : ''}${q.new.length ? btn('learn', t('learn_n', { n: q.new.length }), q.due.length ? '' : 'pri') : ''}</div>
         ${!q.due.length && !q.new.length ? `<p class="vz-note">${esc(t(q.finished ? 'all_done' : 'today_done', { n: q.total }))}</p>` : ''}${q.reason ? `<p class="vz-note">${esc(q.reason)}</p>` : ''}`;
-    paint('home', `<div class="pw-top"><h1 tabindex="-1">${esc(name(topic.title))}</h1><p class="vz-muted">${esc(t('count', { n: learned, total: D.count }))}${q ? ' · ' + esc(t('goal_line', { n: Math.min(q.learned_today, q.goal), goal: q.goal })) : ''}</p>
+    paint('home', `<div class="pw-top"><h1 tabindex="-1">${esc(t('count', { n: learned, total: D.count }))}</h1>${q ? `<p class="vz-muted">${esc(t('goal_line', { n: Math.min(q.learned_today, q.goal), goal: q.goal }))}</p>` : ''}
         <div class="vz-bar"><i aria-hidden="true"><b style="width:${Math.round(learned * 100 / D.count)}%"></b></i></div></div>${main}
       <div class="pw-tools">${btn('find', t('find'))}${btn('map', t('map'))}${btn('test', t('test'))}${btn('settings', t('settings'))}</div>
-      <h2>${esc(t('days'))}</h2><ul class="vz-rows">${D.days.map((ids, i) => { const b = branchOf(ids[0]), n = ids.filter((x) => (rec(x) || {}).reviews).length; return `<li><button type="button" class="vz-row" data-day="${i + 1}"><span class="ic" aria-hidden="true">${b.icon}</span><span class="tx"><b>${esc(t('day_name', { n: i + 1, name: name(b.name) }))}</b><small>${esc(t('day_sub', { n, total: ids.length }))}</small></span>${n === ids.length ? '<span class="vz-tag">✓</span>' : ''}</button></li>`; }).join('')}</ul>`);
+      <h2>${esc(t('days'))}</h2>${D.topics.map(topicRows).join('')}`);
   }
 
   const pack = (n) => (W ? W.pack(n, loc()) : null);
@@ -176,8 +185,9 @@
     input.oninput = show; show(); input.focus();
   }
   function map() {
-    paint('map', `<div class="pw-row"><h1 tabindex="-1">${esc(t('map'))}</h1><div class="vz-acts" style="margin:0"><button type="button" class="vz-btn" data-a="zout" aria-label="${esc(t('zoom_out'))}">−</button><button type="button" class="vz-btn" data-a="zin" aria-label="${esc(t('zoom_in'))}">+</button></div></div><p class="vz-muted">${esc(t('map_hint'))}</p><div class="pw-map" id="map"></div>`);
-    const tree = { id: 'root', label: name(topic.title), sub: t('words_n', { n: D.count }), children: branches.map((b) => ({ id: 'b:' + b.id, label: b.icon + ' ' + name(b.name), sub: t('words_n', { n: b.items.length }), children: b.items.map((i) => { const x = byId.get(i); return { id: i, label: es(x), sub: gloss(x), state: status(i) }; }) })) };
+    const topic = D.topics.find((x) => x.id === s.topic) || now();
+    paint('map', `<div class="pw-row"><h1 tabindex="-1">${esc(t('map'))}</h1><div class="vz-acts" style="margin:0"><button type="button" class="vz-btn" data-a="zout" aria-label="${esc(t('zoom_out'))}">−</button><button type="button" class="vz-btn" data-a="zin" aria-label="${esc(t('zoom_in'))}">+</button></div></div><p class="vz-muted">${esc(t('map_hint'))}</p>${D.topics.length > 1 ? `<div class="pw-topics">${D.topics.map((x) => `<button type="button" class="vz-btn${x === topic ? ' pri' : ''}" data-topic="${x.id}" aria-pressed="${x === topic}">${esc(x.icon)} ${esc(name(x.title))}</button>`).join('')}</div>` : ''}<div class="pw-map" id="map"></div>`);
+    const tree = { id: 'root', label: name(topic.title), sub: t('words_n', { n: topic.branches.reduce((n, b) => n + b.items.length, 0) }), children: topic.branches.map((b) => ({ id: 'b:' + b.id, label: b.icon + ' ' + name(b.name), sub: t('words_n', { n: b.items.length }), children: b.items.map((i) => { const x = byId.get(i); return { id: i, label: es(x), sub: gloss(x), state: status(i) }; }) })) };
     s.map = window.WordMap(document.getElementById('map'), tree, { open: s.branch, branch: (id) => { s.branch = id; }, word: (id) => go(() => detail(byId.get(id))) });
   }
   function settings() {
@@ -202,7 +212,7 @@
   };
   view.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
-    if (d.a) act[d.a](b); else if (d.hear) hear(byId.get(d.hear), b); else if (d.word) go(() => detail(byId.get(d.word))); else if (d.day) go(() => day(Number(d.day))); else if (d.grade) grade(d.grade); else if (d.opt) answer(s.run.qs[s.run.at].options[Number(d.opt)], b);
+    if (d.a) act[d.a](b); else if (d.hear) hear(byId.get(d.hear), b); else if (d.word) go(() => detail(byId.get(d.word))); else if (d.topic) { s.topic = d.topic; s.branch = ''; map(); } else if (d.day) go(() => day(Number(d.day))); else if (d.grade) grade(d.grade); else if (d.opt) answer(s.run.qs[s.run.at].options[Number(d.opt)], b);
   });
   view.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'typed' && !e.isComposing) { e.preventDefault(); if (s.run.qs[s.run.at].done) act.next(); else act.check(); } });
   U.back(() => { if (s.at === 'home') { quiet(); return false; } return back(); });

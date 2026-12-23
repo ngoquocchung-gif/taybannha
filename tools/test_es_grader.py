@@ -143,5 +143,6 @@ for item in G.items.values():
 diff = [(j, a['result'], b['result']) for j, a, b in zip(jobs, run_py(jobs), run_js(jobs)) if a != b]
 check(not diff, f'{len(jobs)} câu: verdict, mã lỗi, gợi ý sửa và phản hồi trùng nhau', diff[:2])
 
+check(G._agreement('no me gusta trabajar los sábados')[1] == [] and G._agreement('me gusta los perros')[1][0]['code'] == 'gustar_number', 'gusta + động từ + danh từ số nhiều không bị sửa nhầm')
 print(f'\n{passed} passed, {failed} failed')
 sys.exit(1 if failed else 0)

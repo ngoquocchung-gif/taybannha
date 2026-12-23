@@ -87,7 +87,7 @@
       <p class="vz-prompt" id="${uid}p" lang="${esc(support())}">${esc(say(item.prompt))}</p>
       ${choice ? `<div class="vz-opts" role="group" aria-labelledby="${uid}p">${item.choices.map((x, i) => `<button type="button" class="vz-opt" data-i="${i}" lang="es">${esc(x)}</button>`).join('')}</div>`
         : `<label class="vz-label" for="${uid}i">${esc(t('p.answer'))}</label>
-        <textarea class="vz-input" id="${uid}i" rows="${item.mode === 'reply' ? 4 : 2}" lang="es" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(t('p.placeholder'))}"></textarea>
+        <textarea class="vz-input" id="${uid}i" rows="${item.mode === 'reply' || item.min > 6 ? 4 : 2}" lang="es" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(t('p.placeholder'))}"></textarea>
         <div class="vz-chars" role="group" aria-label="${esc(t('p.chars'))}">${CHARS.map((c) => `<button type="button" data-ch="${c}" lang="es">${c}</button>`).join('')}</div>`}
       <div class="vz-fb" role="status" aria-live="polite"></div>
       <div class="vz-acts">
@@ -107,7 +107,7 @@
       root.querySelectorAll('.vz-opt,.vz-chars button').forEach((b) => { b.disabled = true; });
       acts.innerHTML = opts.onNext ? `<button type="button" class="vz-btn pri" data-a="next">${esc(opts.nextLabel || t('p.next'))}</button>` : '';
       if (opts.onNext) { acts.firstElementChild.focus({ preventScroll: true }); }
-      if (opts.onDone) opts.onDone({ item, tag: res.tag || '', independent: !state.hinted && !state.failed, failed: state.failed });
+      if (opts.onDone) opts.onDone({ item, value: input ? input.value : '', tag: res.tag || '', independent: !state.hinted && !state.failed, failed: state.failed });
     }
     function answer(value, channel, confidence) {
       if (state.done || state.busy) return;
@@ -115,6 +115,7 @@
       const res = G.grade(item, value, { locale: locale(), channel, confidence });
       const lines = G.feedback(res, support(), regionName()).map(esc);
       const ok = res.verdict === 'accept' || res.verdict === 'accept_with_region_note';
+      if (res.need) lines.splice(0, lines.length, esc(res.need.short ? t('m.longer', { n: res.need.n }) : t('m.missing', { cue: say(item.cue) })));
       if (res.marks) lines.splice(ok || res.record ? lines.length : 0, ok || res.record ? 0 : lines.length, ...replyLines(res.marks, value));
       if (ok || res.record || res.marks) log(value, ok, res);
       record(opts.module, item, res, { hinted: state.hinted || state.failed, channel });

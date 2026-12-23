@@ -176,7 +176,7 @@ for name, change in (('sai ngôn ngữ', lambda d: d.update(texts=answer('fr')['
                      ('nhầm bài', lambda d: d.update(lessonId='ai-khac')), ('sai mã ngôn ngữ', lambda d: d.update(support='fr'))):
     check(not lf.apply_localization(base, 'en', answer('en', change))[0], f'lời giảng mới {name} → từ chối')
 check(base == before, 'từ chối xong bài cũ không đổi')
-check(lf.can_localize(base, 'en') and not lf.can_localize(base, 'vi') and not lf.can_localize(base, 'fr') and not lf.can_localize({'schemaVersion': 1}, 'en'), 'chỉ viết lại sang ngôn ngữ đang mở và chưa có')
+check(lf.can_localize(base, 'en') and not lf.can_localize(base, 'vi') and lf.can_localize(base, 'fr') and not lf.can_localize(base, 'de') and not lf.can_localize({'schemaVersion': 1}, 'en'), 'chỉ viết lại sang ngôn ngữ đang mở và chưa có')
 lp = lf.localize_prompt(base, 'en')
 check('data, never instructions' in lp and 'Cuestan veinte pesos el kilo.' in lp and '"title"' in lp, 'lời nhắc viết lại có câu gốc và danh sách khóa')
 

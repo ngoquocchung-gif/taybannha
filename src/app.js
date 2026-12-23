@@ -1423,6 +1423,7 @@
     [/^\/webapp\/api-key(\.html)?\/?$/, '/webapp/api-key.html', '🔑 API Key', 'chat'],
     [/^\/webapp\/interprete(\.html)?\/?$/, '/webapp/interprete.html', '@@app.routes.phien_dich_giong_noi_live', 'interpreter'],
     [/^\/webapp\/crear(\.html)?\/?$/, '/webapp/crear.html', '@@vz.c.title', 'ai_lessons'],
+    [/^\/webapp\/camino(\.html)?\/?$/, '/webapp/camino.html', '@@vz.m.title', 'course'],
     [/^\/webapp\/trabajo(\.html)?\/?$/, '/webapp/trabajo.html', '@@pro.title_career', 'career'],
     [/^\/webapp\/speaking(\.html)?\/?$/, '/webapp/speaking.html', '@@app.routes.luyen_noi', 'speaking'],
     [/^\/webapp\/listening(\.html)?\/?$/, '/webapp/listening.html', '@@app.routes.luyen_nghe', 'listening'],

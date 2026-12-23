@@ -1,6 +1,6 @@
 # Vozneli – học tiếng Tây Ban Nha trên Android
 
-Bản thử nội bộ. Ứng dụng chạy trên điện thoại, không cần tài khoản, máy chủ hay API key để học các bài có sẵn. Ngôn ngữ học là tiếng Tây Ban Nha (Mexico hoặc Tây Ban Nha), giao diện và lời giải thích có tiếng Việt và tiếng Anh.
+Bản thử nội bộ. Ứng dụng chạy trên điện thoại, không cần tài khoản, máy chủ hay API key để học các bài có sẵn. Ngôn ngữ học là tiếng Tây Ban Nha (Mexico hoặc Tây Ban Nha), giao diện và lời giải thích có tiếng Việt, Anh, Tây Ban Nha, Pháp và Bồ Đào Nha (Brazil).
 
 Mã nguồn tách từ app Engmio của cùng chủ dự án. Hai app có ID, vùng dữ liệu và bản sao lưu riêng, cài cạnh nhau và không đọc dữ liệu của nhau.
 
@@ -14,7 +14,8 @@ Mã nguồn tách từ app Engmio của cùng chủ dự án. Hai app có ID, v�
 - Gọi giáo viên trực tiếp (Lily, Leo), 25 chủ đề A1 đến C1, tối đa 4 phút mỗi cuộc, không giới hạn số cuộc.
 - Phiên dịch hai chiều giữa ngôn ngữ người học và tiếng Tây Ban Nha, nhắc hỏi lại khi giờ hoặc con số không khớp. Lịch sử mặc định tắt, xóa được.
 - Tiến độ theo ngữ pháp, nghe, phản xạ, chính tả. Sao lưu và khôi phục.
-- Từ vựng: 200 từ trong 10 ngày, ôn theo lịch, sơ đồ tư duy, luyện nghe và viết.
+- Lộ trình A1 đến C2: mỗi trình độ sáu mục tiêu, mười hai tình huống, một bài đọc hoặc nghe và một nhiệm vụ mới; bài tìm trình độ. Nội dung chưa có giáo viên duyệt.
+- Từ vựng: 400 mục trong 20 ngày, hai chủ đề (giao tiếp hằng ngày, du lịch), ôn theo lịch, sơ đồ tư duy, luyện nghe và viết.
 - Thư viện cộng đồng: chia sẻ và lấy bài học, audio từ vựng. Chỉ hiện khi build có `COMMUNITY_LIBRARY_URL`.
 - PRO: chín tình huống tiếng Tây Ban Nha cho khách sạn, nhà hàng, chăm sóc khách hàng.
 
