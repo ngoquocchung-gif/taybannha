@@ -1,0 +1,24 @@
+html,body{font-family:var(--font,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif)!important;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+button,input,select,textarea{font-family:inherit}
+body{-webkit-tap-highlight-color:transparent}
+::selection{background:color-mix(in srgb,var(--c-primary-fill) 28%,transparent)}
+#pageTitle,
+body>main>.top>.brand,
+.top>.ttl>b,
+.page-head h1,
+main>.card>h1:first-child{display:none!important}
+.page-head h1+p{margin-top:0}
+#exBack[hidden]+.ex-app-t>b,#gBack[hidden]+.ex-app-t>b{display:none}
+.top>button[hidden]+h1{visibility:hidden}
+@keyframes appSheetUp{from{transform:translateY(28px);opacity:.4}to{transform:none;opacity:1}}
+.modal-bg,.ex-sheet-wrap,.tr-sheet:not(.full),.sheet{background:var(--c-scrim)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.modal-bg{align-items:flex-end!important;justify-content:center!important;padding:0!important}
+.modal,.ex-sheet,.tr-dsheet,.sheet>.panel{
+  width:100%!important;max-width:640px!important;margin:0 auto!important;max-height:90vh!important;overflow:auto;
+  background:var(--c-surface)!important;color:var(--c-text);border:0!important;border-radius:28px 28px 0 0!important;box-shadow:var(--sh-pop)!important;
+  padding:20px 18px calc(20px + env(safe-area-inset-bottom))!important;animation:appSheetUp .25s var(--ease,cubic-bezier(.2,.7,.2,1))}
+.modal::before,.ex-sheet::before,.sheet>.panel::before{content:'';display:block;width:40px;height:4px;border-radius:2px;background:var(--c-border-strong);margin:-8px auto 12px}
+.tr-dsheet .tr-grab{width:40px!important;height:4px!important;border-radius:2px!important;background:var(--c-border-strong)!important;margin:-8px auto 12px!important}
+.ex-sheet{padding-top:14px!important}.ex-sheet-h{background:var(--c-surface)!important}
+.modal h2,.modal h3,.ex-sheet-h b,.sheet>.panel .phd b{font-size:20px;font-weight:var(--fw-heavy,800);letter-spacing:-.3px}
+@media (prefers-reduced-motion: reduce){.modal,.ex-sheet,.tr-dsheet,.sheet>.panel{animation:none}}

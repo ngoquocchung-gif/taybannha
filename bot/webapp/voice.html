@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="live-client-version" content="V12_LIVE_TRANSLATION_20261105">
+<title>__APP_NAME__ · Live</title>
+<script src="/webapp/live-teacher.js"></script>
+<script src="/webapp/live-translator.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--card:#0f1d31;--muted:#8fa3bb;--accent:#55d6be;--warn:#ffd36b;--danger:#ff6b6b;--text:#eef5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#17304b 0,#07111f 45%,#040914 100%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:720px;margin:auto;padding:18px 16px 28px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:800;font-size:20px}.status{font-size:12px;color:var(--muted);text-align:end}
+.card{margin-top:16px;background:rgba(15,29,49,.88);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.hero{text-align:center;padding:20px 14px 16px}.orb{width:140px;height:140px;border-radius:50%;margin:6px auto 14px;background:radial-gradient(circle,#7ff4df 0,#39bba5 32%,#1d6370 64%,#12233c 66%);box-shadow:0 0 0 12px rgba(85,214,190,.06),0 0 55px rgba(85,214,190,.24);display:flex;align-items:center;justify-content:center;font-size:54px;transition:.25s}
+.orb.live{animation:pulse 1.6s infinite}.orb.speaking{box-shadow:0 0 0 18px rgba(85,214,190,.09),0 0 80px rgba(85,214,190,.45)}.orb.paused{filter:grayscale(.8) brightness(.7);animation:none}.orb.connecting{animation:spin 1.2s linear infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:23px;margin:0 0 6px}.hint{color:var(--muted);font-size:14px;line-height:1.5}.phase{font-size:16px;font-weight:700;margin:4px 0 2px;min-height:22px}
+.meter{height:8px;border-radius:8px;background:#0a1626;margin:10px auto 0;max-width:280px;overflow:hidden;opacity:.35;transition:opacity .2s}.meter.on{opacity:1}.meter>div{height:100%;width:0;background:linear-gradient(90deg,#3bc7ad,#7ff4df);transition:width .08s}
+.focus{margin:12px auto 0;max-width:520px;background:#0b2233;border:1px solid rgba(85,214,190,.18);border-radius:14px;padding:9px 12px;font-size:13px;line-height:1.45;display:none}.focus.show{display:block}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:15px;padding:12px 16px;font-weight:750;font-size:15px;cursor:pointer;background:#18304a;color:var(--text)}button.primary{background:var(--accent);color:#06201b;min-width:170px}button.danger{background:#5a2028;color:#ffdfe2}button:disabled{opacity:.45;cursor:not-allowed}.hide{display:none!important}
+.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:var(--muted)}.stats span{background:#0b1a2b;border-radius:10px;padding:5px 9px}.saved{color:#9ce9d9}.saved.bad{color:var(--warn)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{padding:8px 12px;font-size:13px;border-radius:12px;background:#132840}.tabs button.on{background:#1e4a5b;color:#dffaf4}
+.panel{min-height:170px;max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:10px}.bubble{padding:12px 14px;border-radius:16px;line-height:1.45;white-space:pre-wrap}.you{align-self:flex-end;background:#174c58;max-width:88%}.ai{align-self:flex-start;background:#17283d;max-width:88%}.label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+.notice{text-align:center;color:var(--muted);font-size:13px;margin-top:12px;line-height:1.45}.error{color:#ffb0b0}.item{background:#11253a;border-radius:14px;padding:10px 12px;line-height:1.5}.item small{color:var(--muted)}
+.lvl{margin:14px auto 0;max-width:520px;text-align:start}.lvl-bar{display:flex;height:8px;margin-top:9px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.08)}.lvl-bar.hide{display:none}.lvl-bar .vi{background:linear-gradient(90deg,#ef4444,#f59e0b)}.lvl-bar .en{background:linear-gradient(90deg,#3b82f6,#6366f1)}.lvl-mix{margin-top:6px;font-size:12px;font-weight:700;color:#cfe3f5}.lvl-h{font-size:13px;font-weight:750;color:#cfe3f5;margin-bottom:7px}.lvl-seg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.lvl-seg button{min-width:0;padding:9px 2px;white-space:nowrap;font-size:13.5px;border-radius:12px;background:#132840;border:1px solid rgba(255,255,255,.08)}.lvl-seg button.on{background:var(--accent);color:#06201b;border-color:var(--accent)}.lvl-seg button:disabled{opacity:.5}
+.tch-box{margin:14px auto 0;max-width:520px;text-align:start}
+.tch{display:flex;align-items:center;gap:11px;width:100%;text-align:start;padding-block:9px;padding-inline:10px 12px;border-radius:16px;background:#132840;border:1px solid rgba(255,255,255,.08);color:var(--text)}.tch:disabled{opacity:.6;cursor:not-allowed}
+.tch-ava{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;background:#0a1626;border:2px solid rgba(85,214,190,.5)}.tch-ava img{display:block;width:100%;height:100%;object-fit:cover}.tch-ava.lg{width:68px;height:68px}
+.tch-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.tch-tx b{font-size:14.5px}.tch-tx small{font-size:12px;line-height:1.35;color:var(--muted);font-weight:500}.tch-go{flex:none;font-size:13px;font-weight:750;color:var(--accent)}
+.tch-q{margin-top:7px;font-size:12.5px;line-height:1.45;color:var(--muted)}.tch-q.pro{color:#ffd98a}
+.tsheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}.tsheet[hidden]{display:none}.ts-back{position:absolute;inset:0;background:rgba(2,8,18,.68)}
+.ts-panel{position:relative;width:100%;max-width:720px;max-height:88vh;overflow:auto;background:#0f1d31;border:1px solid rgba(255,255,255,.1);border-bottom:0;border-radius:24px 24px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));text-align:start;animation:tsup .22s ease-out}
+@keyframes tsup{from{transform:translateY(26px);opacity:0}}@media (prefers-reduced-motion:reduce){.ts-panel{animation:none}}
+.ts-grab{width:42px;height:4px;border-radius:4px;background:rgba(255,255,255,.22);margin:0 auto 10px}.ts-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.ts-h b{font-size:17px}.ts-x{padding:6px 12px;border-radius:12px;font-size:14px}
+.ts-who{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ts-t{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:18px;background:#132840;border:2px solid transparent;color:var(--text)}.ts-t.on{border-color:var(--accent);background:#14384a}.ts-t b{font-size:15px}.ts-t small{color:var(--muted);font-size:12px;font-weight:600}
+.ts-sub{margin:14px 2px 8px;font-size:13px;font-weight:750;color:#cfe3f5}.ts-voices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ts-v{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:start;padding:9px 11px;border-radius:13px;background:#132840;border:2px solid transparent;color:var(--text)}.ts-v.on{border-color:var(--accent);background:#14384a}.ts-v b{font-size:14px}.ts-v small{font-size:12px;color:var(--muted);font-weight:500;line-height:1.3}
+.ts-tip{margin:12px 2px 10px;font-size:12.5px;line-height:1.5;color:var(--muted)}.ts-done{width:100%}body.ts-lock{overflow:hidden}
+.summary{align-self:stretch;background:#0b2a2a;border:1px solid rgba(85,214,190,.3);border-radius:16px;padding:12px 14px;line-height:1.55}.summary b{color:#9ce9d9}.analysis{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(85,214,190,.3);font-size:14px}.footer{text-align:center;color:#71869e;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div class="brand">🇬🇧 __APP_NAME__</div><div id="status" class="status" data-i18n="vl.init">Đang khởi tạo...</div></div>
+<section class="card hero">
+<div id="orb" class="orb">🎙️</div>
+<h1 id="title" data-i18n="vl.title">Hội thoại AI Live</h1>
+<div id="phase" class="phase"></div>
+<div id="hint" class="hint" data-i18n="vl.intro">Nói chuyện tự nhiên với giáo viên AI. Giáo viên nhớ lỗi bạn hay gặp, từ bạn đã học và mục tiêu của cuộc gọi trước.</div>
+<div id="meter" class="meter" aria-label="Mức micro" data-i18n-attr="aria-label:vl.mic_level"><div id="meterFill"></div></div>
+<div id="focus" class="focus"></div>
+<div class="lvl" id="lvlBox"><div class="lvl-h" data-i18n="vl.level_head">🎯 Lựa chọn trình độ khi nói chuyện</div><div class="lvl-seg" id="lvlSeg" role="radiogroup" aria-label="Trình độ khi nói chuyện" data-i18n-attr="aria-label:vl.level_aria"></div><div class="lvl-bar hide" id="lvlBar" aria-hidden="true"><span class="vi"></span><span class="en"></span></div><div id="lvlMix" class="lvl-mix"></div></div>
+<div class="tch-box" id="tchBox" data-no-swap><div class="lvl-h" data-i18n="vl.teacher_head">🎓 Giáo viên &amp; giọng đọc</div><button type="button" class="tch" id="tchRow" aria-haspopup="dialog"></button><div id="tchQ" class="tch-q" hidden></div></div>
+<div class="controls">
+<button id="start" class="primary" data-i18n="vl.btn_start">🎙️ Bắt đầu hội thoại</button>
+<button id="review" data-i18n="vl.btn_review">🔁 Luyện lại lỗi cũ</button>
+<button id="pause" class="hide" data-i18n="vl.btn_pause">⏸️ Tạm dừng</button>
+<button id="stop" class="danger" disabled data-i18n="vl.btn_stop">⏹️ Kết thúc</button>
+<button id="translateToggle" class="hide" data-i18n="vl.btn_sub_on">🌐 Bật phụ đề Anh ⇄ Việt</button>
+</div>
+<div id="stats" class="stats hide"><span id="statTime">⏱️ 00:00</span><span id="statTurns">🗣️ 0 lượt</span><span id="statFix">✏️ 0 lỗi</span><span id="statWords">📘 0 từ</span><span id="saved" class="saved">💾 Chưa có gì cần lưu</span></div>
+<div id="notice" class="notice"></div>
+<div id="translationBox" class="focus" style="display:none;text-align:start"><b>🇬🇧 English</b><div id="translationEn">—</div><b id="translationFlag">🇻🇳 Tiếng Việt</b><div id="translationVi">—</div></div>
+</section>
+<section class="card">
+<div class="tabs" role="tablist">
+<button id="tabTalk" class="on" data-panel="transcript" data-i18n="vl.tab_talk">💬 Hội thoại</button>
+<button id="tabFix" data-panel="fixes" data-i18n="vl.tab_fix">✏️ Sửa lỗi</button>
+<button id="tabWords" data-panel="words" data-i18n="vl.tab_words">📘 Từ mới</button>
+<button id="tabSummary" data-panel="summary" data-i18n="vl.tab_summary">🏁 Tổng kết</button>
+</div>
+<div id="transcript" class="panel"><div class="notice" data-i18n="vl.ph_transcript">Bản ghi hội thoại realtime sẽ xuất hiện ở đây.</div></div>
+<div id="fixes" class="panel hide"><div class="notice" data-i18n="vl.ph_fixes">Các lỗi giáo viên sửa trong cuộc gọi này sẽ hiện ở đây.</div></div>
+<div id="words" class="panel hide"><div class="notice" data-i18n="vl.ph_words">Từ và cụm từ mới trong cuộc gọi này sẽ hiện ở đây.</div></div>
+<div id="summary" class="panel hide"><div class="notice" data-i18n="vl.ph_summary">Tổng kết sẽ xuất hiện khi bạn kết thúc cuộc gọi.</div></div>
+</section>
+<div class="tsheet" id="tSheet" data-no-swap hidden role="dialog" aria-modal="true" aria-labelledby="tsTitle"><div class="ts-back" data-ts-close></div><div class="ts-panel"><div class="ts-grab"></div>
+<div class="ts-h"><b id="tsTitle" data-i18n="vl.teacher_title">Giáo viên &amp; giọng đọc</b><button type="button" class="ts-x" data-ts-close aria-label="Đóng" data-i18n-attr="aria-label:app.sheet_head.dong">✕</button></div>
+<div class="ts-who" id="tsWho"></div><div class="ts-sub" id="tsSub"></div><div class="ts-voices" id="tsVoices"></div>
+<p class="ts-tip" data-i18n="vl.voice_tip">💡 Giọng bạn chọn được dùng ngay trong cuộc gọi Hội thoại Live tiếp theo (và mọi cuộc gọi với giáo viên). Đổi lúc nào cũng được.</p>
+<button type="button" class="primary ts-done" data-ts-close data-i18n="app.report.xong">Xong</button></div></div>
+<div class="footer" data-i18n="vl.footer">Hội thoại AI Live · trò chuyện giọng nói realtime · key của bạn chỉ dùng trên thiết bị này</div>
+</main>
+<script>
+const tg=window.AppWebView;const APP_SESSION=(window.AppWebView&&window.AppWebView.initData)||'app-local';
+if(tg){tg.ready();tg.expand();}
+const Lx=(k,v)=>window.AppI18n.t(k,v);
+const errText=e=>window.AppWebView&&AppWebView.errorText?AppWebView.errorText(e):Lx('wp.error');
+const $=id=>document.getElementById(id), status=$('status'), start=$('start'), stop=$('stop'), review=$('review'), pauseBtn=$('pause'), orb=$('orb'), notice=$('notice'), transcript=$('transcript');
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let liveKeys=[];try{const saved=JSON.parse(localStorage.getItem('vz_gemini_keys')||'[]');if(Array.isArray(saved))liveKeys=[...new Set(saved.map(x=>String(x).trim()).filter(Boolean))]}catch(e){}
+let lastEndInfo=null,client=null,userBubble=null,aiBubble=null,summaryShown=false,fixes=[],words=[],turns=0,timer=null,startedAt=0,speakingNow=false,pausedNow=false,stateNow='idle',transcriber=null;
+const STATE_LABEL={connecting:'vl.st_connecting',reconnecting:'vl.st_reconnecting',live:'vl.st_live',ending:'vl.st_ending',ended:'vl.st_ended'};
+const SKILL_KEY={listening:'vl.skill_listening',speaking_fluency:'vl.skill_speaking_fluency',grammar_accuracy:'vl.skill_grammar_accuracy',vocabulary_knowledge:'vl.skill_vocabulary_knowledge',active_vocabulary:'vl.skill_active_vocabulary',pronunciation:'vl.skill_pronunciation',reading:'vl.skill_reading',writing:'vl.skill_writing',naturalness:'vl.skill_naturalness',conversational_confidence:'vl.skill_conversational_confidence'};
+function setStatus(s){status.textContent=s}
+function sayNotice(s,error=false){notice.textContent=s;notice.className='notice'+(error?' error':'')}
+function clearPlaceholder(panel){const p=panel.querySelector(':scope > .notice');if(p)p.remove()}
+function showTab(id){document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.panel===id;b.classList.toggle('on',on);$(b.dataset.panel).classList.toggle('hide',!on)})}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.panel));
+function bubble(who,text){clearPlaceholder(transcript);const d=document.createElement('div');d.className='bubble '+(who==='you'?'you':'ai');d.innerHTML='<span class="label">'+(who==='you'?Lx('app.app_keys.ban'):Lx('app.pf.giao_vien'))+'</span>';const span=document.createElement('span');span.textContent=text;d.appendChild(span);transcript.appendChild(d);transcript.scrollTop=transcript.scrollHeight;return span}
+function setBubble(ref,who,text){if(!text)return ref;if(!ref)return bubble(who,text);ref.textContent=text;transcript.scrollTop=transcript.scrollHeight;return ref}
+function renderList(panelId,items,empty){const p=$(panelId);p.innerHTML=items.length?items.map(x=>'<div class="item">'+x+'</div>').join(''):'<div class="notice">'+empty+'</div>'}
+function phase(){const t=$('phase');if(stateNow==='connecting'||stateNow==='reconnecting'){t.textContent=Lx('vl.ph_connecting');return}if(stateNow==='ending'){t.textContent=Lx('vl.ph_ending');return}if(stateNow!=='live'){t.textContent='';return}t.textContent=pausedNow?Lx('vl.ph_paused'):speakingNow?Lx('vl.ph_speaking'):Lx('vl.ph_your_turn')}
+function renderLevel(){const seg=$('lvlSeg');if(!seg||!window.LiveLevel)return;const cur=LiveLevel.get(),busy=['connecting','live','reconnecting','ending'].includes(stateNow);seg.innerHTML=LiveLevel.LEVELS.map(x=>'<button type="button" role="radio" aria-checked="'+(x.code===cur)+'" data-lv="'+x.code+'" class="'+(x.code===cur?'on':'')+'"'+(busy?' disabled':'')+'>'+esc(x.label)+'</button>').join('');const info=LiveLevel.info?LiveLevel.info(cur):null;const bar=$('lvlBar');if(bar){const on=!!(info&&info.vi!=null);bar.classList.toggle('hide',!on);if(on){bar.firstChild.style.width=info.vi+'%';bar.lastChild.style.width=(100-info.vi)+'%'}}if($('lvlMix'))$('lvlMix').textContent=LiveLevel.mix?LiveLevel.mix(cur):''}
+const TP=window.AppWebView&&window.AppWebView.teacher||null;let tsWho='lily';
+const isBusy=()=>['connecting','live','reconnecting','ending'].includes(stateNow);
+const tAva=id=>'/webapp/'+id+'_avatar.webp';
+function renderTeacher(){const row=$('tchRow');if(!row)return;if(!TP){$('tchBox').classList.add('hide');return}const p=TP.get(),busy=isBusy();row.disabled=busy;row.setAttribute('aria-disabled',String(busy));row.innerHTML='<span class="tch-ava"><img src="'+tAva(p.id)+'" alt=""></span><span class="tch-tx"><b>'+esc(p.title)+' · '+esc(Lx('vl.voice_name',{v:p.voice}))+'</b><small>'+esc(p.voiceVi)+' · '+Lx(busy?'vl.change_later':'vl.change_now')+'</small></span><span class="tch-go">'+Lx('vl.change')+' ›</span>'}
+function renderQuota(){const el=$('tchQ'),P=window.AppWebView&&AppWebView.pro,st=P&&P.status?P.status():null;if(!el||!st){if(el)el.hidden=true;return}el.hidden=false;el.classList.toggle('pro',!!st.pro);const S=window.AppWebView&&AppWebView.session,ss=S&&S.status?S.status('voice'):null;el.textContent=st.pro?Lx('vl.quota_pro'):Lx('vl.quota_free')+' '+(st.sessionMin?Lx('vl.quota_session',{n:st.sessionMin})+' · ':'')+(st.voice.unlimited?Lx('vl.quota_unl'):Lx(st.cycleDays===30?'vl.quota_month':'vl.quota_cycle',{left:st.voice.left,limit:st.voice.limit}))+(ss&&ss.required&&ss.available?' · '+Lx('rw.ticket_ready'):'')}
+function tsRender(){if(!TP)return;const cur=TP.voiceOf(tsWho),T=TP.TEACHERS;$('tsWho').innerHTML=Object.keys(T).map(id=>'<button type="button" class="ts-t'+(id===tsWho?' on':'')+'" data-who="'+id+'" aria-pressed="'+(id===tsWho)+'"><span class="tch-ava lg"><img src="'+tAva(id)+'" alt=""></span><b>'+esc(T[id].title)+'</b><small>'+Lx(T[id].gender==='male'?'vl.male':'vl.female')+'</small></button>').join('');$('tsSub').textContent=Lx('vl.voices_of',{name:T[tsWho].title});$('tsVoices').innerHTML=TP.VOICES[tsWho].map(v=>'<button type="button" class="ts-v'+(v[0]===cur?' on':'')+'" data-voice="'+esc(v[0])+'" aria-pressed="'+(v[0]===cur)+'"><b>'+esc(v[0])+'</b><small>'+esc(v[1])+'</small></button>').join('')}
+function tsOpen(){if(!TP||isBusy())return;tsWho=TP.get().id;tsRender();$('tSheet').hidden=false;document.body.classList.add('ts-lock');try{$('tsWho').querySelector('.on').focus()}catch(e){}}
+function tsClose(){if($('tSheet').hidden)return;$('tSheet').hidden=true;document.body.classList.remove('ts-lock');renderTeacher();try{$('tchRow').focus()}catch(e){}}
+$('tchRow').onclick=tsOpen;
+$('tSheet').addEventListener('click',e=>{if(e.target.closest('[data-ts-close]')){tsClose();return}const w=e.target.closest('[data-who]');if(w&&TP){tsWho=w.dataset.who;TP.save(tsWho,TP.voiceOf(tsWho));tsRender();renderTeacher();return}const v=e.target.closest('[data-voice]');if(v&&TP){TP.save(tsWho,v.dataset.voice);tsRender();renderTeacher()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tsClose()});
+if(window.AppWebView&&AppWebView.onBack)AppWebView.onBack(()=>{if(!$('tSheet').hidden){tsClose();return true}return false});
+if(window.AppWebView&&AppWebView.pro&&AppWebView.pro.onChange)AppWebView.pro.onChange(renderQuota);
+(async()=>{try{const r=await fetch('/api/vip/access',{headers:{'X-App-Session':APP_SESSION,'Accept':'application/json'}});const d=await r.json().catch(()=>({}));if(d&&d.profile&&d.profile.level&&window.LiveLevel){LiveLevel.setUser(d.profile.level);renderLevel()}}catch(e){}})();
+if(window.AppWebView&&AppWebView.onBack)AppWebView.onBack(()=>{if(stateNow==='ending')return true;if(['connecting','live','reconnecting'].includes(stateNow)&&$('stop')&&!$('stop').disabled){AppWebView.showConfirm(Lx('vl.confirm_end'),ok=>{if(ok)$('stop').click()});return true}return false});
+$('lvlSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-lv]');if(!b||b.disabled||!window.LiveLevel)return;LiveLevel.set(b.dataset.lv);renderLevel()});
+function buttons(state){stateNow=state;renderLevel();renderTeacher();const live=['connecting','live','reconnecting'].includes(state),ending=state==='ending';start.disabled=live||ending;review.disabled=live||ending;stop.disabled=!(live||ending);stop.textContent=ending?Lx('vl.btn_exit_now'):Lx('vl.btn_stop');pauseBtn.classList.toggle('hide',state!=='live');orb.classList.toggle('live',state==='live'||ending);orb.classList.toggle('connecting',state==='connecting'||state==='reconnecting');if(!live&&!ending){orb.classList.remove('speaking');orb.classList.remove('paused');$('meter').classList.remove('on');$('meterFill').style.width='0'}phase()}
+function tick(){if(!startedAt)return;const s=Math.round((Date.now()-startedAt)/1000);$('statTime').textContent='⏱️ '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function counters(){$('statTurns').textContent=Lx('vl.stat_turns',{n:turns});$('statFix').textContent=Lx('vl.stat_fix',{n:fixes.length});$('statWords').textContent=Lx('vl.stat_words',{n:words.length});$('tabFix').textContent=Lx('vl.tab_fix')+(fixes.length?' ('+fixes.length+')':'');$('tabWords').textContent=Lx('vl.tab_words')+(words.length?' ('+words.length+')':'')}
+function savedLabel(c){const el=$('saved');if(!c||(!c.ok&&!c.failed)){el.textContent=Lx('vl.saved_none');el.className='saved';return}el.textContent=c.failed?Lx('vl.saved_partial',{ok:c.ok,failed:c.failed}):Lx('vl.saved_ok',{n:c.ok});el.className='saved'+(c.failed?' bad':'')}
+const li=a=>(a||[]).map(x=>'• '+esc(x)).join('<br>');
+function summaryHtml(s,d,info){const c=(s&&s.computed)||{};let h='<b>'+Lx('vl.s_title')+'</b>';if(s){h+=(s.learner_message_vi?'<br>'+esc(s.learner_message_vi):'');const topics=(s.topics_discussed&&s.topics_discussed.length)?s.topics_discussed.join(', '):(s.practiced||'');if(topics)h+='<br><br><b>'+Lx('vl.s_topics')+'</b> '+esc(topics);if((s.skills_practiced||[]).length)h+='<br><b>'+Lx('vl.s_skills')+'</b> '+esc(s.skills_practiced.map(k=>SKILL_KEY[k]?Lx(SKILL_KEY[k]):k).join(', '));if(c.duration_min)h+='<br><b>'+Lx('vl.s_duration')+'</b> ~'+esc(Lx('vl.minutes',{n:c.duration_min}));const vocab=(s.new_vocabulary&&s.new_vocabulary.length)?s.new_vocabulary:(s.new_knowledge||[]);if(vocab.length)h+='<br><b>'+Lx('vl.s_vocab')+'</b> '+esc(vocab.join(', '));if((s.grammar_concepts||[]).length)h+='<br><b>'+Lx('vl.s_grammar')+'</b> '+esc(s.grammar_concepts.join('; '));const errs=(s.important_errors&&s.important_errors.length)?s.important_errors:(s.important_mistakes||[]);if(errs.length)h+='<br><b>'+Lx('vl.s_errors')+'</b><br>'+li(errs);if((c.recurring_errors||[]).length)h+='<br><b>'+Lx('vl.s_recurring')+'</b> '+esc(c.recurring_errors.join('; '));if(c.self_corrections)h+='<br><b>'+Lx('vl.s_selfcorr')+'</b> '+esc(Lx('vl.times',{n:c.self_corrections}));if((c.new_mastery_evidence||[]).length)h+='<br><b>'+Lx('vl.s_mastery')+'</b> '+esc(c.new_mastery_evidence.join('; '));if(s.did_well)h+='<br><b>'+Lx('vl.s_well')+'</b> '+esc(s.did_well);const weak=s.remaining_weaknesses||s.needs_practice;if(weak)h+='<br><b>'+Lx('vl.s_weak')+'</b> '+esc(weak);const next=s.recommended_next_objective||s.next_objective;if(next)h+='<br><b>'+Lx('vl.s_next')+'</b> '+esc(next)}else{const m=(d?.mistakes||[]).map(x=>'• '+esc(x.wrong)+' → <b>'+esc(x.correct)+'</b>').join('<br>');const v=(d?.vocabulary||[]).map(esc).join(', ');h='<b>'+Lx('vl.s_ended')+'</b>'+(m?'<br><br><b>'+Lx('vl.s_fixed')+'</b><br>'+m:'')+(v?'<br><b>'+Lx('vl.s_words')+'</b> '+v:'')+'<br><span class="notice">'+Lx('vl.s_no_recap')+'</span>'}if(info){const sv=info.saved||{};if(info.recorded===false)h+='<br><br>'+Lx('vl.s_not_sent');else if(sv.summary)h+='<br><br>'+Lx('vl.s_saved');else if(sv.ok)h+='<br><br>'+Lx('vl.s_saved_n',{n:sv.ok});if(sv.failed)h+='<br>'+Lx('vl.s_failed_n',{n:sv.failed})}return h}
+function showSummary(s,d,info){const p=$('summary');p.innerHTML='<div class="summary">'+summaryHtml(s,d,info)+'</div>';if(!summaryShown){clearPlaceholder(transcript);const n=document.createElement('div');n.className='notice';n.textContent=Lx('vl.summary_ready');transcript.appendChild(n);transcript.scrollTop=transcript.scrollHeight}summaryShown=true;showTab('summary')}
+function analysisText(a){if(!a)return'';const st=a.status;if(st==='queued'||st==='running')return Lx('vl.an_running');if(st==='done'){const r=a.result||{};const parts=[];if(r.mistakes)parts.push(Lx('vl.n_mistakes',{n:r.mistakes}));if(r.vocabulary)parts.push(Lx('vl.n_vocab',{n:r.vocabulary}));if(r.learning_events)parts.push(Lx('vl.n_evidence',{n:r.learning_events}));if(r.skills)parts.push(Lx('vl.n_skills',{n:r.skills}));if(parts.length)return Lx(r.summary?'vl.an_added_summary':'vl.an_added',{items:parts.join(', ')});return r.summary?Lx('vl.an_summary'):Lx('vl.an_nothing')}if(st==='failed'&&a.reason==='quota')return Lx('vl.an_quota');if(st==='error')return Lx('vl.an_retry');if(st==='failed')return Lx('vl.an_failed');if(st==='timeout')return Lx('vl.an_timeout');return''}
+function showAnalysis(a){const t=analysisText(a);if(!t)return;const p=$('summary');let box=p.querySelector('.summary');if(!box){p.innerHTML='<div class="summary"><b>'+Lx('vl.s_ended')+'</b></div>';box=p.querySelector('.summary');if(!summaryShown){clearPlaceholder(transcript);const n=document.createElement('div');n.className='notice';n.textContent=Lx('vl.result_ready');transcript.appendChild(n);transcript.scrollTop=transcript.scrollHeight}summaryShown=true;showTab('summary')}let el=$('analysisLine');if(!el){el=document.createElement('div');el.id='analysisLine';el.className='analysis';box.appendChild(el)}el.textContent=t}
+function onAnalysis(a){if(a&&a.status==='done'&&a.session&&a.session.summary&&a.session.source==='analysis')showSummary(Object.assign({},a.session.summary,{learner_message_vi:Lx('vl.auto_summary')}),null,lastEndInfo);showAnalysis(a);const r=a&&a.status==='done'&&a.result;const n=r?(r.mistakes||0)+(r.vocabulary||0)+(r.learning_events||0)+(r.skills||0):0;if(n){const el=$('saved');el.textContent=Lx('vl.an_saved_more',{n});el.className='saved'}}
+function onTool(name,args,result){if(!result||!result.saved)return;if(name==='log_mistake'&&!result.duplicate){fixes.unshift('✏️ '+esc(args.learner_said)+' → <b>'+esc(args.corrected)+'</b>'+(result.is_recurring?'<br><small>'+esc(Lx('vl.recurring_n',{n:result.occurrences}))+'</small>':'')+(args.explanation?'<br><small>'+esc(args.explanation)+'</small>':''));renderList('fixes',fixes,'')}
+else if(name==='record_vocab_usage'){(args.items||[]).forEach(it=>{const w=it&&(it.word||it.chunk);if(w&&(!it.usage||it.usage==='taught')&&!words.some(x=>x.w===w))words.push({w,h:'📘 <b>'+esc(w)+'</b>'+(it.meaning_vi?' — '+esc(it.meaning_vi):'')+(it.example?'<br><small>'+esc(it.example)+'</small>':'')})});renderList('words',words.map(x=>x.h),'')}
+else if(name==='record_learning_event'&&result.mastered){fixes.unshift(Lx('vl.mastered')+' <b>'+esc(result.label||result.key)+'</b>');renderList('fixes',fixes,'')}
+else if(name==='set_learning_level'&&result.level){sayNotice(Lx('vl.new_level',{level:result.level}))}counters()}
+function stopIntegratedTranslation(){if(!transcriber)return;const old=transcriber;transcriber=null;if(client&&client.setAudioTap)client.setAudioTap(null);$('translateToggle').textContent=Lx('vl.btn_sub_on');old.stop().then(()=>old.save(APP_SESSION,'teacher')).then(d=>sayNotice(Lx('vl.tr_saved',{n:d.saved||0}))).catch(e=>sayNotice(Lx('vl.tr_save_fail')+' '+errText(e),true));}
+async function toggleIntegratedTranslation(){const X=window.LiveTranscriber&&LiveTranscriber._internals,sup=X?X.supportCode():'vi',isVi=t=>!!(X&&X.looksSupport(t||'',sup));if(transcriber){stopIntegratedTranslation();return}if(!client||!client.active||stateNow!=='live'){sayNotice(Lx('vl.need_start'),true);return}if(!window.LiveTranscriber){sayNotice(Lx('vl.no_translator'),true);return}try{const cfgRes=await fetch('/api/vip/translator/config',{headers:{'X-App-Session':APP_SESSION}});const cfg=await cfgRes.json();if(!cfgRes.ok||!cfg.ok)throw new Error(cfg.message||Lx('vl.no_tr_config'));if(sup!=='vi')$('translationFlag').textContent=(window.AppI18n.info(sup)||{}).native||sup;transcriber=new LiveTranscriber({models:cfg.models,getKeys:()=>liveKeys,on:{partial:t=>{if(!t)return;$(isVi(t)?'translationVi':'translationEn').textContent=t},source:t=>{$(isVi(t)?'translationVi':'translationEn').textContent=t},translated:x=>{const v=x.source_language!=='en';$('translationEn').textContent=v?x.translation:x.source;$('translationVi').textContent=v?x.source:x.translation;$('translationBox').style.display='block'},draft:x=>{const v=x.source_language!=='en';$('translationEn').textContent=v?x.translation+' …':x.source;$('translationVi').textContent=v?x.source:x.translation+' …';$('translationBox').style.display='block'},postcheck:x=>sayNotice(Lx('vl.postcheck')),postcheckError:e=>sayNotice(Lx('vl.postcheck_err')+' '+errText(e),true),error:e=>sayNotice(Lx('vl.tr_err')+' '+errText(e),true)}});await transcriber.startFromFrames();client.setAudioTap(pcm=>transcriber&&transcriber.sendPcm(pcm));$('translateToggle').textContent=Lx('vl.btn_sub_off');$('translationBox').style.display='block';sayNotice(Lx('vl.sub_on'))}catch(e){transcriber=null;sayNotice(errText(e),true)}}
+$('translateToggle').onclick=toggleIntegratedTranslation;
+async function startSession(focus){if(client&&client.active)return;if(!window.LiveTeacherClient){sayNotice(Lx('vl.no_live'),true);return}
+try{if(navigator.permissions&&navigator.permissions.query){const p=await navigator.permissions.query({name:'microphone'});if(p.state==='denied'){sayNotice(Lx('vl.mic_blocked'),true);return}}}catch(e){}
+start.disabled=true;review.disabled=true;summaryShown=false;fixes=[];words=[];turns=0;userBubble=null;aiBubble=null;speakingNow=false;pausedNow=false;
+transcript.innerHTML='<div class="notice">'+Lx('vl.ph_transcript')+'</div>';renderList('fixes',[],Lx('vl.ph_fixes'));renderList('words',[],Lx('vl.ph_words'));$('summary').innerHTML='<div class="notice">'+Lx('vl.ph_summary')+'</div>';showTab('transcript');counters();savedLabel(null);
+sayNotice(Lx(focus==='review'?'vl.opening_review':'vl.opening'));
+client=new LiveTeacherClient({channel:'voice_live',focus:focus||'',liveLevel:()=>window.LiveLevel?LiveLevel.get():'',getInitData:()=>APP_SESSION,getKeys:()=>liveKeys,on:{
+status:(state,text)=>{buttons(state);setStatus(STATE_LABEL[state]?Lx(STATE_LABEL[state]):state);if(text)sayNotice(text);if(state==='live'&&!startedAt){startedAt=Date.now();$('stats').classList.remove('hide');timer=setInterval(tick,1000)}if(state==='ended'){clearInterval(timer);timer=null;stopIntegratedTranslation()}$('translateToggle').classList.toggle('hide',state!=='live')},
+ready:(learner,f)=>{const box=$('focus');const parts=[];if(f==='review')parts.push(Lx('vl.review_intro'));if(learner&&learner.next_focus_vi)parts.push(Lx('vl.today_focus')+' '+esc(learner.next_focus_vi));if(learner&&(learner.due_reviews||learner.recurring_mistakes))parts.push('📌 '+(learner.recurring_mistakes?esc(Lx('vl.n_recurring',{n:learner.recurring_mistakes}))+' · ':'')+esc(Lx('vl.n_due',{n:learner.due_reviews||0})));box.innerHTML=parts.join('<br>');box.classList.toggle('show',parts.length>0)},
+userText:t=>{userBubble=setBubble(userBubble,'you',t)},
+teacherText:t=>{aiBubble=setBubble(aiBubble,'ai',t)},
+turn:({user})=>{if(user){turns++;counters()}userBubble=null;aiBubble=null},
+speaking:on=>{speakingNow=on;orb.classList.toggle('speaking',on);phase()},
+level:v=>{const m=$('meter');m.classList.toggle('on',stateNow==='live'&&!pausedNow);$('meterFill').style.width=Math.round(Math.min(1,v)*100)+'%'},
+paused:on=>{pausedNow=on;pauseBtn.textContent=Lx(on?'vl.btn_resume':'vl.btn_pause');orb.classList.toggle('paused',on);phase()},
+saved:(name,ok,c)=>savedLabel(c),
+tool:onTool,
+summary:s=>showSummary(s,null,null),
+notice:t=>sayNotice(t,true),
+error:e=>{let msg=errText(e);if(e&&e.mic)msg+=' – '+Lx('vl.allow_mic');sayNotice(msg,true);setStatus(Lx('vl.st_error'))},
+ended:info=>{lastEndInfo=info;buttons('ended');startedAt=0;const sess=info&&info.session;const s=(info&&info.summary)||(sess&&sess.summary);if(s)showSummary(s,null,info);else if(sess&&sess.digest&&((sess.digest.mistakes||[]).length||(sess.digest.vocabulary||[]).length))showSummary(null,sess.digest,info);else if(info&&info.saved&&(info.saved.ok||info.saved.failed)){showSummary(null,{},info)}if(info&&info.saved)savedLabel(info.saved);if(info&&info.analysis==='queued')showAnalysis({status:'queued'})},
+analysis:onAnalysis
+}});
+try{await client.start()}catch(e){if(client&&client.active)client.stop('error');buttons('ended');sayNotice(e?errText(e):Lx('vl.cant_start'),true)}}
+let unlocking=false;
+async function unlockAndStart(focus){if(unlocking||(client&&client.active))return;unlocking=true;start.disabled=true;review.disabled=true;let ok=false;try{const S=window.AppWebView&&AppWebView.session;ok=S&&S.ensure?await S.ensure('voice'):true}finally{unlocking=false;buttons(stateNow)}if(ok)startSession(focus)}
+start.onclick=()=>unlockAndStart('');
+review.onclick=()=>unlockAndStart('review');
+pauseBtn.onclick=()=>{if(!client)return;if(client.paused)client.resumeMic();else client.pause()};
+stop.onclick=()=>{if(client&&client.active)client.end()};
+window.addEventListener('pagehide',()=>{if(client&&client.active)client.stop('pagehide')});
+function applyLang(){window.AppI18n.apply(document);buttons(stateNow);counters();renderQuota();setStatus(Lx('vl.st_ready'))}
+addEventListener('app-lang',()=>{if(!isBusy())applyLang()});
+applyLang();
+</script>
+</body>
+</html>

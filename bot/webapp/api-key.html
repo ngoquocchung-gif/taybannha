@@ -1,0 +1,176 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>__APP_NAME__ · API Key</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f4f7fb;color:#172033;margin:0}
+main.kp{max-width:720px;margin:auto;padding:14px 14px 28px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 4px 18px #0001}
+h1{margin:0;font-size:21px}h2{margin:0 0 4px;font-size:18px}
+.muted{color:#64748b;font-size:14px;line-height:1.5}
+button{border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:15.5px}
+.primary{background:#9d2449;color:#fff}.danger{background:#ffe8e8;color:#b42318}.back{background:#edf2f7}
+.wide{display:block;width:100%;margin-top:10px}
+.hero{display:flex;gap:14px;align-items:center}
+.hero .ico{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--c-warning-soft,#fff5e1)}
+.hero.ok .ico{background:var(--c-success-soft,#e8f6ed)}
+.hero .tx{flex:1;min-width:0}.hero small{display:block;margin-top:2px}
+.flow{list-style:none;margin:12px 0 0;padding:0}
+.flow li{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--c-border,#e2e8f0)}
+.flow li:first-child{border-top:0;padding-top:4px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--c-primary-soft,#fdeef3);color:var(--c-primary,#9d2449)}
+.flow li.done .num{background:var(--c-success-fill,#16a34a);color:#fff}
+.flow li.now .num{background:var(--c-primary-fill,#9d2449);color:#fff;box-shadow:0 0 0 5px var(--c-primary-soft,#fdeef3)}
+.flow .bd{flex:1;min-width:0}.flow b{font-size:16px;display:block}
+.flow .muted{margin-top:3px}
+kbd{font-family:inherit;font-weight:700;font-size:13.5px;padding:1px 7px;border-radius:7px;background:var(--c-surface-2,#eef1f6);border:1px solid var(--c-border,#d6dce6);white-space:nowrap}
+.mock{margin-top:10px;border:1px solid var(--c-border,#e2e8f0);border-radius:12px;overflow:hidden;font-size:13px}
+.mock .mbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--c-surface-2,#f1f4f7)}
+.mock .cta{background:#1a73e8;color:#fff;border-radius:999px;padding:4px 10px;font-weight:700;white-space:nowrap}
+.mock .row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px}
+.mock code{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock .cp{flex:none;font-size:16px;border:2px solid #f59e0b;border-radius:8px;padding:0 6px}
+#keys{display:block;width:100%;box-sizing:border-box;margin-top:10px;border:1.5px solid #d6dce6;border-radius:12px;padding:12px;font-size:16px}
+.pulse{animation:pulse 1.2s ease-in-out 3}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(79,70,229,.25)}}
+.res{margin-top:10px;padding:12px;border-radius:12px;font-size:15px;line-height:1.5;white-space:pre-wrap}
+.res.ok{background:var(--c-success-soft,#e8f6ed)}.res.no{background:var(--c-danger-soft,#fdeceb)}.res.wait{background:var(--c-surface-2,#f1f4f7)}
+.res.hint{background:var(--c-warning-soft,#fff5e1)}
+.key{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:12px;margin-top:8px}
+.key .kt{flex:1;min-width:0}.key code{font-size:14px}.key small{display:block;font-size:13px;line-height:1.4}
+.key button{padding:7px 12px;min-height:38px;font-size:14px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+.row2 button{margin:0}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;padding:6px 0}
+details li{margin:6px 0;line-height:1.5}
+.tipbox{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--c-primary-soft,#fdeef3);border:1px solid var(--c-primary-line,#c7d2fe);font-size:14px;line-height:1.55}
+.tipbox b{display:block;font-size:15px;margin-bottom:2px}
+.kbar{margin-top:12px}.kbar .kb-top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+.kbar .kb-top b{font-size:15px}
+[hidden]{display:none!important}
+</style></head><body><main class="kp">
+
+<section class="card"><div class="hero" id="hero"><span class="ico" id="heroIco">🔑</span><div class="tx"><h1 id="heroTitle">API key</h1><small class="muted" id="heroSub"></small></div></div>
+  <div class="kbar" aria-live="polite"><div class="kb-top"><b id="kbCount"></b></div></div></section>
+
+<section class="card" id="stepsCard">
+  <h2 id="stepsTitle"></h2>
+  <div class="muted" id="stepsSub"></div>
+  <div class="tipbox" id="multiTip"><b data-i18n="ak.tip_title">💡 Gợi ý: thêm key của nhiều Gmail</b>
+    <div data-i18n="app.key_sheet.goi_y_nhieu_key">Một key là đã dùng được. Nếu bạn còn tài khoản Gmail khác, nên thêm key của các tài khoản đó để AI ít phải chờ hơn.</div></div>
+  <ol class="flow">
+    <li id="st1" class="now"><span class="num">1</span><div class="bd"><div data-i18n-html="app.key_sheet.mo_trang_lay_key_cua_google"><b>Mở trang lấy key của Google</b></div>
+      <div class="muted" id="signIn"></div>
+      <button class="primary wide" id="openStudio">🌐 <span data-i18n="app.key_sheet.mo_google_ai_studio">Mở Google AI Studio</span></button></div></li>
+    <li id="st2"><span class="num">2</span><div class="bd"><div data-i18n-html="app.key_sheet.tao_key_va_sao_chep"><b>Tạo key và sao chép</b></div>
+      <div class="muted" data-i18n-html="app.key_sheet.bam_create_api_key_da_co">Bấm <kbd>Create API key</kbd> (nếu đã có sẵn key thì dùng luôn), rồi bấm nút sao chép ⧉ cạnh key.</div>
+      <div class="mock" aria-hidden="true" dir="ltr"><div class="mbar"><b>API Keys</b><span class="cta">Create API key</span></div><div class="row"><code>AIzaSyB•••••••••••••••••••</code><span class="cp">⧉</span></div></div></div></li>
+    <li id="st3"><span class="num">3</span><div class="bd"><div data-i18n-html="app.key_sheet.quay_lai_day_va_dan"><b>Quay lại đây và dán</b></div>
+      <div class="muted" data-i18n="ak.back_here">Bấm nút ◀ Quay lại của điện thoại để về app. Trang này vẫn mở sẵn, bạn chỉ cần bấm:</div>
+      <button class="primary wide" id="paste" data-i18n="app.key_sheet.dan_key_vua_sao_chep">📋 Dán key vừa sao chép</button>
+      <input id="keys" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-attr="placeholder:app.key_sheet.hoac_cham_giu_o_nay_dan">
+      <button class="back wide" id="add" data-i18n="app.key_sheet.luu_key">Lưu key</button>
+      <div id="status" class="res" hidden></div></div></li>
+  </ol>
+  <details><summary data-i18n-html="app.key_sheet.gap_kho_khan"><b>Gặp khó khăn?</b></summary><ul class="muted">
+    <li data-i18n-html="app.key_sheet.khong_thay_nut_create_api_key"><b>Không thấy nút Create API key:</b> trên điện thoại bấm ☰ ở góc trên, chọn <kbd>Get API key</kbd>.</li>
+    <li data-i18n-html="app.key_sheet.bao_khong_co_quyen_ban_dang"><b>Báo không có quyền:</b> bạn đang dùng Gmail của trường/công ty. Đăng nhập Gmail cá nhân.</li>
+    <li data-i18n-html="app.key_sheet.google_yeu_cau_tu_18_tuoi"><b>Google yêu cầu từ 18 tuổi trở lên</b> mới tạo được key.</li>
+    <li data-i18n-html="app.key_sheet.key_bat_dau_bang_aiza_hoac"><b>Key bắt đầu bằng AIza… hoặc AQ.</b> đều dùng được. Dán cả chuỗi, không thiếu ký tự.</li>
+  </ul><button class="back wide" id="fullGuide" data-i18n="app.key_sheet.xem_huong_dan_chi_tiet_co">📖 Xem hướng dẫn chi tiết có hình</button></details>
+</section>
+
+<section class="card" id="listCard">
+  <h2 data-i18n="app.key_sheet.key_dang_luu_tren_may">Key đang lưu trên máy</h2>
+  <div class="muted" data-i18n="app.key_sheet.key_chi_nam_tren_dien_thoai">Key chỉ nằm trên điện thoại này và được gửi thẳng tới Google.</div>
+  <div id="keyList"></div>
+  <div id="listStatus" class="res" hidden></div>
+  <div class="row2"><button class="back" id="check" data-i18n="app.key_sheet.kiem_tra_key">🩺 Kiểm tra key</button><button class="back" id="more" data-i18n="ak.add_other">➕ Thêm key từ Gmail khác</button></div>
+  <button class="danger wide" id="clear" data-i18n="ak.clear_all">🗑️ Xóa tất cả key</button>
+</section>
+
+<button class="primary wide" id="back">Xong</button>
+</main><script>
+const tg=window.AppWebView;if(tg){tg.ready();tg.expand()}
+const $=id=>document.getElementById(id);
+const Lx=(k,v)=>window.AppI18n.t(k,v),Kx=(k,v)=>Lx('app.key_sheet.'+k,v);
+const AISTUDIO='https://aistudio.google.com/apikey';
+const KEY_RE=/(AIza[0-9A-Za-z_\-]{30,}|AQ\.[0-9A-Za-z_\-.]{20,})/g;
+let keys=[];try{const x=JSON.parse(localStorage.getItem('vz_gemini_keys')||'[]');if(Array.isArray(x))keys=[...new Set(x.map(v=>String(v).trim()).filter(Boolean))]}catch(e){}
+const verdicts={};
+function mask(k){k=String(k);return (k.length>10?k.slice(0,4)+'…'+k.slice(-4):'••••').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
+function plain(k){k=String(k);return k.length>10?k.slice(0,4)+'…'+k.slice(-4):'••••'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
+function save(){localStorage.setItem('vz_gemini_keys',JSON.stringify(keys));render()}
+function status(cls,text){const inSteps=!$('stepsCard').hidden;['status','listStatus'].forEach(id=>{const s=$(id);const on=!!text&&(id==='status')===inSteps;s.hidden=!on;s.className='res '+cls;s.textContent=on?text:''})}
+function step(n){[1,2,3].forEach(i=>{const li=$('st'+i);li.classList.toggle('now',i===n);li.classList.toggle('done',i<n)})}
+function render(){
+  const n=keys.length;
+  $('hero').classList.toggle('ok',n>0);$('heroIco').textContent=n?'✅':'🔑';
+  $('heroTitle').textContent=n?Kx('da_co_api_key',{n}):Kx('chua_co_api_key');
+  $('heroSub').textContent=Kx(n?'gia_su_ai_da_chay_duoc':'lam_theo_3_buoc_duoi_day');
+  $('signIn').innerHTML=Kx('dang_nhap_gmail_ca_nhan_lan',{khac_voi_cac_key_da_nap:''});
+  $('stepsTitle').textContent=n?Kx('them_key_thu_3_buoc',{n:n+1}):Kx('lay_api_key_3_buoc_khoang');
+  $('stepsSub').textContent=Lx(n?'ak.other_gmail':'ak.repeat');
+  $('listCard').hidden=!n;
+  $('kbCount').innerHTML=Kx('da_nap_key',{n});
+  $('keyList').innerHTML=keys.map((k,i)=>{const v=verdicts[k];return '<div class="key"><span class="kt"><code dir="ltr">🔑 '+(i+1)+'. '+mask(k)+'</code>'+(v?'<small>'+esc(v)+'</small>':'')+'</span><button class="back" data-i="'+i+'">'+esc(Kx('xoa'))+'</button></div>'}).join('');
+  document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const k=keys[Number(b.dataset.i)];const go=()=>{keys=keys.filter(x=>x!==k);save()};if(tg&&tg.showConfirm)tg.showConfirm(Lx('ak.del_one',{k:plain(k)}),ok=>{if(ok)go()});else go()});
+}
+function extract(text){const t=String(text||'').replace(/\s+/g,' ');const m=t.match(KEY_RE);if(m)return [...new Set(m)];return t.split(/[ ,;]+/).map(x=>x.trim().replace(/^["'`]+|["'`]+$/g,'')).filter(x=>x.length>=30&&/^[0-9A-Za-z_\-.]+$/.test(x))}
+async function check(k){
+  if(navigator.onLine===false)return {ok:null,msg:Lx('ak.offline_check')};
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+  try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':k},signal:c.signal});
+    if(r.ok)return {ok:true,msg:Kx('dung_duoc')};
+    const body=await r.text().catch(()=>'');const fe=(tg&&tg.friendlyError)?tg.friendlyError(r.status,body):'';
+    if(r.status===429||r.status>=500)return {ok:null,msg:'⚠️ '+(fe||Lx('ak.busy_http'))};
+    return {ok:false,msg:'❌ '+(fe||Lx('ak.invalid_http'))};
+  }catch(e){return {ok:null,msg:'⚠️ '+((tg&&tg.friendlyError)?tg.friendlyError(0,''):Lx('ak.no_google'))}}finally{clearTimeout(t)}
+}
+let busy=false;
+async function addFrom(text){
+  if(busy)return;const found=extract(text);
+  if(!found.length){status('no',Kx('chua_thay_api_key_key_la'));return}
+  const fresh=found.filter(k=>!keys.includes(k));$('keys').value='';
+  if(!fresh.length){status('ok',Kx('key_nay_da_co_trong_app'));return}
+  busy=true;status('wait',Kx('dang_kiem_tra_key_voi_google'));
+  const res=await Promise.all(fresh.map(check));const added=[],bad=[];
+  fresh.forEach((k,i)=>{verdicts[k]=res[i].msg;if(res[i].ok===false)bad.push(plain(k)+': '+res[i].msg);else added.push(k)});
+  if(added.length){keys=[...keys.filter(k=>!added.includes(k)),...added];save();step(4)}
+  busy=false;
+  const nextTip='\n'+Kx('goi_y_them_key');
+  if(added.length&&!bad.length){const r0=res[fresh.indexOf(added[0])];status(r0.ok?'ok':'hint',(r0.ok?Kx('xong_key_dung_duoc_va_da'):Kx('da_luu_key_ban_van_co',{msg:r0.msg}))+nextTip);saved=true;paintBack();$('back').classList.add('pulse');if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred('success')}
+  else if(added.length)status('hint',Kx('da_luu_key_co_key_khong',{added:added.length,n:'\n'+bad.join('\n'),next_tip:nextTip}));
+  else status('no',Kx('key_chua_duoc_luu_sao_chep',{n:bad.join('\n')+'\n\n'}));
+}
+$('add').onclick=()=>addFrom($('keys').value);
+$('keys').addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData).getData('text');if(t){e.preventDefault();addFrom(t)}});
+$('keys').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addFrom($('keys').value)}});
+$('paste').onclick=async()=>{
+  try{if(!navigator.clipboard||!navigator.clipboard.readText)throw 0;const t=await navigator.clipboard.readText();if(!t||!t.trim())throw 0;addFrom(t)}
+  catch(_){status('hint',Kx('dien_thoai_chua_cho_doc_bo'));const i=$('keys');i.focus();i.classList.add('pulse');setTimeout(()=>i.classList.remove('pulse'),3600)}
+};
+$('openStudio').onclick=()=>{try{sessionStorage.setItem('kp_away','1')}catch(_){}step(2);if(tg&&tg.openLink)tg.openLink(AISTUDIO);else window.open(AISTUDIO,'_blank')};
+function cameBack(){let away=false;try{away=sessionStorage.getItem('kp_away')==='1'}catch(_){}if(!away||document.visibilityState==='hidden')return;try{sessionStorage.removeItem('kp_away')}catch(_){}
+  step(3);$('st3').scrollIntoView({behavior:'smooth',block:'center'});const p=$('paste');p.classList.add('pulse');setTimeout(()=>p.classList.remove('pulse'),3600);status('hint',Kx('da_sao_chep_key_bam_dan'))}
+document.addEventListener('visibilitychange',cameBack);window.addEventListener('focus',()=>setTimeout(cameBack,150));
+$('more').onclick=()=>{step(1);$('stepsCard').scrollIntoView({behavior:'smooth',block:'start'})};
+$('fullGuide').onclick=()=>{try{parent.AppGuide('key')}catch(e){if(tg&&tg.openLink)tg.openLink(AISTUDIO)}};
+async function checkKeys(){
+  if(!keys.length)return;
+  if(navigator.onLine===false){status('no',Kx('ban_dang_offline_bat_wi_fi'));return}
+  $('check').disabled=true;$('check').textContent=Kx('dang_kiem_tra_key');
+  const r=await Promise.all(keys.map(check));keys.forEach((k,i)=>verdicts[k]=r[i].msg);render();
+  status(r.every(x=>x.ok)?'ok':'hint',keys.map((k,i)=>'🔑 '+(i+1)+'. '+plain(k)+': '+r[i].msg).join('\n'));
+  $('check').disabled=false;$('check').textContent=Kx('kiem_tra_key');
+}
+$('check').onclick=checkKeys;
+$('clear').onclick=()=>{const go=()=>{keys=[];save();step(1);status('','')};if(tg&&tg.showConfirm)tg.showConfirm(Kx('xoa_toan_bo_api_key_khoi'),ok=>{if(ok)go()});else go()};
+const BACKS={taobai:['/webapp/taobai',()=>Lx('ak.make_lesson')],'hoc-homnay':['/webapp/hoc-homnay',()=>Lx('app.usage_label.bai_hoc_ai')],vip:['/webapp/vip',()=>'VIP']};
+const qs=new URLSearchParams(location.search),rawBack=qs.get('back')||'';
+const fromName=(qs.get('from')||'').replace(/[\u0000-\u001f<>]/g,'').slice(0,40).trim();
+const backTo=BACKS[rawBack]||(/^\/webapp\/[\w\-./]+(\?[^#]*)?(#.*)?$/.test(rawBack)&&!/\.\.|api-key/.test(rawBack)?[rawBack,()=>fromName||Lx('ak.prev_page')]:null);
+let saved=false;
+function paintBack(){$('back').textContent=backTo?'◀️ '+Kx('quay_lai',{from:backTo[1]()}):Kx(saved?'xong_bat_dau_hoc':'xong')}
+$('back').onclick=()=>{if(backTo)location.href=backTo[0];else if(tg&&tg.back&&window.parent!==window)tg.back();else history.back()};
+const paint=()=>{window.AppI18n.apply(document);render();paintBack()};
+window.addEventListener('app-lang',paint);paint();
+</script></body></html>

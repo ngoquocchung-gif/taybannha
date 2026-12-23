@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xưởng tạo bài từng bước</title>
+<link rel="stylesheet" href="/webapp/lesson-view.css">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f4f7fb;margin:0;color:#172033}
+main{max-width:820px;margin:auto;padding:18px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 4px 18px #00000010}
+h1{font-size:23px;margin:0 0 8px}h2{font-size:18px;margin:0 0 10px}h3{font-size:16px;margin:16px 0 8px}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input,textarea{width:100%;box-sizing:border-box;border:1px solid #d6dce6;border-radius:12px;padding:12px;font-size:15px}
+button{border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;margin-top:12px;font-size:14px}
+button.primary{background:#1677ff;color:#fff;width:100%}button.secondary{background:#edf2f7;color:#172033}
+button.small{padding:8px 12px;margin-top:8px;margin-inline-end:6px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.muted{color:#64748b;font-size:13px;line-height:1.5}.status{white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
+.progress{height:8px;background:#e7edf5;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:#1677ff;transition:.3s}
+.danger{color:#b42318}.ok{color:#067647}.warn{color:#b54708}
+.note{font-size:12px;color:#64748b;line-height:1.45;margin-top:7px}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:none}.steps.show{display:block}
+.steps li{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid #eef2f7;font-size:14px;line-height:1.45}
+.steps li:first-child{border-top:0}.steps .ico{width:22px;flex:none;text-align:center}
+.steps .txt{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.steps li>.app-cfhelp{flex:1 0 100%;margin-block:4px 2px;margin-inline:30px 0}.steps .detail{display:block;font-size:12.5px;color:#64748b}
+.steps li.fail .detail{color:#b42318}.steps li.warn .detail{color:#b54708}.steps li.pending{color:#94a3b8}
+.lesson{display:none}.lesson.show{display:block}
+.hero{width:100%;display:block;border-radius:16px;margin:0 0 12px;max-height:520px;object-fit:cover}
+.heroBox{margin:0 0 16px}.heroEmpty{background:#f7f9fc;border:1px dashed #cbd5e1;border-radius:14px;padding:14px;font-size:13px;color:#64748b}
+.intro{background:#f7f9fc;border-radius:14px;padding:14px;line-height:1.6}
+.section{border-top:1px solid #e7edf5;padding-top:14px;margin-top:18px}
+.vocab{display:grid;gap:10px}.vocab-item,.situation{background:#f7f9fc;border-radius:12px;padding:12px;line-height:1.55}
+.situation{margin-bottom:10px}.word{font-weight:800;font-size:16px}.dialogue{margin-top:8px}.turn{padding:5px 0}.label{font-weight:700}
+.pill{display:inline-block;background:#eaf2ff;color:#175cd3;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;margin-bottom:8px}
+.audio-box{background:#f7f9fc;border-radius:14px;padding:14px;margin-top:12px}.audio-box h4{margin:12px 0 4px}
+.audio-box audio{width:100%;margin-top:8px}.audio-status{font-size:13px;color:#64748b}
+.guide{background:#fff8e7;border-radius:14px;padding:14px;line-height:1.6}
+.section.personal{border:1px solid rgba(85,214,190,.45);background:rgba(85,214,190,.06);border-radius:12px;padding:12px}
+.section.personal div{margin:4px 0;line-height:1.5}.section.personal ul{margin-block:4px 6px;margin-inline:18px 0;padding:0}
+.banner{background:#fff8e7;border:1px solid #fde3a7;border-radius:14px;padding:12px;margin-top:12px;font-size:14px;line-height:1.5;display:none}.banner.show{display:block}
+.lib-item{background:#f7f9fc;border-radius:12px;padding:12px;line-height:1.55;margin-bottom:9px}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1 data-i18n="hh.studio">🖼️ Xưởng tạo bài từng bước</h1>
+    <button class="app-xlink" type="button" data-app-open="/webapp/hoc-homnay?tab=mine" data-app-title="📚 Bài học AI" data-i18n-attr="data-app-title:hh.title"><span><span data-i18n="tb.xlink_title">📚 Mở Bài học AI</span><small data-i18n="tb.xlink_desc">Bài có sẵn, “Bài học của tôi” và cách tạo bài nhanh</small></span><span class="go">›</span></button>
+  </div>
+
+  <div class="card">
+    <label for="topic" data-i18n="hh.topic_label">Chủ đề (không bắt buộc)</label>
+    <input id="topic" maxlength="160" data-i18n-attr="placeholder:hh.topic_ph" placeholder="Ví dụ: check-in khách sạn, phỏng vấn xin việc...">
+    <div class="note" data-i18n="tb.topic_note">Để trống: AI tự chọn một chủ đề mới, phù hợp với trình độ và tiến độ học của bạn.</div>
+    <button class="primary" id="start" data-i18n="tb.start">🚀 Tạo bài mới + ảnh minh họa</button>
+    <div style="margin-top:14px" class="progress"><div class="bar" id="bar"></div></div>
+    <ol class="steps" id="steps"></ol>
+    <div id="status" class="status muted" style="margin-top:12px" data-i18n="tb.checking">Đang kiểm tra...</div>
+    <div id="actions"></div>
+    <div class="banner" id="resumeBanner"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="tb.library_title">📚 Bài đã tạo trong Xưởng</h2>
+    <div class="muted" id="libraryNote" data-i18n="tb.library_note">Bài học được lưu vĩnh viễn trên máy này, chỉ mất khi bạn tự xóa bài hoặc gỡ app.</div>
+    <div id="lessonLibrary" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card lesson" id="lessonCard"><div id="lessonContent"></div></div>
+</main>
+
+<script src="/webapp/vip-lesson-core.js"></script>
+<script src="/webapp/lesson-view.js"></script>
+<script src="community_lib.js"></script>
+<script>
+'use strict';
+const Core = window.VipLessonCore;
+const View = window.LessonView;
+const tg = window.AppWebView;const APP_SESSION=(window.AppWebView&&window.AppWebView.initData)||'app-local'; try { tg?.ready(); tg?.expand(); } catch (e) {}
+const $ = id => document.getElementById(id);
+const Lx = (k, v) => window.AppI18n.t(k, v);
+const statusEl = $('status'), bar = $('bar'), startBtn = $('start'), topicEl = $('topic'), actionsEl = $('actions');
+const LS_KEYS = 'vz_gemini_keys', LS_KEY_LEGACY = 'vz_gemini_key';
+const LS_LAST = 'vz_vip_last_job', LS_ACTIVE = 'vz_vip_active_job', LS_DRAFT = 'vz_vip_draft_';
+const geminiState = {};
+let busy = false, shownJob = '';
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+const shown = { lesson: null };
+
+const urlParams = new URLSearchParams(location.search);
+if (urlParams.get('topic')) topicEl.value = urlParams.get('topic').slice(0, 160);
+
+function esc(v) { return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function ls(fn, fallback) { try { return fn(); } catch (e) { return fallback; } }
+function setStatus(text, cls = 'muted') { statusEl.removeAttribute('data-i18n'); statusEl.className = 'status ' + cls; statusEl.textContent = text; }
+function log(...a) { try { console.log('[VIP TAOBAI]', ...a.map(x => Core.redact(typeof x === 'string' ? x : (x?.message || JSON.stringify(x))))); } catch (e) {} }
+
+function readKeys() {
+  const out = [];
+  const add = k => { k = String(k || '').trim(); if (k && !out.includes(k)) out.push(k); };
+  ls(() => { const saved = JSON.parse(localStorage.getItem(LS_KEYS) || '[]'); if (Array.isArray(saved)) saved.forEach(add); });
+  ls(() => add(localStorage.getItem(LS_KEY_LEGACY)));
+  return out;
+}
+
+const urls = {};
+function setUrl(slot, blob) { if (urls[slot]) { try { URL.revokeObjectURL(urls[slot]); } catch (e) {} delete urls[slot]; } if (blob instanceof Blob) urls[slot] = URL.createObjectURL(blob); return urls[slot] || ''; }
+
+function apiError(status, data, kind, message) { return { httpStatus: status, data: data || {}, kind: kind || '', message: message || (data && data.message) || ('HTTP ' + status) }; }
+async function apiFetch(path, options, timeoutMs) {
+  const init = APP_SESSION;
+  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(path, { ...options, headers: { ...(options.headers || {}), 'X-App-Session': init }, signal: controller.signal });
+  } catch (e) {
+    throw apiError(0, {}, e?.name === 'AbortError' ? 'timeout' : 'network', Lx('hh.err_server'));
+  } finally { clearTimeout(timer); }
+}
+const api = {
+  async post(path, body) {
+    const slow = path.endsWith('/image') || path.endsWith('/submit');
+    const r = await apiFetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }, slow ? 280000 : 45000);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw apiError(r.status, d);
+    return d;
+  },
+  async get(path) {
+    const r = await apiFetch(path, { method: 'GET' }, 45000);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw apiError(r.status, d);
+    return d;
+  },
+  async blob(path) {
+    const r = await apiFetch(path, { method: 'GET' }, 90000);
+    if (!r.ok) throw apiError(r.status, {}, '', Lx('tb.err_image'));
+    return await r.blob();
+  },
+};
+
+const VIP_DB_NAME = 'vozneli_lessons', VIP_DB_VERSION = 3;
+function openDb() {
+  return new Promise((resolve, reject) => {
+    let r, settled = false; try { r = indexedDB.open(VIP_DB_NAME, VIP_DB_VERSION); } catch (e) { reject(e); return; }
+    r.onupgradeneeded = () => { const db = r.result; if (!db.objectStoreNames.contains('audio')) db.createObjectStore('audio', { keyPath: 'jobId' }); if (!db.objectStoreNames.contains('lessons')) db.createObjectStore('lessons', { keyPath: 'jobId' }); };
+    r.onsuccess = () => { settled = true; const db = r.result; db.onversionchange = () => { try { db.close(); } catch (e) {} }; resolve(db); };
+    r.onerror = () => { settled = true; reject(r.error || new Error('IndexedDB error')); };
+    r.onblocked = () => { setTimeout(() => { if (!settled) reject(new Error('IndexedDB blocked')); }, 8000); };
+  });
+}
+async function idbUpdate(storeName, key, fn) {
+  const db = await openDb();
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, 'readwrite'), os = tx.objectStore(storeName); let out;
+      const g = os.get(key); g.onsuccess = () => { out = fn(g.result || null); os.put(out); };
+      tx.oncomplete = () => resolve(out); tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error || new Error('IndexedDB aborted'));
+    });
+  } finally { try { db.close(); } catch (e) {} }
+}
+async function idb(store, mode, fn) {
+  const db = await openDb();
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(store, mode); let out;
+      const req = fn(tx.objectStore(store));
+      if (req) req.onsuccess = () => { out = req.result; };
+      tx.oncomplete = () => resolve(out); tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error || new Error('IndexedDB aborted'));
+    });
+  } finally { try { db.close(); } catch (e) {} }
+}
+const store = {
+  async saveLesson(jobId, lesson, imageBlob) {
+    const old = await idb('lessons', 'readonly', s => s.get(jobId)).catch(() => null);
+    await idb('lessons', 'readwrite', s => s.put({ jobId, lesson, imageBlob: imageBlob || old?.imageBlob || null, createdAt: old?.createdAt || Date.now(), title: String(lesson?.title || 'English Lesson'), level: String(lesson?.level || '') }));
+    ls(() => localStorage.setItem(LS_LAST, jobId));
+    renderLibrary();
+  },
+  async saveAudio(jobId, kind, blob) {
+    const old = await idb('audio', 'readonly', s => s.get(jobId)).catch(() => null) || { jobId };
+    old[kind === 'vi' ? 'viBlob' : 'enBlob'] = blob; old.createdAt = Date.now();
+    await idb('audio', 'readwrite', s => s.put(old));
+  },
+  async saveLessonAudio(jobId, blob, meta) { await idbUpdate('audio', jobId, old => Object.assign(old || { jobId }, meta || {}, { jobId, audioBlob: blob, createdAt: Date.now() })); },
+  async saveLessonAudioMeta(jobId, meta) { await idbUpdate('audio', jobId, old => { return Object.assign(old || { jobId }, meta || {}, { jobId }); }); },
+  getLesson: jobId => idb('lessons', 'readonly', s => s.get(jobId)).catch(() => null),
+  getAudio: jobId => idb('audio', 'readonly', s => s.get(jobId)).catch(() => null),
+  allLessons: () => idb('lessons', 'readonly', s => s.getAll()).then(r => (r || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))).catch(() => []),
+  async remove(jobId) { await idb('lessons', 'readwrite', s => s.delete(jobId)).catch(() => {}); await idb('audio', 'readwrite', s => s.delete(jobId)).catch(() => {}); },
+};
+const drafts = {
+  get: jobId => ls(() => JSON.parse(localStorage.getItem(LS_DRAFT + jobId) || 'null'), null),
+  set: (jobId, value) => { localStorage.setItem(LS_DRAFT + jobId, JSON.stringify(value)); },
+  del: jobId => { ls(() => localStorage.removeItem(LS_DRAFT + jobId)); },
+};
+function forgetActive(jobId) { ls(() => { if (!jobId || localStorage.getItem(LS_ACTIVE) === jobId) localStorage.removeItem(LS_ACTIVE); }); }
+
+const ICON = { pending: '○', run: '⏳', ok: '✅', warn: '⚠️', fail: '❌', skip: '➖' };
+const PCT = { vip: 6, prepare: 12, generate: 20, validate: 60, image: 70, save: 82, audio: 88, sync: 95, done: 100 };
+function resetSteps() {
+  $('steps').innerHTML = Core.STEPS.map((s, i) => `<li id="step-${s.id}" class="pending"><span class="ico">${ICON.pending}</span><span class="txt">${i + 1}. <span data-i18n="hh.step_${s.id}">${esc(s.label)}</span><span class="detail"></span></span></li>`).join('');
+  $('steps').classList.add('show'); bar.style.width = '2%'; actionsEl.innerHTML = '';
+}
+const ui = {
+  step(id, state, text) {
+    const li = $('step-' + id); if (!li) return;
+    li.className = state; li.querySelector('.ico').textContent = ICON[state] || ICON.pending; li.querySelector('.detail').textContent = text || '';
+    const meta = Core.STEPS.find(s => s.id === id), n = Core.STEPS.indexOf(meta) + 1;
+    if (state === 'run') { bar.style.width = PCT[id] + '%'; setStatus(Lx('hh.step_status', { n, total: Core.STEPS.length, label: meta.label }) + (text ? ' — ' + text : '...')); }
+    if (state === 'ok' && id === 'done') bar.style.width = '100%';
+  },
+  lesson(jobId, lesson) { renderLesson(jobId, lesson, null); },
+  image(jobId, blob) { if (shownJob === jobId) showImage(blob); },
+  audio(jobId, kind, blob, error) { if (shownJob === jobId) showAudio(kind, blob, error); },
+  lessonAudio(jobId, p) { onLessonAudio(jobId, p); },
+};
+function action(label, fn, cls = 'secondary small') { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.onclick = fn; actionsEl.appendChild(b); return b; }
+
+function makeGemini(ctx) {
+  return Core.createGemini({ fetch: (u, o) => fetch(u, o), getKeys: readKeys, models: ctx?.models || [], ttsModels: ctx?.tts_models || [], ttsVoices: ctx?.tts_voices || [], ttsVoiceCatalog: ctx?.tts_voice_catalog || null, limits: ctx?.limits || {}, state: geminiState, log });
+}
+let serverConfig = null;
+async function geminiForRetry() {
+  if (!serverConfig) serverConfig = await api.get('/api/vip/lesson/config');
+  return makeGemini(serverConfig);
+}
+const deps = { api, ui, store, drafts, makeGemini, log, onJob(jobId, ctx) { ls(() => localStorage.setItem(LS_ACTIVE, jobId)); serverConfig = ctx; } };
+
+async function run(request) {
+  if (busy) return;
+  busy = true; startBtn.disabled = true; $('resumeBanner').classList.remove('show'); resetSteps();
+  let result = null;
+  try {
+    result = await Core.createLesson(deps, request);
+  } catch (e) {
+    console.error('[VIP TAOBAI]', e);
+    result = { ok: false, failedStep: 'unknown', error: Lx('hh.unexpected'), retry: 'resume', jobId: request.resumeJobId || '' };
+  } finally { busy = false; startBtn.disabled = false; }
+  afterRun(result, request);
+}
+function afterRun(result, request) {
+  actionsEl.innerHTML = '';
+  if (result.ok) {
+    forgetActive(result.jobId);
+    if (window.CommunityLib) store.getLesson(result.jobId).then(r => r && CommunityLib.offerLesson(result.jobId, r.lesson)).catch(() => {});
+    const extras = [];
+    if (result.image !== 'ok') extras.push(Lx('hh.part_image'));
+    const au = audioSummary(result.audio);
+    if (au.bad && !au.partial) extras.push(Lx('hh.part_audio'));
+    setStatus(extras.length ? Lx('hh.ok_missing', { parts: extras.join(', ') }) : Lx(au.partial ? 'hh.ok_partial' : 'hh.ok_all'), extras.length || au.partial ? 'warn' : 'ok');
+    if (result.image !== 'ok' && shownJob === result.jobId) showImage(null, result.imageError);
+    renderLibrary();
+    return;
+  }
+  bar.style.width = '0%';
+  const meta = Core.STEPS.find(s => s.id === result.failedStep), n = meta ? Core.STEPS.indexOf(meta) + 1 : 0;
+  const error = result.error || Lx('hh.fail_create');
+  setStatus((meta ? Lx('hh.fail_step', { n, total: Core.STEPS.length, label: meta.label, e: error }) : '❌ ' + error) + '\n\n' + Lx('hh.fail_safe'), 'danger');
+  if (result.code === 'no_key') action(Lx('hh.open_keys'), () => { if (window.AppWebView && window.AppWebView.openKeys && window.AppWebView.openKeys(Lx('inpage.common.xuong_tao_bai'))) return; location.href = '/webapp/api-key?back=taobai'; });
+  if (result.code === 'vip_required') { action(Lx('tb.vip_plans'), () => { location.href = '/webapp/vip'; }); forgetActive(result.jobId); return; }
+  if (result.retry === 'new') { forgetActive(result.jobId); action(Lx('hh.create_btn'), () => run({ topic: topicEl.value.trim(), requestId: Core.uid() })); return; }
+  if (result.retry === 'restart') action(Lx('hh.retry'), () => run(request));
+  else action(Lx('hh.retry_step'), () => run({ topic: request.topic || '', resumeJobId: result.jobId || request.resumeJobId || '', requestId: Core.uid() }));
+}
+startBtn.onclick = () => run({ topic: topicEl.value.trim(), requestId: Core.uid() });
+
+async function retryImage(jobId, lesson) {
+  window.LessonView.setImage(null, Lx('hh.img_making'), { working: true, retry: true });
+  try {
+    const blob = await Core.makeImage(deps, jobId, lesson, await geminiForRetry().catch(() => null), null);
+    await store.saveLesson(jobId, lesson, blob).catch(() => {});
+    if (shownJob === jobId) showImage(blob);
+  } catch (e) {
+    if (shownJob === jobId) showImage(null, Core.apiErrorVi(e, Lx('vc.what.image')));
+  }
+}
+
+const audioBusy = {};
+function quietDeps() { return { ...deps, ui: { ...ui, step() {} } }; }
+function showStoredAudio(jobId, rec) {
+  if (rec && rec.audioBlob) {
+    const failed = rec.lastTtsStatus && rec.lastTtsStatus !== 'ok';
+    View.setLessonAudio(setUrl('audio-main', rec.audioBlob), rec.audioTimeline || null, { canRetrySync: true, durationMs: rec.audioDurationMs || 0, note: failed ? Lx('hh.audio_failed', { e: rec.lastTtsError || Lx('hh.unknown_error') }) : '' });
+    return;
+  }
+  if (rec && (rec.viBlob || rec.enBlob)) {
+    for (const k of ['vi', 'en']) { const b = rec[k + 'Blob']; if (b) View.setAudio(k, setUrl('audio-' + k, b)); else View.setAudio(k, null, Lx('hh.no_audio_local'), { retry: true, legacy: true }); }
+    return;
+  }
+  const attempted = !!(rec && rec.ttsStatus);
+  View.setLessonAudio(null, null, { retry: true, fallbackSpeak: !attempted, note: attempted ? '⚠️ ' + (rec.ttsError || Lx('hh.prev_audio_failed')) + ' ' + Lx('hh.retry_audio_hint') : '' });
+}
+function onLessonAudio(jobId, p) {
+  if (shownJob !== jobId) return;
+  if (p.phase === 'tts') View.setLessonAudio(null, null, { working: true });
+  else if (p.phase === 'tts_done') View.setLessonAudio(setUrl('audio-main', p.blob), null, { syncing: true, durationMs: p.durationMs, note: p.saved ? '' : Lx('hh.audio_unsaved') });
+  else if (p.phase === 'done') View.setLessonAudio(urls['audio-main'] || '', p.timeline || null, { canRetrySync: true });
+  else if (p.phase === 'error' && p.stage === 'sync') View.setLessonAudio(urls['audio-main'] || '', null, { canRetrySync: true, note: '⚠️ ' + (p.message || Lx('hh.sync_failed')) });
+  else if (p.phase === 'error' && p.keptAudio) store.getAudio(jobId).then(rec => { if (shownJob === jobId) showStoredAudio(jobId, rec); });
+  else if (p.phase === 'error') View.setLessonAudio(null, null, { retry: true, note: Lx('hh.audio_failed', { e: p.message || Lx('hh.unknown_error') }) });
+}
+async function retryLessonAudio(jobId, lesson) {
+  if (audioBusy[jobId]) return; audioBusy[jobId] = true;
+  try {
+    let gemini; try { gemini = await geminiForRetry(); } catch (e) { View.audioNote('⚠️ ' + Core.apiErrorVi(e, Lx('vc.what.audio'))); return; }
+    if (!gemini.keys().length) { View.audioNote('⚠️ ' + Core.KIND_VI.no_key); return; }
+    View.setLessonAudio(null, null, { working: true });
+    await Core.makeLessonAudio(quietDeps(), jobId, lesson, gemini, { manual: true });
+  } finally { delete audioBusy[jobId]; }
+}
+async function retrySync(jobId, lesson) {
+  if (audioBusy[jobId]) return; audioBusy[jobId] = true;
+  try {
+    View.setLessonAudio(urls['audio-main'] || '', null, { syncing: true });
+    let gemini; try { gemini = await geminiForRetry(); } catch (e) { View.setLessonAudio(urls['audio-main'] || '', null, { canRetrySync: true, note: '⚠️ ' + Core.apiErrorVi(e, Lx('vc.what.timing')) }); return; }
+    if (!gemini.keys().length) { View.setLessonAudio(urls['audio-main'] || '', null, { canRetrySync: true, note: '⚠️ ' + Core.KIND_VI.no_key }); return; }
+    await Core.retimeLessonAudio(quietDeps(), jobId, lesson, gemini);
+  } finally { delete audioBusy[jobId]; }
+}
+function audioSummary(a) {
+  a = a || {};
+  if (a.main !== 'ok') return { bad: 'audio' };
+  if (a.alignment !== 'ok') return { bad: 'sync', partial: true };
+  return {};
+}
+
+function renderLesson(jobId, lesson, row) {
+  if (!lesson) return;
+  shownJob = jobId; shown.lesson = lesson;
+  setUrl('image', null); setUrl('audio-vi', null); setUrl('audio-en', null); setUrl('audio-main', null);
+  window.LessonView.render($('lessonContent'), lesson, { key: 'job:' + jobId, imageNote: Lx('hh.img_making'), onRetryImage: () => retryImage(jobId, lesson), onRetryLessonAudio: () => retryLessonAudio(jobId, lesson), onRetrySync: () => retrySync(jobId, lesson), audioRecord: () => store.getAudio(jobId) });
+  if (!row) View.setLessonAudio(null, null, { working: true, note: Lx('hh.audio_wait') });
+  $('lessonCard').classList.add('show');
+  ls(() => localStorage.setItem(LS_LAST, jobId));
+  if (row) showImage(row.imageBlob || null, row.imageBlob ? '' : Lx('hh.no_img'));
+  $('lessonCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function showImage(blob, error) {
+  if (blob) { window.LessonView.setImage(setUrl('image', blob)); return; }
+  setUrl('image', null);
+  window.LessonView.setImage(null, '⚠️ ' + (error || Lx('hh.img_failed')), { retry: true });
+}
+function showAudio(kind, blob, error, working) {
+  if (working) { window.LessonView.setAudio(kind, null, '⏳ ' + Lx('hh.step_audio'), { working: true, retry: true }); return; }
+  if (blob) { window.LessonView.setAudio(kind, setUrl('audio-' + kind, blob)); return; }
+  window.LessonView.setAudio(kind, null, error ? Lx('hh.audio_failed', { e: error }) : Lx('tb.no_audio_device'), { retry: true });
+}
+async function openLesson(jobId) {
+  const row = await store.getLesson(jobId);
+  if (!row) { setStatus(Lx('hh.not_found'), 'danger'); return; }
+  renderLesson(jobId, row.lesson, row);
+  showStoredAudio(jobId, await store.getAudio(jobId));
+  if (!busy) setStatus(Lx('tb.opened'), 'ok');
+}
+
+let serverJobs = [];
+async function renderLibrary() {
+  const box = $('lessonLibrary'); if (!box) return;
+  const local = await store.allLessons(), localIds = new Set(local.map(r => r.jobId));
+  const cloud = serverJobs.filter(j => j.has_lesson && !localIds.has(j.job_id));
+  if (!local.length && !cloud.length) { box.innerHTML = `<div class="note">${esc(Lx('tb.library_empty'))}</div>`; return; }
+  const fmt = ts => { try { return window.AppI18n.fmt.date(new Date(ts), { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return ''; } };
+  box.innerHTML = local.map(r => `<div class="lib-item"><div style="font-weight:800">${esc(r.title || 'English Lesson')}</div><div class="note">${esc(r.level || '')} · ${esc(fmt(r.createdAt))}</div><button type="button" class="secondary small" data-open="${esc(r.jobId)}">${esc(Lx('tb.replay'))}</button><button type="button" class="secondary small" data-del="${esc(r.jobId)}">${esc(Lx('hh.delete'))}</button></div>`).join('')
+    + cloud.map(j => `<div class="lib-item"><div style="font-weight:800">${esc(j.title || 'English Lesson')}</div><div class="note">${esc(j.level || '')} · ${esc(fmt((j.created_at || 0) * 1000))} · ${esc(Lx('tb.has_copy'))}</div><button type="button" class="secondary small" data-restore="${esc(j.job_id)}">${esc(Lx('tb.open_lesson'))}</button><button type="button" class="secondary small" data-del="${esc(j.job_id)}">${esc(Lx('hh.delete'))}</button></div>`).join('');
+  box.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openLesson(b.dataset.open));
+  box.querySelectorAll('[data-restore]').forEach(b => b.onclick = async () => { b.disabled = true; if (await restoreFromServer(b.dataset.restore)) openLesson(b.dataset.restore); else { b.disabled = false; setStatus(Lx('tb.restore_fail'), 'danger'); } });
+  box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = Lx('hh.delete_confirm'); setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = Lx('hh.delete'); } }, 4000); return; }
+    removeLesson(b.dataset.del);
+  });
+}
+async function removeLesson(jobId) {
+  await store.remove(jobId);
+  drafts.del(jobId);
+  api.post('/api/vip/lesson/delete', { job_id: jobId }).catch(() => {});
+  serverJobs = serverJobs.filter(j => j.job_id !== jobId);
+  ls(() => { if (localStorage.getItem(LS_LAST) === jobId) localStorage.removeItem(LS_LAST); });
+  if (shownJob === jobId) { View.stopAudio(); $('lessonCard').classList.remove('show'); $('lessonContent').innerHTML = ''; shownJob = ''; setUrl('image', null); setUrl('audio-vi', null); setUrl('audio-en', null); setUrl('audio-main', null); }
+  renderLibrary();
+}
+async function restoreFromServer(jobId) {
+  try {
+    const res = await api.get('/api/vip/lesson/result?job_id=' + encodeURIComponent(jobId));
+    if (!res.lesson) return false;
+    let blob = null;
+    if (res.image_url) blob = await api.blob(res.image_url).catch(() => null);
+    await store.saveLesson(jobId, res.lesson, blob);
+    return true;
+  } catch (e) { return false; }
+}
+function showResume(job, hasDraft) {
+  const el = $('resumeBanner');
+  const head = job.topic ? Lx('tb.resume_topic', { topic: esc(job.topic) }) : esc(Lx('tb.resume_head'));
+  el.innerHTML = `${head}<br>${esc(Lx(hasDraft ? 'tb.resume_saved' : 'tb.resume_choose'))}<div><button type="button" class="secondary small" id="resumeGo">${esc(Lx('tb.resume_go'))}</button><button type="button" class="secondary small" id="resumeSkip">${esc(Lx('tb.skip'))}</button></div>`;
+  el.classList.add('show');
+  $('resumeGo').onclick = () => { topicEl.value = job.topic || topicEl.value; run({ topic: job.topic || '', resumeJobId: job.job_id, requestId: Core.uid() }); };
+  $('resumeSkip').onclick = () => { forgetActive(job.job_id); drafts.del(job.job_id); el.classList.remove('show'); };
+}
+
+function applyLang() {
+  window.AppI18n.apply(document);
+  document.title = Lx('hh.studio').replace(/^[^\p{L}]+/u, '');
+}
+window.addEventListener('app-lang', () => { applyLang(); renderLibrary(); });
+
+(async function init() {
+  applyLang();
+  if (!Core) { setStatus(Lx('hh.err_source'), 'danger'); return; }
+  await renderLibrary();
+  const lastJob = ls(() => localStorage.getItem(LS_LAST), '') || '';
+  if (lastJob && await store.getLesson(lastJob)) await openLesson(lastJob);
+  setStatus(readKeys().length ? Lx('tb.ready') : Lx('hh.no_key_first'), readKeys().length ? 'muted' : 'warn');
+  if (!readKeys().length) action(Lx('hh.open_keys'), () => { if (window.AppWebView && window.AppWebView.openKeys && window.AppWebView.openKeys(Lx('inpage.common.xuong_tao_bai'))) return; location.href = '/webapp/api-key?back=taobai'; });
+  let data;
+  try { data = await api.get('/api/vip/lesson/jobs'); } catch (e) {
+    if (e.httpStatus === 403) { setStatus(Lx('tb.session_403'), 'warn'); actionsEl.innerHTML = ''; }
+    return;
+  }
+  serverJobs = data.jobs || [];
+  const local = new Set((await store.allLessons()).map(r => r.jobId));
+  const missing = serverJobs.filter(j => j.has_lesson && !local.has(j.job_id)).slice(0, 12);
+  for (const job of missing) await restoreFromServer(job.job_id);
+  await renderLibrary();
+  const active = ls(() => localStorage.getItem(LS_ACTIVE), '') || '';
+  const job = serverJobs.find(j => j.job_id === active);
+  if (active && !job) { forgetActive(active); drafts.del(active); }
+  if (job && job.has_lesson) {
+    forgetActive(active);
+    if (!busy && await store.getLesson(active)) { await openLesson(active); setStatus(Lx('tb.restored'), 'ok'); }
+  } else if (job && !busy) {
+    const draft = drafts.get(active);
+    if (draft && draft.lesson) run({ topic: job.topic || '', resumeJobId: active, requestId: Core.uid() });
+    else if (job.attempts < 5) showResume(job, false);
+    else forgetActive(active);
+  }
+})();
+</script>
+<script>document.querySelectorAll('[data-app-open]').forEach(b=>b.onclick=()=>{const u=b.dataset.appOpen;try{parent.AppHost.openWebApp(u,b.dataset.appTitle)}catch(e){location.href=u}});</script>
+</body>
+</html>

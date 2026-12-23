@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kiểm tra · __APP_NAME__</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="exam.css">
+<link rel="stylesheet" href="practice.css">
+</head>
+<body class="ex px" data-skill="quiz">
+<header class="ex-app">
+  <button class="ex-back" id="exBack" data-i18n-attr="aria-label:wp.back" hidden>‹</button>
+  <div class="ex-app-t"><b id="exTitle" data-i18n="qz.title">Kiểm tra</b><small id="exSub"></small></div>
+</header>
+<main id="exView" class="ex-view px-view" aria-live="polite"></main>
+<script src="exam_core.js"></script>
+<script src="practice_core.js"></script>
+<script src="learning_events.js"></script>
+<script src="quiz.js"></script>
+<script>(function () { const apply = () => { window.AppI18n.apply(document); document.title = window.AppI18n.t('qz.title') + ' · __APP_NAME__'; }; window.addEventListener('app-lang', apply); apply(); })();</script>
+</body>
+</html>
