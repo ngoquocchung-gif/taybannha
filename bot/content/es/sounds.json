@@ -1,0 +1,139 @@
+{
+ "sounds": [
+  {
+   "id": "vocales", "icon": "🅰️",
+   "title": {"vi": "Năm nguyên âm", "en": "Five vowels", "es": "Las cinco vocales"},
+   "tip": {"vi": "Tiếng Tây Ban Nha chỉ có năm nguyên âm: a, e, i, o, u. Mỗi âm ngắn, rõ và không đổi giữa chừng. Đừng kéo o thành “ô-u” hay e thành “ê-i”.", "en": "Spanish has just five vowels: a, e, i, o, u. Each one is short, clear and steady. Do not let o slide into “oh-oo” or e into “ay”.", "es": "El español solo tiene cinco vocales: a, e, i, o, u. Son cortas, claras y no cambian."},
+   "pairs": [
+    {"a": "peso", "b": "piso", "means": [{"vi": "cân nặng; đồng peso", "en": "weight; peso", "es": "lo que pesa algo; moneda"}, {"vi": "sàn, tầng", "en": "floor", "es": "suelo o planta"}]},
+    {"a": "mesa", "b": "misa", "means": [{"vi": "cái bàn", "en": "table", "es": "mueble para comer"}, {"vi": "thánh lễ", "en": "mass (church)", "es": "acto en la iglesia"}]},
+    {"a": "modo", "b": "mudo", "means": [{"vi": "cách, kiểu", "en": "way, manner", "es": "manera"}, {"vi": "câm, im lặng", "en": "mute, silent", "es": "que no habla"}]}
+   ],
+   "say": ["Hola, me llamo Ana.", "Mi hermano come uvas.", "Una mesa para dos."]
+  },
+  {
+   "id": "acento", "icon": "🔨",
+   "title": {"vi": "Trọng âm", "en": "Word stress", "es": "El acento"},
+   "tip": {"vi": "Một âm tiết trong từ được đọc mạnh hơn. Đổi chỗ mạnh có thể đổi nghĩa. Dấu sắc cho biết đọc mạnh ở đâu.", "en": "One syllable in each word is stronger. Moving it can change the meaning. The written accent shows you where it goes.", "es": "Una sílaba suena más fuerte. Si cambia de lugar, puede cambiar el significado. La tilde indica dónde va."},
+   "pairs": [
+    {"a": "público", "b": "publico", "means": [{"vi": "công chúng, công cộng", "en": "public, audience", "es": "la gente que mira"}, {"vi": "tôi đăng (bài)", "en": "I publish", "es": "yo, ahora"}]},
+    {"a": "publico", "b": "publicó", "means": [{"vi": "tôi đăng (bài)", "en": "I publish", "es": "yo, ahora"}, {"vi": "anh ấy, cô ấy đã đăng", "en": "he or she published", "es": "él o ella, antes"}]},
+    {"a": "hablo", "b": "habló", "means": [{"vi": "tôi nói", "en": "I speak", "es": "yo, ahora"}, {"vi": "anh ấy, cô ấy đã nói", "en": "he or she spoke", "es": "él o ella, antes"}]},
+    {"a": "papa", "b": "papá", "means": [{"vi": "khoai tây; giáo hoàng", "en": "potato; pope", "es": "patata; jefe de la Iglesia"}, {"vi": "bố", "en": "dad", "es": "padre"}]}
+   ],
+   "say": ["Hablo un poco de español.", "Mi papá habló con el médico.", "El público está aquí."]
+  },
+  {
+   "id": "r-rr", "icon": "🥁",
+   "title": {"vi": "r và rr", "en": "r and rr", "es": "r y rr"},
+   "tip": {"vi": "r giữa hai nguyên âm: đầu lưỡi chạm lợi trên một lần thật nhanh. rr, và r ở đầu từ: đầu lưỡi rung nhiều lần. Thả lỏng lưỡi và đẩy hơi đều.", "en": "r between vowels: the tip of the tongue taps once behind the top teeth. rr, and r at the start of a word: it taps several times. Relax the tongue and keep the air moving.", "es": "La r entre vocales es un toque rápido. La rr, y la r al principio de palabra, vibra varias veces."},
+   "pairs": [
+    {"a": "pero", "b": "perro", "means": [{"vi": "nhưng", "en": "but", "es": "sin embargo"}, {"vi": "con chó", "en": "dog", "es": "animal que ladra"}]},
+    {"a": "caro", "b": "carro", "means": [{"vi": "đắt", "en": "expensive", "es": "que cuesta mucho"}, {"vi": "xe hơi (Mexico); xe kéo (Tây Ban Nha)", "en": "car (Mexico); cart (Spain)", "es": "coche en México; carreta en España"}]},
+    {"a": "ahora", "b": "ahorra", "means": [{"vi": "bây giờ", "en": "now", "es": "en este momento"}, {"vi": "anh ấy, cô ấy tiết kiệm", "en": "he or she saves", "es": "guarda dinero"}]}
+   ],
+   "say": ["Quiero, pero es caro.", "El perro corre rápido.", "Ahora voy a Roma."]
+  },
+  {
+   "id": "j", "icon": "💨",
+   "title": {"vi": "j và g trước e, i", "en": "j, and g before e or i", "es": "j, y g ante e, i"},
+   "tip": {"vi": "Giống âm “kh” nhẹ: hơi đi qua cuống họng. Ở Mexico nghe nhẹ như “h”, ở Tây Ban Nha thường mạnh hơn. Cả hai đều đúng.", "en": "Like a strong “h” made at the back of the mouth. It is soft in Mexico and usually rougher in Spain. Both are right.", "es": "El aire pasa por la garganta. En México suena suave y en España suele sonar más fuerte. Las dos formas son correctas."},
+   "pairs": [
+    {"a": "jota", "b": "gota", "means": [{"vi": "chữ j", "en": "the letter j", "es": "la letra j"}, {"vi": "giọt", "en": "drop", "es": "un poco de agua"}]},
+    {"a": "paja", "b": "paga", "means": [{"vi": "rơm", "en": "straw", "es": "hierba seca"}, {"vi": "anh ấy, cô ấy trả tiền", "en": "he or she pays", "es": "da dinero"}]},
+    {"a": "bajo", "b": "vago", "means": [{"vi": "thấp", "en": "short, low", "es": "no alto"}, {"vi": "lười", "en": "lazy", "es": "que no quiere trabajar"}]}
+   ],
+   "say": ["Un jugo de naranja, por favor.", "Trabajo los jueves.", "Mi hija es muy joven."]
+  },
+  {
+   "id": "enye", "icon": "〰️",
+   "title": {"vi": "ñ", "en": "ñ", "es": "ñ"},
+   "tip": {"vi": "Gần như “nh” trong tiếng Việt: mặt lưỡi áp lên vòm miệng. ñ là một chữ cái riêng, không phải n có trang trí.", "en": "Close to “ny” in “canyon”: the flat of the tongue presses the roof of the mouth. ñ is its own letter, not a decorated n.", "es": "La parte ancha de la lengua toca el paladar. La ñ es otra letra, no una n con adorno."},
+   "pairs": [
+    {"a": "cana", "b": "caña", "means": [{"vi": "tóc bạc", "en": "grey hair", "es": "pelo blanco"}, {"vi": "cây mía; cốc bia nhỏ (Tây Ban Nha)", "en": "cane; small beer (Spain)", "es": "planta; cerveza pequeña en España"}]},
+    {"a": "sonar", "b": "soñar", "means": [{"vi": "kêu, reo", "en": "to ring, to sound", "es": "hacer ruido"}, {"vi": "mơ", "en": "to dream", "es": "ver cosas al dormir"}]},
+    {"a": "mono", "b": "moño", "means": [{"vi": "con khỉ", "en": "monkey", "es": "animal"}, {"vi": "búi tóc, cái nơ", "en": "bun, bow", "es": "peinado o lazo"}]}
+   ],
+   "say": ["Mañana es mi cumpleaños.", "La niña es pequeña.", "El año que viene voy a España."]
+  },
+  {
+   "id": "h", "icon": "🤫",
+   "title": {"vi": "h câm", "en": "Silent h", "es": "La h muda"},
+   "tip": {"vi": "Không đọc chữ h. “Hola” (xin chào) và “ola” (sóng) nghe giống hệt nhau. Chỉ “ch” mới có âm.", "en": "Never say the h. “Hola” (hello) and “ola” (wave) sound exactly the same. Only “ch” makes a sound.", "es": "La h no suena. “Hola” y “ola” suenan igual. Solo “ch” tiene sonido."},
+   "pairs": [
+    {"a": "hora", "b": "ahora", "means": [{"vi": "giờ", "en": "hour", "es": "sesenta minutos"}, {"vi": "bây giờ", "en": "now", "es": "en este momento"}]},
+    {"a": "hecho", "b": "echo", "means": [{"vi": "đã làm", "en": "done, made", "es": "participio de hacer"}, {"vi": "tôi rót, tôi bỏ vào", "en": "I pour, I throw", "es": "pongo, tiro"}], "same": true}
+   ],
+   "say": ["Hola, ¿qué hora es?", "Hoy hace calor.", "Mi hermano está en el hospital."]
+  },
+  {
+   "id": "enlace", "icon": "🔗",
+   "title": {"vi": "Nối âm", "en": "Linking words", "es": "Unir palabras"},
+   "tip": {"vi": "Khi từ trước kết thúc bằng phụ âm và từ sau bắt đầu bằng nguyên âm, đọc liền: “los amigos” nghe như “lo-sa-mi-gos”. Hai nguyên âm giống nhau thường nhập làm một.", "en": "When a word ends in a consonant and the next starts with a vowel, run them together: “los amigos” sounds like “lo-sa-mi-gos”. Two equal vowels often become one.", "es": "Si una palabra termina en consonante y la otra empieza en vocal, se unen: “los amigos” suena “lo-sa-mi-gos”."},
+   "pairs": [
+    {"a": "las alas", "b": "la sala", "means": [{"vi": "đôi cánh", "en": "the wings", "es": "sirven para volar"}, {"vi": "phòng khách", "en": "the living room", "es": "una habitación"}]},
+    {"a": "el ave", "b": "la llave", "means": [{"vi": "con chim", "en": "the bird", "es": "un animal"}, {"vi": "chìa khóa", "en": "the key", "es": "abre la puerta"}]}
+   ],
+   "say": ["Los amigos están aquí.", "Va a hablar con él.", "Es un hotel antiguo."]
+  },
+  {
+   "id": "ritmo", "icon": "🎵",
+   "title": {"vi": "Nhịp và tốc độ", "en": "Rhythm and speed", "es": "Ritmo y velocidad"},
+   "tip": {"vi": "Các âm tiết dài gần bằng nhau, từ mạnh chỉ nhỉnh hơn một chút. Nghe bản chậm trước, rồi nói theo bản thường. Lên giọng cuối câu hỏi có hoặc không.", "en": "Syllables are nearly the same length; stressed ones are only a little stronger. Hear it slowly first, then say it at normal speed. The voice rises at the end of a yes-or-no question.", "es": "Las sílabas duran casi lo mismo. Escucha primero lento y luego repite a velocidad normal."},
+   "pairs": [
+    {"a": "Está aquí.", "b": "¿Está aquí?", "means": [{"vi": "Nói cho biết: anh ấy ở đây", "en": "A statement: he is here", "es": "Una afirmación"}, {"vi": "Hỏi: anh ấy có ở đây không?", "en": "A question: is he here?", "es": "Una pregunta"}]}
+   ],
+   "say": ["¿Cómo estás?", "¿Me trae la cuenta, por favor?", "No lo sé, pero voy a preguntar."]
+  }
+ ],
+ "readings": [
+  {
+   "id": "nota", "icon": "📝",
+   "title": {"vi": "Lời nhắn trên cửa", "en": "A note on the door", "es": "Una nota en la puerta"},
+   "lines": [
+    {"es": "Hola, Marta:", "vi": "Chào Marta,", "en": "Hi Marta,"},
+    {"es": "Estoy en el mercado. Vuelvo a las cinco.", "vi": "Mình đang ở chợ. Năm giờ mình về.", "en": "I am at the market. I will be back at five."},
+    {"es": "La llave está en la mesa de la cocina.", "vi": "Chìa khóa ở trên bàn bếp.", "en": "The key is on the kitchen table."},
+    {"es": "Hay café y pan. Un abrazo, Luis.", "vi": "Có cà phê và bánh mì đấy. Thân mến, Luis.", "en": "There is coffee and bread. Hugs, Luis."}
+   ],
+   "questions": [
+    {"q": "¿Dónde está Luis?", "options": ["En el mercado", "En la cocina", "En casa de Marta"], "answer": 0},
+    {"q": "¿Dónde está la llave?", "options": ["En la puerta", "En la mesa", "En el mercado"], "answer": 1},
+    {"q": "¿A qué hora vuelve Luis?", "options": ["A las dos", "A las tres", "A las cinco"], "answer": 2}
+   ],
+   "write": {"task": {"vi": "Viết cho Luis một câu: nói cảm ơn hoặc hỏi thêm một điều.", "en": "Write Luis one sentence: say thank you or ask one thing.", "es": "Escribe una frase a Luis: da las gracias o pregunta algo."}, "model": "Gracias, Luis. ¿Compras leche, por favor?"}
+  },
+  {
+   "id": "horario", "icon": "🕘",
+   "title": {"vi": "Bảng giờ hiệu thuốc", "en": "Pharmacy hours", "es": "Horario de la farmacia"},
+   "lines": [
+    {"es": "Farmacia Central", "vi": "Hiệu thuốc Trung tâm", "en": "Central Pharmacy"},
+    {"es": "De lunes a viernes: de nueve de la mañana a ocho de la noche.", "vi": "Thứ hai đến thứ sáu: 9 giờ sáng đến 8 giờ tối.", "en": "Monday to Friday: nine in the morning to eight in the evening."},
+    {"es": "Sábados: de diez a dos.", "vi": "Thứ bảy: 10 giờ đến 2 giờ chiều.", "en": "Saturdays: ten to two."},
+    {"es": "Domingos: cerrado.", "vi": "Chủ nhật: đóng cửa.", "en": "Sundays: closed."}
+   ],
+   "questions": [
+    {"q": "¿A qué hora abre los lunes?", "options": ["A las ocho", "A las nueve", "A las diez"], "answer": 1},
+    {"q": "¿Está abierta el sábado a las cuatro de la tarde?", "options": ["Sí", "No"], "answer": 1},
+    {"q": "¿Qué día está cerrada?", "options": ["El lunes", "El sábado", "El domingo"], "answer": 2}
+   ],
+   "write": {"task": {"vi": "Nhắn cho bạn một câu: hôm nay hiệu thuốc mở lúc mấy giờ?", "en": "Text a friend one sentence: what time does the pharmacy open today?", "es": "Escribe a un amigo a qué hora abre hoy la farmacia."}, "model": "La farmacia abre a las nueve."}
+  },
+  {
+   "id": "familia", "icon": "👨‍👩‍👧",
+   "title": {"vi": "Gia đình của Carmen", "en": "Carmen’s family", "es": "La familia de Carmen"},
+   "lines": [
+    {"es": "Me llamo Carmen y tengo treinta años.", "vi": "Tôi là Carmen, ba mươi tuổi.", "en": "My name is Carmen and I am thirty."},
+    {"es": "Vivo con mi hermana Elena y un perro muy tranquilo.", "vi": "Tôi sống với em gái Elena và một chú chó rất hiền.", "en": "I live with my sister Elena and a very calm dog."},
+    {"es": "Elena es enfermera y trabaja por la noche.", "vi": "Elena là y tá và làm việc ban đêm.", "en": "Elena is a nurse and works at night."},
+    {"es": "Los domingos comemos con nuestros padres.", "vi": "Chủ nhật chúng tôi ăn cơm với bố mẹ.", "en": "On Sundays we eat with our parents."}
+   ],
+   "questions": [
+    {"q": "¿Con quién vive Carmen?", "options": ["Con sus padres", "Con su hermana", "Sola"], "answer": 1},
+    {"q": "¿Cuándo trabaja Elena?", "options": ["Por la noche", "Por la mañana", "Los domingos"], "answer": 0},
+    {"q": "¿Qué hacen los domingos?", "options": ["Trabajan", "Comen con sus padres", "Van al mercado"], "answer": 1}
+   ],
+   "write": {"task": {"vi": "Viết một câu về người bạn sống cùng, hoặc nói bạn sống một mình.", "en": "Write one sentence about who you live with, or say you live alone.", "es": "Escribe con quién vives o di que vives solo."}, "model": "Vivo con mi familia."}
+  }
+ ]
+}

@@ -1,0 +1,1557 @@
+{
+ "schemaVersion": 1,
+ "topics": [
+  {
+   "id": "intro",
+   "icon": "👋",
+   "level": "A1",
+   "kind": "talk",
+   "title": {
+    "vi": "Giới thiệu bản thân",
+    "en": "Introduce yourself",
+    "es": "Presentarse"
+   },
+   "goal": {
+    "vi": "Nói tên, nơi ở và hỏi lại người kia",
+    "en": "Say your name and where you live, then ask back",
+    "es": "Decir tu nombre y dónde vives, y preguntar"
+   },
+   "phrases": [
+    {
+     "es": "Me llamo Lan.",
+     "vi": "Tôi tên là Lan.",
+     "en": "My name is Lan."
+    },
+    {
+     "es": "Soy de Vietnam.",
+     "vi": "Tôi đến từ Việt Nam.",
+     "en": "I am from Vietnam."
+    },
+    {
+     "es": "Vivo en una ciudad grande.",
+     "vi": "Tôi sống ở một thành phố lớn.",
+     "en": "I live in a big city."
+    },
+    {
+     "es": "¿Y tú?",
+     "vi": "Còn bạn?",
+     "en": "And you?"
+    },
+    {
+     "es": "Mucho gusto.",
+     "vi": "Rất vui được gặp bạn.",
+     "en": "Nice to meet you."
+    }
+   ],
+   "dialogue": [
+    "Hola, ¿cómo te llamas?",
+    "Me llamo Lan. ¿Y tú?",
+    "Soy Diego. ¿De dónde eres?",
+    "Soy de Vietnam. ¿Y tú?",
+    "Soy de aquí. ¿Dónde vives?",
+    "Vivo cerca del centro."
+   ],
+   "questions": [
+    "¿Cómo te llamas?",
+    "¿De dónde eres?",
+    "¿Dónde vives?",
+    "¿Qué idiomas hablas?"
+   ],
+   "situations": [
+    "You meet a classmate on the first day.",
+    "You meet a new neighbour in the lift."
+   ]
+  },
+  {
+   "id": "family",
+   "icon": "👨‍👩‍👧",
+   "level": "A1",
+   "kind": "talk",
+   "title": {
+    "vi": "Gia đình",
+    "en": "Family",
+    "es": "La familia"
+   },
+   "goal": {
+    "vi": "Nói về người thân và tuổi của họ",
+    "en": "Talk about relatives and their ages",
+    "es": "Hablar de tu familia y su edad"
+   },
+   "phrases": [
+    {
+     "es": "Tengo dos hermanos.",
+     "vi": "Tôi có hai anh em.",
+     "en": "I have two siblings."
+    },
+    {
+     "es": "Mi madre se llama Rosa.",
+     "vi": "Mẹ tôi tên là Rosa.",
+     "en": "My mother is called Rosa."
+    },
+    {
+     "es": "Mi hermana tiene veinte años.",
+     "vi": "Chị tôi hai mươi tuổi.",
+     "en": "My sister is twenty."
+    },
+    {
+     "es": "Es muy simpática.",
+     "vi": "Cô ấy rất dễ mến.",
+     "en": "She is very nice."
+    }
+   ],
+   "dialogue": [
+    "¿Tienes hermanos?",
+    "Sí, tengo una hermana.",
+    "¿Cómo se llama?",
+    "Se llama Elena.",
+    "¿Cuántos años tiene?",
+    "Tiene veinte años."
+   ],
+   "questions": [
+    "¿Con quién vives?",
+    "¿Tienes hermanos?",
+    "¿Cómo es tu madre o tu padre?",
+    "¿Qué hacen juntos los domingos?"
+   ],
+   "situations": [
+    "You show a friend a family photo.",
+    "A friend asks about your family before visiting."
+   ]
+  },
+  {
+   "id": "routine",
+   "icon": "⏰",
+   "level": "A1",
+   "kind": "talk",
+   "title": {
+    "vi": "Một ngày của bạn",
+    "en": "Your day",
+    "es": "Tu día"
+   },
+   "goal": {
+    "vi": "Kể việc làm mỗi ngày kèm giờ",
+    "en": "Say what you do each day and when",
+    "es": "Contar qué haces cada día y a qué hora"
+   },
+   "phrases": [
+    {
+     "es": "Me levanto a las siete.",
+     "vi": "Tôi dậy lúc bảy giờ.",
+     "en": "I get up at seven."
+    },
+    {
+     "es": "Desayuno café y pan.",
+     "vi": "Tôi ăn sáng với cà phê và bánh mì.",
+     "en": "I have coffee and bread for breakfast."
+    },
+    {
+     "es": "Trabajo por la mañana.",
+     "vi": "Tôi làm việc buổi sáng.",
+     "en": "I work in the morning."
+    },
+    {
+     "es": "Por la noche leo un poco.",
+     "vi": "Buổi tối tôi đọc sách một chút.",
+     "en": "At night I read a little."
+    }
+   ],
+   "dialogue": [
+    "¿A qué hora te levantas?",
+    "Me levanto a las siete. ¿Y tú?",
+    "A las seis. ¿Qué desayunas?",
+    "Desayuno pan con huevo.",
+    "¿Trabajas por la mañana?",
+    "Sí, trabajo hasta las dos."
+   ],
+   "questions": [
+    "¿A qué hora te levantas?",
+    "¿Qué desayunas?",
+    "¿Cuándo trabajas o estudias?",
+    "¿Qué haces por la noche?"
+   ],
+   "situations": [
+    "You compare your day with a flatmate.",
+    "A doctor asks about your daily habits."
+   ]
+  },
+  {
+   "id": "hobbies",
+   "icon": "🎨",
+   "level": "A1",
+   "kind": "talk",
+   "title": {
+    "vi": "Sở thích",
+    "en": "Free time",
+    "es": "El tiempo libre"
+   },
+   "goal": {
+    "vi": "Nói điều mình thích và không thích",
+    "en": "Say what you like and do not like",
+    "es": "Decir qué te gusta y qué no"
+   },
+   "phrases": [
+    {
+     "es": "Me gusta cocinar.",
+     "vi": "Tôi thích nấu ăn.",
+     "en": "I like cooking."
+    },
+    {
+     "es": "Me gustan los perros.",
+     "vi": "Tôi thích chó.",
+     "en": "I like dogs."
+    },
+    {
+     "es": "No me gusta correr.",
+     "vi": "Tôi không thích chạy bộ.",
+     "en": "I do not like running."
+    },
+    {
+     "es": "¿Qué te gusta hacer?",
+     "vi": "Bạn thích làm gì?",
+     "en": "What do you like doing?"
+    }
+   ],
+   "dialogue": [
+    "¿Qué te gusta hacer los domingos?",
+    "Me gusta cocinar. ¿Y a ti?",
+    "A mí me gustan las películas.",
+    "¿Qué películas te gustan?",
+    "Las comedias. ¿Vemos una?",
+    "Sí, buena idea."
+   ],
+   "questions": [
+    "¿Qué te gusta hacer?",
+    "¿Qué no te gusta?",
+    "¿Con quién lo haces?",
+    "¿Qué quieres aprender?"
+   ],
+   "situations": [
+    "You invite a friend to do something you like.",
+    "You join a club and say what you enjoy."
+   ]
+  },
+  {
+   "id": "home",
+   "icon": "🏠",
+   "level": "A1",
+   "kind": "talk",
+   "title": {
+    "vi": "Nhà của bạn",
+    "en": "Your home",
+    "es": "Tu casa"
+   },
+   "goal": {
+    "vi": "Tả nơi ở bằng hay và estar",
+    "en": "Describe your home with hay and estar",
+    "es": "Describir tu casa con hay y estar"
+   },
+   "phrases": [
+    {
+     "es": "En mi casa hay dos cuartos.",
+     "vi": "Nhà tôi có hai phòng.",
+     "en": "There are two rooms in my home."
+    },
+    {
+     "es": "La cocina está a la derecha.",
+     "vi": "Bếp ở bên phải.",
+     "en": "The kitchen is on the right."
+    },
+    {
+     "es": "Es pequeña, pero tranquila.",
+     "vi": "Nhà nhỏ nhưng yên tĩnh.",
+     "en": "It is small but quiet."
+    },
+    {
+     "es": "Cerca hay un parque.",
+     "vi": "Gần đó có công viên.",
+     "en": "There is a park nearby."
+    }
+   ],
+   "dialogue": [
+    "¿Cómo es tu casa?",
+    "Es pequeña, pero bonita.",
+    "¿Cuántos cuartos hay?",
+    "Hay dos. La cocina está al fondo.",
+    "¿Hay un parque cerca?",
+    "Sí, está a cinco minutos."
+   ],
+   "questions": [
+    "¿Cómo es tu casa?",
+    "¿Qué hay en tu cuarto?",
+    "¿Dónde está la cocina?",
+    "¿Qué hay cerca?"
+   ],
+   "situations": [
+    "You show your home to a friend on a video call.",
+    "You describe a room you want to rent out."
+   ]
+  },
+  {
+   "id": "cafe",
+   "icon": "☕",
+   "level": "A1",
+   "kind": "role",
+   "title": {
+    "vi": "Ở quán cà phê",
+    "en": "At the café",
+    "es": "En la cafetería"
+   },
+   "goal": {
+    "vi": "Gọi đồ, hỏi giá và xin tính tiền",
+    "en": "Order, ask the price and ask for the bill",
+    "es": "Pedir, preguntar el precio y pedir la cuenta"
+   },
+   "phrases": [
+    {
+     "es": "Quiero un café, por favor.",
+     "vi": "Cho tôi một cà phê.",
+     "en": "I want a coffee, please."
+    },
+    {
+     "es": "¿Cuánto cuesta?",
+     "vi": "Bao nhiêu tiền?",
+     "en": "How much is it?"
+    },
+    {
+     "es": {
+      "es-MX": "¿Tiene leche de soya?",
+      "es-ES": "¿Tiene leche de soja?"
+     },
+     "vi": "Có sữa đậu nành không?",
+     "en": "Do you have soy milk?"
+    },
+    {
+     "es": "La cuenta, por favor.",
+     "vi": "Cho tôi tính tiền.",
+     "en": "The bill, please."
+    }
+   ],
+   "dialogue": [
+    "Buenos días. ¿Qué le sirvo?",
+    "Buenos días. Un café con leche, por favor.",
+    "¿Algo más?",
+    "Sí, un pan dulce. ¿Cuánto es?",
+    "Son cinco en total.",
+    "Aquí tiene. Gracias."
+   ],
+   "questions": [
+    "¿Qué quieres beber?",
+    "¿Quieres algo de comer?",
+    "¿Para llevar o para aquí?",
+    "¿Cómo quieres pagar?"
+   ],
+   "situations": [
+    "The café has no coffee left today.",
+    "They bring you the wrong drink."
+   ],
+   "role": {
+    "teacher": "the waiter in a small café",
+    "learner": "a customer",
+    "scene": {
+     "vi": "Bạn vào một quán nhỏ và muốn gọi đồ uống.",
+     "en": "You walk into a small café and want a drink.",
+     "es": "Entras en una cafetería y quieres beber algo."
+    }
+   }
+  },
+  {
+   "id": "market",
+   "icon": "🍊",
+   "level": "A1",
+   "kind": "role",
+   "title": {
+    "vi": "Đi chợ",
+    "en": "At the market",
+    "es": "En el mercado"
+   },
+   "goal": {
+    "vi": "Hỏi giá, nói số lượng",
+    "en": "Ask prices and say how much you want",
+    "es": "Preguntar precios y decir cantidades"
+   },
+   "phrases": [
+    {
+     "es": "¿A cuánto están las naranjas?",
+     "vi": "Cam giá bao nhiêu?",
+     "en": "How much are the oranges?"
+    },
+    {
+     "es": "Un kilo, por favor.",
+     "vi": "Cho tôi một cân.",
+     "en": "One kilo, please."
+    },
+    {
+     "es": "Está un poco caro.",
+     "vi": "Hơi đắt.",
+     "en": "It is a bit expensive."
+    },
+    {
+     "es": "Eso es todo.",
+     "vi": "Thế thôi.",
+     "en": "That is all."
+    }
+   ],
+   "dialogue": [
+    "¿Qué va a llevar?",
+    "¿A cuánto están las naranjas?",
+    "A dos el kilo.",
+    "Un kilo, por favor.",
+    "¿Algo más?",
+    "No, eso es todo. Gracias."
+   ],
+   "questions": [
+    "¿Qué fruta te gusta?",
+    "¿Qué compras cada semana?",
+    "¿Cuánto quieres?",
+    "¿Dónde compras la comida?"
+   ],
+   "situations": [
+    "The fruit you want is not good today.",
+    "You only have a card and the seller wants cash."
+   ],
+   "role": {
+    "teacher": "a friendly fruit seller",
+    "learner": "a customer",
+    "scene": {
+     "vi": "Bạn mua trái cây cho bữa tối.",
+     "en": "You are buying fruit for dinner.",
+     "es": "Compras fruta para la cena."
+    }
+   }
+  },
+  {
+   "id": "taxi",
+   "icon": "🚕",
+   "level": "A1",
+   "kind": "role",
+   "title": {
+    "vi": "Đi taxi",
+    "en": "Taking a taxi",
+    "es": "En el taxi"
+   },
+   "goal": {
+    "vi": "Nói nơi muốn đến và hỏi thời gian",
+    "en": "Say where you are going and ask how long",
+    "es": "Decir adónde vas y preguntar cuánto tarda"
+   },
+   "phrases": [
+    {
+     "es": "Al aeropuerto, por favor.",
+     "vi": "Cho tôi ra sân bay.",
+     "en": "To the airport, please."
+    },
+    {
+     "es": "¿Cuánto tarda?",
+     "vi": "Mất bao lâu?",
+     "en": "How long does it take?"
+    },
+    {
+     "es": "Aquí a la derecha.",
+     "vi": "Rẽ phải ở đây.",
+     "en": "Right here."
+    },
+    {
+     "es": "¿Puedo pagar con tarjeta?",
+     "vi": "Tôi trả bằng thẻ được không?",
+     "en": "Can I pay by card?"
+    }
+   ],
+   "dialogue": [
+    "Buenas tardes. ¿Adónde va?",
+    "Al hotel Central, por favor.",
+    "¿Está en el centro?",
+    "Sí, cerca de la plaza. ¿Cuánto tarda?",
+    "Unos quince minutos.",
+    "Perfecto, gracias."
+   ],
+   "questions": [
+    "¿Adónde vas?",
+    "¿Tienes prisa?",
+    "¿Es tu primera vez aquí?",
+    "¿Dónde te dejo?"
+   ],
+   "situations": [
+    "There is heavy traffic and you are late.",
+    "The driver does not know the street."
+   ],
+   "role": {
+    "teacher": "a taxi driver",
+    "learner": "a passenger",
+    "scene": {
+     "vi": "Bạn vừa đến thành phố và cần về khách sạn.",
+     "en": "You have just arrived and need to get to your hotel.",
+     "es": "Acabas de llegar y vas a tu hotel."
+    }
+   }
+  },
+  {
+   "id": "hotel",
+   "icon": "🛎️",
+   "level": "A2",
+   "kind": "role",
+   "title": {
+    "vi": "Nhận phòng khách sạn",
+    "en": "Hotel check-in",
+    "es": "En el hotel"
+   },
+   "goal": {
+    "vi": "Nhận phòng và hỏi dịch vụ",
+    "en": "Check in and ask about services",
+    "es": "Registrarse y preguntar por los servicios"
+   },
+   "phrases": [
+    {
+     "es": "Tengo una reserva a nombre de Lan.",
+     "vi": "Tôi có đặt phòng tên Lan.",
+     "en": "I have a booking under Lan."
+    },
+    {
+     "es": "¿El desayuno está incluido?",
+     "vi": "Có kèm bữa sáng không?",
+     "en": "Is breakfast included?"
+    },
+    {
+     "es": "¿A qué hora hay que dejar la habitación?",
+     "vi": "Mấy giờ phải trả phòng?",
+     "en": "What time is check-out?"
+    },
+    {
+     "es": "El aire no funciona.",
+     "vi": "Máy lạnh không chạy.",
+     "en": "The air conditioning does not work."
+    }
+   ],
+   "dialogue": [
+    "Buenas noches. ¿Tiene reserva?",
+    "Sí, a nombre de Lan, para dos noches.",
+    "Perfecto. ¿Me deja su pasaporte?",
+    "Aquí tiene. ¿El desayuno está incluido?",
+    "Sí, de siete a diez. Su habitación es la doce.",
+    "Muchas gracias. ¿Hay wifi?"
+   ],
+   "questions": [
+    "¿Cuántas noches te quedas?",
+    "¿Qué necesitas en la habitación?",
+    "¿A qué hora quieres desayunar?",
+    "¿Qué haces si hay un problema?"
+   ],
+   "situations": [
+    "Your booking is not in the system.",
+    "The room is very noisy and you want another one."
+   ],
+   "role": {
+    "teacher": "a hotel receptionist",
+    "learner": "a guest",
+    "scene": {
+     "vi": "Bạn đến khách sạn lúc tối muộn.",
+     "en": "You arrive at the hotel late in the evening.",
+     "es": "Llegas al hotel por la noche."
+    }
+   }
+  },
+  {
+   "id": "pharmacy",
+   "icon": "💊",
+   "level": "A2",
+   "kind": "role",
+   "title": {
+    "vi": "Ở hiệu thuốc",
+    "en": "At the pharmacy",
+    "es": "En la farmacia"
+   },
+   "goal": {
+    "vi": "Nói mình thấy thế nào và hỏi cách dùng",
+    "en": "Say how you feel and ask how to use something",
+    "es": "Decir qué te pasa y preguntar cómo se usa"
+   },
+   "phrases": [
+    {
+     "es": "Me duele la cabeza.",
+     "vi": "Tôi đau đầu.",
+     "en": "I have a headache."
+    },
+    {
+     "es": "Tengo tos desde ayer.",
+     "vi": "Tôi ho từ hôm qua.",
+     "en": "I have had a cough since yesterday."
+    },
+    {
+     "es": "¿Cómo se toma?",
+     "vi": "Dùng thế nào?",
+     "en": "How do I take it?"
+    },
+    {
+     "es": "Soy alérgico a la penicilina.",
+     "vi": "Tôi dị ứng penicillin.",
+     "en": "I am allergic to penicillin."
+    }
+   ],
+   "dialogue": [
+    "Hola, ¿en qué puedo ayudarle?",
+    "Me duele la garganta.",
+    "¿Desde cuándo?",
+    "Desde ayer. ¿Tiene algo?",
+    "Sí. ¿Es alérgico a algo?",
+    "No. ¿Cómo se toma?"
+   ],
+   "questions": [
+    "¿Qué te pasa?",
+    "¿Desde cuándo?",
+    "¿Eres alérgico a algo?",
+    "¿Has ido al médico?"
+   ],
+   "situations": [
+    "You do not know the name of what you need.",
+    "You ask for something for a friend."
+   ],
+   "role": {
+    "teacher": "a pharmacist; do not give real medical advice, suggest seeing a doctor",
+    "learner": "a customer",
+    "scene": {
+     "vi": "Bạn thấy không khỏe và vào hiệu thuốc.",
+     "en": "You feel unwell and go to a pharmacy.",
+     "es": "No te sientes bien y vas a la farmacia."
+    }
+   }
+  },
+  {
+   "id": "weekend",
+   "icon": "🌤️",
+   "level": "A2",
+   "kind": "talk",
+   "title": {
+    "vi": "Cuối tuần vừa rồi",
+    "en": "Last weekend",
+    "es": "El fin de semana pasado"
+   },
+   "goal": {
+    "vi": "Kể việc đã làm, theo thứ tự",
+    "en": "Tell what you did, in order",
+    "es": "Contar lo que hiciste, en orden"
+   },
+   "phrases": [
+    {
+     "es": "El sábado fui al cine.",
+     "vi": "Thứ bảy tôi đi xem phim.",
+     "en": "On Saturday I went to the cinema."
+    },
+    {
+     "es": "Comí con mis amigos.",
+     "vi": "Tôi ăn với bạn.",
+     "en": "I ate with my friends."
+    },
+    {
+     "es": "Primero..., después...",
+     "vi": "Đầu tiên..., sau đó...",
+     "en": "First..., then..."
+    },
+    {
+     "es": {
+      "es-MX": "Me la pasé muy bien.",
+      "es-ES": "Me lo pasé muy bien."
+     },
+     "vi": "Tôi đã rất vui.",
+     "en": "I had a great time."
+    }
+   ],
+   "dialogue": [
+    "¿Qué hiciste el fin de semana?",
+    "El sábado fui a la playa.",
+    "¡Qué bien! ¿Con quién fuiste?",
+    "Con mi hermana. Después cenamos juntas.",
+    "¿Y el domingo?",
+    "El domingo no hice nada."
+   ],
+   "questions": [
+    "¿Qué hiciste el sábado?",
+    "¿Con quién estuviste?",
+    "¿Qué comiste?",
+    "¿Qué fue lo mejor?"
+   ],
+   "situations": [
+    "A colleague asks about your weekend on Monday.",
+    "Your plan went wrong and you tell the story."
+   ]
+  },
+  {
+   "id": "clothes",
+   "icon": "👕",
+   "level": "A2",
+   "kind": "role",
+   "title": {
+    "vi": "Mua quần áo",
+    "en": "Buying clothes",
+    "es": "Comprar ropa"
+   },
+   "goal": {
+    "vi": "Hỏi cỡ, màu và xin thử",
+    "en": "Ask for size and colour and try it on",
+    "es": "Preguntar talla y color, y probarse algo"
+   },
+   "phrases": [
+    {
+     "es": "Busco una camisa azul.",
+     "vi": "Tôi tìm áo sơ mi màu xanh.",
+     "en": "I am looking for a blue shirt."
+    },
+    {
+     "es": "¿Me la puedo probar?",
+     "vi": "Tôi thử được không?",
+     "en": "Can I try it on?"
+    },
+    {
+     "es": "Me queda grande.",
+     "vi": "Tôi mặc bị rộng.",
+     "en": "It is too big for me."
+    },
+    {
+     "es": "¿La tiene en otra talla?",
+     "vi": "Có cỡ khác không?",
+     "en": "Do you have it in another size?"
+    }
+   ],
+   "dialogue": [
+    "Hola, ¿buscaba algo?",
+    "Sí, una camisa azul.",
+    "¿Qué talla usa?",
+    "La mediana. ¿Me la puedo probar?",
+    "Claro, al fondo. ¿Qué tal?",
+    "Me queda un poco grande."
+   ],
+   "questions": [
+    "¿Qué ropa necesitas?",
+    "¿Qué colores te gustan?",
+    "¿Cuánto quieres gastar?",
+    "¿Compras en tiendas o por internet?"
+   ],
+   "situations": [
+    "Your size is sold out.",
+    "You want to return something without a receipt."
+   ],
+   "role": {
+    "teacher": "a shop assistant",
+    "learner": "a customer",
+    "scene": {
+     "vi": "Bạn cần một chiếc áo cho buổi tối nay.",
+     "en": "You need a shirt for tonight.",
+     "es": "Necesitas una camisa para esta noche."
+    }
+   }
+  },
+  {
+   "id": "appointment",
+   "icon": "📞",
+   "level": "A2",
+   "kind": "role",
+   "title": {
+    "vi": "Gọi điện đặt hẹn",
+    "en": "Booking an appointment",
+    "es": "Pedir una cita"
+   },
+   "goal": {
+    "vi": "Nói ngày, giờ và đổi lịch",
+    "en": "Agree a day and time, and change it",
+    "es": "Acordar día y hora, y cambiarla"
+   },
+   "phrases": [
+    {
+     "es": "Quería pedir una cita.",
+     "vi": "Tôi muốn đặt lịch hẹn.",
+     "en": "I would like to make an appointment."
+    },
+    {
+     "es": "¿Puede ser el martes?",
+     "vi": "Thứ ba được không?",
+     "en": "Could it be Tuesday?"
+    },
+    {
+     "es": "A las tres y cuarto me va bien.",
+     "vi": "Ba giờ mười lăm thì được.",
+     "en": "A quarter past three works for me."
+    },
+    {
+     "es": "Tengo que cambiar la hora.",
+     "vi": "Tôi phải đổi giờ.",
+     "en": "I have to change the time."
+    }
+   ],
+   "dialogue": [
+    "Clínica Sol, buenos días.",
+    "Buenos días. Quería pedir una cita.",
+    "¿Le va bien el martes a las diez?",
+    "No puedo por la mañana. ¿Por la tarde?",
+    "A las tres y cuarto.",
+    "Perfecto. A nombre de Lan."
+   ],
+   "questions": [
+    "¿Qué día puedes?",
+    "¿Mañana o tarde?",
+    "¿A qué hora terminas de trabajar?",
+    "¿Puedes repetir la hora?"
+   ],
+   "situations": [
+    "The line is bad and you must check the time.",
+    "You call again to cancel politely."
+   ],
+   "role": {
+    "teacher": "a receptionist on the phone",
+    "learner": "a caller",
+    "scene": {
+     "vi": "Bạn gọi đến phòng khám để đặt lịch.",
+     "en": "You call a clinic to book a visit.",
+     "es": "Llamas a una clínica para pedir cita."
+    }
+   }
+  },
+  {
+   "id": "travel",
+   "icon": "✈️",
+   "level": "A2",
+   "kind": "talk",
+   "title": {
+    "vi": "Chuyến đi đáng nhớ",
+    "en": "A trip to remember",
+    "es": "Un viaje inolvidable"
+   },
+   "goal": {
+    "vi": "Kể một chuyến đi: ở đâu, thế nào, chuyện gì xảy ra",
+    "en": "Tell a trip: where, what it was like, what happened",
+    "es": "Contar un viaje: dónde, cómo era y qué pasó"
+   },
+   "phrases": [
+    {
+     "es": {
+      "es-MX": "Hace dos años viajé a Oaxaca.",
+      "es-ES": "Hace dos años viajé a Granada."
+     },
+     "vi": "Hai năm trước tôi đã đi du lịch.",
+     "en": "Two years ago I went on a trip."
+    },
+    {
+     "es": "Hacía mucho calor.",
+     "vi": "Trời rất nóng.",
+     "en": "It was very hot."
+    },
+    {
+     "es": "Perdimos el autobús.",
+     "vi": "Chúng tôi lỡ xe buýt.",
+     "en": "We missed the bus."
+    },
+    {
+     "es": "Quiero volver.",
+     "vi": "Tôi muốn quay lại.",
+     "en": "I want to go back."
+    }
+   ],
+   "dialogue": [
+    "¿Cuál fue tu mejor viaje?",
+    "Fui a la playa con mis amigos.",
+    "¿Qué tiempo hacía?",
+    "Hacía sol, pero mucho viento.",
+    "¿Y qué pasó?",
+    "Perdimos el autobús y caminamos dos horas."
+   ],
+   "questions": [
+    "¿Adónde fuiste?",
+    "¿Con quién viajaste?",
+    "¿Qué tiempo hacía?",
+    "¿Qué problema tuviste?"
+   ],
+   "situations": [
+    "You recommend a place to a friend.",
+    "You explain a travel problem at an information desk."
+   ]
+  },
+  {
+   "id": "plans",
+   "icon": "🗓️",
+   "level": "B1",
+   "kind": "role",
+   "title": {
+    "vi": "Rủ bạn đi chơi",
+    "en": "Making plans",
+    "es": "Quedar con alguien"
+   },
+   "goal": {
+    "vi": "Mời, từ chối khéo và thống nhất",
+    "en": "Invite, decline kindly and agree",
+    "es": "Invitar, rechazar con tacto y ponerse de acuerdo"
+   },
+   "phrases": [
+    {
+     "es": {
+      "es-MX": "¿Se te antoja ir a un concierto?",
+      "es-ES": "¿Te apetece ir a un concierto?"
+     },
+     "vi": "Bạn có muốn đi nghe nhạc không?",
+     "en": "Do you feel like going to a concert?"
+    },
+    {
+     "es": "Me encantaría, pero no puedo.",
+     "vi": "Mình rất muốn nhưng không được.",
+     "en": "I would love to, but I cannot."
+    },
+    {
+     "es": "¿Y si vamos el domingo?",
+     "vi": "Hay là chủ nhật đi?",
+     "en": "How about Sunday?"
+    },
+    {
+     "es": {
+      "es-MX": "Nos vemos a las ocho.",
+      "es-ES": "Quedamos a las ocho."
+     },
+     "vi": "Hẹn nhau lúc tám giờ nhé.",
+     "en": "Let us meet at eight."
+    }
+   ],
+   "dialogue": [
+    "Oye, ¿haces algo el sábado?",
+    "Todavía no lo sé. ¿Por qué?",
+    "Hay un concierto en el parque.",
+    "Me encantaría, pero trabajo hasta tarde.",
+    "¿Y si vamos el domingo?",
+    "El domingo sí. ¿A qué hora?"
+   ],
+   "questions": [
+    "¿Qué te gustaría hacer?",
+    "¿Qué haces cuando no te apetece salir?",
+    "¿Prefieres planear o improvisar?",
+    "¿Quién organiza en tu grupo?"
+   ],
+   "situations": [
+    "Your friend always arrives late and you mention it kindly.",
+    "You must cancel at the last minute."
+   ],
+   "role": {
+    "teacher": "a friend who loves going out",
+    "learner": "yourself",
+    "scene": {
+     "vi": "Một người bạn rủ bạn đi chơi cuối tuần.",
+     "en": "A friend wants to do something this weekend.",
+     "es": "Una amiga quiere hacer algo el fin de semana."
+    }
+   }
+  },
+  {
+   "id": "interview",
+   "icon": "💼",
+   "level": "B1",
+   "kind": "role",
+   "title": {
+    "vi": "Phỏng vấn xin việc",
+    "en": "Job interview",
+    "es": "Entrevista de trabajo"
+   },
+   "goal": {
+    "vi": "Nói kinh nghiệm và điểm mạnh bằng ví dụ",
+    "en": "Talk about experience and strengths with examples",
+    "es": "Hablar de experiencia y puntos fuertes con ejemplos"
+   },
+   "phrases": [
+    {
+     "es": "Llevo tres años trabajando en ventas.",
+     "vi": "Tôi làm bán hàng được ba năm.",
+     "en": "I have worked in sales for three years."
+    },
+    {
+     "es": "Se me da bien organizar.",
+     "vi": "Tôi giỏi sắp xếp công việc.",
+     "en": "I am good at organising."
+    },
+    {
+     "es": "Me gustaría aprender más.",
+     "vi": "Tôi muốn học thêm.",
+     "en": "I would like to learn more."
+    },
+    {
+     "es": "¿Cómo es un día normal aquí?",
+     "vi": "Một ngày làm việc ở đây thế nào?",
+     "en": "What is a normal day like here?"
+    }
+   ],
+   "dialogue": [
+    "Cuénteme un poco sobre usted.",
+    "Llevo tres años trabajando en una tienda.",
+    "¿Por qué quiere cambiar?",
+    "Busco un trabajo con más responsabilidad.",
+    "¿Cuál es su punto fuerte?",
+    "Se me da bien resolver problemas con clientes."
+   ],
+   "questions": [
+    "¿Qué experiencia tienes?",
+    "Cuéntame un problema que resolviste.",
+    "¿Cómo trabajas en equipo?",
+    "¿Dónde te ves en unos años?"
+   ],
+   "situations": [
+    "They ask about a gap in your work history.",
+    "They ask what salary you expect."
+   ],
+   "role": {
+    "teacher": "the manager who interviews the learner, using usted",
+    "learner": "a candidate",
+    "scene": {
+     "vi": "Bạn phỏng vấn cho công việc mình muốn.",
+     "en": "You are interviewing for a job you want.",
+     "es": "Tienes una entrevista para un trabajo que quieres."
+    }
+   }
+  },
+  {
+   "id": "flat",
+   "icon": "🔑",
+   "level": "B1",
+   "kind": "role",
+   "title": {
+    "vi": "Thuê nhà",
+    "en": "Renting a flat",
+    "es": "Alquilar un piso"
+   },
+   "goal": {
+    "vi": "Hỏi điều kiện và thương lượng nhẹ",
+    "en": "Ask about terms and negotiate a little",
+    "es": "Preguntar condiciones y negociar un poco"
+   },
+   "phrases": [
+    {
+     "es": "Llamo por el anuncio.",
+     "vi": "Tôi gọi về tin đăng.",
+     "en": "I am calling about the ad."
+    },
+    {
+     "es": "¿Los gastos están incluidos?",
+     "vi": "Đã gồm chi phí chưa?",
+     "en": "Are bills included?"
+    },
+    {
+     "es": {
+      "es-MX": "¿Cuánto es el depósito?",
+      "es-ES": "¿Cuánto hay que dejar de fianza?"
+     },
+     "vi": "Đặt cọc bao nhiêu?",
+     "en": "How much is the deposit?"
+    },
+    {
+     "es": "¿Podría verlo esta semana?",
+     "vi": "Tuần này tôi xem được không?",
+     "en": "Could I see it this week?"
+    }
+   ],
+   "dialogue": [
+    "¿Sí, dígame?",
+    "Hola, llamo por el anuncio. ¿Sigue disponible?",
+    "Sí. ¿Es para usted solo?",
+    "Sí. ¿Los gastos están incluidos?",
+    "El agua sí, la luz no.",
+    "¿Podría verlo el jueves?"
+   ],
+   "questions": [
+    "¿Qué buscas en una casa?",
+    "¿Prefieres vivir solo o compartir?",
+    "¿Qué preguntas antes de firmar?",
+    "¿Qué te molesta de un vecino?"
+   ],
+   "situations": [
+    "The price is higher than in the ad.",
+    "The owner does not accept your dog."
+   ],
+   "role": {
+    "teacher": "the owner of a flat",
+    "learner": "someone looking for a home",
+    "scene": {
+     "vi": "Bạn thấy một căn hộ hợp ý và gọi hỏi.",
+     "en": "You found a flat you like and call.",
+     "es": "Has visto un anuncio y llamas."
+    }
+   }
+  },
+  {
+   "id": "complaint",
+   "icon": "🧾",
+   "level": "B1",
+   "kind": "role",
+   "title": {
+    "vi": "Khiếu nại lịch sự",
+    "en": "A polite complaint",
+    "es": "Una queja educada"
+   },
+   "goal": {
+    "vi": "Nêu vấn đề và đề nghị cách giải quyết",
+    "en": "Explain a problem and ask for a solution",
+    "es": "Explicar un problema y pedir una solución"
+   },
+   "phrases": [
+    {
+     "es": "Creo que hay un error en la cuenta.",
+     "vi": "Tôi nghĩ hóa đơn có nhầm lẫn.",
+     "en": "I think there is a mistake in the bill."
+    },
+    {
+     "es": "Lo compré ayer y no funciona.",
+     "vi": "Tôi mua hôm qua mà nó không chạy.",
+     "en": "I bought it yesterday and it does not work."
+    },
+    {
+     "es": "¿Me lo podrían cambiar?",
+     "vi": "Đổi giúp tôi được không?",
+     "en": "Could you exchange it?"
+    },
+    {
+     "es": "Entiendo, pero necesito una solución hoy.",
+     "vi": "Tôi hiểu, nhưng tôi cần giải quyết hôm nay.",
+     "en": "I understand, but I need a solution today."
+    }
+   ],
+   "dialogue": [
+    "Buenas tardes, ¿qué ocurre?",
+    "Compré este teléfono ayer y no carga.",
+    "¿Trae el recibo?",
+    "Sí, aquí está. ¿Me lo podrían cambiar?",
+    "Podemos repararlo en dos semanas.",
+    "Lo entiendo, pero lo necesito hoy."
+   ],
+   "questions": [
+    "¿Te quejas cuando algo va mal?",
+    "¿Qué hiciste la última vez?",
+    "¿Cómo se pide algo con educación?",
+    "¿Prefieres hablar o escribir?"
+   ],
+   "situations": [
+    "They say the guarantee does not cover it.",
+    "They offer a voucher and you want your money back."
+   ],
+   "role": {
+    "teacher": "a shop employee who follows the rules",
+    "learner": "a customer with a faulty phone",
+    "scene": {
+     "vi": "Điện thoại mới mua bị hỏng.",
+     "en": "Your new phone does not work.",
+     "es": "Tu teléfono nuevo no funciona."
+    }
+   }
+  },
+  {
+   "id": "city",
+   "icon": "🏙️",
+   "level": "B1",
+   "kind": "talk",
+   "title": {
+    "vi": "Thành phố hay nông thôn",
+    "en": "City or country",
+    "es": "Ciudad o campo"
+   },
+   "goal": {
+    "vi": "Nêu ý kiến, lý do và ví dụ",
+    "en": "Give an opinion with reasons and examples",
+    "es": "Dar tu opinión con razones y ejemplos"
+   },
+   "phrases": [
+    {
+     "es": "Yo prefiero la ciudad porque...",
+     "vi": "Tôi thích thành phố hơn vì...",
+     "en": "I prefer the city because..."
+    },
+    {
+     "es": "Por un lado..., por otro...",
+     "vi": "Một mặt..., mặt khác...",
+     "en": "On one hand..., on the other..."
+    },
+    {
+     "es": "Depende de lo que busques.",
+     "vi": "Tùy bạn cần gì.",
+     "en": "It depends on what you are looking for."
+    },
+    {
+     "es": "Estoy de acuerdo, pero...",
+     "vi": "Tôi đồng ý, nhưng...",
+     "en": "I agree, but..."
+    }
+   ],
+   "dialogue": [
+    "¿Prefieres la ciudad o el campo?",
+    "La ciudad, porque hay más trabajo.",
+    "Sí, pero también hay más ruido.",
+    "Es verdad. Por eso los domingos salgo.",
+    "¿Vivirías en un pueblo?",
+    "Quizá cuando sea mayor."
+   ],
+   "questions": [
+    "¿Qué te gusta de donde vives?",
+    "¿Qué cambiarías?",
+    "¿Dónde vivirías si pudieras elegir?",
+    "¿Qué es mejor para los niños?"
+   ],
+   "situations": [
+    "You convince a friend to move to your town.",
+    "You two compare rents, noise and transport."
+   ]
+  },
+  {
+   "id": "work",
+   "icon": "🧑‍💻",
+   "level": "B1",
+   "kind": "talk",
+   "title": {
+    "vi": "Công việc của bạn",
+    "en": "Your work",
+    "es": "Tu trabajo"
+   },
+   "goal": {
+    "vi": "Giải thích công việc và một ngày khó",
+    "en": "Explain your job and a hard day",
+    "es": "Explicar tu trabajo y un día difícil"
+   },
+   "phrases": [
+    {
+     "es": "Me encargo de los pedidos.",
+     "vi": "Tôi phụ trách đơn hàng.",
+     "en": "I take care of orders."
+    },
+    {
+     "es": "Lo más difícil es...",
+     "vi": "Khó nhất là...",
+     "en": "The hardest part is..."
+    },
+    {
+     "es": "Tengo que hablar con clientes.",
+     "vi": "Tôi phải nói chuyện với khách.",
+     "en": "I have to talk to customers."
+    },
+    {
+     "es": "Acabo de empezar un proyecto.",
+     "vi": "Tôi vừa bắt đầu một dự án.",
+     "en": "I have just started a project."
+    }
+   ],
+   "dialogue": [
+    "¿A qué te dedicas?",
+    "Trabajo en una empresa de transporte.",
+    "¿Y qué haces exactamente?",
+    "Me encargo de los pedidos.",
+    "¿Es difícil?",
+    "A veces, sobre todo a final de mes."
+   ],
+   "questions": [
+    "¿A qué te dedicas?",
+    "¿Qué es lo más difícil?",
+    "¿Qué has aprendido este año?",
+    "¿Qué cambiarías de tu trabajo?"
+   ],
+   "situations": [
+    "You explain your job to a child.",
+    "You tell a friend about a hard day."
+   ]
+  },
+  {
+   "id": "landlord",
+   "icon": "🤝",
+   "level": "B2",
+   "kind": "role",
+   "title": {
+    "vi": "Thương lượng tế nhị",
+    "en": "A tactful negotiation",
+    "es": "Negociar con tacto"
+   },
+   "goal": {
+    "vi": "Xin một điều khó bằng giọng mềm",
+    "en": "Ask for something difficult in a soft way",
+    "es": "Pedir algo difícil con suavidad"
+   },
+   "phrases": [
+    {
+     "es": "Quería comentarle una cosa.",
+     "vi": "Tôi muốn trao đổi một việc.",
+     "en": "There is something I wanted to mention."
+    },
+    {
+     "es": "¿Le importaría que...?",
+     "vi": "Anh/chị có phiền nếu...?",
+     "en": "Would you mind if...?"
+    },
+    {
+     "es": "Entiendo su punto de vista.",
+     "vi": "Tôi hiểu ý anh/chị.",
+     "en": "I see your point."
+    },
+    {
+     "es": "A lo mejor podríamos llegar a un acuerdo.",
+     "vi": "Có lẽ ta thống nhất được.",
+     "en": "Perhaps we could reach an agreement."
+    }
+   ],
+   "dialogue": [
+    "Dígame, ¿qué necesitaba?",
+    "Quería comentarle lo del alquiler.",
+    "Este año ha subido todo.",
+    "Lo entiendo. ¿Le importaría que lo habláramos con calma?",
+    "¿Qué propone?",
+    "Que suba menos y yo me encargo de pintar."
+   ],
+   "questions": [
+    "¿Cómo pides algo incómodo?",
+    "¿Cuándo usas usted?",
+    "¿Qué haces si te dicen que no?",
+    "¿Prefieres ceder o insistir?"
+   ],
+   "situations": [
+    "The owner is in a hurry and answers curtly.",
+    "You reach a deal and confirm it politely."
+   ],
+   "role": {
+    "teacher": "a landlord who is polite but firm, using usted",
+    "learner": "a tenant",
+    "scene": {
+     "vi": "Chủ nhà muốn tăng tiền thuê.",
+     "en": "Your landlord wants to raise the rent.",
+     "es": "El dueño quiere subir el alquiler."
+    }
+   }
+  },
+  {
+   "id": "meeting",
+   "icon": "📊",
+   "level": "B2",
+   "kind": "role",
+   "title": {
+    "vi": "Bất đồng trong cuộc họp",
+    "en": "Disagreeing in a meeting",
+    "es": "No estar de acuerdo en una reunión"
+   },
+   "goal": {
+    "vi": "Phản biện mà vẫn giữ hòa khí",
+    "en": "Disagree while keeping things friendly",
+    "es": "Discrepar sin crear tensión"
+   },
+   "phrases": [
+    {
+     "es": "Tienes razón en parte.",
+     "vi": "Bạn đúng một phần.",
+     "en": "You are partly right."
+    },
+    {
+     "es": "Yo lo veo de otra manera.",
+     "vi": "Tôi nhìn khác.",
+     "en": "I see it differently."
+    },
+    {
+     "es": "¿Y si lo probamos una semana?",
+     "vi": "Hay ta thử một tuần?",
+     "en": "What if we try it for a week?"
+    },
+    {
+     "es": "No termina de convencerme.",
+     "vi": "Tôi chưa thấy thuyết phục.",
+     "en": "I am not quite convinced."
+    }
+   ],
+   "dialogue": [
+    "Yo lanzaría la campaña ya.",
+    "Tienes razón en parte, pero falta probarla.",
+    "No tenemos tiempo.",
+    "¿Y si la probamos una semana con pocos clientes?",
+    "No termina de convencerme.",
+    "Entonces busquemos un punto medio."
+   ],
+   "questions": [
+    "¿Qué haces cuando no estás de acuerdo?",
+    "¿Cómo se critica una idea con respeto?",
+    "¿Quién decide en tu equipo?",
+    "Cuéntame una discusión que acabó bien."
+   ],
+   "situations": [
+    "Your boss supports the idea you dislike.",
+    "A colleague interrupts you."
+   ],
+   "role": {
+    "teacher": "a colleague with a strong opinion",
+    "learner": "a team member",
+    "scene": {
+     "vi": "Nhóm bạn phải chọn một kế hoạch.",
+     "en": "Your team must choose a plan.",
+     "es": "Tu equipo tiene que elegir un plan."
+    }
+   }
+  },
+  {
+   "id": "tech",
+   "icon": "📱",
+   "level": "B2",
+   "kind": "talk",
+   "title": {
+    "vi": "Điện thoại và đời sống",
+    "en": "Phones and everyday life",
+    "es": "El móvil y la vida"
+   },
+   "goal": {
+    "vi": "Cân nhắc hai mặt và nói giảm nhẹ",
+    "en": "Weigh both sides and hedge",
+    "es": "Valorar los dos lados y matizar"
+   },
+   "phrases": [
+    {
+     "es": "Hasta cierto punto, sí.",
+     "vi": "Ở mức nào đó thì đúng.",
+     "en": "Up to a point, yes."
+    },
+    {
+     "es": {
+      "es-MX": "No es tanto el celular como el uso.",
+      "es-ES": "No es tanto el móvil como el uso."
+     },
+     "vi": "Vấn đề là cách dùng hơn là cái máy.",
+     "en": "It is less the phone than how we use it."
+    },
+    {
+     "es": "Da la impresión de que...",
+     "vi": "Có cảm giác là...",
+     "en": "It feels as if..."
+    },
+    {
+     "es": "Dicho esto, ...",
+     "vi": "Nói vậy chứ...",
+     "en": "That said, ..."
+    }
+   ],
+   "dialogue": [
+    "¿Crees que dependemos demasiado del teléfono?",
+    "Hasta cierto punto, sí.",
+    "¿En qué lo notas?",
+    "En que ya nadie espera sin mirar la pantalla.",
+    "¿Y tiene algo bueno?",
+    "Claro. Dicho esto, yo lo apago al cenar."
+   ],
+   "questions": [
+    "¿Cuántas horas lo usas?",
+    "¿Qué perderías sin él?",
+    "¿Pondrías límites a un niño?",
+    "¿Qué ha mejorado gracias al teléfono?"
+   ],
+   "situations": [
+    "You agree on phone rules at home.",
+    "You convince a friend to disconnect for a weekend."
+   ]
+  },
+  {
+   "id": "culture",
+   "icon": "🌎",
+   "level": "C1",
+   "kind": "talk",
+   "title": {
+    "vi": "Khác biệt văn hóa",
+    "en": "Cultural differences",
+    "es": "Diferencias culturales"
+   },
+   "goal": {
+    "vi": "Nói sắc thái, tránh khái quát",
+    "en": "Talk about nuance without generalising",
+    "es": "Hablar de matices sin generalizar"
+   },
+   "phrases": [
+    {
+     "es": "No me atrevería a generalizar.",
+     "vi": "Tôi không dám nói chung.",
+     "en": "I would not dare to generalise."
+    },
+    {
+     "es": "Lo que aquí es cortés, allí puede sonar frío.",
+     "vi": "Điều ở đây lịch sự, nơi khác lại thấy lạnh.",
+     "en": "What is polite here may sound cold there."
+    },
+    {
+     "es": "Me chocó que...",
+     "vi": "Tôi ngạc nhiên vì...",
+     "en": "I was struck that..."
+    },
+    {
+     "es": "Todo depende del contexto.",
+     "vi": "Tất cả tùy hoàn cảnh.",
+     "en": "It all depends on context."
+    }
+   ],
+   "dialogue": [
+    "¿Qué te chocó la primera vez que viajaste?",
+    "Que la gente se saludara con un beso.",
+    "¿Te incomodó?",
+    "Al principio sí, aunque enseguida lo entendí.",
+    "¿Y al revés?",
+    "Supongo que nuestro silencio les parecía frío."
+   ],
+   "questions": [
+    "¿Qué gesto se malinterpreta en tu país?",
+    "¿Cuándo es cortés decir que no?",
+    "¿Qué costumbre adoptarías?",
+    "¿Existe el humor universal?"
+   ],
+   "situations": [
+    "You explain a custom to a visitor who misunderstood it.",
+    "You clear up an awkward moment with humour."
+   ]
+  },
+  {
+   "id": "debate",
+   "icon": "🎙️",
+   "level": "C1",
+   "kind": "role",
+   "title": {
+    "vi": "Tranh luận trên sóng",
+    "en": "A radio debate",
+    "es": "Un debate en la radio"
+   },
+   "goal": {
+    "vi": "Nhượng bộ rồi bảo vệ ý mình",
+    "en": "Concede, then defend your view",
+    "es": "Conceder y defender tu postura"
+   },
+   "phrases": [
+    {
+     "es": "Si bien es cierto que..., no lo es menos que...",
+     "vi": "Đúng là..., nhưng cũng đúng là...",
+     "en": "While it is true that..., it is equally true that..."
+    },
+    {
+     "es": "Permítame matizar una cosa.",
+     "vi": "Cho tôi làm rõ một điều.",
+     "en": "Let me qualify one thing."
+    },
+    {
+     "es": "Eso es mucho decir.",
+     "vi": "Nói vậy hơi quá.",
+     "en": "That is saying a lot."
+    },
+    {
+     "es": "A eso iba.",
+     "vi": "Tôi đang định nói điều đó.",
+     "en": "I was getting to that."
+    }
+   ],
+   "dialogue": [
+    "¿Trabajar cuatro días es realista?",
+    "Si bien es cierto que cuesta, los resultados mejoran.",
+    "Eso es mucho decir, ¿no?",
+    "Permítame matizar: mejoran en ciertos sectores.",
+    "¿Y en los hospitales?",
+    "A eso iba: ahí haría falta más personal."
+   ],
+   "questions": [
+    "¿Qué defiendes aunque sea impopular?",
+    "¿Cuándo cambiaste de opinión?",
+    "¿Qué argumento te cuesta rebatir?",
+    "¿Cómo se cede sin perder?"
+   ],
+   "situations": [
+    "The other guest makes it personal and you stay calm.",
+    "You have one sentence to close."
+   ],
+   "role": {
+    "teacher": "a sharp but fair radio host, using usted",
+    "learner": "a guest on the programme",
+    "scene": {
+     "vi": "Bạn là khách mời một chương trình phát thanh.",
+     "en": "You are a guest on a radio programme.",
+     "es": "Eres invitado en un programa de radio."
+    }
+   }
+  }
+ ]
+}
