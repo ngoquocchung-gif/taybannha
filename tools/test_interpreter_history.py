@@ -3,10 +3,12 @@ import importlib
 import sqlite3
 import sys
 import tempfile
+import types
 from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / 'bot'))
+sys.modules.setdefault('dotenv', types.SimpleNamespace(load_dotenv=lambda *a, **k: None))
 passed = failed = 0
 
 
