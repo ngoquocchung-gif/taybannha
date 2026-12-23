@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "productId": "vozneli",
+  "name": "Vozneli",
+  "stage": "internal",
+  "applicationId": "vn.vozneli.spanish",
+  "debugSuffix": ".dev",
+  "titles": {
+    "en": "Vozneli: Learn Spanish",
+    "vi": "Vozneli: Học tiếng Tây Ban Nha"
+  },
+  "features": {
+    "lessons": true,
+    "grammar": true,
+    "practice": true,
+    "progress": true,
+    "guide": true,
+    "backup": true,
+    "keys": true,
+    "ai_lessons": false,
+    "teacher": false,
+    "voice": false,
+    "interpreter": false,
+    "speaking": false,
+    "listening": false,
+    "writing": false,
+    "quiz": false,
+    "vocab": false,
+    "career": false,
+    "community": false,
+    "chat": false,
+    "ads": false,
+    "pro": false
+  }
+}
