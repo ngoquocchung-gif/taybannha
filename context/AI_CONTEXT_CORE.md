@@ -62,7 +62,7 @@
 
 ### 0.4e Từ vựng
 
-- 1600 mục, 8 chủ đề (`dia-a-dia` A1; `viajes`, `comida-cocina`, `casa-hogar`, `salud-cuerpo`, `trabajo-oficina`, `escuela-estudios`, `compras-ropa` A2), 80 ngày, mỗi ngày 20 mục, ở `bot/content/es/vocab.json`; sinh bằng `tools/gen_vocab.py` từ `tools/vocab_src/*.txt`. Đích là 30 chủ đề × 200 mục, danh mục và thứ tự ở `tools/vocab_src/catalog.json`. Chưa đủ thì không ghi 6.000 ở bất cứ đâu.
+- 1800 mục, 9 chủ đề (`dia-a-dia` A1; `viajes`, `comida-cocina`, `casa-hogar`, `salud-cuerpo`, `trabajo-oficina`, `escuela-estudios`, `compras-ropa`, `tiempo-libre` A2), 90 ngày, mỗi ngày 20 mục, ở `bot/content/es/vocab.json`; sinh bằng `tools/gen_vocab.py` từ `tools/vocab_src/*.txt`. Đích là 30 chủ đề × 200 mục, danh mục và thứ tự ở `tools/vocab_src/catalog.json`. Chưa đủ thì không ghi 6.000 ở bất cứ đâu.
 - Thêm lô: mỗi nhánh `#` là một lô 20 mục, dòng 13 cột `es | loại | en | vi | fr | pt-BR | giải thích es | ví dụ có *chỗ học* | en | vi | fr | pt-BR | thêm`. Chỉ nối vào cuối; `gen_vocab.py` dừng nếu mục đã phát hành đổi ID hoặc đổi ngày.
 - `python3 tools/vocab_batches.py` in số nhập, trùng, loại, chưa duyệt, chưa dịch, đang dùng của từng lô và lô kế.
 - Tiến độ, lịch ôn, mục tiêu ngày: `bot/system/words.py` (bảng `words_*`). Trang: `bot/webapp/palabras.html` với `palabras.js`, `palabras_core.js`, `palabras_map.js`.
