@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Vozneli</string>
+    <string name="title_activity_main">Vozneli</string>
+    <string name="package_name">vn.vozneli.spanish</string>
+    <string name="custom_url_scheme">vn.vozneli.spanish</string>
+</resources>
