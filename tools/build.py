@@ -383,7 +383,39 @@ def write_product():
     (WWW / 'product.js').write_text('window.AppProduct=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 
 
+REMOVED = (
+    'bot/system/lesson_engine.py',
+    'bot/webapp/app-theme-live.css',
+    'bot/webapp/hoc_homnay.html',
+    'bot/webapp/live_translator.js',
+    'bot/webapp/taobai.html',
+    'bot/webapp/teacher_content.js',
+    'bot/webapp/teacher_grammar.js',
+    'bot/webapp/teacher_room.css',
+    'bot/webapp/teacher_room.js',
+    'bot/webapp/teacher_topics.js',
+    'bot/webapp/translator.html',
+    'bot/webapp/vip.html',
+    'bot/webapp/voice.html',
+    'tools/test_audio_l10n.mjs',
+    'tools/test_lesson_single_audio.py',
+    'tools/test_live_webapp_audio.py',
+    'tools/test_single_audio.js',
+)
+
+
+def drop_removed():
+    if os.environ.get('CI', '').strip().lower() != 'true':
+        return
+    for name in REMOVED:
+        path = APP / name
+        if path.is_file():
+            path.unlink()
+            log('bỏ tệp cũ còn sót:', name)
+
+
 def main():
+    drop_removed()
     if not (SRC / 'system' / 'learner.py').exists():
         sys.exit(f'BOT_SRC không đúng: {SRC} (thiếu system/learner.py)')
     check_live_gate()
