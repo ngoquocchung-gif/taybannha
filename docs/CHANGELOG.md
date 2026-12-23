@@ -99,9 +99,13 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 
 - Thêm chủ đề Quan hệ và gia đình: 200 mục B1, năm ngôn ngữ. Tổng 2400 mục trong 120 ngày; ID và ngày của 2200 mục cũ giữ nguyên.
 
+## 24/12/2026 · Từ vựng tiền bạc và ngân hàng (S23)
+
+- Thêm chủ đề Tiền bạc và ngân hàng: 200 mục B1, năm ngôn ngữ. Tổng 2600 mục trong 130 ngày; ID và ngày của 2400 mục cũ giữ nguyên.
+
 ## Chưa xác minh
 
-- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 2400 mục từ vựng chưa có giáo viên duyệt.
+- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 2600 mục từ vựng chưa có giáo viên duyệt.
 
 - Cài và mở APK, cài cạnh Engmio. GitHub đã build, kiểm APK và đưa bản debug 0.1.15 (21 MB) lên Releases ngày 23/12/2026; chưa có kết quả thử trên máy thật.
 - Tên Vozneli chưa tra cứu xong nhãn hiệu; quyền dùng ảnh Lily, Leo chưa được chủ dự án xác nhận.
