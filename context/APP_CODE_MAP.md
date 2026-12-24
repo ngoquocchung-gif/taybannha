@@ -9,7 +9,7 @@
 | Tên, ID, biểu tượng, cờ tính năng | `bot/product.json`, `bot/system/product.py`, `tools/build.py`, `tools/make_icons.py`, `android/app/build.gradle`, `capacitor.config.json` | `test_identity.py`, `test_commercial_config.py` |
 | Màn đầu, Hôm nay, Học tập, Tiến độ, Cá nhân | `src/index.html`, `src/app.js`, `src/app.css`, `src/tokens.css` | `test_ux.mjs`, `e2e_vozneli.py` |
 | Ngôn ngữ giao diện, giải thích, vùng | `bot/i18n/registry.json`, `src/i18n.js`, `bot/system/language.py`, `bot/system/i18n.py`, `src/inpage.js` | `test_language_context.py`, `test_i18n.py`, `test_i18n.mjs` |
-| Bản dịch nội dung học | `bot/content/es/l10n/{fr,pt-BR}.json`, `bot/system/es_content.py` | `test_l10n.py`, `e2e_language.py` |
+| Bản dịch nội dung học | `bot/content/es/l10n/<mã>.json`, `bot/content/es/l10n/vocab/<mã>/`, `tools/vocab_src/l10n/`, `tools/gen_vocab.py`, `bot/system/es_content.py` | `test_l10n.py`, `e2e_language.py` |
 | Ngữ pháp và bảng động từ | `bot/content/es/grammar.json`, `bot/content/es/verbs.json`, `bot/webapp/grammar.html`, `bot/webapp/grammar.js`; trang gọi giáo viên đọc cùng dữ liệu | `test_es_content.py` |
 | Bài học ngoại tuyến | `bot/content/es/lessons/`, `bot/webapp/leccion.html`, `bot/webapp/leccion.js`, `bot/webapp/lesson_view.js` | `test_es_content.py`, `test_lesson_progress.js` |
 | Tạo bài bằng AI, đổi lời giảng | `bot/webapp/crear.js`, `bot/webapp/vip_lesson_core.js` (`createLesson`, `localizeLesson`, `createGemini`), `bot/webapp/lesson_files.js`, `bot/system/lesson_factory.py`, `bot/system/vip_lesson.py`, `bot/system/live_webapp.py` (`vip_lesson_*`), `bot/content/es/ideas.json` | `test_lesson_contract.py`, `test_lesson_create.mjs`, `e2e_ai_lesson.py` |

@@ -59,7 +59,7 @@ print('Bản dịch đang mở (đủ khóa, giữ placeholder / thẻ HTML / n�
 OLD = re.compile(r'\bEnglish\b|tiếng Anh\b|IELTS|TOEIC|\bSAT\b|THPT|Engmio|LeoLily|eatbackup|anglais|inglés|inglês|6[ .]?000')
 for ns in ('app', 'bot'):
     vi, en = load('vi', ns), load('en', ns)
-    for code in released:
+    for code in released + waiting:
         cat = load(code, ns)
         missing, extra = sorted(k for k in set(vi) - set(cat) if not CHAT_ONLY.match(k)), sorted(set(cat) - set(vi))
         bad = [k for k in vi if k in cat and shape(cat[k])[0] != shape(vi[k])[0]]

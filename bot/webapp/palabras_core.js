@@ -31,11 +31,14 @@
   }
 
   function options(items, item, value, rnd) {
-    const right = value(item), near = shuffle(items.filter((x) => x.branch === item.branch && x.pos === item.pos), rnd), far = shuffle(items.filter((x) => x.pos === item.pos || x.branch === item.branch), rnd), out = [];
-    for (const x of near.concat(far, shuffle(items, rnd))) {
-      const v = value(x);
-      if (x.id !== item.id && v !== right && !out.includes(v)) out.push(v);
+    const right = value(item), out = [], kin = (x) => x.branch === item.branch, alike = (x) => x.pos === item.pos;
+    for (const fits of [(x) => kin(x) && alike(x), (x) => kin(x) || alike(x), () => true]) {
       if (out.length === 3) break;
+      for (const x of shuffle(items.filter(fits), rnd)) {
+        const v = value(x);
+        if (x.id !== item.id && v !== right && !out.includes(v)) out.push(v);
+        if (out.length === 3) break;
+      }
     }
     return shuffle([right].concat(out), rnd);
   }
@@ -57,5 +60,12 @@
     return typeof q.item.es !== 'string' && both(q.item).some((s) => loose(tidy(bare(s))) === loose(bare(got))) ? 'region' : 'wrong';
   }
 
-  root.WordCore = { plain, loose, tidy, side, text, both, bare, shuffle, search, options, question, typed };
+  function explain(item, lang, told) {
+    if (!told) return item;
+    item.gloss[lang] = told.g; item.ex[lang] = told.e;
+    if (item.note && told.n) item.note[lang] = told.n;
+    return item;
+  }
+
+  root.WordCore = { explain, plain, loose, tidy, side, text, both, bare, shuffle, search, options, question, typed };
 })(typeof window === 'undefined' ? globalThis : window);

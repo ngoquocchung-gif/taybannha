@@ -23,9 +23,18 @@
     if (s.at === 'home') home(); else if (s.at === 'day' && !s.playing) day(s.day);
   }
 
+  const file = (name) => fetch(name).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  async function fetchPart(id) {
+    const code = lang(), rows = await file(`palabras_${id}.json`);
+    if (rows[0] && !rows[0].gloss[code]) {
+      const told = await file(`palabras_${id}.${code}.json`).catch((e) => { console.warn('[words]', code, e); return {}; });
+      rows.forEach((x) => K.explain(x, code, told[x.id]));
+    }
+    rows.forEach((x) => byId.set(x.id, x));
+  }
   function part(id) {
     if (!parts[id]) {
-      parts[id] = fetch(`palabras_${id}.json`).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((rows) => rows.forEach((x) => byId.set(x.id, x)));
+      parts[id] = fetchPart(id);
       parts[id].catch(() => { delete parts[id]; });
     }
     return parts[id];

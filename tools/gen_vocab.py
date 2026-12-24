@@ -17,6 +17,9 @@ STRONG, WEAK, TILDE = 'aeoáéó', 'iuü', 'áéíóú'
 VOWEL = STRONG + WEAK + 'íú'
 ONSETS = {a + b for a in 'pbcgf' for b in 'rl'} | {'tr', 'dr', 'ch', 'll', 'rr', 'qu', 'gu'}
 EXTRA = {'pl', 'f', 'fem', 'ch', 'v', 'n.en', 'n.vi', 'n.fr', 'n.pt', 'hit', 'st'}
+TOLD = SRC / 'l10n'
+TOLD_OUT = OUT.parent / 'l10n' / 'vocab'
+KINDS = {'g': 'gloss', 'e': 'ex', 'n': 'note'}
 EXPLAIN = ('vi', 'en', 'fr', 'pt-BR')
 
 
@@ -254,6 +257,25 @@ def shelf(data):
     return {p: json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('{"id":"w-', '\n{"id":"w-') + '\n' for p, v in files.items()}
 
 
+def translations(data):
+    rows, files = {x['id']: x for x in data['items']}, {}
+    for t in data['topics']:
+        path = TOLD / f"{t['id']}.txt"
+        if not path.exists():
+            continue
+        head, *lines = path.read_text(encoding='utf-8').splitlines()
+        langs, books = head[1:].split('|'), {}
+        for n, line in enumerate(lines, 2):
+            word, kind, *told = line.split('|')
+            if len(told) != len(langs) or not all(told) or KINDS.get(kind) not in rows.get(word, {}):
+                raise SystemExit(f'{path.name}:{n}: bản dịch không khớp mục từ')
+            for lang, text in zip(langs, told):
+                books.setdefault(lang, {}).setdefault(word, {})[kind] = text
+        for lang, words in books.items():
+            files[TOLD_OUT / lang / f"{t['id']}.json"] = json.dumps(words, ensure_ascii=False, separators=(',', ':')).replace('},"w-', '},\n"w-') + '\n'
+    return files
+
+
 def moved(old, new):
     before, after = ([i for day in x['days'] for i in day] for x in (old, new))
     return [a for a, b in zip(before, after + [''] * len(before)) if a != b]
@@ -283,8 +305,8 @@ def build():
 
 def main():
     data = build()
-    files = shelf(data)
-    extra = set(PARTS.glob('*.json')) - set(files)
+    files = {**shelf(data), **translations(data)}
+    extra = (set(PARTS.glob('*.json')) | set(TOLD_OUT.glob('*/*.json'))) - set(files)
     if '--check' in sys.argv:
         old = [p.name for p, text in files.items() if not p.exists() or p.read_text(encoding='utf-8') != text] + [p.name for p in extra]
         sys.exit(f"cũ: {', '.join(old)}; chạy lại tools/gen_vocab.py" if old else 0)
@@ -295,8 +317,9 @@ def main():
     for p in extra:
         p.unlink()
     for p, text in files.items():
+        p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text, encoding='utf-8')
-    print(f"{data['count']} mục, {len(data['days'])} ngày, {len(files) - 1} chủ đề, {sum(map(len, files.values())) // 1024} KB")
+    print(f"{data['count']} mục, {len(data['days'])} ngày, {len(data['topics'])} chủ đề, {sum(map(len, files.values())) // 1024} KB")
 
 
 if __name__ == '__main__':

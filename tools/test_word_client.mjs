@@ -18,6 +18,17 @@ function queue(product, storage) {
   return w.AppTts;
 }
 
+console.log('Bản dịch từ vựng nạp theo ngôn ngữ');
+{
+  const w = {}; vm.runInNewContext(read('bot/webapp/palabras_core.js'), { window: w });
+  const told = JSON.parse(read('bot/content/es/l10n/vocab/de/dia-a-dia.json')), copy = (id) => JSON.parse(JSON.stringify(D.items.find((x) => x.id === id)));
+  const x = w.WordCore.explain(copy('w-buenas-noches'), 'de', told['w-buenas-noches']);
+  check(x.gloss.de.startsWith('guten Abend') && x.ex.de && x.note.de && x.gloss.en, 'ghép đủ nghĩa, câu ví dụ và ghi chú, giữ bản tiếng Anh');
+  const y = copy('w-hola'); w.WordCore.explain(y, 'de', undefined);
+  check(!('de' in y.gloss) && y.gloss.en, 'mục chưa dịch thì lùi về tiếng Anh');
+  const found = w.WordCore.search([x], 'abend', 'de');
+  check(found.length === 1, 'tìm được từ bằng nghĩa của ngôn ngữ vừa nạp');
+}
 console.log('Hàng đợi giọng đọc dùng chung');
 {
   const T = queue({ tts: { dailyRequests: 10 } });

@@ -39,9 +39,22 @@ def catalog(code, ns):
 
 
 rows = {n: list(walk(es_content.load(n))) for n in NAMES if (es_content.ROOT / f'{n}.json').exists()}
-rows['vocab'] += [x for t in es_content.load('vocab')['topics'] for x in walk(es_content.load(f"vocab/{t['id']}"))]
+KINDS, books, untold = {'g': 'gloss', 'e': 'ex', 'n': 'note'}, {}, set()
+for t in es_content.load('vocab')['topics']:
+    items = es_content.load(f"vocab/{t['id']}")
+    untold |= {id(x['fem']) for x in items if 'fem' in x}
+    for p in (es_content.ROOT / 'l10n' / 'vocab').glob(f"*/{t['id']}.json"):
+        words = json.loads(p.read_text(encoding='utf-8'))
+        books.setdefault(p.parent.name, set()).add(t['id'])
+        for x in items:
+            for k, field in KINDS.items():
+                if k in words.get(x['id'], {}):
+                    x[field][p.parent.name] = words[x['id']][k]
+    rows['vocab'] += walk(items)
 rows['lessons'] = list(walk(es_content.lessons()))
 print('Độ phủ từng ngôn ngữ (giao diện | trợ giảng Python | dữ liệu học | giọng của máy)')
+OVER = {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in sorted((es_content.ROOT / 'l10n').glob('*.json'))}
+told = lambda x, code: x.get(code) or OVER.get(code, {}).get(f"{x['en']}||{x['vi']}") or OVER.get(code, {}).get(x['en'])
 base = {ns: catalog('vi', ns) for ns in ('app', 'bot')}
 for info in REG['locales']:
     code = info['code']
@@ -49,17 +62,23 @@ for info in REG['locales']:
     data = [x for r in rows.values() for x in r]
     cat = {ns: catalog(code, ns) for ns in ('app', 'bot')}
     if code in LANGS or info['status'] == 'full':
-        print(f"  {code:8} {share(len(cat['app'].keys() & base['app'].keys()), len(base['app']))} | {share(len(cat['bot'].keys() & base['bot'].keys()), len(base['bot']))} | {share(sum(bool(x.get(code)) for x in data), len(data))} | {info.get('voice') or 'chưa rõ'}{'' if code in REG['uiReleased'] else '  (chưa mở)'}")
+        print(f"  {code:8} {share(len(cat['app'].keys() & base['app'].keys()), len(base['app']))} | {share(len(cat['bot'].keys() & base['bot'].keys()), len(base['bot']))} | {share(sum(bool(told(x, code)) or (code in books and id(x) in untold) for x in data), len(data))} | {info.get('voice') or 'chưa rõ'}{'' if code in REG['uiReleased'] else '  (chưa mở)'}")
 print('Dữ liệu học')
 for name, data in rows.items():
-    miss = [(c, x['en'][:50]) for x in data for c in LANGS if c != 'es' and not str(x.get(c) or '').strip()]
+    miss = [(c, x['en'][:50]) for x in data for c in LANGS if c != 'es' and not (c in books and id(x) in untold) and not str(x.get(c) or '').strip()]
     check(not miss, f'{name}: {len(data)} mục có đủ lời giải thích', miss[:4])
 marks = lambda s: sorted(re.findall(r'\{\w+\}|_{3}', s))
-bad = [(c, x['en'][:60]) for r in rows.values() for x in r for c in LANGS if c in x and c != 'es' and marks(x[c]) != marks(x['en'])]
+ALL = [c for c in dict.fromkeys([*LANGS, *OVER]) if c != 'es']
+bad = [(c, x['en'][:60]) for r in rows.values() for x in r for c in ALL if told(x, c) and marks(told(x, c)) != marks(x['en'])]
 check(not bad, 'ô trống và biến giữ nguyên trong mọi bản', bad[:4])
 used = {k for r in rows.values() for x in r for k in (x['en'], f"{x['en']}||{x['vi']}")}
-idle = [(c, k) for c, words in es_content.overlays().items() for k in words if k not in used]
+waiting = [(c, n, x['en'][:50]) for n, r in rows.items() if n != 'vocab' for x in r for c in OVER if not told(x, c)]
+check(not waiting, 'mọi ngôn ngữ đã dịch bài học đều đủ câu, kể cả ngôn ngữ chưa mở', waiting[:4])
+check(set(es_content.overlays()) <= set(LANGS), 'app chỉ nạp bản dịch bài học của ngôn ngữ đã mở')
+idle = [(c, k) for c, words in OVER.items() for k in words if k not in used]
 check(not idle, 'không còn bản dịch thừa', idle[:4])
+parts = [(c, t, x['id']) for c, ready in books.items() for t in ready for x in es_content.load(f'vocab/{t}') if not all(x[f].get(c) for f in KINDS.values() if f in x)]
+check(not parts, f"từ vựng theo ngôn ngữ: chủ đề nào đã dịch thì đủ nghĩa, câu, ghi chú ({len(next(iter(books.values()), ()))}/30 chủ đề)", parts[:4])
 print('Lỗi thường gặp theo tiếng mẹ đẻ chỉ là gợi ý')
 for code, want in (('en', 'gustar'), ('vi', 'gender'), ('pt-BR', 'embarazada'), ('fr', 'pronoun')):
     p = language.l1_profile(code)

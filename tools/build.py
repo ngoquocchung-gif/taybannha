@@ -230,6 +230,9 @@ def build_content():
         (WWW / 'webapp' / 'palabras_data.js').write_text('window.VOCAB=' + json.dumps(plan, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
         for topic in plan['topics']:
             (WWW / 'webapp' / f"palabras_{topic['id']}.json").write_text(json.dumps(es_content.load(f"vocab/{topic['id']}"), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        for lang in json.loads((SRC / 'i18n' / 'registry.json').read_text(encoding='utf-8'))['supportReleased']:
+            for p in sorted((es_content.ROOT / 'l10n' / 'vocab' / lang).glob('*.json')):
+                shutil.copyfile(p, WWW / 'webapp' / f'palabras_{p.stem}.{lang}.json')
     if FEATURES.get('course') is True:
         course = es_content.load('course')
         levels = ready_levels(course['levels'], PRODUCT['stage'], PRODUCT['showUnreviewedCourse'])
@@ -248,12 +251,13 @@ def build_bot_zip():
                     continue
                 z.write(p, 'bot/' + rel.as_posix())
         z.writestr('bot/product.json', json.dumps(PRODUCT, ensure_ascii=False))
+        registry = json.loads((SRC / 'i18n' / 'registry.json').read_text(encoding='utf-8'))
         for p in sorted((SRC / 'content' / 'es').rglob('*.json')):
-            if p.name != 'course.json':
+            if p.name != 'course.json' and 'vocab' not in p.parts[-3:-2] and (p.parent.name != 'l10n' or p.stem in registry['supportReleased']):
                 z.write(p, 'bot/' + p.relative_to(SRC).as_posix())
         if (SRC / 'models.json').exists():
             z.write(SRC / 'models.json', 'bot/models.json')
-        released = json.loads((SRC / 'i18n' / 'registry.json').read_text(encoding='utf-8'))['uiReleased']
+        released = registry['uiReleased']
         for p in sorted((SRC / 'i18n').rglob('*.json')) if (SRC / 'i18n').exists() else []:
             rel = p.relative_to(SRC / 'i18n')
             if len(rel.parts) > 1 and rel.parts[0] != 'l1' and rel.parts[0] not in released:

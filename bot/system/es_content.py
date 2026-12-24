@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parent.parent / 'content' / 'es'
 
 @lru_cache(maxsize=1)
 def overlays():
-    return {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT / 'l10n').glob('*.json'))}
+    released = json.loads((ROOT.parent.parent / 'i18n' / 'registry.json').read_text(encoding='utf-8'))['supportReleased']
+    return {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT / 'l10n').glob('*.json')) if p.stem in released}
 
 
 def explained(value):

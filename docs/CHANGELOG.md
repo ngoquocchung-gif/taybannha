@@ -181,9 +181,14 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 
 - Lộ trình A1–C2 hiện ở bản công khai, có lời báo nội dung soạn với trợ giúp của AI và chưa có giáo viên duyệt. Sáu nút trình độ nằm một hàng, bỏ nhãn "Chưa học", sửa khoảng cách thẻ ở Học tập.
 
+## 24/12/2026 · Chuẩn bị 12 ngôn ngữ mới
+
+- Dịch đủ giao diện, trợ giảng và nội dung bài học sang Đức, Ý, Nhật, Hàn, Trung giản thể, Trung phồn thể, Indonesia, Thái, Thổ Nhĩ Kỳ, Nga, Ả Rập, Hindi; bỏ chuỗi còn sót của app dạy tiếng Anh. Từ vựng mới dịch chủ đề Đời sống hằng ngày (200 trên 6.000 mục), nên cả 12 ngôn ngữ vẫn chưa mở.
+- Bản dịch từ vựng nằm ở tệp riêng cho từng ngôn ngữ và chỉ nạp khi dùng. Tạo câu hỏi từ vựng nhanh hơn.
+
 ## Chưa xác minh
 
-- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 6000 mục từ vựng chưa có giáo viên duyệt.
+- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha và 12 ngôn ngữ mới chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 6000 mục từ vựng chưa có giáo viên duyệt.
 
 - Cài và mở APK, cài cạnh Engmio. GitHub đã build, kiểm APK và đưa bản debug 0.1.15 (21 MB) lên Releases ngày 23/12/2026; chưa có kết quả thử trên máy thật.
 - Tên Vozneli chưa tra cứu xong nhãn hiệu; quyền dùng ảnh Lily, Leo chưa được chủ dự án xác nhận.

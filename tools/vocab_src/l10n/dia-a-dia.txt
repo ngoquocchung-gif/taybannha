@@ -1,0 +1,426 @@
+@de|it|ja|ko|zh-Hans|zh-Hant|id|th|tr|ru|ar|hi
+w-hola|g|hallo|ciao|こんにちは、やあ|안녕, 안녕하세요|你好|你好|halo, hai|สวัสดี|merhaba, selam|привет|مرحبًا|नमस्ते
+w-hola|e|Hallo, ich bin Ana.|Ciao, sono Ana.|こんにちは、Anaです。|안녕하세요, 저는 Ana예요.|你好，我是 Ana。|你好，我是 Ana。|Halo, aku Ana.|สวัสดี ฉันชื่อ Ana|Merhaba, ben Ana.|Привет, я Ana.|مرحبًا، أنا Ana.|नमस्ते, मैं Ana हूँ।
+w-buenos-dias|g|guten Morgen|buongiorno|おはようございます|안녕하세요 (아침 인사)|早上好|早上好|selamat pagi|สวัสดีตอนเช้า|günaydın|доброе утро|صباح الخير|सुप्रभात
+w-buenos-dias|e|Guten Morgen, Frau Ruiz.|Buongiorno, signora Ruiz.|おはようございます、Ruizさん。|안녕하세요, Ruiz 부인.|早上好，Ruiz 太太。|早上好，Ruiz 太太。|Selamat pagi, Bu Ruiz.|สวัสดีตอนเช้า คุณนาย Ruiz|Günaydın, Ruiz Hanım.|Доброе утро, госпожа Ruiz.|صباح الخير، سيدة Ruiz.|सुप्रभात, श्रीमती Ruiz।
+w-buenas-tardes|g|guten Tag (nachmittags)|buon pomeriggio|こんにちは（午後）|안녕하세요 (오후 인사)|下午好|下午好|selamat siang, selamat sore|สวัสดีตอนบ่าย|iyi günler (öğleden sonra)|добрый день|مساء الخير (بعد الظهر)|नमस्कार (दोपहर बाद)
+w-buenas-tardes|e|Guten Tag, haben Sie einen Tisch frei?|Buon pomeriggio, avete un tavolo?|こんにちは、席はありますか？|안녕하세요, 자리 있나요?|下午好，有空桌吗？|下午好，有空桌嗎？|Selamat siang, ada meja?|สวัสดีตอนบ่าย มีโต๊ะไหม|İyi günler, masanız var mı?|Добрый день, есть свободный столик?|مساء الخير، هل لديكم طاولة؟|नमस्कार, क्या मेज़ है?
+w-buenas-noches|g|guten Abend, gute Nacht|buonasera, buonanotte|こんばんは、おやすみなさい|안녕하세요 (저녁 인사), 안녕히 주무세요|晚上好，晚安|晚上好，晚安|selamat malam|สวัสดีตอนค่ำ ราตรีสวัสดิ์|iyi akşamlar, iyi geceler|добрый вечер, спокойной ночи|مساء الخير، تصبح على خير|शुभ संध्या, शुभ रात्रि
+w-buenas-noches|e|Gute Nacht, bis morgen.|Buonanotte, a domani.|おやすみなさい、また明日。|안녕히 주무세요, 내일 봐요.|晚安，明天见。|晚安，明天見。|Selamat malam, sampai besok.|ราตรีสวัสดิ์ พรุ่งนี้เจอกัน|İyi geceler, yarın görüşürüz.|Спокойной ночи, до завтра.|تصبح على خير، أراك غدًا.|शुभ रात्रि, कल मिलते हैं।
+w-buenas-noches|n|Abends und nachts, zur Begrüßung und zum Abschied.|Si usa la sera e la notte, sia per salutare sia per congedarsi.|夜のあいさつにも別れにも使います。|밤에 만날 때와 헤어질 때 모두 써요.|晚上见面和告别都可以用。|晚上見面和告別都可以用。|Dipakai malam hari untuk menyapa maupun berpamitan.|ใช้ตอนกลางคืนทั้งทักทายและลา|Gece hem selam verirken hem ayrılırken kullanılır.|Говорят вечером и ночью: и при встрече, и при прощании.|تُستخدم ليلًا للتحية وللوداع.|रात में मिलने और विदा लेने, दोनों पर बोलते हैं।
+w-adios|g|auf Wiedersehen|arrivederci, addio|さようなら|안녕히 가세요|再见|再見|selamat tinggal|ลาก่อน|hoşça kal|до свидания|وداعًا، مع السلامة|अलविदा
+w-adios|e|Auf Wiedersehen, danke für alles.|Arrivederci, grazie di tutto.|さようなら、いろいろありがとう。|안녕히 계세요, 여러모로 고마워요.|再见，谢谢你做的一切。|再見，謝謝你做的一切。|Selamat tinggal, terima kasih untuk semuanya.|ลาก่อน ขอบคุณสำหรับทุกอย่าง|Hoşça kalın, her şey için teşekkürler.|До свидания, спасибо за всё.|وداعًا، شكرًا على كل شيء.|अलविदा, हर चीज़ के लिए धन्यवाद।
+w-hasta-luego|g|bis später|a dopo|また後で|나중에 봐요|回头见|回頭見|sampai nanti|แล้วเจอกัน|görüşürüz|до скорого|إلى اللقاء|फिर मिलेंगे
+w-hasta-luego|e|Bis später, wir sehen uns um fünf.|A dopo, ci vediamo alle cinque.|また後で、5時に会いましょう。|나중에 봐요, 다섯 시에 만나요.|回头见，我们五点碰面。|回頭見，我們五點碰面。|Sampai nanti, kita bertemu jam lima.|แล้วเจอกัน เจอกันห้าโมง|Görüşürüz, beşte buluşalım.|До скорого, встретимся в пять.|إلى اللقاء، نلتقي الساعة الخامسة.|फिर मिलेंगे, पाँच बजे मिलते हैं।
+w-por-favor|g|bitte|per favore|お願いします|부탁합니다|请|請|tolong|โปรด กรุณา|lütfen|пожалуйста|من فضلك|कृपया
+w-por-favor|e|Einen Kaffee, bitte.|Un caffè, per favore.|コーヒーをお願いします。|커피 한 잔 부탁합니다.|请来一杯咖啡。|請來一杯咖啡。|Kopi satu, tolong.|ขอกาแฟหนึ่งแก้ว|Bir kahve, lütfen.|Один кофе, пожалуйста.|قهوة من فضلك.|एक कॉफ़ी, कृपया।
+w-gracias|g|danke|grazie|ありがとう|고맙습니다|谢谢|謝謝|terima kasih|ขอบคุณ|teşekkürler|спасибо|شكرًا|धन्यवाद
+w-gracias|e|Vielen Dank für deine Hilfe.|Grazie mille per l'aiuto.|手伝ってくれて本当にありがとう。|도와줘서 정말 고마워요.|非常感谢你的帮助。|非常感謝你的幫助。|Terima kasih banyak atas bantuanmu.|ขอบคุณมากที่ช่วย|Yardımın için çok teşekkürler.|Большое спасибо за помощь.|شكرًا جزيلًا على مساعدتك.|आपकी मदद के लिए बहुत धन्यवाद।
+w-de-nada|g|gern geschehen|prego, di niente|どういたしまして|천만에요|不客气|不客氣|sama-sama|ไม่เป็นไร ยินดี|rica ederim|не за что|عفوًا، على الرحب والسعة|कोई बात नहीं
+w-de-nada|e|„Danke.“ „Gern geschehen.“|“Grazie.” “Prego.”|「ありがとう。」「どういたしまして。」|“고마워요.” “천만에요.”|“谢谢。”“不客气。”|“謝謝。”“不客氣。”|“Terima kasih.” “Sama-sama.”|“ขอบคุณ” “ไม่เป็นไร”|“Teşekkürler.” “Rica ederim.”|— Спасибо. — Не за что.|«شكرًا.» «عفوًا.»|“धन्यवाद।” “कोई बात नहीं।”
+w-perdon|g|Entschuldigung|scusa, mi dispiace|ごめんなさい、すみません|미안해요, 실례합니다|对不起，打扰一下|對不起，打擾一下|maaf, permisi|ขอโทษ|affedersin, özür dilerim|извините, простите|آسف، عفوًا|माफ़ कीजिए
+w-perdon|e|Entschuldigung, wo ist die Toilette?|Scusi, dov'è il bagno?|すみません、トイレはどこですか？|실례합니다, 화장실이 어디예요?|请问洗手间在哪里？|請問洗手間在哪裡？|Permisi, di mana toiletnya?|ขอโทษ ห้องน้ำอยู่ที่ไหน|Affedersiniz, tuvalet nerede?|Извините, где туалет?|عفوًا، أين الحمّام؟|माफ़ कीजिए, बाथरूम कहाँ है?
+w-con-permiso|g|darf ich mal vorbei|permesso (per passare)|すみません（通るとき）|실례합니다 (지나갈 때)|借过|借過|permisi (mau lewat)|ขอทางหน่อย|izninizle (geçerken)|разрешите пройти|عن إذنك (للمرور)|ज़रा रास्ता दीजिए
+w-con-permiso|e|Entschuldigung, darf ich vorbei?|Permesso, posso passare?|すみません、通ってもいいですか？|실례합니다, 지나가도 될까요?|借过，我可以过去吗？|借過，我可以過去嗎？|Permisi, boleh aku lewat?|ขอทางหน่อย ขอผ่านได้ไหม|İzninizle, geçebilir miyim?|Извините, можно пройти?|عن إذنك، هل يمكنني المرور؟|ज़रा, क्या मैं निकल सकता हूँ?
+w-mucho-gusto|g|freut mich|piacere di conoscerti|はじめまして|만나서 반가워요|很高兴认识你|很高興認識你|senang berkenalan|ยินดีที่ได้รู้จัก|memnun oldum|приятно познакомиться|تشرفت بمعرفتك|मिलकर खुशी हुई
+w-mucho-gusto|e|Freut mich, ich heiße Luis.|Piacere, mi chiamo Luis.|はじめまして、Luisといいます。|반가워요, 제 이름은 Luis예요.|很高兴认识你，我叫 Luis。|很高興認識你，我叫 Luis。|Senang berkenalan, namaku Luis.|ยินดีที่ได้รู้จัก ฉันชื่อ Luis|Memnun oldum, benim adım Luis.|Приятно познакомиться, меня зовут Luis.|تشرفت بمعرفتك، اسمي Luis.|मिलकर खुशी हुई, मेरा नाम Luis है।
+w-como-estas|g|wie geht es dir?|come stai?|元気？|어떻게 지내?|你好吗？|你好嗎？|apa kabar?|สบายดีไหม|nasılsın?|как дела?|كيف حالك؟|कैसे हो?
+w-como-estas|e|Hallo Marta, wie geht es dir?|Ciao Marta, come stai?|こんにちは、Marta、元気？|안녕, Marta, 어떻게 지내?|嗨，Marta，你好吗？|嗨，Marta，你好嗎？|Hai Marta, apa kabar?|สวัสดี Marta สบายดีไหม|Merhaba Marta, nasılsın?|Привет, Marta, как дела?|مرحبًا Marta، كيف حالك؟|नमस्ते Marta, कैसी हो?
+w-como-estas|n|Zu jemandem, den du siezt, sagst du ¿cómo está?|Con chi si dà del usted, di' ¿cómo está?|ustedで話す相手には¿cómo está?と言います。|usted로 대하는 사람에게는 ¿cómo está?라고 해요.|对称 usted 的人说 ¿cómo está?|對稱 usted 的人說 ¿cómo está?|Kepada orang yang disapa usted, ucapkan ¿cómo está?|กับคนที่ใช้ usted ให้พูดว่า ¿cómo está?|usted dediğin birine ¿cómo está? de.|Тому, к кому обращаются на usted, говорят ¿cómo está?|مع من تخاطبه بـ usted قل ¿cómo está?|जिसे usted कहते हैं, उससे ¿cómo está? कहें।
+w-si|g|ja|sì|はい|네|是，对|是，對|ya|ใช่|evet|да|نعم|हाँ
+w-si|e|Ja, ich möchte noch einen Kaffee.|Sì, voglio un altro caffè.|はい、コーヒーをもう1杯ください。|네, 커피 한 잔 더 주세요.|是的，我想再来一杯咖啡。|是的，我想再來一杯咖啡。|Ya, aku mau kopi lagi.|ใช่ ฉันอยากได้กาแฟอีกแก้ว|Evet, bir kahve daha istiyorum.|Да, я хочу ещё кофе.|نعم، أريد قهوة أخرى.|हाँ, मुझे एक और कॉफ़ी चाहिए।
+w-si|n|Mit Akzent. si ohne Akzent heißt „wenn“.|Con l'accento. si senza accento vuol dire “se”.|アクセント記号がつきます。記号のないsiは「もし」です。|강세 부호가 있어요. 부호 없는 si는 “만약”이에요.|带重音符号。不带符号的 si 意为“如果”。|帶重音符號。不帶符號的 si 意為“如果”。|Memakai aksen. si tanpa aksen berarti “jika”.|มีเครื่องหมายเน้นเสียง si ที่ไม่มีแปลว่า “ถ้า”|Aksanlıdır. Aksansız si “eğer” demektir.|С ударением. si без знака значит «если».|بعلامة نبر. أما si بدونها فتعني «إذا».|इस पर बल-चिह्न है। बिना चिह्न का si यानी “अगर”।
+w-no|g|nein, nicht|no, non|いいえ、…ない|아니요, 안|不，没有|不，沒有|tidak|ไม่|hayır, değil|нет, не|لا|नहीं
+w-no|e|Ich habe keine Geschwister.|Non ho fratelli.|兄弟はいません。|저는 형제가 없어요.|我没有兄弟姐妹。|我沒有兄弟姐妹。|Aku tidak punya saudara.|ฉันไม่มีพี่น้อง|Kardeşim yok.|У меня нет братьев и сестёр.|ليس لدي إخوة.|मेरे भाई-बहन नहीं हैं।
+w-bien|g|gut|bene|よく、元気で|잘, 좋게|好|好|baik|ดี|iyi|хорошо|بخير، جيدًا|अच्छा, ठीक
+w-bien|e|Mir geht es sehr gut, danke.|Sto molto bene, grazie.|とても元気です、ありがとう。|아주 잘 지내요, 고마워요.|我很好，谢谢。|我很好，謝謝。|Aku baik sekali, terima kasih.|ฉันสบายดีมาก ขอบคุณ|Çok iyiyim, teşekkürler.|У меня всё отлично, спасибо.|أنا بخير جدًا، شكرًا.|मैं बहुत अच्छा हूँ, धन्यवाद।
+w-nombre|g|der Vorname, der Name|il nome|名前、下の名前|이름|名字|名字|nama, nama depan|ชื่อ|ad, isim|имя|الاسم، الاسم الأول|नाम
+w-nombre|e|Wie ist dein Name?|Qual è il tuo nome?|お名前は何ですか？|이름이 뭐예요?|你叫什么名字？|你叫什麼名字？|Siapa namamu?|คุณชื่ออะไร|Adın ne?|Как твоё имя?|ما اسمك؟|आपका नाम क्या है?
+w-apellido|g|der Nachname|il cognome|名字、姓|성|姓|姓|nama keluarga|นามสกุล|soyadı|фамилия|اسم العائلة|उपनाम, कुलनाम
+w-apellido|e|Mein Nachname ist García.|Il mio cognome è García.|私の名字はGarcíaです。|제 성은 García예요.|我姓 García。|我姓 García。|Nama keluargaku García.|นามสกุลของฉันคือ García|Soyadım García.|Моя фамилия García.|اسم عائلتي García.|मेरा उपनाम García है।
+w-senor|g|der Herr|il signore|男性、…さん|신사, … 씨 (남자)|先生|先生|tuan, bapak|สุภาพบุรุษ คุณ (ชาย)|bey, beyefendi|господин, мужчина|السيد|श्रीमान, सज्जन
+w-senor|e|Herr López ist im Büro.|Il signor López è in ufficio.|Lópezさんはオフィスにいます。|López 씨는 사무실에 있어요.|López 先生在办公室。|López 先生在辦公室。|Pak López ada di kantor.|คุณ López อยู่ที่สำนักงาน|López Bey ofiste.|Господин López в офисе.|السيد López في المكتب.|श्री López दफ़्तर में हैं।
+w-senora|g|die Frau, die Dame|la signora|女性、…さん|부인, … 씨 (여자)|女士，太太|女士，太太|nyonya, ibu|สุภาพสตรี คุณ (หญิง)|hanım, hanımefendi|госпожа, дама|السيدة|श्रीमती, महिला
+w-senora|e|Die Dame möchte bezahlen.|La signora vuole pagare.|その女性は支払いをしたがっています。|그 부인이 계산하고 싶어 해요.|那位女士想付款。|那位女士想付款。|Ibu itu ingin membayar.|คุณผู้หญิงอยากจ่ายเงิน|Hanımefendi ödemek istiyor.|Дама хочет заплатить.|السيدة تريد أن تدفع.|महिला भुगतान करना चाहती हैं।
+w-persona|g|die Person|la persona|人|사람|人|人|orang|คน บุคคล|kişi|человек|الشخص|व्यक्ति
+w-persona|e|Er ist ein sehr netter Mensch.|È una persona molto gentile.|彼はとても親切な人です。|그는 아주 친절한 사람이에요.|他是个很和善的人。|他是個很和善的人。|Dia orang yang sangat baik.|เขาเป็นคนใจดีมาก|O çok nazik bir insan.|Он очень добрый человек.|إنه شخص لطيف جدًا.|वह बहुत दयालु व्यक्ति है।
+w-persona|n|Immer feminin, auch für einen Mann.|Sempre femminile, anche per un uomo.|男性を指すときも常に女性名詞です。|남자를 가리켜도 항상 여성 명사예요.|始终是阴性，即使指男性。|始終是陰性，即使指男性。|Selalu feminin, juga untuk laki-laki.|เป็นเพศหญิงเสมอ แม้หมายถึงผู้ชาย|Erkek için bile her zaman dişildir.|Всегда женского рода, даже о мужчине.|مؤنثة دائمًا حتى للرجل.|हमेशा स्त्रीलिंग, पुरुष के लिए भी।
+w-mujer|g|die Frau|la donna|女性、女の人|여자|女人|女人|perempuan, wanita|ผู้หญิง|kadın|женщина|المرأة|औरत, महिला
+w-mujer|e|Diese Frau ist meine Lehrerin.|Quella donna è la mia insegnante.|あの女性は私の先生です。|저 여자는 제 선생님이에요.|那位女士是我的老师。|那位女士是我的老師。|Perempuan itu guruku.|ผู้หญิงคนนั้นคือครูของฉัน|O kadın benim öğretmenim.|Та женщина моя учительница.|تلك المرأة معلمتي.|वह महिला मेरी शिक्षिका है।
+w-hombre|g|der Mann|l'uomo|男性、男の人|남자|男人|男人|laki-laki, pria|ผู้ชาย|erkek, adam|мужчина|الرجل|आदमी, पुरुष
+w-hombre|e|Der Mann an der Tür ist mein Onkel.|L'uomo alla porta è mio zio.|ドアのところにいる男性は私のおじです。|문 앞에 있는 남자는 제 삼촌이에요.|门口的男人是我叔叔。|門口的男人是我叔叔。|Pria di pintu itu pamanku.|ผู้ชายที่ประตูคือลุงของฉัน|Kapıdaki adam amcam.|Мужчина у двери мой дядя.|الرجل عند الباب عمي.|दरवाज़े पर खड़ा आदमी मेरे चाचा हैं।
+w-madre|g|die Mutter|la madre|母|어머니|母亲|母親|ibu|แม่|anne|мать|الأم|माँ
+w-madre|e|Meine Mutter wohnt in Puebla.|Mia madre vive a Puebla.|母はプエブラに住んでいます。|어머니는 푸에블라에 살아요.|我妈妈住在普埃布拉。|我媽媽住在普埃布拉。|Ibuku tinggal di Puebla.|แม่ฉันอยู่ที่ปวยบลา|Annem Puebla'da yaşıyor.|Моя мама живёт в Пуэбле.|أمي تعيش في بويبلا.|मेरी माँ पुएब्ला में रहती हैं।
+w-padre|g|der Vater|il padre|父|아버지|父亲|父親|ayah|พ่อ|baba|отец|الأب|पिता
+w-padre|e|Mein Vater kocht sehr gut.|Mio padre cucina molto bene.|父は料理がとても上手です。|아버지는 요리를 아주 잘해요.|我爸爸做饭很好吃。|我爸爸做飯很好吃。|Ayahku pandai memasak.|พ่อฉันทำอาหารเก่งมาก|Babam çok iyi yemek yapar.|Мой папа очень хорошо готовит.|أبي يطبخ جيدًا جدًا.|मेरे पिता बहुत अच्छा खाना बनाते हैं।
+w-padre|n|los padres heißt „die Eltern“.|los padres vuol dire “i genitori”.|los padresは「両親」という意味です。|los padres는 “부모님”이라는 뜻이에요.|los padres 意为“父母”。|los padres 意為“父母”。|los padres berarti “orang tua”.|los padres แปลว่า “พ่อแม่”|los padres “anne baba” demektir.|los padres значит «родители».|los padres تعني «الوالدين».|los padres यानी “माता-पिता”।
+w-hijo|g|der Sohn|il figlio|息子|아들|儿子|兒子|anak laki-laki|ลูกชาย|oğul|сын|الابن|बेटा
+w-hijo|e|Ich habe einen dreijährigen Sohn.|Ho un figlio di tre anni.|3歳の息子がいます。|세 살짜리 아들이 있어요.|我有一个三岁的儿子。|我有一個三歲的兒子。|Aku punya anak laki-laki umur tiga tahun.|ฉันมีลูกชายอายุสามขวบ|Üç yaşında bir oğlum var.|У меня трёхлетний сын.|لدي ابن عمره ثلاث سنوات.|मेरा तीन साल का बेटा है।
+w-hermano|g|der Bruder|il fratello|兄、弟|형, 오빠, 남동생|兄弟|兄弟|saudara laki-laki|พี่ชาย น้องชาย|erkek kardeş|брат|الأخ|भाई
+w-hermano|e|Mein Bruder arbeitet bei einer Bank.|Mio fratello lavora in banca.|兄は銀行で働いています。|제 남동생은 은행에서 일해요.|我弟弟在银行工作。|我弟弟在銀行工作。|Saudaraku bekerja di bank.|พี่ชายฉันทำงานธนาคาร|Erkek kardeşim bankada çalışıyor.|Мой брат работает в банке.|أخي يعمل في بنك.|मेरा भाई बैंक में काम करता है।
+w-abuelo|g|der Großvater|il nonno|祖父|할아버지|爷爷，外公|爺爺，外公|kakek|ปู่ ตา|büyükbaba|дедушка|الجد|दादा, नाना
+w-abuelo|e|Mein Großvater ist achtzig.|Mio nonno ha ottant'anni.|祖父は80歳です。|할아버지는 여든 살이에요.|我爷爷八十岁。|我爺爺八十歲。|Kakekku berumur delapan puluh.|ปู่ฉันอายุแปดสิบ|Büyükbabam seksen yaşında.|Моему дедушке восемьдесят.|جدي عمره ثمانون.|मेरे दादा अस्सी साल के हैं।
+w-esposo|g|der Ehemann|il marito|夫|남편|丈夫|丈夫|suami|สามี|koca, eş|муж|الزوج|पति
+w-esposo|e|Mein Mann spricht Englisch.|Mio marito parla inglese.|夫は英語を話します。|제 남편은 영어를 해요.|我丈夫会说英语。|我丈夫會說英語。|Suamiku berbahasa Inggris.|สามีฉันพูดภาษาอังกฤษ|Kocam İngilizce konuşur.|Мой муж говорит по-английски.|زوجي يتكلم الإنجليزية.|मेरे पति अंग्रेज़ी बोलते हैं।
+w-nino|g|der Junge, das Kind|il bambino|男の子、子ども|남자아이, 아이|男孩，孩子|男孩，孩子|anak laki-laki, anak|เด็กชาย เด็ก|erkek çocuk, çocuk|мальчик, ребёнок|الولد، الطفل|लड़का, बच्चा
+w-nino|e|Der Junge will spielen.|Il bambino vuole giocare.|男の子は遊びたがっています。|아이가 놀고 싶어 해요.|男孩想玩。|男孩想玩。|Anak itu ingin bermain.|เด็กชายอยากเล่น|Çocuk oynamak istiyor.|Мальчик хочет играть.|الولد يريد أن يلعب.|लड़का खेलना चाहता है।
+w-amigo|g|der Freund|l'amico|友だち|친구|朋友|朋友|teman|เพื่อน|arkadaş|друг|الصديق|दोस्त
+w-amigo|e|Ich gehe mit einem Freund ins Kino.|Vado al cinema con un amico.|友だちと映画に行きます。|친구랑 영화관에 가요.|我和朋友去看电影。|我和朋友去看電影。|Aku ke bioskop dengan teman.|ฉันไปดูหนังกับเพื่อน|Bir arkadaşımla sinemaya gidiyorum.|Я иду в кино с другом.|أذهب إلى السينما مع صديق.|मैं एक दोस्त के साथ सिनेमा जा रहा हूँ।
+w-vecino|g|der Nachbar|il vicino|隣人|이웃|邻居|鄰居|tetangga|เพื่อนบ้าน|komşu|сосед|الجار|पड़ोसी
+w-vecino|e|Unser Nachbar hat einen Hund.|Il nostro vicino ha un cane.|隣の人は犬を飼っています。|우리 이웃은 개를 키워요.|我们的邻居有一只狗。|我們的鄰居有一隻狗。|Tetangga kami punya anjing.|เพื่อนบ้านเราเลี้ยงสุนัข|Komşumuzun bir köpeği var.|У нашего соседа есть собака.|جارنا لديه كلب.|हमारे पड़ोसी के पास कुत्ता है।
+w-familia|g|die Familie|la famiglia|家族|가족|家庭，家人|家庭，家人|keluarga|ครอบครัว|aile|семья|العائلة|परिवार
+w-familia|e|Meine Familie ist groß.|La mia famiglia è numerosa.|私の家族は大家族です。|우리 가족은 대가족이에요.|我家是个大家庭。|我家是個大家庭。|Keluargaku besar.|ครอบครัวฉันใหญ่|Ailem kalabalık.|У меня большая семья.|عائلتي كبيرة.|मेरा परिवार बड़ा है।
+w-gente|g|die Leute|la gente|人々|사람들|人们|人們|orang-orang|ผู้คน|insanlar|люди|الناس|लोग
+w-gente|e|Auf dem Platz sind viele Leute.|C'è molta gente in piazza.|広場にはたくさんの人がいます。|광장에 사람이 많아요.|广场上人很多。|廣場上人很多。|Ada banyak orang di alun-alun.|มีคนเยอะที่จัตุรัส|Meydanda çok insan var.|На площади много людей.|في الساحة ناس كثيرون.|चौक पर बहुत लोग हैं।
+w-gente|n|Auf Spanisch Einzahl: la gente es amable.|In spagnolo è singolare: la gente es amable.|スペイン語では単数です：la gente es amable.|스페인어에서는 단수예요: la gente es amable.|西班牙语中是单数：la gente es amable.|西班牙語中是單數：la gente es amable.|Tunggal dalam bahasa Spanyol: la gente es amable.|ในภาษาสเปนเป็นเอกพจน์: la gente es amable.|İspanyolcada tekildir: la gente es amable.|В испанском единственное число: la gente es amable.|مفرد في الإسبانية: la gente es amable.|स्पैनिश में एकवचन: la gente es amable.
+w-novio|g|der feste Freund|il fidanzato, il ragazzo|彼氏|남자 친구|男朋友|男朋友|pacar (laki-laki)|แฟน (ชาย)|erkek arkadaş, sevgili|парень, молодой человек|الحبيب|बॉयफ़्रेंड
+w-novio|e|Ihr Freund heißt Diego.|Il suo fidanzato si chiama Diego.|彼女の彼氏はDiegoといいます。|그녀의 남자 친구 이름은 Diego예요.|她男朋友叫 Diego。|她男朋友叫 Diego。|Pacarnya bernama Diego.|แฟนเธอชื่อ Diego|Erkek arkadaşının adı Diego.|Её парня зовут Diego.|حبيبها اسمه Diego.|उसके बॉयफ़्रेंड का नाम Diego है।
+w-jefe|g|der Chef|il capo|上司|상사|老板，上司|老闆，上司|atasan, bos|หัวหน้า|patron, şef|начальник|المدير|बॉस
+w-jefe|e|Mein Chef kommt um acht.|Il mio capo arriva alle otto.|上司は8時に来ます。|제 상사는 여덟 시에 와요.|我老板八点到。|我老闆八點到。|Bosku datang jam delapan.|หัวหน้าฉันมาแปดโมง|Patronum sekizde geliyor.|Мой начальник приходит в восемь.|مديري يصل الساعة الثامنة.|मेरे बॉस आठ बजे आते हैं।
+w-companero|g|der Mitschüler, der Kollege|il compagno, il collega|クラスメート、同僚|반 친구, 동료|同学，同事|同學，同事|teman sekelas, rekan kerja|เพื่อนร่วมชั้น เพื่อนร่วมงาน|sınıf arkadaşı, iş arkadaşı|одноклассник, коллега|زميل الدراسة، زميل العمل|सहपाठी, सहकर्मी
+w-companero|e|Ich lerne mit meinem Mitschüler.|Studio con il mio compagno.|クラスメートと勉強します。|반 친구와 공부해요.|我和同学一起学习。|我和同學一起學習。|Aku belajar dengan teman sekelasku.|ฉันเรียนกับเพื่อนร่วมชั้น|Sınıf arkadaşımla ders çalışıyorum.|Я занимаюсь с одноклассником.|أدرس مع زميلي.|मैं अपने सहपाठी के साथ पढ़ता हूँ।
+w-joven|g|jung|giovane|若い|젊은|年轻的|年輕的|muda|หนุ่ม สาว|genç|молодой|شاب|जवान, युवा
+w-joven|e|Meine Lehrerin ist sehr jung.|La mia insegnante è molto giovane.|私の先生はとても若いです。|제 선생님은 아주 젊어요.|我的老师很年轻。|我的老師很年輕。|Guruku masih muda sekali.|ครูของฉันยังสาวมาก|Öğretmenim çok genç.|Моя учительница очень молодая.|معلمتي شابة جدًا.|मेरी शिक्षिका बहुत जवान हैं।
+w-mayor|g|älter, alt|più grande, anziano|年上の|나이가 더 많은|年长的|年長的|lebih tua|อายุมากกว่า|yaşça büyük|старший|أكبر سنًا|उम्र में बड़ा
+w-mayor|e|Ich habe eine ältere Schwester.|Ho una sorella maggiore.|姉がいます。|누나가 한 명 있어요.|我有一个姐姐。|我有一個姐姐。|Aku punya kakak perempuan.|ฉันมีพี่สาวหนึ่งคน|Bir ablam var.|У меня есть старшая сестра.|لدي أخت كبرى.|मेरी एक बड़ी बहन है।
+w-casado|g|verheiratet|sposato|結婚している|결혼한|已婚的|已婚的|sudah menikah|แต่งงานแล้ว|evli|женатый|متزوج|शादीशुदा
+w-casado|e|Mein Bruder ist verheiratet.|Mio fratello è sposato.|兄は結婚しています。|제 형은 결혼했어요.|我哥哥结婚了。|我哥哥結婚了。|Saudaraku sudah menikah.|พี่ชายฉันแต่งงานแล้ว|Erkek kardeşim evli.|Мой брат женат.|أخي متزوج.|मेरा भाई शादीशुदा है।
+w-cafe|g|der Kaffee, das Café|il caffè|コーヒー、カフェ|커피, 카페|咖啡，咖啡馆|咖啡，咖啡館|kopi, kafe|กาแฟ ร้านกาแฟ|kahve, kafe|кофе, кафе|القهوة، المقهى|कॉफ़ी, कैफ़े
+w-cafe|e|Ich möchte einen Kaffee mit Milch.|Voglio un caffè con latte.|ミルク入りのコーヒーをください。|우유 넣은 커피 주세요.|我要一杯加奶的咖啡。|我要一杯加奶的咖啡。|Aku mau kopi dengan susu.|ฉันอยากได้กาแฟใส่นม|Sütlü bir kahve istiyorum.|Я хочу кофе с молоком.|أريد قهوة بالحليب.|मुझे दूध वाली कॉफ़ी चाहिए।
+w-te|g|der Tee|il tè|お茶、紅茶|차|茶|茶|teh|ชา|çay|чай|الشاي|चाय
+w-te|e|Einen Tee ohne Zucker, bitte.|Un tè senza zucchero, per favore.|砂糖なしのお茶をお願いします。|설탕 없는 차 한 잔 주세요.|请来一杯不加糖的茶。|請來一杯不加糖的茶。|Teh tanpa gula, tolong.|ขอชาไม่ใส่น้ำตาล|Şekersiz bir çay, lütfen.|Чай без сахара, пожалуйста.|شاي بدون سكر من فضلك.|बिना चीनी की चाय, कृपया।
+w-te|n|Mit Akzent. te ohne Akzent ist ein Pronomen.|Con l'accento. te senza accento è un pronome.|アクセント記号がつきます。記号のないteは代名詞です。|강세 부호가 있어요. 부호 없는 te는 대명사예요.|带重音符号。不带符号的 te 是代词。|帶重音符號。不帶符號的 te 是代詞。|Memakai aksen. te tanpa aksen adalah kata ganti.|มีเครื่องหมายเน้นเสียง te ที่ไม่มีเป็นสรรพนาม|Aksanlıdır. Aksansız te zamirdir.|С ударением. te без знака это местоимение.|بعلامة نبر. أما te بدونها فضمير.|इस पर बल-चिह्न है। बिना चिह्न का te सर्वनाम है।
+w-agua|g|das Wasser|l'acqua|水|물|水|水|air|น้ำ|su|вода|الماء|पानी
+w-agua|e|Das Wasser ist kalt.|L'acqua è fredda.|水が冷たいです。|물이 차가워요.|水是凉的。|水是涼的。|Airnya dingin.|น้ำเย็น|Su soğuk.|Вода холодная.|الماء بارد.|पानी ठंडा है।
+w-agua|n|Feminin: el agua fría, las aguas frías. el steht nur, weil das Wort mit betontem a beginnt.|Femminile: el agua fría, las aguas frías. Si usa el solo perché la parola inizia con una a tonica.|女性名詞です：el agua fría, las aguas frías。強く読むaで始まるのでelを使うだけです。|여성 명사예요: el agua fría, las aguas frías. 강세 있는 a로 시작해서 el을 쓸 뿐이에요.|阴性：el agua fría, las aguas frías。用 el 只是因为单词以重读的 a 开头。|陰性：el agua fría, las aguas frías。用 el 只是因為單詞以重讀的 a 開頭。|Feminin: el agua fría, las aguas frías. el dipakai hanya karena kata ini diawali a bertekanan.|เพศหญิง: el agua fría, las aguas frías ใช้ el เพียงเพราะคำขึ้นต้นด้วย a ที่เน้นเสียง|Dişildir: el agua fría, las aguas frías. el yalnızca kelime vurgulu a ile başladığı için kullanılır.|Женский род: el agua fría, las aguas frías. el только потому, что слово начинается с ударного a.|مؤنثة: el agua fría, las aguas frías. تُستخدم el فقط لأن الكلمة تبدأ بحرف a منبور.|स्त्रीलिंग: el agua fría, las aguas frías. el सिर्फ़ इसलिए कि शब्द बल वाले a से शुरू होता है।
+w-leche|g|die Milch|il latte|牛乳|우유|牛奶|牛奶|susu|นม|süt|молоко|الحليب|दूध
+w-leche|e|Ich trinke morgens Milch.|Bevo il latte la mattina.|朝、牛乳を飲みます。|아침에 우유를 마셔요.|我早上喝牛奶。|我早上喝牛奶。|Aku minum susu di pagi hari.|ฉันดื่มนมตอนเช้า|Sabahları süt içerim.|Утром я пью молоко.|أشرب الحليب في الصباح.|मैं सुबह दूध पीता हूँ।
+w-azucar|g|der Zucker|lo zucchero|砂糖|설탕|糖|糖|gula|น้ำตาล|şeker|сахар|السكر|चीनी
+w-azucar|e|Im Tee ist kein Zucker.|Il tè è senza zucchero.|このお茶には砂糖が入っていません。|차에 설탕이 안 들어 있어요.|茶里没有糖。|茶裡沒有糖。|Tehnya tidak pakai gula.|ชาไม่มีน้ำตาล|Çayda şeker yok.|В чае нет сахара.|الشاي بلا سكر.|चाय में चीनी नहीं है।
+w-jugo|g|der Saft|il succo|ジュース|주스|果汁|果汁|jus|น้ำผลไม้|meyve suyu|сок|العصير|जूस, रस
+w-jugo|e|Einen Orangensaft, bitte.|Un succo d'arancia, per favore.|オレンジジュースをお願いします。|오렌지 주스 한 잔 주세요.|请来一杯橙汁。|請來一杯橙汁。|Jus jeruk satu, tolong.|ขอน้ำส้มหนึ่งแก้ว|Bir portakal suyu, lütfen.|Апельсиновый сок, пожалуйста.|عصير برتقال من فضلك.|एक संतरे का जूस, कृपया।
+w-cerveza|g|das Bier|la birra|ビール|맥주|啤酒|啤酒|bir|เบียร์|bira|пиво|البيرة|बीयर
+w-cerveza|e|Zwei Bier, bitte.|Due birre, per favore.|ビールを2つお願いします。|맥주 두 잔 주세요.|请来两杯啤酒。|請來兩杯啤酒。|Dua bir, tolong.|ขอเบียร์สองแก้ว|İki bira, lütfen.|Два пива, пожалуйста.|كأسا بيرة من فضلك.|दो बीयर, कृपया।
+w-vino|g|der Wein|il vino|ワイン|와인|葡萄酒|葡萄酒|anggur (minuman)|ไวน์|şarap|вино|النبيذ|वाइन
+w-vino|e|Ich mag lieber Rotwein.|Preferisco il vino rosso.|赤ワインのほうが好きです。|저는 레드 와인이 더 좋아요.|我更喜欢红葡萄酒。|我更喜歡紅葡萄酒。|Aku lebih suka anggur merah.|ฉันชอบไวน์แดงมากกว่า|Kırmızı şarabı tercih ederim.|Я предпочитаю красное вино.|أفضّل النبيذ الأحمر.|मुझे रेड वाइन ज़्यादा पसंद है।
+w-vaso|g|das Glas (zum Trinken)|il bicchiere|コップ|컵, 유리잔|玻璃杯|玻璃杯|gelas|แก้วน้ำ|bardak|стакан|الكوب الزجاجي|गिलास
+w-vaso|e|Kann ich ein Glas Wasser haben?|Mi dà un bicchiere d'acqua?|水を1杯いただけますか？|물 한 잔 주시겠어요?|可以给我一杯水吗？|可以給我一杯水嗎？|Boleh minta segelas air?|ขอน้ำหนึ่งแก้วได้ไหม|Bir bardak su alabilir miyim?|Можно мне стакан воды?|هل لي بكوب ماء؟|क्या मुझे एक गिलास पानी मिल सकता है?
+w-taza|g|die Tasse|la tazza|カップ|찻잔, 머그잔|杯子（带柄）|杯子（帶柄）|cangkir|ถ้วย|fincan|чашка|الفنجان|कप, प्याला
+w-taza|e|Die Tasse ist heiß.|La tazza è calda.|カップが熱いです。|잔이 뜨거워요.|杯子很烫。|杯子很燙。|Cangkirnya panas.|ถ้วยร้อน|Fincan sıcak.|Чашка горячая.|الفنجان ساخن.|कप गरम है।
+w-plato|g|der Teller, das Gericht|il piatto|皿、料理|접시, 요리|盘子，菜肴|盤子，菜餚|piring, hidangan|จาน อาหาร|tabak, yemek|тарелка, блюдо|الصحن، الطبق|प्लेट, पकवान
+w-plato|e|In diesem Gericht ist Hähnchen.|Questo piatto ha il pollo.|この料理には鶏肉が入っています。|이 요리에는 닭고기가 들어 있어요.|这道菜里有鸡肉。|這道菜裡有雞肉。|Hidangan ini ada ayamnya.|อาหารจานนี้มีไก่|Bu yemekte tavuk var.|В этом блюде есть курица.|في هذا الطبق دجاج.|इस पकवान में चिकन है।
+w-cuchara|g|der Löffel|il cucchiaio|スプーン|숟가락|勺子|勺子|sendok|ช้อน|kaşık|ложка|الملعقة|चम्मच
+w-cuchara|e|Ich brauche einen Löffel für die Suppe.|Mi serve un cucchiaio per la zuppa.|スープ用のスプーンが必要です。|수프 먹을 숟가락이 필요해요.|我需要一把喝汤的勺子。|我需要一把喝湯的勺子。|Aku butuh sendok untuk sup.|ฉันต้องการช้อนสำหรับซุป|Çorba için kaşığa ihtiyacım var.|Мне нужна ложка для супа.|أحتاج إلى ملعقة للحساء.|मुझे सूप के लिए चम्मच चाहिए।
+w-tenedor|g|die Gabel|la forchetta|フォーク|포크|叉子|叉子|garpu|ส้อม|çatal|вилка|الشوكة|काँटा
+w-tenedor|e|Die Gabel liegt auf dem Tisch.|La forchetta è sul tavolo.|フォークはテーブルの上にあります。|포크는 탁자 위에 있어요.|叉子在桌上。|叉子在桌上。|Garpunya di atas meja.|ส้อมอยู่บนโต๊ะ|Çatal masanın üstünde.|Вилка на столе.|الشوكة على الطاولة.|काँटा मेज़ पर है।
+w-cuchillo|g|das Messer|il coltello|ナイフ|칼, 나이프|刀|刀|pisau|มีด|bıçak|нож|السكين|चाकू
+w-cuchillo|e|Ich schneide das Brot mit einem Messer.|Taglio il pane con un coltello.|ナイフでパンを切ります。|칼로 빵을 잘라요.|我用刀切面包。|我用刀切面包。|Aku memotong roti dengan pisau.|ฉันหั่นขนมปังด้วยมีด|Ekmeği bıçakla kesiyorum.|Я режу хлеб ножом.|أقطع الخبز بالسكين.|मैं चाकू से ब्रेड काटता हूँ।
+w-servilleta|g|die Serviette|il tovagliolo|ナプキン|냅킨|餐巾|餐巾|serbet|ผ้าเช็ดปาก กระดาษเช็ดปาก|peçete|салфетка|منديل المائدة|नैपकिन
+w-servilleta|e|Können Sie mir noch eine Serviette bringen?|Mi porta un altro tovagliolo?|ナプキンをもう1枚いただけますか？|냅킨 하나 더 갖다주시겠어요?|能再给我一张餐巾吗？|能再給我一張餐巾嗎？|Bisa bawakan serbet lagi?|ขอผ้าเช็ดปากอีกผืนได้ไหม|Bir peçete daha getirir misiniz?|Принесите ещё одну салфетку, пожалуйста.|هل تحضر لي منديلًا آخر؟|क्या आप एक और नैपकिन ला सकते हैं?
+w-mesa|g|der Tisch|il tavolo|テーブル|탁자, 테이블|桌子|桌子|meja|โต๊ะ|masa|стол|الطاولة|मेज़
+w-mesa|e|Einen Tisch für zwei, bitte.|Un tavolo per due, per favore.|2人の席をお願いします。|두 명 자리 부탁합니다.|请给我们一张两人桌。|請給我們一張兩人桌。|Meja untuk dua orang, tolong.|ขอโต๊ะสำหรับสองคน|İki kişilik bir masa, lütfen.|Столик на двоих, пожалуйста.|طاولة لشخصين من فضلك.|दो लोगों के लिए मेज़, कृपया।
+w-mesero|g|der Kellner|il cameriere|ウェイター|웨이터|服务员|服務員|pelayan|พนักงานเสิร์ฟ|garson|официант|النادل|वेटर
+w-mesero|e|Der Kellner bringt die Rechnung.|Il cameriere porta il conto.|ウェイターが会計を持ってきます。|웨이터가 계산서를 가져와요.|服务员拿来账单。|服務員拿來賬單。|Pelayan membawa tagihan.|พนักงานเสิร์ฟนำบิลมา|Garson hesabı getiriyor.|Официант приносит счёт.|النادل يحضر الحساب.|वेटर बिल लाता है।
+w-carta|g|die Speisekarte; der Brief|il menù; la lettera|メニュー、手紙|메뉴판, 편지|菜单；信|選單；信|menu; surat|เมนู จดหมาย|menü; mektup|меню; письмо|قائمة الطعام؛ الرسالة|मेन्यू; चिट्ठी
+w-carta|e|Können Sie uns die Speisekarte bringen, bitte?|Ci porta il menù, per favore?|メニューを持ってきていただけますか？|메뉴판 좀 갖다주시겠어요?|请给我们拿一下菜单好吗？|請給我們拿一下選單好嗎？|Bisa bawakan menunya?|ขอเมนูหน่อยได้ไหม|Menüyü getirir misiniz, lütfen?|Принесите нам меню, пожалуйста.|هل تحضر لنا قائمة الطعام من فضلك؟|कृपया मेन्यू ला दीजिए।
+w-cuenta|g|die Rechnung|il conto|会計、勘定|계산서|账单|賬單|tagihan|บิล ใบเก็บเงิน|hesap|счёт|الحساب|बिल
+w-cuenta|e|Die Rechnung, bitte.|Il conto, per favore.|お会計をお願いします。|계산서 주세요.|请结账。|請結賬。|Minta tagihannya.|ขอเก็บเงินด้วย|Hesap, lütfen.|Счёт, пожалуйста.|الحساب من فضلك.|बिल दीजिए, कृपया।
+w-propina|g|das Trinkgeld|la mancia|チップ|팁|小费|小費|uang tip|ทิป|bahşiş|чаевые|البقشيش|टिप, बख़्शीश
+w-propina|e|Wir geben zehn Pesos Trinkgeld.|Lasciamo dieci pesos di mancia.|チップを10ペソ置きます。|팁으로 십 페소를 남겨요.|我们留十比索小费。|我們留十比索小費。|Kami memberi tip sepuluh peso.|เราให้ทิปสิบเปโซ|On peso bahşiş bırakıyoruz.|Мы оставляем десять песо чаевых.|نترك بقشيشًا قدره عشرة بيزو.|हम दस पेसो टिप देते हैं।
+w-pan|g|das Brot|il pane|パン|빵|面包|麵包|roti|ขนมปัง|ekmek|хлеб|الخبز|ब्रेड, रोटी
+w-pan|e|Ich kaufe jeden Tag Brot.|Compro il pane ogni giorno.|毎日パンを買います。|매일 빵을 사요.|我每天买面包。|我每天買麵包。|Aku membeli roti setiap hari.|ฉันซื้อขนมปังทุกวัน|Her gün ekmek alırım.|Я покупаю хлеб каждый день.|أشتري الخبز كل يوم.|मैं रोज़ ब्रेड खरीदता हूँ।
+w-arroz|g|der Reis|il riso|米、ご飯|쌀, 밥|米饭，大米|米飯，大米|nasi, beras|ข้าว|pirinç, pilav|рис|الأرز|चावल
+w-arroz|e|Zum Hähnchen gibt es Reis.|Il pollo è servito con il riso.|鶏肉にはご飯がつきます。|닭고기에는 밥이 같이 나와요.|鸡肉配米饭。|雞肉配米飯。|Ayamnya disajikan dengan nasi.|ไก่มาพร้อมข้าว|Tavuk pilavla geliyor.|Курицу подают с рисом.|يأتي الدجاج مع الأرز.|चिकन चावल के साथ आता है।
+w-carne|g|das Fleisch|la carne|肉|고기|肉|肉|daging|เนื้อ|et|мясо|اللحم|मांस
+w-carne|e|Ich esse kein Fleisch.|Non mangio carne.|私は肉を食べません。|저는 고기를 안 먹어요.|我不吃肉。|我不吃肉。|Aku tidak makan daging.|ฉันไม่กินเนื้อ|Et yemem.|Я не ем мясо.|لا آكل اللحم.|मैं मांस नहीं खाता।
+w-pollo|g|das Hähnchen|il pollo|鶏肉|닭고기|鸡肉|雞肉|ayam|ไก่|tavuk|курица|الدجاج|चिकन
+w-pollo|e|Zwei Tacos mit Hähnchen, bitte.|Due tacos di pollo, per favore.|鶏肉のタコスを2つお願いします。|닭고기 타코 두 개 주세요.|请来两个鸡肉塔可。|請來兩個雞肉塔可。|Dua taco ayam, tolong.|ขอทาโก้ไก่สองชิ้น|İki tavuklu taco, lütfen.|Два тако с курицей, пожалуйста.|قطعتا تاكو بالدجاج من فضلك.|दो चिकन टाको, कृपया।
+w-pescado|g|der Fisch (Essen)|il pesce (cibo)|魚（食べ物）|생선 (음식)|鱼（食物）|魚（食物）|ikan (makanan)|ปลา (อาหาร)|balık (yemek)|рыба (еда)|السمك (طعام)|मछली (खाना)
+w-pescado|e|Der Fisch ist sehr frisch.|Il pesce è freschissimo.|魚はとても新鮮です。|생선이 아주 싱싱해요.|鱼很新鲜。|魚很新鮮。|Ikannya sangat segar.|ปลาสดมาก|Balık çok taze.|Рыба очень свежая.|السمك طازج جدًا.|मछली बहुत ताज़ी है।
+w-pescado|n|Ein lebender Fisch ist un pez.|Un pesce vivo è un pez.|生きている魚はun pezです。|살아 있는 물고기는 un pez예요.|活的鱼叫 un pez。|活的魚叫 un pez。|Ikan yang hidup disebut un pez.|ปลาที่มีชีวิตเรียกว่า un pez|Canlı balık un pez demektir.|Живая рыба: un pez.|السمكة الحية هي un pez.|ज़िंदा मछली un pez होती है।
+w-huevo|g|das Ei|l'uovo|卵|달걀|鸡蛋|雞蛋|telur|ไข่|yumurta|яйцо|البيضة|अंडा
+w-huevo|e|Zum Frühstück esse ich zwei Eier.|A colazione mangio due uova.|朝食に卵を2つ食べます。|아침에 달걀 두 개를 먹어요.|我早餐吃两个鸡蛋。|我早餐吃兩個雞蛋。|Aku sarapan dua telur.|ฉันกินไข่สองฟองเป็นมื้อเช้า|Kahvaltıda iki yumurta yerim.|На завтрак я ем два яйца.|أفطر ببيضتين.|मैं नाश्ते में दो अंडे खाता हूँ।
+w-queso|g|der Käse|il formaggio|チーズ|치즈|奶酪|乳酪|keju|ชีส|peynir|сыр|الجبن|चीज़, पनीर
+w-queso|e|Ein Käsesandwich, bitte.|Un panino al formaggio, per favore.|チーズサンドイッチをお願いします。|치즈 샌드위치 하나 주세요.|请来一个奶酪三明治。|請來一個乳酪三明治。|Roti lapis keju, tolong.|ขอแซนด์วิชชีส|Bir peynirli sandviç, lütfen.|Бутерброд с сыром, пожалуйста.|شطيرة جبن من فضلك.|एक चीज़ सैंडविच, कृपया।
+w-sopa|g|die Suppe|la zuppa|スープ|수프, 국|汤|湯|sup|ซุป|çorba|суп|الحساء|सूप
+w-sopa|e|Die Suppe ist sehr heiß.|La zuppa è molto calda.|スープがとても熱いです。|수프가 아주 뜨거워요.|汤很烫。|湯很燙。|Supnya panas sekali.|ซุปร้อนมาก|Çorba çok sıcak.|Суп очень горячий.|الحساء ساخن جدًا.|सूप बहुत गरम है।
+w-ensalada|g|der Salat|l'insalata|サラダ|샐러드|沙拉|沙拉|salad|สลัด|salata|салат|السلطة|सलाद
+w-ensalada|e|Einen Salat als Vorspeise.|Un'insalata per cominciare.|最初にサラダをください。|먼저 샐러드 주세요.|先来一份沙拉。|先來一份沙拉。|Salad sebagai pembuka.|เริ่มด้วยสลัด|Başlangıç olarak salata.|Для начала салат.|سلطة للبداية.|शुरुआत में एक सलाद।
+w-fruta|g|das Obst|la frutta|果物|과일|水果|水果|buah|ผลไม้|meyve|фрукты|الفاكهة|फल
+w-fruta|e|Nach dem Abendessen esse ich Obst.|Mangio frutta dopo cena.|夕食後に果物を食べます。|저녁 먹고 나서 과일을 먹어요.|我晚饭后吃水果。|我晚飯後吃水果。|Aku makan buah setelah makan malam.|ฉันกินผลไม้หลังมื้อเย็น|Akşam yemeğinden sonra meyve yerim.|После ужина я ем фрукты.|آكل الفاكهة بعد العشاء.|मैं रात के खाने के बाद फल खाता हूँ।
+w-manzana|g|der Apfel|la mela|りんご|사과|苹果|蘋果|apel|แอปเปิล|elma|яблоко|التفاحة|सेब
+w-manzana|e|Ich möchte ein Kilo Äpfel.|Voglio un chilo di mele.|りんごを1キロください。|사과 1킬로 주세요.|我要一公斤苹果。|我要一公斤蘋果。|Aku mau sekilo apel.|ฉันอยากได้แอปเปิลหนึ่งกิโล|Bir kilo elma istiyorum.|Мне килограмм яблок.|أريد كيلو من التفاح.|मुझे एक किलो सेब चाहिए।
+w-platano|g|die Banane|la banana|バナナ|바나나|香蕉|香蕉|pisang|กล้วย|muz|банан|الموز|केला
+w-platano|e|Die Banane ist grün.|La banana è verde.|バナナはまだ青いです。|바나나가 초록색이에요.|香蕉是绿的。|香蕉是綠的。|Pisangnya masih hijau.|กล้วยยังเขียวอยู่|Muz yeşil.|Банан зелёный.|الموزة خضراء.|केला हरा है।
+w-naranja|g|die Orange|l'arancia|オレンジ|오렌지|橙子|橙子|jeruk|ส้ม|portakal|апельсин|البرتقالة|संतरा
+w-naranja|e|Diese Orangen sind süß.|Queste arance sono dolci.|このオレンジは甘いです。|이 오렌지들은 달아요.|这些橙子很甜。|這些橙子很甜。|Jeruk ini manis.|ส้มพวกนี้หวาน|Bu portakallar tatlı.|Эти апельсины сладкие.|هذه البرتقالات حلوة.|ये संतरे मीठे हैं।
+w-tomate|g|die Tomate|il pomodoro|トマト|토마토|西红柿|西紅柿|tomat|มะเขือเทศ|domates|помидор|الطماطم|टमाटर
+w-tomate|e|Im Salat sind Tomaten.|L'insalata ha il pomodoro.|サラダにはトマトが入っています。|샐러드에 토마토가 들어 있어요.|沙拉里有西红柿。|沙拉里有西紅柿。|Saladnya ada tomat.|สลัดมีมะเขือเทศ|Salatada domates var.|В салате есть помидоры.|في السلطة طماطم.|सलाद में टमाटर है।
+w-tomate|n|In Zentralmexiko heißt die rote oft jitomate.|Nel Messico centrale quello rosso si chiama spesso jitomate.|メキシコ中部では赤いトマトをよくjitomateと言います。|멕시코 중부에서는 빨간 토마토를 흔히 jitomate라고 해요.|在墨西哥中部，红的常叫 jitomate。|在墨西哥中部，紅的常叫 jitomate。|Di Meksiko tengah, yang merah sering disebut jitomate.|ในเม็กซิโกตอนกลาง ลูกสีแดงมักเรียกว่า jitomate|Orta Meksika'da kırmızısına çoğu zaman jitomate denir.|В центральной Мексике красный часто называют jitomate.|في وسط المكسيك تُسمى الحمراء غالبًا jitomate.|मध्य मेक्सिको में लाल वाले को अक्सर jitomate कहते हैं।
+w-papa|g|die Kartoffel|la patata|じゃがいも|감자|土豆|土豆|kentang|มันฝรั่ง|patates|картофель|البطاطا|आलू
+w-papa|e|Zum Fisch gibt es Kartoffeln.|Il pesce è servito con le patate.|魚にはじゃがいもがつきます。|생선에는 감자가 같이 나와요.|鱼配土豆。|魚配土豆。|Ikannya disajikan dengan kentang.|ปลามาพร้อมมันฝรั่ง|Balık patatesle geliyor.|Рыбу подают с картофелем.|يأتي السمك مع البطاطا.|मछली आलू के साथ आती है।
+w-verdura|g|das Gemüse|la verdura|野菜|채소|蔬菜|蔬菜|sayur|ผัก|sebze|овощи|الخضار|सब्ज़ी
+w-verdura|e|Ich esse jeden Tag Gemüse.|Mangio verdura ogni giorno.|毎日野菜を食べます。|매일 채소를 먹어요.|我每天吃蔬菜。|我每天吃蔬菜。|Aku makan sayur setiap hari.|ฉันกินผักทุกวัน|Her gün sebze yerim.|Я ем овощи каждый день.|آكل الخضار كل يوم.|मैं रोज़ सब्ज़ियाँ खाता हूँ।
+w-sal|g|das Salz|il sale|塩|소금|盐|鹽|garam|เกลือ|tuz|соль|الملح|नमक
+w-sal|e|In der Suppe fehlt Salz.|Alla zuppa manca il sale.|スープに塩が足りません。|수프에 소금이 부족해요.|汤里缺盐。|湯裡缺鹽。|Supnya kurang garam.|ซุปขาดเกลือ|Çorbanın tuzu eksik.|В супе не хватает соли.|ينقص الحساء ملح.|सूप में नमक कम है।
+w-hambre|g|der Hunger|la fame|空腹|배고픔|饥饿|飢餓|rasa lapar|ความหิว|açlık|голод|الجوع|भूख
+w-hambre|e|Ich habe großen Hunger.|Ho molta fame.|とてもおなかがすいています。|배가 많이 고파요.|我很饿。|我很餓。|Aku lapar sekali.|ฉันหิวมาก|Çok açım.|Я очень голоден.|أنا جائع جدًا.|मुझे बहुत भूख लगी है।
+w-hambre|n|Feminin: mucha hambre. Man sagt tener hambre, nicht estar hambre.|Femminile: mucha hambre. Si dice tener hambre, non estar hambre.|女性名詞です：mucha hambre。estar hambreではなくtener hambreと言います。|여성 명사예요: mucha hambre. estar hambre가 아니라 tener hambre라고 해요.|阴性：mucha hambre。说 tener hambre，不说 estar hambre。|陰性：mucha hambre。說 tener hambre，不說 estar hambre。|Feminin: mucha hambre. Ucapkan tener hambre, bukan estar hambre.|เพศหญิง: mucha hambre พูดว่า tener hambre ไม่ใช่ estar hambre|Dişildir: mucha hambre. estar hambre değil, tener hambre denir.|Женский род: mucha hambre. Говорят tener hambre, а не estar hambre.|مؤنثة: mucha hambre. قل tener hambre لا estar hambre.|स्त्रीलिंग: mucha hambre. tener hambre कहें, estar hambre नहीं।
+w-desayuno|g|das Frühstück|la colazione|朝食|아침 식사|早餐|早餐|sarapan|อาหารเช้า|kahvaltı|завтрак|الفطور|नाश्ता
+w-desayuno|e|Frühstück gibt es um acht.|La colazione è alle otto.|朝食は8時です。|아침 식사는 여덟 시예요.|早餐八点开始。|早餐八點開始。|Sarapan jam delapan.|อาหารเช้าแปดโมง|Kahvaltı saat sekizde.|Завтрак в восемь.|الفطور الساعة الثامنة.|नाश्ता आठ बजे है।
+w-cena|g|das Abendessen|la cena|夕食|저녁 식사|晚餐|晚餐|makan malam|อาหารเย็น|akşam yemeği|ужин|العشاء|रात का खाना
+w-cena|e|Heute mache ich das Abendessen.|Oggi preparo io la cena.|今日は私が夕食を作ります。|오늘은 제가 저녁을 해요.|今天我做晚饭。|今天我做晚飯。|Hari ini aku membuat makan malam.|วันนี้ฉันทำอาหารเย็น|Bugün akşam yemeğini ben yapıyorum.|Сегодня ужин готовлю я.|سأحضّر العشاء اليوم.|आज रात का खाना मैं बना रहा हूँ।
+w-dia|g|der Tag|il giorno|日、1日|날, 하루|天，日子|天，日子|hari|วัน|gün|день|اليوم|दिन
+w-dia|e|Ich arbeite fünf Tage die Woche.|Lavoro cinque giorni a settimana.|週に5日働きます。|일주일에 닷새 일해요.|我每周工作五天。|我每週工作五天。|Aku bekerja lima hari seminggu.|ฉันทำงานสัปดาห์ละห้าวัน|Haftada beş gün çalışırım.|Я работаю пять дней в неделю.|أعمل خمسة أيام في الأسبوع.|मैं हफ़्ते में पाँच दिन काम करता हूँ।
+w-dia|n|Maskulin, obwohl es auf -a endet: el día.|Maschile, anche se finisce in -a: el día.|-aで終わりますが男性名詞です：el día。|-a로 끝나지만 남성 명사예요: el día.|虽以 -a 结尾，却是阳性：el día。|雖以 -a 結尾，卻是陽性：el día。|Maskulin walau berakhiran -a: el día.|เพศชายแม้ลงท้ายด้วย -a: el día|-a ile bitse de erildir: el día.|Мужской род, хотя оканчивается на -a: el día.|مذكرة رغم انتهائها بـ -a: el día.|-a पर ख़त्म होने पर भी पुल्लिंग: el día.
+w-noche|g|die Nacht, der Abend|la notte, la sera|夜|밤|夜晚|夜晚|malam|กลางคืน|gece|ночь|الليل|रात
+w-noche|e|Ich komme abends von der Arbeit.|Esco dal lavoro di notte.|夜に仕事が終わります。|밤에 퇴근해요.|我晚上下班。|我晚上下班。|Aku pulang kerja malam hari.|ฉันเลิกงานตอนกลางคืน|İşten gece çıkarım.|Я ухожу с работы ночью.|أخرج من العمل ليلًا.|मैं रात को काम से निकलता हूँ।
+w-manana|g|der Morgen, der Vormittag|la mattina|朝、午前|아침, 오전|早上，上午|早上，上午|pagi|ตอนเช้า|sabah|утро|الصباح|सुबह
+w-manana|e|Ich lerne morgens.|Studio la mattina.|朝、勉強します。|아침에 공부해요.|我早上学习。|我早上學習。|Aku belajar di pagi hari.|ฉันเรียนตอนเช้า|Sabahları ders çalışırım.|Я занимаюсь утром.|أدرس في الصباح.|मैं सुबह पढ़ता हूँ।
+w-tarde|g|der Nachmittag|il pomeriggio|午後|오후|下午|下午|sore, siang|ตอนบ่าย|öğleden sonra|день, вторая половина дня|بعد الظهر|दोपहर बाद
+w-tarde|e|Der Termin ist um drei Uhr nachmittags.|L'appuntamento è alle tre del pomeriggio.|予約は午後3時です。|예약은 오후 세 시예요.|预约在下午三点。|預約在下午三點。|Janjinya jam tiga sore.|นัดตอนบ่ายสามโมง|Randevu öğleden sonra üçte.|Приём в три часа дня.|الموعد الساعة الثالثة بعد الظهر.|अपॉइंटमेंट दोपहर बाद तीन बजे है।
+w-hora|g|die Stunde, die Uhrzeit|l'ora|時間、時刻|시간, 시각|小时，时间|小時，時間|jam, waktu|ชั่วโมง เวลา|saat|час, время|الساعة، الوقت|घंटा, समय
+w-hora|e|Wie spät ist es?|Che ora è?|何時ですか？|몇 시예요?|几点了？|幾點了？|Jam berapa sekarang?|กี่โมงแล้ว|Saat kaç?|Который час?|كم الساعة؟|कितने बजे हैं?
+w-minuto|g|die Minute|il minuto|分|분|分钟|分鐘|menit|นาที|dakika|минута|الدقيقة|मिनट
+w-minuto|e|Ich bin in zehn Minuten da.|Arrivo tra dieci minuti.|10分で着きます。|십 분 뒤에 도착해요.|我十分钟后到。|我十分鐘後到。|Aku tiba sepuluh menit lagi.|ฉันจะถึงในสิบนาที|On dakikaya oradayım.|Буду через десять минут.|سأصل بعد عشر دقائق.|मैं दस मिनट में पहुँचता हूँ।
+w-semana|g|die Woche|la settimana|週|주, 일주일|星期，周|星期，周|minggu|สัปดาห์|hafta|неделя|الأسبوع|हफ़्ता
+w-semana|e|Ich gehe einmal pro Woche auf den Markt.|Vado al mercato una volta a settimana.|週に1回市場へ行きます。|일주일에 한 번 시장에 가요.|我每周去一次市场。|我每週去一次市場。|Aku ke pasar seminggu sekali.|ฉันไปตลาดสัปดาห์ละครั้ง|Haftada bir kez pazara giderim.|Я хожу на рынок раз в неделю.|أذهب إلى السوق مرة في الأسبوع.|मैं हफ़्ते में एक बार बाज़ार जाता हूँ।
+w-mes|g|der Monat|il mese|月|달, 월|月|月|bulan|เดือน|ay|месяц|الشهر|महीना
+w-mes|e|Meine Tochter ist diesen Monat geboren.|Mia figlia è nata questo mese.|娘は今月生まれました。|제 딸은 이번 달에 태어났어요.|我女儿是这个月出生的。|我女兒是這個月出生的。|Putriku lahir bulan ini.|ลูกสาวฉันเกิดเดือนนี้|Kızım bu ay doğdu.|Моя дочь родилась в этом месяце.|وُلدت ابنتي هذا الشهر.|मेरी बेटी इसी महीने पैदा हुई।
+w-ano|g|das Jahr|l'anno|年|해, 년|年|年|tahun|ปี|yıl|год|السنة|साल
+w-ano|e|Ich bin zwanzig Jahre alt.|Ho vent'anni.|私は20歳です。|저는 스무 살이에요.|我二十岁。|我二十歲。|Umurku dua puluh tahun.|ฉันอายุยี่สิบปี|Yirmi yaşındayım.|Мне двадцать лет.|عمري عشرون سنة.|मैं बीस साल का हूँ।
+w-fecha|g|das Datum|la data|日付|날짜|日期|日期|tanggal|วันที่|tarih|дата|التاريخ|तारीख़
+w-fecha|e|Schreib das Datum hierhin.|Scrivi la data qui.|ここに日付を書いてください。|여기에 날짜를 쓰세요.|请把日期写在这里。|請把日期寫在這裡。|Tulis tanggalnya di sini.|เขียนวันที่ตรงนี้|Tarihi buraya yaz.|Напиши дату здесь.|اكتب التاريخ هنا.|यहाँ तारीख़ लिखें।
+w-hoy|g|heute|oggi|今日|오늘|今天|今天|hari ini|วันนี้|bugün|сегодня|اليوم (هذا النهار)|आज
+w-hoy|e|Heute arbeite ich nicht.|Oggi non lavoro.|今日は働きません。|오늘은 일 안 해요.|我今天不上班。|我今天不上班。|Hari ini aku tidak bekerja.|วันนี้ฉันไม่ทำงาน|Bugün çalışmıyorum.|Сегодня я не работаю.|لا أعمل اليوم.|आज मैं काम नहीं कर रहा।
+w-ayer|g|gestern|ieri|昨日|어제|昨天|昨天|kemarin|เมื่อวาน|dün|вчера|أمس|कल (बीता हुआ)
+w-ayer|e|Gestern habe ich mit meiner Schwester zu Mittag gegessen.|Ieri ho pranzato con mia sorella.|昨日、姉と昼食を食べました。|어제 누나와 점심을 먹었어요.|昨天我和姐姐吃了午饭。|昨天我和姐姐吃了午飯。|Kemarin aku makan siang dengan saudariku.|เมื่อวานฉันกินข้าวเที่ยงกับพี่สาว|Dün kız kardeşimle öğle yemeği yedim.|Вчера я обедал с сестрой.|تغديت أمس مع أختي.|कल मैंने अपनी बहन के साथ दोपहर का खाना खाया।
+w-manana-adv|g|morgen|domani|明日|내일|明天|明天|besok|พรุ่งนี้|yarın|завтра|غدًا|कल (आने वाला)
+w-manana-adv|e|Morgen gehe ich zum Arzt.|Domani vado dal medico.|明日、病院へ行きます。|내일 병원에 가요.|我明天去看医生。|我明天去看醫生。|Besok aku ke dokter.|พรุ่งนี้ฉันจะไปหาหมอ|Yarın doktora gidiyorum.|Завтра я иду к врачу.|سأذهب إلى الطبيب غدًا.|कल मैं डॉक्टर के पास जाऊँगा।
+w-ahora|g|jetzt|adesso, ora|今|지금|现在|現在|sekarang|ตอนนี้|şimdi|сейчас|الآن|अभी
+w-ahora|e|Ich bin jetzt zu Hause.|Adesso sono a casa.|今、家にいます。|지금 집에 있어요.|我现在在家。|我現在在家。|Sekarang aku di rumah.|ตอนนี้ฉันอยู่บ้าน|Şimdi evdeyim.|Сейчас я дома.|أنا في البيت الآن.|मैं अभी घर पर हूँ।
+w-ahora|n|In Mexiko kann ahorita „sofort“ oder „in einer Weile“ heißen.|In Messico ahorita può voler dire “subito” o “tra un po'”.|メキシコのahoritaは「今すぐ」にも「もう少ししたら」にもなります。|멕시코에서 ahorita는 “지금 바로” 또는 “조금 있다가”라는 뜻이에요.|在墨西哥，ahorita 可以指“马上”，也可以指“过一会儿”。|在墨西哥，ahorita 可以指“馬上”，也可以指“過一會兒”。|Di Meksiko, ahorita bisa berarti “sekarang juga” atau “sebentar lagi”.|ในเม็กซิโก ahorita อาจแปลว่า “เดี๋ยวนี้” หรือ “อีกสักพัก”|Meksika'da ahorita “hemen şimdi” veya “birazdan” anlamına gelebilir.|В Мексике ahorita может значить «прямо сейчас» или «чуть позже».|في المكسيك قد تعني ahorita «حالًا» أو «بعد قليل».|मेक्सिको में ahorita यानी “अभी तुरंत” या “थोड़ी देर में”।
+w-despues|g|danach, später|dopo|後で|나중에, 그 후에|之后，以后|之後，以後|setelah itu, nanti|หลังจากนั้น ทีหลัง|sonra|потом, после|بعد ذلك، لاحقًا|बाद में
+w-despues|e|Erst esse ich, danach lerne ich.|Prima mangio e dopo studio.|まず食べて、それから勉強します。|먼저 먹고 그다음에 공부해요.|我先吃饭，然后学习。|我先吃飯，然後學習。|Pertama aku makan, setelah itu belajar.|ฉันกินก่อนแล้วค่อยเรียน|Önce yerim, sonra ders çalışırım.|Сначала я ем, потом учусь.|آكل أولًا ثم أدرس.|पहले मैं खाता हूँ, बाद में पढ़ता हूँ।
+w-antes|g|vorher, früher|prima|前に|전에|之前，以前|之前，以前|sebelumnya, dulu|ก่อน|önce|раньше, до|قبل ذلك|पहले
+w-antes|e|Früher habe ich in Lima gewohnt.|Prima vivevo a Lima.|前はリマに住んでいました。|전에는 리마에 살았어요.|我以前住在利马。|我以前住在利馬。|Dulu aku tinggal di Lima.|เมื่อก่อนฉันอยู่ที่ลิมา|Önceden Lima'da yaşıyordum.|Раньше я жил в Лиме.|كنت أعيش في ليما من قبل.|पहले मैं लीमा में रहता था।
+w-siempre|g|immer|sempre|いつも|항상|总是|總是|selalu|เสมอ|her zaman|всегда|دائمًا|हमेशा
+w-siempre|e|Ich frühstücke immer zu Hause.|Faccio sempre colazione a casa.|いつも家で朝食を食べます。|항상 집에서 아침을 먹어요.|我总是在家吃早餐。|我總是在家吃早餐。|Aku selalu sarapan di rumah.|ฉันกินมื้อเช้าที่บ้านเสมอ|Her zaman evde kahvaltı ederim.|Я всегда завтракаю дома.|أفطر دائمًا في البيت.|मैं हमेशा घर पर नाश्ता करता हूँ।
+w-nunca|g|nie|mai|決して…ない|절대, 한 번도|从不|從不|tidak pernah|ไม่เคย|asla, hiçbir zaman|никогда|أبدًا|कभी नहीं
+w-nunca|e|Ich trinke abends nie Kaffee.|Non bevo mai caffè la sera.|夜は決してコーヒーを飲みません。|밤에는 절대 커피를 안 마셔요.|我晚上从不喝咖啡。|我晚上從不喝咖啡。|Aku tidak pernah minum kopi malam hari.|ฉันไม่เคยดื่มกาแฟตอนกลางคืน|Geceleri asla kahve içmem.|Я никогда не пью кофе вечером.|لا أشرب القهوة ليلًا أبدًا.|मैं रात को कभी कॉफ़ी नहीं पीता।
+w-temprano|g|früh|presto|早く|일찍|早|早|lebih awal, pagi-pagi|แต่เช้า แต่เนิ่นๆ|erken|рано|باكرًا|जल्दी, सवेरे
+w-temprano|e|Morgen stehe ich früh auf.|Domani mi alzo presto.|明日は早く起きます。|내일 일찍 일어나요.|我明天早起。|我明天早起。|Besok aku bangun pagi-pagi.|พรุ่งนี้ฉันจะตื่นแต่เช้า|Yarın erken kalkıyorum.|Завтра я встаю рано.|سأستيقظ باكرًا غدًا.|कल मैं जल्दी उठूँगा।
+w-cumpleanos|g|der Geburtstag|il compleanno|誕生日|생일|生日|生日|ulang tahun|วันเกิด|doğum günü|день рождения|عيد الميلاد|जन्मदिन
+w-cumpleanos|e|Heute ist Anas Geburtstag.|Oggi è il compleanno di Ana.|今日はAnaの誕生日です。|오늘은 Ana의 생일이에요.|今天是 Ana 的生日。|今天是 Ana 的生日。|Hari ini ulang tahun Ana.|วันนี้วันเกิด Ana|Bugün Ana'nın doğum günü.|Сегодня день рождения Ana.|اليوم عيد ميلاد Ana.|आज Ana का जन्मदिन है।
+w-casa|g|das Haus, das Zuhause|la casa|家|집|房子，家|房子，家|rumah|บ้าน|ev|дом|البيت|घर
+w-casa|e|Mein Haus hat zwei Bäder.|La mia casa ha due bagni.|私の家にはトイレが2つあります。|우리 집에는 화장실이 두 개 있어요.|我家有两个卫生间。|我家有兩個衛生間。|Rumahku punya dua kamar mandi.|บ้านฉันมีสองห้องน้ำ|Evimde iki banyo var.|В моём доме две ванные.|في بيتي حمّامان.|मेरे घर में दो बाथरूम हैं।
+w-departamento|g|die Wohnung|l'appartamento|マンション、アパート|아파트|公寓|公寓|apartemen|อพาร์ตเมนต์ ห้องชุด|daire|квартира|الشقة|फ़्लैट
+w-departamento|e|Ich suche eine Wohnung im Zentrum.|Cerco un appartamento in centro.|中心街でアパートを探しています。|시내에서 아파트를 찾고 있어요.|我在市中心找公寓。|我在市中心找公寓。|Aku mencari apartemen di pusat kota.|ฉันกำลังหาอพาร์ตเมนต์ใจกลางเมือง|Merkezde bir daire arıyorum.|Я ищу квартиру в центре.|أبحث عن شقة في وسط المدينة.|मैं शहर के केंद्र में फ़्लैट ढूँढ रहा हूँ।
+w-habitacion|g|das Zimmer|la camera, la stanza|部屋、寝室|방, 침실|房间，卧室|房間，臥室|kamar|ห้อง ห้องนอน|oda, yatak odası|комната, спальня|الغرفة|कमरा
+w-habitacion|e|Ich habe ein Zimmer für zwei Nächte.|Ho una camera per due notti.|2泊の部屋を取っています。|이틀 밤 묵을 방이 있어요.|我订了两晚的房间。|我訂了兩晚的房間。|Aku punya kamar untuk dua malam.|ฉันมีห้องสำหรับสองคืน|İki gecelik bir odam var.|У меня номер на две ночи.|لدي غرفة لليلتين.|मेरे पास दो रातों के लिए कमरा है।
+w-cocina|g|die Küche|la cucina|台所|부엌|厨房|廚房|dapur|ห้องครัว|mutfak|кухня|المطبخ|रसोई
+w-cocina|e|Mein Vater ist in der Küche.|Mio padre è in cucina.|父は台所にいます。|아버지는 부엌에 계세요.|我爸爸在厨房。|我爸爸在廚房。|Ayahku di dapur.|พ่ออยู่ในครัว|Babam mutfakta.|Мой папа на кухне.|أبي في المطبخ.|मेरे पिता रसोई में हैं।
+w-bano|g|das Badezimmer|il bagno|浴室、トイレ|욕실, 화장실|浴室，卫生间|浴室，衛生間|kamar mandi|ห้องน้ำ|banyo|ванная, туалет|الحمّام|बाथरूम
+w-bano|e|Das Bad ist ganz hinten.|Il bagno è in fondo.|トイレは奥にあります。|화장실은 안쪽 끝에 있어요.|洗手间在最里面。|洗手間在最裡面。|Kamar mandinya di belakang.|ห้องน้ำอยู่ด้านใน|Banyo arkada.|Туалет в конце.|الحمّام في الخلف.|बाथरूम पीछे है।
+w-sala|g|das Wohnzimmer|il soggiorno|居間|거실|客厅|客廳|ruang tamu|ห้องนั่งเล่น|oturma odası, salon|гостиная|غرفة الجلوس|बैठक
+w-sala|e|Wir sehen im Wohnzimmer fern.|Guardiamo la TV in soggiorno.|居間でテレビを見ます。|거실에서 TV를 봐요.|我们在客厅看电视。|我們在客廳看電視。|Kami menonton TV di ruang tamu.|เราดูทีวีในห้องนั่งเล่น|Oturma odasında televizyon izliyoruz.|Мы смотрим телевизор в гостиной.|نشاهد التلفاز في غرفة الجلوس.|हम बैठक में टीवी देखते हैं।
+w-puerta|g|die Tür|la porta|ドア|문|门|門|pintu|ประตู|kapı|дверь|الباب|दरवाज़ा
+w-puerta|e|Kannst du die Tür zumachen?|Puoi chiudere la porta?|ドアを閉めてくれますか？|문 좀 닫아 줄래요?|你能关一下门吗？|你能關一下門嗎？|Bisa tutup pintunya?|ช่วยปิดประตูได้ไหม|Kapıyı kapatabilir misin?|Можешь закрыть дверь?|هل يمكنك إغلاق الباب؟|क्या आप दरवाज़ा बंद कर सकते हैं?
+w-ventana|g|das Fenster|la finestra|窓|창문|窗户|窗戶|jendela|หน้าต่าง|pencere|окно|النافذة|खिड़की
+w-ventana|e|Ich öffne das Fenster, weil es heiß ist.|Apro la finestra perché fa caldo.|暑いので窓を開けます。|더워서 창문을 열어요.|天热，我开窗。|天熱，我開窗。|Aku membuka jendela karena panas.|ฉันเปิดหน้าต่างเพราะร้อน|Hava sıcak olduğu için pencereyi açıyorum.|Я открываю окно, потому что жарко.|أفتح النافذة لأن الجو حار.|गर्मी है, इसलिए मैं खिड़की खोलता हूँ।
+w-llave|g|der Schlüssel|la chiave|鍵|열쇠|钥匙|鑰匙|kunci|กุญแจ|anahtar|ключ|المفتاح|चाबी
+w-llave|e|Ich finde meine Schlüssel nicht.|Non trovo le chiavi.|鍵が見つかりません。|열쇠를 못 찾겠어요.|我找不到钥匙。|我找不到鑰匙。|Aku tidak menemukan kunciku.|ฉันหากุญแจไม่เจอ|Anahtarlarımı bulamıyorum.|Не могу найти ключи.|لا أجد مفاتيحي.|मुझे अपनी चाबियाँ नहीं मिल रहीं।
+w-cama|g|das Bett|il letto|ベッド|침대|床|床|tempat tidur|เตียง|yatak|кровать|السرير|बिस्तर, पलंग
+w-cama|e|Das Bett ist sehr bequem.|Il letto è molto comodo.|ベッドはとても快適です。|침대가 아주 편해요.|床很舒服。|床很舒服。|Tempat tidurnya nyaman sekali.|เตียงสบายมาก|Yatak çok rahat.|Кровать очень удобная.|السرير مريح جدًا.|बिस्तर बहुत आरामदेह है।
+w-silla|g|der Stuhl|la sedia|椅子|의자|椅子|椅子|kursi|เก้าอี้|sandalye|стул|الكرسي|कुर्सी
+w-silla|e|Uns fehlt ein Stuhl.|Ci manca una sedia.|椅子が1つ足りません。|의자가 하나 모자라요.|我们少一把椅子。|我們少一把椅子。|Kita kurang satu kursi.|เราขาดเก้าอี้หนึ่งตัว|Bir sandalyemiz eksik.|Нам не хватает одного стула.|ينقصنا كرسي.|हमारे पास एक कुर्सी कम है।
+w-lampara|g|die Lampe|la lampada|ランプ、照明|램프, 전등|灯|燈|lampu|โคมไฟ|lamba|лампа|المصباح|लैंप
+w-lampara|e|Die Lampe steht neben dem Bett.|La lampada è accanto al letto.|ランプはベッドの横にあります。|램프는 침대 옆에 있어요.|灯在床边。|燈在床邊。|Lampunya di samping tempat tidur.|โคมไฟอยู่ข้างเตียง|Lamba yatağın yanında.|Лампа рядом с кроватью.|المصباح بجانب السرير.|लैंप बिस्तर के पास है।
+w-refrigerador|g|der Kühlschrank|il frigorifero|冷蔵庫|냉장고|冰箱|冰箱|kulkas|ตู้เย็น|buzdolabı|холодильник|الثلاجة|फ़्रिज
+w-refrigerador|e|Die Milch ist im Kühlschrank.|Il latte è in frigorifero.|牛乳は冷蔵庫にあります。|우유는 냉장고에 있어요.|牛奶在冰箱里。|牛奶在冰箱裡。|Susunya di kulkas.|นมอยู่ในตู้เย็น|Süt buzdolabında.|Молоко в холодильнике.|الحليب في الثلاجة.|दूध फ़्रिज में है।
+w-jabon|g|die Seife|il sapone|石けん|비누|肥皂|肥皂|sabun|สบู่|sabun|мыло|الصابون|साबुन
+w-jabon|e|Im Bad gibt es keine Seife.|In bagno non c'è sapone.|洗面所に石けんがありません。|욕실에 비누가 없어요.|浴室里没有肥皂。|浴室裡沒有肥皂。|Tidak ada sabun di kamar mandi.|ในห้องน้ำไม่มีสบู่|Banyoda sabun yok.|В ванной нет мыла.|لا يوجد صابون في الحمّام.|बाथरूम में साबुन नहीं है।
+w-toalla|g|das Handtuch|l'asciugamano|タオル|수건|毛巾|毛巾|handuk|ผ้าเช็ดตัว|havlu|полотенце|المنشفة|तौलिया
+w-toalla|e|Kann ich noch ein Handtuch haben?|Mi dà un altro asciugamano?|タオルをもう1枚いただけますか？|수건 하나 더 주시겠어요?|可以再给我一条毛巾吗？|可以再給我一條毛巾嗎？|Boleh minta handuk lagi?|ขอผ้าเช็ดตัวอีกผืนได้ไหม|Bir havlu daha alabilir miyim?|Можно ещё одно полотенце?|هل لي بمنشفة أخرى؟|क्या मुझे एक और तौलिया मिल सकता है?
+w-basura|g|der Müll|la spazzatura|ごみ|쓰레기|垃圾|垃圾|sampah|ขยะ|çöp|мусор|القمامة|कूड़ा
+w-basura|e|Ich bringe abends den Müll raus.|Porto fuori la spazzatura la sera.|夜にごみを出します。|밤에 쓰레기를 내놓아요.|我晚上倒垃圾。|我晚上倒垃圾。|Aku membuang sampah malam hari.|ฉันเอาขยะไปทิ้งตอนกลางคืน|Çöpü geceleri çıkarırım.|Я выношу мусор вечером.|أخرج القمامة ليلًا.|मैं रात को कूड़ा बाहर रखता हूँ।
+w-luz|g|das Licht|la luce|明かり、光|빛, 불|灯，光|燈，光|cahaya, lampu|แสง ไฟ|ışık|свет|الضوء|रोशनी, बत्ती
+w-luz|e|Mach bitte das Licht aus.|Spegni la luce, per favore.|電気を消してください。|불 좀 꺼 주세요.|请关灯。|請關燈。|Tolong matikan lampunya.|ช่วยปิดไฟด้วย|Işığı kapat, lütfen.|Выключи свет, пожалуйста.|أطفئ النور من فضلك.|कृपया बत्ती बुझा दें।
+w-escalera|g|die Treppe|le scale|階段|계단|楼梯|樓梯|tangga|บันได|merdiven|лестница|الدرج|सीढ़ियाँ
+w-escalera|e|Die Toiletten sind neben der Treppe.|I bagni sono accanto alle scale.|トイレは階段の横です。|화장실은 계단 옆에 있어요.|洗手间在楼梯旁边。|洗手間在樓梯旁邊。|Toiletnya di samping tangga.|ห้องน้ำอยู่ข้างบันได|Tuvaletler merdivenin yanında.|Туалеты рядом с лестницей.|الحمّامات بجانب الدرج.|बाथरूम सीढ़ियों के पास हैं।
+w-jardin|g|der Garten|il giardino|庭|정원|花园|花園|kebun, taman|สวน|bahçe|сад|الحديقة|बगीचा
+w-jardin|e|Die Kinder spielen im Garten.|I bambini giocano in giardino.|子どもたちは庭で遊んでいます。|아이들이 정원에서 놀아요.|孩子们在花园里玩。|孩子們在花園裡玩。|Anak-anak bermain di taman.|เด็กๆ เล่นในสวน|Çocuklar bahçede oynuyor.|Дети играют в саду.|يلعب الأطفال في الحديقة.|बच्चे बगीचे में खेलते हैं।
+w-celular|g|das Handy|il cellulare|携帯電話|휴대폰|手机|手機|HP, ponsel|โทรศัพท์มือถือ|cep telefonu|мобильный телефон|الهاتف المحمول|मोबाइल फ़ोन
+w-celular|e|Mein Handy hat keinen Akku mehr.|Il mio cellulare è scarico.|私の携帯は電池切れです。|제 휴대폰 배터리가 나갔어요.|我的手机没电了。|我的手機沒電了。|HP-ku kehabisan baterai.|โทรศัพท์ฉันแบตหมด|Telefonumun şarjı bitti.|У меня сел телефон.|نفدت بطارية هاتفي.|मेरे फ़ोन की बैटरी ख़त्म हो गई।
+w-calle|g|die Straße|la strada, la via|通り|길, 거리|街道|街道|jalan|ถนน|sokak, cadde|улица|الشارع|सड़क, गली
+w-calle|e|Ich wohne in der Juárez-Straße.|Abito in via Juárez.|Juárez通りに住んでいます。|저는 Juárez 거리에 살아요.|我住在 Juárez 街。|我住在 Juárez 街。|Aku tinggal di Jalan Juárez.|ฉันอยู่ถนน Juárez|Juárez Sokağı'nda oturuyorum.|Я живу на улице Juárez.|أسكن في شارع Juárez.|मैं Juárez सड़क पर रहता हूँ।
+w-ciudad|g|die Stadt|la città|都市、街|도시|城市|城市|kota|เมือง|şehir|город|المدينة|शहर
+w-ciudad|e|Guadalajara ist eine große Stadt.|Guadalajara è una grande città.|グアダラハラは大きな街です。|과달라하라는 큰 도시예요.|瓜达拉哈拉是座大城市。|瓜達拉哈拉是座大城市。|Guadalajara kota besar.|กวาดาลาฮาราเป็นเมืองใหญ่|Guadalajara büyük bir şehirdir.|Гвадалахара большой город.|غوادالاخارا مدينة كبيرة.|ग्वादलाहारा एक बड़ा शहर है।
+w-centro|g|die Innenstadt, das Zentrum|il centro|中心街、中心|시내, 중심|市中心，中心|市中心，中心|pusat kota, pusat|ใจกลางเมือง ศูนย์กลาง|şehir merkezi, merkez|центр|وسط المدينة، المركز|शहर का केंद्र, केंद्र
+w-centro|e|Das Hotel liegt im Zentrum.|L'hotel è in centro.|ホテルは中心街にあります。|호텔은 시내에 있어요.|酒店在市中心。|酒店在市中心。|Hotelnya di pusat kota.|โรงแรมอยู่ใจกลางเมือง|Otel şehir merkezinde.|Отель в центре.|الفندق في وسط المدينة.|होटल शहर के केंद्र में है।
+w-plaza|g|der Platz|la piazza|広場|광장|广场|廣場|alun-alun|จัตุรัส|meydan|площадь|الساحة|चौक
+w-plaza|e|Treffen wir uns auf dem Platz.|Vediamoci in piazza.|広場で会いましょう。|광장에서 만나요.|我们在广场见吧。|我們在廣場見吧。|Kita bertemu di alun-alun.|เจอกันที่จัตุรัส|Meydanda buluşalım.|Встретимся на площади.|لنلتقِ في الساحة.|चौक पर मिलते हैं।
+w-mercado|g|der Markt|il mercato|市場|시장|市场|市場|pasar|ตลาด|pazar, market|рынок|السوق|बाज़ार
+w-mercado|e|Ich kaufe Obst auf dem Markt.|Compro la frutta al mercato.|市場で果物を買います。|시장에서 과일을 사요.|我在市场买水果。|我在市場買水果。|Aku membeli buah di pasar.|ฉันซื้อผลไม้ที่ตลาด|Meyveyi pazardan alırım.|Я покупаю фрукты на рынке.|أشتري الفاكهة من السوق.|मैं बाज़ार से फल खरीदता हूँ।
+w-tienda|g|der Laden, das Geschäft|il negozio|店|가게|商店|商店|toko|ร้าน|dükkân, mağaza|магазин|المتجر|दुकान
+w-tienda|e|Der Laden öffnet um neun.|Il negozio apre alle nove.|店は9時に開きます。|가게는 아홉 시에 열어요.|商店九点开门。|商店九點開門。|Tokonya buka jam sembilan.|ร้านเปิดเก้าโมง|Dükkân dokuzda açılıyor.|Магазин открывается в девять.|يفتح المتجر الساعة التاسعة.|दुकान नौ बजे खुलती है।
+w-banco|g|die Bank|la banca; la panchina|銀行、ベンチ|은행, 벤치|银行；长椅|銀行；長椅|bank; bangku|ธนาคาร ม้านั่ง|banka; bank (oturma)|банк; скамейка|البنك؛ المقعد|बैंक; बेंच
+w-banco|e|An der Ecke ist eine Bank.|C'è una banca all'angolo.|角に銀行があります。|모퉁이에 은행이 있어요.|街角有一家银行。|街角有一家銀行。|Ada bank di sudut jalan.|มีธนาคารอยู่ตรงหัวมุม|Köşede bir banka var.|На углу есть банк.|يوجد بنك في الزاوية.|कोने पर एक बैंक है।
+w-hotel|g|das Hotel|l'hotel|ホテル|호텔|酒店|酒店|hotel|โรงแรม|otel|отель|الفندق|होटल
+w-hotel|e|Das Hotel hat einen Pool.|L'hotel ha una piscina.|そのホテルにはプールがあります。|호텔에 수영장이 있어요.|酒店有游泳池。|酒店有游泳池。|Hotelnya punya kolam renang.|โรงแรมมีสระว่ายน้ำ|Otelin havuzu var.|В отеле есть бассейн.|في الفندق مسبح.|होटल में स्विमिंग पूल है।
+w-farmacia|g|die Apotheke|la farmacia|薬局|약국|药店|藥店|apotek|ร้านขายยา|eczane|аптека|الصيدلية|दवा की दुकान
+w-farmacia|e|Gibt es hier in der Nähe eine Apotheke?|C'è una farmacia qui vicino?|近くに薬局はありますか？|근처에 약국이 있나요?|附近有药店吗？|附近有藥店嗎？|Ada apotek di dekat sini?|แถวนี้มีร้านขายยาไหม|Yakında eczane var mı?|Здесь рядом есть аптека?|هل توجد صيدلية قريبة؟|क्या पास में दवा की दुकान है?
+w-hospital|g|das Krankenhaus|l'ospedale|病院|병원|医院|醫院|rumah sakit|โรงพยาบาล|hastane|больница|المستشفى|अस्पताल
+w-hospital|e|Meine Nachbarin arbeitet in einem Krankenhaus.|La mia vicina lavora in un ospedale.|隣の人は病院で働いています。|제 이웃은 병원에서 일해요.|我的邻居在医院工作。|我的鄰居在醫院工作。|Tetanggaku bekerja di rumah sakit.|เพื่อนบ้านฉันทำงานโรงพยาบาล|Komşum bir hastanede çalışıyor.|Моя соседка работает в больнице.|جارتي تعمل في مستشفى.|मेरी पड़ोसन अस्पताल में काम करती है।
+w-estacion|g|der Bahnhof; die Jahreszeit|la stazione; la stagione|駅、季節|역, 계절|车站；季节|車站；季節|stasiun; musim|สถานี ฤดูกาล|istasyon; mevsim|станция, вокзал; время года|المحطة؛ الفصل|स्टेशन; ऋतु
+w-estacion|e|Der Bahnhof ist weit weg.|La stazione è lontana.|駅は遠いです。|역은 멀어요.|车站很远。|車站很遠。|Stasiunnya jauh.|สถานีอยู่ไกล|İstasyon uzak.|Станция далеко.|المحطة بعيدة.|स्टेशन दूर है।
+w-aeropuerto|g|der Flughafen|l'aeroporto|空港|공항|机场|機場|bandara|สนามบิน|havalimanı|аэропорт|المطار|एयरपोर्ट, हवाई अड्डा
+w-aeropuerto|e|Ich fahre mit dem Taxi zum Flughafen.|Vado all'aeroporto in taxi.|タクシーで空港へ行きます。|택시로 공항에 가요.|我坐出租车去机场。|我坐計程車去機場。|Aku ke bandara naik taksi.|ฉันนั่งแท็กซี่ไปสนามบิน|Havalimanına taksiyle gidiyorum.|Я еду в аэропорт на такси.|أذهب إلى المطار بسيارة أجرة.|मैं टैक्सी से एयरपोर्ट जा रहा हूँ।
+w-autobus|g|der Bus|l'autobus|バス|버스|公交车|公交車|bus|รถเมล์ รถบัส|otobüs|автобус|الحافلة|बस
+w-autobus|e|Der Bus kommt alle zehn Minuten.|L'autobus passa ogni dieci minuti.|バスは10分おきに来ます。|버스는 십 분마다 와요.|公交车每十分钟一班。|公交車每十分鐘一班。|Busnya datang tiap sepuluh menit.|รถเมล์มาทุกสิบนาที|Otobüs on dakikada bir geliyor.|Автобус ходит каждые десять минут.|تأتي الحافلة كل عشر دقائق.|बस हर दस मिनट में आती है।
+w-autobus|n|In Mexiko-Stadt hörst du auch camión.|A Città del Messico sentirai anche camión.|メキシコシティではcamiónとも言います。|멕시코시티에서는 camión이라고도 해요.|在墨西哥城也会听到 camión。|在墨西哥城也會聽到 camión。|Di Mexico City kamu juga akan mendengar camión.|ในเม็กซิโกซิตี้จะได้ยินคำว่า camión ด้วย|Mexico City'de camión da duyarsın.|В Мехико можно услышать и camión.|في مدينة المكسيك ستسمع أيضًا camión.|मेक्सिको सिटी में camión भी सुनेंगे।
+w-metro|g|die U-Bahn; der Meter|la metropolitana; il metro|地下鉄、メートル|지하철, 미터|地铁；米|地鐵；米|metro, kereta bawah tanah; meter|รถไฟใต้ดิน เมตร|metro; metre|метро; метр|المترو؛ المتر|मेट्रो; मीटर
+w-metro|e|Ich fahre mit der U-Bahn zur Arbeit.|Vado al lavoro in metro.|地下鉄で仕事に行きます。|지하철로 출근해요.|我坐地铁上班。|我坐地鐵上班。|Aku berangkat kerja naik metro.|ฉันไปทำงานด้วยรถไฟใต้ดิน|İşe metroyla giderim.|Я езжу на работу на метро.|أذهب إلى العمل بالمترو.|मैं मेट्रो से काम पर जाता हूँ।
+w-coche|g|das Auto|la macchina|車|자동차|汽车|汽車|mobil|รถยนต์|araba|машина|السيارة|कार, गाड़ी
+w-coche|e|Mein Auto ist blau.|La mia macchina è blu.|私の車は青です。|제 차는 파란색이에요.|我的车是蓝色的。|我的車是藍色的。|Mobilku biru.|รถของฉันสีน้ำเงิน|Arabam mavi.|Моя машина синяя.|سيارتي زرقاء.|मेरी कार नीली है।
+w-coche|n|carro ist in den meisten Teilen Lateinamerikas üblich.|carro è comune in gran parte dell'America Latina.|carroはラテンアメリカの多くの地域で使います。|carro는 중남미 대부분에서 흔히 써요.|carro 在拉丁美洲大部分地区很常用。|carro 在拉丁美洲大部分地區很常用。|carro umum di sebagian besar Amerika Latin.|carro ใช้ทั่วไปในละตินอเมริกาส่วนใหญ่|carro Latin Amerika'nın çoğunda yaygındır.|carro распространено почти во всей Латинской Америке.|تشيع carro في معظم أمريكا اللاتينية.|carro ज़्यादातर लैटिन अमेरिका में आम है।
+w-boleto|g|die Fahrkarte, das Ticket|il biglietto|切符|표|票|票|tiket|ตั๋ว|bilet|билет|التذكرة|टिकट
+w-boleto|e|Eine Fahrkarte nach Toledo, bitte.|Un biglietto per Toledo, per favore.|トレドまでの切符を1枚お願いします。|톨레도행 표 한 장 주세요.|请给我一张去托莱多的票。|請給我一張去托萊多的票。|Satu tiket ke Toledo, tolong.|ขอตั๋วไปโตเลโดหนึ่งใบ|Toledo'ya bir bilet, lütfen.|Один билет до Толедо, пожалуйста.|تذكرة إلى طليطلة من فضلك.|टोलेडो का एक टिकट, कृपया।
+w-mapa|g|die Karte, der Stadtplan|la mappa|地図|지도|地图|地圖|peta|แผนที่|harita|карта|الخريطة|नक्शा
+w-mapa|e|Haben Sie einen Stadtplan?|Avete una mappa della città?|街の地図はありますか？|도시 지도 있나요?|有城市地图吗？|有城市地圖嗎？|Ada peta kota?|มีแผนที่เมืองไหม|Şehir haritanız var mı?|У вас есть карта города?|هل لديكم خريطة للمدينة؟|क्या आपके पास शहर का नक्शा है?
+w-mapa|n|Maskulin, obwohl es auf -a endet: el mapa.|Maschile, anche se finisce in -a: el mapa.|-aで終わりますが男性名詞です：el mapa。|-a로 끝나지만 남성 명사예요: el mapa.|虽以 -a 结尾，却是阳性：el mapa。|雖以 -a 結尾，卻是陽性：el mapa。|Maskulin walau berakhiran -a: el mapa.|เพศชายแม้ลงท้ายด้วย -a: el mapa|-a ile bitse de erildir: el mapa.|Мужской род, хотя оканчивается на -a: el mapa.|مذكرة رغم انتهائها بـ -a: el mapa.|-a पर ख़त्म होने पर भी पुल्लिंग: el mapa.
+w-esquina|g|die Ecke|l'angolo (di strada)|曲がり角|길모퉁이|街角|街角|sudut jalan|หัวมุมถนน|köşe|угол (улицы)|زاوية الشارع|मोड़, कोना
+w-esquina|e|Der Laden ist an der Ecke.|Il negozio è all'angolo.|店は角にあります。|가게는 모퉁이에 있어요.|商店在街角。|商店在街角。|Tokonya di sudut jalan.|ร้านอยู่ตรงหัวมุม|Dükkân köşede.|Магазин на углу.|المتجر في الزاوية.|दुकान कोने पर है।
+w-a-la-derecha|g|rechts, nach rechts|a destra|右に|오른쪽으로|向右，在右边|向右，在右邊|ke kanan|ทางขวา|sağa, sağda|направо, справа|إلى اليمين|दाईं ओर
+w-a-la-derecha|e|Das Museum ist rechts.|Il museo è a destra.|美術館は右側です。|박물관은 오른쪽에 있어요.|博物馆在右边。|博物館在右邊。|Museumnya di sebelah kanan.|พิพิธภัณฑ์อยู่ทางขวา|Müze sağda.|Музей справа.|المتحف على اليمين.|संग्रहालय दाईं ओर है।
+w-a-la-izquierda|g|links, nach links|a sinistra|左に|왼쪽으로|向左，在左边|向左，在左邊|ke kiri|ทางซ้าย|sola, solda|налево, слева|إلى اليسار|बाईं ओर
+w-a-la-izquierda|e|Biegen Sie an der Bank links ab.|Giri a sinistra alla banca.|銀行のところで左に曲がってください。|은행에서 왼쪽으로 도세요.|在银行处左转。|在銀行處左轉。|Belok kiri di bank.|เลี้ยวซ้ายที่ธนาคาร|Bankadan sola dönün.|У банка поверните налево.|انعطف يسارًا عند البنك.|बैंक पर बाएँ मुड़िए।
+w-ropa|g|die Kleidung|i vestiti|服|옷|衣服|衣服|pakaian, baju|เสื้อผ้า|giysi, kıyafet|одежда|الملابس|कपड़े
+w-ropa|e|Ich brauche Winterkleidung.|Mi servono vestiti invernali.|冬服が必要です。|겨울옷이 필요해요.|我需要冬天的衣服。|我需要冬天的衣服。|Aku butuh pakaian musim dingin.|ฉันต้องการเสื้อผ้าหน้าหนาว|Kışlık kıyafete ihtiyacım var.|Мне нужна зимняя одежда.|أحتاج إلى ملابس شتوية.|मुझे सर्दी के कपड़े चाहिए।
+w-ropa|n|Auf Spanisch Einzahl: la ropa es nueva.|In spagnolo è singolare: la ropa es nueva.|スペイン語では単数です：la ropa es nueva.|스페인어에서는 단수예요: la ropa es nueva.|西班牙语中是单数：la ropa es nueva.|西班牙語中是單數：la ropa es nueva.|Tunggal dalam bahasa Spanyol: la ropa es nueva.|ในภาษาสเปนเป็นเอกพจน์: la ropa es nueva.|İspanyolcada tekildir: la ropa es nueva.|В испанском единственное число: la ropa es nueva.|مفرد في الإسبانية: la ropa es nueva.|स्पैनिश में एकवचन: la ropa es nueva.
+w-camisa|g|das Hemd|la camicia|シャツ|셔츠|衬衫|襯衫|kemeja|เสื้อเชิ้ต|gömlek|рубашка|القميص|कमीज़
+w-camisa|e|Ich suche ein weißes Hemd.|Cerco una camicia bianca.|白いシャツを探しています。|흰 셔츠를 찾고 있어요.|我在找一件白衬衫。|我在找一件白襯衫。|Aku mencari kemeja putih.|ฉันกำลังหาเสื้อเชิ้ตสีขาว|Beyaz bir gömlek arıyorum.|Я ищу белую рубашку.|أبحث عن قميص أبيض.|मैं सफ़ेद कमीज़ ढूँढ रहा हूँ।
+w-playera|g|das T-Shirt|la maglietta|Tシャツ|티셔츠|T恤|T恤|kaus|เสื้อยืด|tişört|футболка|التيشيرت|टी-शर्ट
+w-playera|e|Dieses T-Shirt ist aus Baumwolle.|Questa maglietta è di cotone.|このTシャツは綿です。|이 티셔츠는 면이에요.|这件T恤是棉的。|這件T恤是棉的。|Kaus ini dari katun.|เสื้อยืดตัวนี้เป็นผ้าฝ้าย|Bu tişört pamuklu.|Эта футболка из хлопка.|هذا التيشيرت من القطن.|यह टी-शर्ट सूती है।
+w-pantalon|g|die Hose|i pantaloni|ズボン|바지|裤子|褲子|celana|กางเกง|pantolon|брюки|البنطال|पैंट
+w-pantalon|e|Diese Hose ist zu lang.|Questi pantaloni sono troppo lunghi.|このズボンは長すぎます。|이 바지는 너무 길어요.|这条裤子太长了。|這條褲子太長了。|Celana ini terlalu panjang.|กางเกงตัวนี้ยาวเกินไป|Bu pantolon çok uzun.|Эти брюки слишком длинные.|هذا البنطال طويل جدًا.|यह पैंट बहुत लंबी है।
+w-vestido|g|das Kleid|il vestito|ワンピース、ドレス|원피스, 드레스|连衣裙|連衣裙|gaun|ชุดกระโปรง|elbise|платье|الفستان|ड्रेस, पोशाक
+w-vestido|e|Das rote Kleid ist sehr schön.|Il vestito rosso è molto bello.|赤いワンピースはとてもきれいです。|빨간 원피스가 아주 예뻐요.|那条红裙子很漂亮。|那條紅裙子很漂亮。|Gaun merah itu cantik sekali.|ชุดสีแดงสวยมาก|Kırmızı elbise çok güzel.|Красное платье очень красивое.|الفستان الأحمر جميل جدًا.|लाल ड्रेस बहुत सुंदर है।
+w-falda|g|der Rock|la gonna|スカート|치마|裙子|裙子|rok|กระโปรง|etek|юбка|التنورة|स्कर्ट
+w-falda|e|Ich trage einen schwarzen Rock.|Indosso una gonna nera.|黒いスカートをはいています。|검은 치마를 입고 있어요.|我穿着黑裙子。|我穿著黑裙子。|Aku memakai rok hitam.|ฉันใส่กระโปรงสีดำ|Siyah bir etek giyiyorum.|На мне чёрная юбка.|أرتدي تنورة سوداء.|मैंने काली स्कर्ट पहनी है।
+w-zapato|g|der Schuh|la scarpa|靴|신발|鞋|鞋|sepatu|รองเท้า|ayakkabı|туфля, ботинок|الحذاء|जूता
+w-zapato|e|Diese Schuhe sind mir zu klein.|Queste scarpe mi stanno piccole.|この靴は私には小さすぎます。|이 신발은 저한테 작아요.|这双鞋我穿太小了。|這雙鞋我穿太小了。|Sepatu ini kekecilan untukku.|รองเท้าคู่นี้เล็กไปสำหรับฉัน|Bu ayakkabılar bana küçük.|Эти туфли мне малы.|هذا الحذاء صغير عليّ.|ये जूते मुझे छोटे हैं।
+w-abrigo|g|der Mantel|il cappotto|コート|외투|大衣|大衣|mantel|เสื้อโค้ต|palto, mont|пальто|المعطف|कोट
+w-abrigo|e|Zieh deinen Mantel an, es ist kalt.|Mettiti il cappotto, fa freddo.|コートを着て、寒いから。|외투 입어요, 추워요.|穿上大衣，天冷。|穿上大衣，天冷。|Pakai mantelmu, dingin.|ใส่เสื้อโค้ตนะ อากาศหนาว|Paltonu giy, hava soğuk.|Надень пальто, холодно.|البس معطفك، الجو بارد.|कोट पहन लो, ठंड है।
+w-sombrero|g|der Hut|il cappello|帽子|모자|帽子|帽子|topi|หมวก|şapka|шляпа|القبعة|टोपी, हैट
+w-sombrero|e|Ich habe auf dem Markt einen Hut gekauft.|Ho comprato un cappello al mercato.|市場で帽子を買いました。|시장에서 모자를 샀어요.|我在市场买了一顶帽子。|我在市場買了一頂帽子。|Aku membeli topi di pasar.|ฉันซื้อหมวกที่ตลาด|Pazardan bir şapka aldım.|Я купил шляпу на рынке.|اشتريت قبعة من السوق.|मैंने बाज़ार से टोपी खरीदी।
+w-talla|g|die Größe|la taglia|（服の）サイズ|옷 사이즈|尺码|尺碼|ukuran (baju)|ไซซ์|beden|размер (одежды)|المقاس|साइज़
+w-talla|e|Welche Größe tragen Sie?|Che taglia porta?|サイズはいくつですか？|사이즈가 어떻게 되세요?|您穿多大尺码？|您穿多大尺碼？|Pakai ukuran berapa?|คุณใส่ไซซ์อะไร|Kaç beden giyiyorsunuz?|Какой у вас размер?|ما مقاسك؟|आप कौन-सा साइज़ पहनते हैं?
+w-color|g|die Farbe|il colore|色|색|颜色|顏色|warna|สี|renk|цвет|اللون|रंग
+w-color|e|Haben Sie das in einer anderen Farbe?|Ce l'ha in un altro colore?|別の色はありますか？|다른 색 있어요?|有别的颜色吗？|有別的顏色嗎？|Ada warna lain?|มีสีอื่นไหม|Başka rengi var mı?|Есть другой цвет?|هل يوجد بلون آخر؟|क्या यह दूसरे रंग में है?
+w-precio|g|der Preis|il prezzo|値段|가격|价格|價格|harga|ราคา|fiyat|цена|السعر|दाम
+w-precio|e|Der Preis beträgt hundert Pesos.|Il prezzo è cento pesos.|値段は100ペソです。|가격은 백 페소예요.|价格是一百比索。|價格是一百比索。|Harganya seratus peso.|ราคาหนึ่งร้อยเปโซ|Fiyatı yüz peso.|Цена сто песо.|السعر مئة بيزو.|दाम सौ पेसो है।
+w-dinero|g|das Geld|i soldi, il denaro|お金|돈|钱|錢|uang|เงิน|para|деньги|المال|पैसा
+w-dinero|e|Ich habe hier kein Geld dabei.|Non ho soldi con me.|今、お金を持っていません。|지금 돈이 없어요.|我身上没带钱。|我身上沒帶錢。|Aku tidak bawa uang di sini.|ฉันไม่มีเงินติดตัว|Yanımda para yok.|У меня с собой нет денег.|ليس معي مال هنا.|मेरे पास यहाँ पैसे नहीं हैं।
+w-tarjeta|g|die Karte|la carta, la tessera|カード|카드|卡|卡|kartu|บัตร|kart|карта, карточка|البطاقة|कार्ड
+w-tarjeta|e|Kann ich mit Karte zahlen?|Posso pagare con la carta?|カードで払えますか？|카드로 낼 수 있나요?|可以刷卡吗？|可以刷卡嗎？|Bisa bayar dengan kartu?|จ่ายด้วยบัตรได้ไหม|Kartla ödeyebilir miyim?|Можно заплатить картой?|هل يمكنني الدفع بالبطاقة؟|क्या मैं कार्ड से दे सकता हूँ?
+w-efectivo|g|das Bargeld|i contanti|現金|현금|现金|現金|uang tunai|เงินสด|nakit|наличные|النقد|नकद
+w-efectivo|e|Ich zahle bar.|Pago in contanti.|現金で払います。|현금으로 낼게요.|我付现金。|我付現金。|Aku bayar tunai.|ฉันจ่ายเงินสด|Nakit ödüyorum.|Я плачу наличными.|سأدفع نقدًا.|मैं नकद दूँगा।
+w-barato|g|billig, günstig|economico|安い|싼|便宜的|便宜的|murah|ถูก|ucuz|дешёвый|رخيص|सस्ता
+w-barato|e|Dieses Hotel ist günstig.|Questo hotel è economico.|このホテルは安いです。|이 호텔은 싸요.|这家酒店很便宜。|這家酒店很便宜。|Hotel ini murah.|โรงแรมนี้ราคาถูก|Bu otel ucuz.|Этот отель дешёвый.|هذا الفندق رخيص.|यह होटल सस्ता है।
+w-caro|g|teuer|caro|（値段が）高い|비싼|贵的|貴的|mahal|แพง|pahalı|дорогой|غالٍ|महँगा
+w-caro|e|Das ist mir zu teuer.|È troppo caro per me.|私には高すぎます。|저한테는 너무 비싸요.|对我来说太贵了。|對我來說太貴了。|Terlalu mahal untukku.|แพงเกินไปสำหรับฉัน|Benim için çok pahalı.|Для меня это слишком дорого.|إنه غالٍ جدًا بالنسبة إليّ.|यह मेरे लिए बहुत महँगा है।
+w-nuevo|g|neu|nuovo|新しい|새로운|新的|新的|baru|ใหม่|yeni|новый|جديد|नया
+w-nuevo|e|Ich habe eine neue Arbeit.|Ho un lavoro nuovo.|新しい仕事があります。|새 직장이 생겼어요.|我有了新工作。|我有了新工作。|Aku punya pekerjaan baru.|ฉันมีงานใหม่|Yeni bir işim var.|У меня новая работа.|لدي عمل جديد.|मेरी नई नौकरी है।
+w-grande|g|groß|grande|大きい|큰|大的|大的|besar|ใหญ่|büyük|большой|كبير|बड़ा
+w-grande|e|Ich möchte einen großen Kaffee.|Voglio un caffè grande.|大きいコーヒーをください。|큰 커피 주세요.|我要一杯大杯咖啡。|我要一杯大杯咖啡。|Aku mau kopi ukuran besar.|ฉันอยากได้กาแฟแก้วใหญ่|Büyük bir kahve istiyorum.|Мне большой кофе.|أريد قهوة كبيرة.|मुझे बड़ी कॉफ़ी चाहिए।
+w-pequeno|g|klein|piccolo|小さい|작은|小的|小的|kecil|เล็ก|küçük|маленький|صغير|छोटा
+w-pequeno|e|Ich wohne in einem kleinen Ort.|Vivo in un piccolo paese.|小さな町に住んでいます。|작은 마을에 살아요.|我住在一个小镇。|我住在一個小鎮。|Aku tinggal di kota kecil.|ฉันอยู่ในเมืองเล็กๆ|Küçük bir kasabada yaşıyorum.|Я живу в маленьком городке.|أعيش في بلدة صغيرة.|मैं एक छोटे कस्बे में रहता हूँ।
+w-cuerpo|g|der Körper|il corpo|体|몸|身体|身體|tubuh|ร่างกาย|vücut|тело|الجسم|शरीर
+w-cuerpo|e|Mir tut der ganze Körper weh.|Mi fa male tutto il corpo.|体じゅうが痛いです。|온몸이 아파요.|我全身疼。|我全身疼。|Seluruh tubuhku sakit.|ฉันปวดไปทั้งตัว|Bütün vücudum ağrıyor.|У меня болит всё тело.|كل جسمي يؤلمني.|मेरे पूरे शरीर में दर्द है।
+w-cabeza|g|der Kopf|la testa|頭|머리|头|頭|kepala|หัว|baş, kafa|голова|الرأس|सिर
+w-cabeza|e|Mir tut der Kopf weh.|Mi fa male la testa.|頭が痛いです。|머리가 아파요.|我头疼。|我頭疼。|Kepalaku sakit.|ฉันปวดหัว|Başım ağrıyor.|У меня болит голова.|رأسي يؤلمني.|मेरा सिर दुख रहा है।
+w-mano|g|die Hand|la mano|手|손|手|手|tangan|มือ|el|рука, кисть|اليد|हाथ
+w-mano|e|Wasch dir vor dem Essen die Hände.|Lavati le mani prima di mangiare.|食べる前に手を洗って。|먹기 전에 손을 씻어요.|饭前洗手。|飯前洗手。|Cuci tangan sebelum makan.|ล้างมือก่อนกินข้าว|Yemekten önce ellerini yıka.|Помой руки перед едой.|اغسل يديك قبل الأكل.|खाने से पहले हाथ धोएँ।
+w-mano|n|Feminin, obwohl es auf -o endet: la mano, las manos.|Femminile, anche se finisce in -o: la mano, las manos.|-oで終わりますが女性名詞です：la mano, las manos。|-o로 끝나지만 여성 명사예요: la mano, las manos.|虽以 -o 结尾，却是阴性：la mano, las manos。|雖以 -o 結尾，卻是陰性：la mano, las manos。|Feminin walau berakhiran -o: la mano, las manos.|เพศหญิงแม้ลงท้ายด้วย -o: la mano, las manos|-o ile bitse de dişildir: la mano, las manos.|Женский род, хотя оканчивается на -o: la mano, las manos.|مؤنثة رغم انتهائها بـ -o: la mano, las manos.|-o पर ख़त्म होने पर भी स्त्रीलिंग: la mano, las manos.
+w-pie|g|der Fuß|il piede|足|발|脚|腳|kaki (telapak)|เท้า|ayak|ступня, нога|القدم|पैर (पंजा)
+w-pie|e|Mir tut der rechte Fuß weh.|Mi fa male il piede destro.|右足が痛いです。|오른발이 아파요.|我右脚疼。|我右腳疼。|Kaki kananku sakit.|ฉันเจ็บเท้าขวา|Sağ ayağım ağrıyor.|У меня болит правая ступня.|قدمي اليمنى تؤلمني.|मेरे दाएँ पैर में दर्द है।
+w-brazo|g|der Arm|il braccio|腕|팔|手臂|手臂|lengan|แขน|kol|рука (до кисти)|الذراع|बाँह
+w-brazo|e|Er hat sich den Arm gebrochen.|Ha un braccio rotto.|彼は腕を骨折しています。|그는 팔이 부러졌어요.|他的胳膊骨折了。|他的胳膊骨折了。|Lengannya patah.|แขนเขาหัก|Kolu kırık.|У него сломана рука.|ذراعه مكسورة.|उसकी बाँह टूटी है।
+w-pierna|g|das Bein|la gamba|脚|다리|腿|腿|kaki, tungkai|ขา|bacak|нога|الساق|टाँग
+w-pierna|e|Mir tun die Beine weh.|Mi fanno male le gambe.|脚が痛いです。|다리가 아파요.|我腿疼。|我腿疼。|Kakiku sakit.|ฉันปวดขา|Bacaklarım ağrıyor.|У меня болят ноги.|ساقاي تؤلمانني.|मेरी टाँगें दुख रही हैं।
+w-ojo|g|das Auge|l'occhio|目|눈|眼睛|眼睛|mata|ตา|göz|глаз|العين|आँख
+w-ojo|e|Meine Tochter hat grüne Augen.|Mia figlia ha gli occhi verdi.|娘は緑色の目をしています。|제 딸은 초록색 눈이에요.|我女儿的眼睛是绿色的。|我女兒的眼睛是綠色的。|Putriku bermata hijau.|ลูกสาวฉันตาสีเขียว|Kızımın gözleri yeşil.|У моей дочери зелёные глаза.|عينا ابنتي خضراوان.|मेरी बेटी की आँखें हरी हैं।
+w-boca|g|der Mund|la bocca|口|입|嘴|嘴|mulut|ปาก|ağız|рот|الفم|मुँह
+w-boca|e|Öffnen Sie bitte den Mund.|Apra la bocca, per favore.|口を開けてください。|입을 벌려 주세요.|请张开嘴。|請張開嘴。|Tolong buka mulut Anda.|อ้าปากด้วย|Ağzınızı açın, lütfen.|Откройте рот, пожалуйста.|افتح فمك من فضلك.|कृपया मुँह खोलिए।
+w-diente|g|der Zahn|il dente|歯|이, 치아|牙齿|牙齒|gigi|ฟัน|diş|зуб|السن|दाँत
+w-diente|e|Ich habe Zahnschmerzen.|Mi fa male un dente.|歯が痛いです。|이가 아파요.|我牙疼。|我牙疼。|Gigiku sakit.|ฉันปวดฟัน|Dişim ağrıyor.|У меня болит зуб.|سني يؤلمني.|मेरे दाँत में दर्द है।
+w-estomago|g|der Magen, der Bauch|lo stomaco|胃、おなか|위, 배|胃，肚子|胃，肚子|perut, lambung|ท้อง กระเพาะ|mide, karın|желудок, живот|المعدة|पेट
+w-estomago|e|Ich habe Magenschmerzen.|Mi fa male lo stomaco.|おなかが痛いです。|배가 아파요.|我胃疼。|我胃疼。|Perutku sakit.|ฉันปวดท้อง|Midem ağrıyor.|У меня болит живот.|معدتي تؤلمني.|मेरे पेट में दर्द है।
+w-espalda|g|der Rücken|la schiena|背中|등|背部|背部|punggung|หลัง|sırt|спина|الظهر (الجسم)|पीठ
+w-espalda|e|Mir tut von der Arbeit der Rücken weh.|Mi fa male la schiena per il lavoro.|仕事で背中が痛いです。|일 때문에 등이 아파요.|我因工作背疼。|我因工作背疼。|Punggungku sakit karena bekerja.|ฉันปวดหลังจากการทำงาน|İşten dolayı sırtım ağrıyor.|У меня болит спина от работы.|ظهري يؤلمني من العمل.|काम से मेरी पीठ दुख रही है।
+w-dolor|g|der Schmerz|il dolore|痛み|통증, 아픔|疼痛|疼痛|rasa sakit|ความเจ็บปวด|ağrı, acı|боль|الألم|दर्द
+w-dolor|e|Ich habe Kopfschmerzen.|Ho mal di testa.|頭痛がします。|두통이 있어요.|我头痛。|我頭痛。|Aku sakit kepala.|ฉันมีอาการปวดหัว|Baş ağrım var.|У меня головная боль.|لدي صداع.|मुझे सिरदर्द है।
+w-fiebre|g|das Fieber|la febbre|熱|열|发烧|發燒|demam|ไข้|ateş|температура, жар|الحمى|बुखार
+w-fiebre|e|Der Junge hat Fieber.|Il bambino ha la febbre.|男の子は熱があります。|아이가 열이 나요.|孩子发烧了。|孩子發燒了。|Anak itu demam.|เด็กเป็นไข้|Çocuğun ateşi var.|У мальчика температура.|الولد عنده حمى.|लड़के को बुखार है।
+w-tos|g|der Husten|la tosse|咳|기침|咳嗽|咳嗽|batuk|อาการไอ|öksürük|кашель|السعال|खाँसी
+w-tos|e|Ich habe seit gestern Husten.|Ho la tosse da ieri.|昨日から咳が出ます。|어제부터 기침이 나요.|我从昨天开始咳嗽。|我從昨天開始咳嗽。|Aku batuk sejak kemarin.|ฉันไอตั้งแต่เมื่อวาน|Dünden beri öksürüyorum.|У меня кашель со вчерашнего дня.|عندي سعال منذ أمس.|मुझे कल से खाँसी है।
+w-medicina|g|das Medikament|la medicina|薬|약|药|藥|obat|ยา|ilaç|лекарство|الدواء|दवा
+w-medicina|e|Ich nehme dieses Medikament zweimal am Tag.|Prendo questa medicina due volte al giorno.|この薬を1日2回飲みます。|이 약을 하루에 두 번 먹어요.|这药我每天吃两次。|這藥我每天吃兩次。|Aku minum obat ini dua kali sehari.|ฉันกินยานี้วันละสองครั้ง|Bu ilacı günde iki kez alıyorum.|Я принимаю это лекарство два раза в день.|أتناول هذا الدواء مرتين في اليوم.|मैं यह दवा दिन में दो बार लेता हूँ।
+w-medico|g|der Arzt|il medico|医者|의사|医生|醫生|dokter|หมอ|doktor|врач|الطبيب|डॉक्टर
+w-medico|e|Ich möchte einen Termin beim Arzt.|Vorrei un appuntamento con il medico.|医者の予約を取りたいです。|의사 진료 예약을 하고 싶어요.|我想预约看医生。|我想預約看醫生。|Aku ingin janji dengan dokter.|ฉันอยากนัดหมอ|Doktordan randevu istiyorum.|Я хочу записаться к врачу.|أريد موعدًا مع الطبيب.|मुझे डॉक्टर से अपॉइंटमेंट चाहिए।
+w-enfermo|g|krank|malato|病気の|아픈|生病的|生病的|sakit|ป่วย|hasta|больной|مريض|बीमार
+w-enfermo|e|Ich bin heute krank.|Oggi sono malato.|今日は病気です。|오늘 아파요.|我今天病了。|我今天病了。|Hari ini aku sakit.|วันนี้ฉันป่วย|Bugün hastayım.|Сегодня я болею.|أنا مريض اليوم.|मैं आज बीमार हूँ।
+w-cansado|g|müde|stanco|疲れた|피곤한|累的|累的|lelah, capek|เหนื่อย|yorgun|уставший|متعب|थका हुआ
+w-cansado|e|Nach der Arbeit bin ich sehr müde.|Sono molto stanco dopo il lavoro.|仕事のあとはとても疲れています。|일 끝나고 아주 피곤해요.|下班后我很累。|下班後我很累。|Aku lelah sekali setelah bekerja.|ฉันเหนื่อยมากหลังเลิกงาน|İşten sonra çok yorgunum.|Я очень устал после работы.|أنا متعب جدًا بعد العمل.|काम के बाद मैं बहुत थका हूँ।
+w-problema|g|das Problem|il problema|問題|문제|问题|問題|masalah|ปัญหา|sorun|проблема|المشكلة|समस्या
+w-problema|e|Ich habe ein Problem mit meinem Zimmer.|Ho un problema con la mia camera.|部屋に問題があります。|제 방에 문제가 있어요.|我的房间有问题。|我的房間有問題。|Ada masalah dengan kamarku.|ห้องฉันมีปัญหา|Odamla ilgili bir sorunum var.|У меня проблема с номером.|لدي مشكلة في غرفتي.|मेरे कमरे में एक समस्या है।
+w-problema|n|Maskulin, obwohl es auf -a endet: el problema.|Maschile, anche se finisce in -a: el problema.|-aで終わりますが男性名詞です：el problema。|-a로 끝나지만 남성 명사예요: el problema.|虽以 -a 结尾，却是阳性：el problema。|雖以 -a 結尾，卻是陽性：el problema。|Maskulin walau berakhiran -a: el problema.|เพศชายแม้ลงท้ายด้วย -a: el problema|-a ile bitse de erildir: el problema.|Мужской род, хотя оканчивается на -a: el problema.|مذكرة رغم انتهائها بـ -a: el problema.|-a पर ख़त्म होने पर भी पुल्लिंग: el problema.
+w-ayuda|g|die Hilfe|l'aiuto|助け|도움|帮助|幫助|bantuan|ความช่วยเหลือ|yardım|помощь|المساعدة|मदद
+w-ayuda|e|Ich brauche Hilfe, bitte.|Ho bisogno di aiuto, per favore.|助けてください。|도와주세요.|我需要帮助，拜托。|我需要幫助，拜託。|Aku butuh bantuan, tolong.|ฉันต้องการความช่วยเหลือ|Yardıma ihtiyacım var, lütfen.|Мне нужна помощь, пожалуйста.|أحتاج إلى مساعدة من فضلك.|मुझे मदद चाहिए, कृपया।
+w-ser|g|sein (Wesen, Beruf)|essere (che cos'è, chi è)|…である（性質・職業）|…이다 (본질, 직업)|是（本质、身份）|是（本質、身份）|adalah (sifat, identitas)|เป็น คือ|olmak (ne veya kim olduğu)|быть (кем, каким)|يكون (الماهية والصفة)|होना (क्या या कौन है)
+w-ser|e|Ich komme aus Vietnam.|Vengo dal Vietnam.|私はベトナム出身です。|저는 베트남 사람이에요.|我是越南人。|我是越南人。|Aku dari Vietnam.|ฉันมาจากเวียดนาม|Vietnamlıyım.|Я из Вьетнама.|أنا من فيتنام.|मैं वियतनाम से हूँ।
+w-ser|n|Für Identität, Herkunft und Beruf. Für Ort oder Befinden nimmst du estar.|Per identità, origine e professione. Per il luogo o come si sta, usa estar.|身元、出身、職業に使います。場所や体調にはestarを使います。|신분, 출신, 직업에 써요. 장소나 기분에는 estar를 쓰세요.|用于身份、来源和职业。地点或感受用 estar。|用於身份、來源和職業。地點或感受用 estar。|Untuk identitas, asal, dan pekerjaan. Untuk tempat atau perasaan, pakai estar.|ใช้กับตัวตน ที่มา และอาชีพ ส่วนสถานที่หรือความรู้สึกใช้ estar|Kimlik, köken ve meslek için. Yer veya nasıl hissettiğin için estar kullan.|О личности, происхождении и профессии. О месте и самочувствии: estar.|للهوية والأصل والمهنة. وللمكان أو الشعور استخدم estar.|पहचान, मूल स्थान और पेशे के लिए। जगह या हालत के लिए estar।
+w-estar|g|sein (Ort, Zustand)|essere, stare (luogo, stato)|…にいる、…の状態である|있다, …한 상태이다|在，处于（地点、状态）|在，處於（地點、狀態）|berada (tempat, keadaan)|อยู่ (สถานที่ สภาพ)|olmak, bulunmak (yer, durum)|быть, находиться (место, состояние)|يكون (المكان والحالة)|होना (जगह, हालत)
+w-estar|e|Meine Schwester ist zu Hause.|Mia sorella è a casa.|姉は家にいます。|누나는 집에 있어요.|我姐姐在家。|我姐姐在家。|Saudariku ada di rumah.|พี่สาวฉันอยู่บ้าน|Kız kardeşim evde.|Моя сестра дома.|أختي في البيت.|मेरी बहन घर पर है।
+w-tener|g|haben|avere|持つ、ある|가지다, 있다|有|有|punya, memiliki|มี|sahip olmak|иметь|يملك، لديه|के पास होना
+w-tener|e|Ich habe zwei Kinder.|Ho due figli.|子どもが2人います。|아이가 둘 있어요.|我有两个孩子。|我有兩個孩子。|Aku punya dua anak.|ฉันมีลูกสองคน|İki çocuğum var.|У меня двое детей.|لدي طفلان.|मेरे दो बच्चे हैं।
+w-ir|g|gehen, fahren|andare|行く|가다|去|去|pergi|ไป|gitmek|идти, ехать|يذهب|जाना
+w-ir|e|Ich gehe auf den Markt.|Vado al mercato.|市場へ行きます。|시장에 가요.|我去市场。|我去市場。|Aku pergi ke pasar.|ฉันไปตลาด|Pazara gidiyorum.|Я иду на рынок.|أنا ذاهب إلى السوق.|मैं बाज़ार जा रहा हूँ।
+w-querer|g|wollen; lieben|volere; amare|欲しい、…したい、愛する|원하다, 사랑하다|想要；爱|想要；愛|ingin, mau; mencintai|ต้องการ รัก|istemek; sevmek|хотеть; любить|يريد؛ يحب|चाहना; प्यार करना
+w-querer|e|Ich möchte einen Tisch für zwei.|Voglio un tavolo per due.|2人の席をお願いしたいです。|두 명 자리를 원해요.|我要一张两人桌。|我要一張兩人桌。|Aku mau meja untuk dua orang.|ฉันต้องการโต๊ะสำหรับสองคน|İki kişilik masa istiyorum.|Я хочу столик на двоих.|أريد طاولة لشخصين.|मुझे दो लोगों के लिए मेज़ चाहिए।
+w-poder|g|können|potere|…できる|할 수 있다|能，可以|能，可以|bisa, dapat|สามารถ ได้|yapabilmek|мочь|يستطيع|सकना
+w-poder|e|Kannst du mir helfen?|Mi puoi aiutare?|手伝ってくれますか？|도와줄 수 있어요?|你能帮我吗？|你能幫我嗎？|Bisa bantu aku?|ช่วยฉันได้ไหม|Bana yardım edebilir misin?|Ты можешь мне помочь?|هل يمكنك مساعدتي؟|क्या आप मेरी मदद कर सकते हैं?
+w-hacer|g|machen, tun|fare|する、作る|하다, 만들다|做|做|melakukan, membuat|ทำ|yapmak|делать|يفعل، يصنع|करना, बनाना
+w-hacer|e|Was machst du sonntags?|Che cosa fai la domenica?|日曜日は何をしますか？|일요일에 뭐 해요?|你星期天做什么？|你星期天做什麼？|Apa yang kamu lakukan hari Minggu?|วันอาทิตย์คุณทำอะไร|Pazar günleri ne yaparsın?|Что ты делаешь по воскресеньям?|ماذا تفعل أيام الأحد؟|आप रविवार को क्या करते हैं?
+w-hablar|g|sprechen, reden|parlare|話す|말하다|说话，讲|說話，講|berbicara|พูด|konuşmak|говорить|يتكلم|बोलना, बात करना
+w-hablar|e|Ich spreche ein bisschen Spanisch.|Parlo un po' di spagnolo.|スペイン語を少し話します。|스페인어를 조금 해요.|我会说一点西班牙语。|我會說一點西班牙語。|Aku bisa sedikit bahasa Spanyol.|ฉันพูดภาษาสเปนได้นิดหน่อย|Biraz İspanyolca konuşuyorum.|Я немного говорю по-испански.|أتكلم القليل من الإسبانية.|मैं थोड़ी स्पैनिश बोलता हूँ।
+w-comer|g|essen|mangiare|食べる|먹다|吃|吃|makan|กิน|yemek|есть, кушать|يأكل|खाना
+w-comer|e|Wir essen um zwei.|Mangiamo alle due.|私たちは2時に食べます。|우리는 두 시에 먹어요.|我们两点吃饭。|我們兩點吃飯。|Kami makan jam dua.|เรากินข้าวตอนบ่ายสอง|Saat ikide yemek yeriz.|Мы едим в два.|نأكل الساعة الثانية.|हम दो बजे खाते हैं।
+w-beber|g|trinken|bere|飲む|마시다|喝|喝|minum|ดื่ม|içmek|пить|يشرب|पीना
+w-beber|e|Ich trinke keinen Alkohol.|Non bevo alcolici.|お酒は飲みません。|저는 술을 안 마셔요.|我不喝酒。|我不喝酒。|Aku tidak minum alkohol.|ฉันไม่ดื่มแอลกอฮอล์|Alkol içmem.|Я не пью алкоголь.|لا أشرب الكحول.|मैं शराब नहीं पीता।
+w-beber|n|In Lateinamerika sagt man für Getränke sehr oft tomar.|In America Latina per le bevande si usa molto tomar.|ラテンアメリカでは飲み物にtomarをよく使います。|중남미에서는 음료에 tomar를 아주 많이 써요.|在拉丁美洲，喝东西常用 tomar。|在拉丁美洲，喝東西常用 tomar。|Di Amerika Latin, tomar sangat umum untuk minuman.|ในละตินอเมริกา ใช้ tomar กับเครื่องดื่มบ่อยมาก|Latin Amerika'da içecekler için tomar çok yaygındır.|В Латинской Америке о напитках очень часто говорят tomar.|في أمريكا اللاتينية تشيع tomar كثيرًا مع المشروبات.|लैटिन अमेरिका में पेय के लिए tomar बहुत आम है।
+w-vivir|g|leben, wohnen|vivere|住む、生きる|살다|住，生活|住，生活|tinggal, hidup|อาศัยอยู่ ใช้ชีวิต|yaşamak, oturmak|жить|يعيش، يسكن|रहना, जीना
+w-vivir|e|Ich wohne bei meinen Eltern.|Vivo con i miei genitori.|両親と住んでいます。|부모님과 살아요.|我和父母住在一起。|我和父母住在一起。|Aku tinggal dengan orang tuaku.|ฉันอยู่กับพ่อแม่|Annem ve babamla yaşıyorum.|Я живу с родителями.|أعيش مع والديّ.|मैं माता-पिता के साथ रहता हूँ।
+w-trabajar|g|arbeiten|lavorare|働く|일하다|工作|工作|bekerja|ทำงาน|çalışmak|работать|يعمل|काम करना
+w-trabajar|e|Ich arbeite in einem Laden.|Lavoro in un negozio.|店で働いています。|가게에서 일해요.|我在商店工作。|我在商店工作。|Aku bekerja di toko.|ฉันทำงานที่ร้านค้า|Bir mağazada çalışıyorum.|Я работаю в магазине.|أعمل في متجر.|मैं एक दुकान में काम करता हूँ।
+w-comprar|g|kaufen|comprare|買う|사다|买|買|membeli|ซื้อ|satın almak|покупать|يشتري|खरीदना
+w-comprar|e|Wir kaufen das Brot an der Ecke.|Compriamo il pane all'angolo.|角の店でパンを買います。|우리는 모퉁이에서 빵을 사요.|我们在街角买面包。|我們在街角買麵包。|Kami membeli roti di sudut jalan.|เราซื้อขนมปังที่หัวมุม|Ekmeği köşeden alıyoruz.|Мы покупаем хлеб на углу.|نشتري الخبز من الزاوية.|हम कोने से ब्रेड खरीदते हैं।
+w-pedir|g|bitten um, bestellen|chiedere, ordinare|頼む、注文する|부탁하다, 주문하다|要，点（餐）|要，點（餐）|meminta, memesan|ขอ สั่ง|istemek, sipariş etmek|просить, заказывать|يطلب|माँगना, ऑर्डर करना
+w-pedir|e|Ich bitte jetzt um die Rechnung.|Chiedo il conto.|会計を頼みます。|계산서를 달라고 할게요.|我去要账单。|我去要賬單。|Aku akan minta tagihan.|ฉันจะขอเก็บเงิน|Hesabı isteyeceğim.|Я попрошу счёт.|سأطلب الحساب.|मैं बिल माँगने वाला हूँ।
+w-pedir|n|pedir heißt um etwas bitten. Für eine Frage nimmst du preguntar.|pedir è chiedere una cosa. Per fare una domanda, usa preguntar.|pedirは物を頼むことです。質問するときはpreguntarを使います。|pedir는 물건을 부탁하는 거예요. 질문할 때는 preguntar를 쓰세요.|pedir 是要东西。提问用 preguntar。|pedir 是要東西。提問用 preguntar。|pedir berarti meminta sesuatu. Untuk bertanya, pakai preguntar.|pedir คือขอสิ่งของ ถ้าจะถามคำถามใช้ preguntar|pedir bir şey istemektir. Soru sormak için preguntar kullan.|pedir значит просить что-то. Чтобы задать вопрос, используй preguntar.|تعني pedir طلب شيء. ولطرح سؤال استخدم preguntar.|pedir यानी चीज़ माँगना। सवाल पूछने के लिए preguntar।
+w-preguntar|g|fragen|domandare, chiedere|尋ねる、質問する|묻다|问|問|bertanya|ถาม|sormak|спрашивать|يسأل|पूछना
+w-preguntar|e|Ich frage mal nach dem Preis.|Chiedo il prezzo.|値段を聞いてみます。|가격을 물어볼게요.|我去问问价格。|我去問問價格。|Aku akan menanyakan harganya.|ฉันจะถามราคา|Fiyatı soracağım.|Я спрошу цену.|سأسأل عن السعر.|मैं दाम पूछने वाला हूँ।
+w-preguntar|n|preguntar heißt eine Frage stellen. Um etwas bitten heißt pedir.|preguntar è fare una domanda. Per chiedere una cosa, usa pedir.|preguntarは質問することです。物を頼むときはpedirを使います。|preguntar는 질문하는 거예요. 물건을 부탁할 때는 pedir를 쓰세요.|preguntar 是提问。要东西用 pedir。|preguntar 是提問。要東西用 pedir。|preguntar berarti bertanya. Untuk meminta sesuatu, pakai pedir.|preguntar คือถามคำถาม ถ้าจะขอสิ่งของใช้ pedir|preguntar soru sormaktır. Bir şey istemek için pedir kullan.|preguntar значит задавать вопрос. Чтобы попросить что-то, используй pedir.|تعني preguntar طرح سؤال. ولطلب شيء استخدم pedir.|preguntar यानी सवाल पूछना। चीज़ माँगने के लिए pedir।
+w-necesitar|g|brauchen|avere bisogno di|必要とする|필요하다|需要|需要|membutuhkan, perlu|ต้องการ จำเป็นต้องใช้|ihtiyaç duymak|нуждаться|يحتاج|ज़रूरत होना
+w-necesitar|e|Ich brauche ein Taxi.|Ho bisogno di un taxi.|タクシーが必要です。|택시가 필요해요.|我需要一辆出租车。|我需要一輛計程車。|Aku butuh taksi.|ฉันต้องการแท็กซี่|Bir taksiye ihtiyacım var.|Мне нужно такси.|أحتاج إلى سيارة أجرة.|मुझे टैक्सी चाहिए।
+w-gustar|g|gefallen, mögen|piacere|好きである（気に入る）|마음에 들다, 좋아하다|喜欢，使喜欢|喜歡，使喜歡|menyukai (terasa menyenangkan)|ชอบ (เป็นที่ถูกใจ)|hoşuna gitmek, sevmek|нравиться|يعجب|पसंद आना
+w-gustar|e|Ich mag Kaffee.|Mi piace il caffè.|コーヒーが好きです。|저는 커피를 좋아해요.|我喜欢咖啡。|我喜歡咖啡。|Aku suka kopi.|ฉันชอบกาแฟ|Kahveyi severim.|Мне нравится кофе.|تعجبني القهوة.|मुझे कॉफ़ी पसंद है।
+w-gustar|n|Das, was dir gefällt, bestimmt das Verb: me gusta el café, me gustan los tacos.|È la cosa che ti piace a decidere il verbo: me gusta el café, me gustan los tacos.|動詞は好きな物に合わせます：me gusta el café, me gustan los tacos。|좋아하는 대상이 동사를 정해요: me gusta el café, me gustan los tacos.|动词由喜欢的事物决定：me gusta el café, me gustan los tacos。|動詞由喜歡的事物決定：me gusta el café, me gustan los tacos。|Benda yang disukai menentukan kata kerjanya: me gusta el café, me gustan los tacos.|สิ่งที่ชอบเป็นตัวกำหนดกริยา: me gusta el café, me gustan los tacos|Fiili hoşlandığın şey belirler: me gusta el café, me gustan los tacos.|Глагол зависит от того, что нравится: me gusta el café, me gustan los tacos.|الشيء الذي يعجبك يحدد الفعل: me gusta el café, me gustan los tacos.|पसंद की चीज़ क्रिया तय करती है: me gusta el café, me gustan los tacos.
+w-llamarse|g|heißen|chiamarsi|…という名前である|…(이)라고 불리다|叫（名字）|叫（名字）|bernama|ชื่อว่า|adı … olmak|зваться|يُدعى، اسمه|नाम होना
+w-llamarse|e|Ich heiße Lan.|Mi chiamo Lan.|ランといいます。|제 이름은 란이에요.|我叫兰。|我叫蘭。|Namaku Lan.|ฉันชื่อลาน|Benim adım Lan.|Меня зовут Лан.|اسمي لان.|मेरा नाम लान है।
+w-ver|g|sehen, schauen|vedere, guardare|見る|보다|看，看见|看，看見|melihat, menonton|เห็น ดู|görmek, izlemek|видеть, смотреть|يرى، يشاهد|देखना
+w-ver|e|Wir sehen einen Film.|Stiamo guardando un film.|映画を見ています。|우리는 영화를 보고 있어요.|我们在看电影。|我們在看電影。|Kami sedang menonton film.|เรากำลังดูหนัง|Bir film izliyoruz.|Мы смотрим фильм.|نشاهد فيلمًا.|हम एक फ़िल्म देख रहे हैं।
+w-saber|g|wissen, können|sapere|知っている、…のしかたを知る|알다, 할 줄 알다|知道，会|知道，會|tahu, bisa|รู้ ทำเป็น|bilmek|знать, уметь|يعرف، يجيد|जानना, आना (हुनर)
+w-saber|e|Ich weiß nicht, wo der Bahnhof ist.|Non so dov'è la stazione.|駅がどこかわかりません。|역이 어디인지 몰라요.|我不知道车站在哪儿。|我不知道車站在哪兒。|Aku tidak tahu di mana stasiunnya.|ฉันไม่รู้ว่าสถานีอยู่ที่ไหน|İstasyonun nerede olduğunu bilmiyorum.|Я не знаю, где станция.|لا أعرف أين المحطة.|मुझे नहीं पता स्टेशन कहाँ है।
+w-saber|n|Für Personen oder Orte, die man kennt, nimmst du conocer.|Per conoscere una persona o un posto, usa conocer.|人や場所を知っているときはconocerを使います。|사람이나 장소를 안다고 할 때는 conocer를 쓰세요.|认识人或熟悉地方用 conocer。|認識人或熟悉地方用 conocer。|Untuk mengenal orang atau tempat, pakai conocer.|ถ้ารู้จักคนหรือสถานที่ใช้ conocer|Bir kişiyi veya yeri tanımak için conocer kullan.|О знакомстве с человеком или местом: conocer.|لمعرفة شخص أو مكان استخدم conocer.|किसी व्यक्ति या जगह को जानने के लिए conocer।
