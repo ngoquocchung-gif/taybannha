@@ -94,7 +94,7 @@ def plural(word):
         vowel = re.search(r'[aeo]|[iu](?!.*[aeoiu])', parts[at])
         parts[at] = parts[at][:vowel.start()] + 'áéíóú'['aeiou'.index(vowel[0])] + parts[at][vowel.end():]
         base = ''.join(parts)
-    if re.search(r'(^|[^aeo])[áéíóú][ns]$', word):
+    if re.search(r'([áéó]|(^|[^aeo])[íú])[ns]$', word):
         base = word[:-2] + plain(word[-2]) + word[-1]
     return base + 'es'
 

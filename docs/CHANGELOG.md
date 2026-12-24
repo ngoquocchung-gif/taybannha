@@ -107,9 +107,34 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 
 - Thêm chủ đề Thuê nhà và thủ tục: 200 mục B1, năm ngôn ngữ. Tổng 2800 mục trong 140 ngày; ID và ngày của 2600 mục cũ giữ nguyên.
 
+## 24/12/2026 · Từ vựng thể thao (S23)
+
+- Thêm chủ đề Thể thao: 200 mục B1, năm ngôn ngữ. Tổng 3000 mục trong 150 ngày; ID và ngày của 2800 mục cũ giữ nguyên.
+- `tools/gen_vocab.py`: số nhiều của từ như campeón, león bỏ đúng dấu nhấn. Không mục cũ nào đổi.
+
+## 24/12/2026 · Từ vựng thiên nhiên và động vật (S23)
+
+- Thêm chủ đề Thiên nhiên và động vật: 200 mục B1, năm ngôn ngữ. Tổng 3200 mục trong 160 ngày; ID và ngày của 3000 mục cũ giữ nguyên.
+
+## 24/12/2026 · Từ vựng môi trường (S23)
+
+- Thêm chủ đề Môi trường: 200 mục B1, năm ngôn ngữ. Tổng 3400 mục trong 170 ngày; ID và ngày của 3200 mục cũ giữ nguyên.
+
+## 24/12/2026 · Từ vựng tin tức và truyền thông (S23)
+
+- Thêm chủ đề Tin tức và truyền thông: 200 mục B1, năm ngôn ngữ. Tổng 3600 mục trong 180 ngày; ID và ngày của 3400 mục cũ giữ nguyên.
+
+## 24/12/2026 · Từ vựng xin việc và phỏng vấn (S23)
+
+- Thêm chủ đề Xin việc và phỏng vấn: 200 mục B1, năm ngôn ngữ. Tổng 3800 mục trong 190 ngày; ID và ngày của 3600 mục cũ giữ nguyên.
+
+## 24/12/2026 · Từ vựng văn hóa và lễ hội (S23)
+
+- Thêm chủ đề Văn hóa và lễ hội: 200 mục B1, năm ngôn ngữ. Tổng 4000 mục trong 200 ngày; ID và ngày của 3800 mục cũ giữ nguyên.
+
 ## Chưa xác minh
 
-- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 2800 mục từ vựng chưa có giáo viên duyệt.
+- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 4000 mục từ vựng chưa có giáo viên duyệt.
 
 - Cài và mở APK, cài cạnh Engmio. GitHub đã build, kiểm APK và đưa bản debug 0.1.15 (21 MB) lên Releases ngày 23/12/2026; chưa có kết quả thử trên máy thật.
 - Tên Vozneli chưa tra cứu xong nhãn hiệu; quyền dùng ảnh Lily, Leo chưa được chủ dự án xác nhận.
