@@ -172,6 +172,11 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 
 - Thêm chủ đề Diễn đạt chính xác: 200 mục C2, năm ngôn ngữ. Tổng 6000 mục trong 300 ngày; ID và ngày của 5800 mục cũ giữ nguyên.
 
+## 24/12/2026 · Trang giấy phép mã nguồn mở
+
+- Cá nhân → Dữ liệu có mục Giấy phép mã nguồn mở: tên, phiên bản, nơi lấy mã nguồn và toàn văn giấy phép. Thêm thư viện mà chưa khai trong `tools/licenses/components.json` thì build dừng.
+- Rà toàn bộ nội dung bằng từ điển và quy tắc giống, số, dấu câu: sửa ba câu tiếng Tây Ban Nha; 11 cụm từ có ghi chú chủ yếu dùng ở Tây Ban Nha.
+
 ## Chưa xác minh
 
 - Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 6000 mục từ vựng chưa có giáo viên duyệt.

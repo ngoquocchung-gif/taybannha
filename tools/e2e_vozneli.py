@@ -489,6 +489,13 @@ def backup(run, pw, tmp):
     p.evaluate("localStorage.setItem('vz_gemini_keys', JSON.stringify(['AIzaTEST_KEY_ONLY_ON_THIS_PHONE']))")
     p.evaluate("document.querySelector('#tabbar [data-view=settings]').click()")
     p.wait_for_timeout(500)
+    p.evaluate("document.getElementById('fLicenses').click()")
+    p.wait_for_selector('#pvBody details')
+    p.evaluate("document.querySelector('#pvBody summary').click()")
+    text = p.locator('#pvBody').inner_text()
+    run.check('Trang giấy phép mở được, có chữ dịch và toàn văn', 'Pyodide' in text and 'Mozilla Public License Version 2.0' in text and 'lic.' not in text and p.locator('#pvBody h2').count() == 4, text[:300])
+    p.evaluate("document.querySelector('[data-sheet-close]').click()")
+    p.wait_for_timeout(400)
     p.evaluate("document.getElementById('fExport').click()")
     p.wait_for_selector('#bkFull')
     with p.expect_download(timeout=60000) as dl:

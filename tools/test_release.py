@@ -49,6 +49,19 @@ used = '\n'.join(p.read_text(encoding='utf-8') for p in [*(APP / 'src').glob('*.
 hosts = {h for h in re.findall(r'(?:https|wss)://([a-z0-9.-]+\.[a-z]{2,})', used)} - {'aistudio.google.com', 'play.google.com', 'www.revenuecat.com'}
 check(hosts <= {'generativelanguage.googleapis.com', 'docs.google.com', 'api.cloudflare.com', 'ai.google.dev', 'policies.google.com'}, 'mọi máy chủ app gọi tới đều có trong chính sách', sorted(hosts))
 
+print('Trang giấy phép')
+page = build.render_licenses()
+check('__' not in re.sub(r'<pre>.*?</pre>', '', page, flags=re.S) and page.count('<details>') >= 15 and all(k in page for k in ('Mozilla Public License Version 2.0', 'Apache License', 'PYTHON SOFTWARE FOUNDATION LICENSE', 'https://github.com/pyodide/pyodide')), 'nêu đủ thư viện, toàn văn giấy phép và nơi lấy mã nguồn')
+kept = list(build.PYODIDE_FILES)
+build.PYODIDE_FILES.append('thuvien_moi-1.0-py3-none-any.whl')
+try:
+    build.render_licenses()
+    stopped = ''
+except SystemExit as e:
+    stopped = str(e)
+build.PYODIDE_FILES[:] = kept
+check('thuvien_moi' in stopped, 'thêm thư viện mà chưa ghi giấy phép thì build dừng', stopped)
+
 print('Cổng phát hành')
 saved, stage = dict(os.environ), build.PRODUCT['stage']
 names = [n for n, needed, _ in build.release_config() if needed]

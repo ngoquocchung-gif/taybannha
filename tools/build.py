@@ -8,6 +8,7 @@ import shutil
 import sys
 import time
 import zipfile
+from html import escape
 from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent
@@ -325,6 +326,7 @@ def write_app_config(build):
     cfg['community'] = {'url': cl_url if re.match(r'^https://[^\s/]+', cl_url) else ''}
     (WWW / 'app.config.json').write_text(json.dumps(cfg, ensure_ascii=False), encoding='utf-8')
     (WWW / 'privacy.html').write_text(render_privacy(env('DEVELOPER_NAME'), env('CONTACT_EMAIL'), cfg['pro'], cfg['community'], 'reportForm' in cfg or bool(cfg['reportEmail'])), encoding='utf-8')
+    (WWW / 'licenses.html').write_text(render_licenses(), encoding='utf-8')
     (WWW / 'terms.html').write_text(render_terms(env('DEVELOPER_NAME'), env('CONTACT_EMAIL')), encoding='utf-8')
     log('gói PRO:', 'thanh toán Google Play qua RevenueCat' if cfg['pro']['rcKey'] else 'chưa mở bán', '| Free:', ', '.join(f'{k}={v}' for k, v in PRODUCT['free'].items()))
     log('thư viện cộng đồng:', ('Cloudflare Worker ' + cfg['community']['url']) if cfg['community']['url'] else 'TẮT (COMMUNITY_LIBRARY_URL trống hoặc không phải https) – bài học chỉ lưu trên máy')
@@ -339,6 +341,40 @@ def csp_allow(html, url):
     if not m or m.group(1) in html:
         return html
     return html.replace('connect-src \'self\'', f"connect-src 'self' {m.group(1)}", 1)
+
+
+def render_licenses():
+    src = APP / 'tools' / 'licenses'
+    lock = json.loads((APP / 'package-lock.json').read_text(encoding='utf-8'))['packages']
+    wheels = {f.split('-')[0]: f for f in PYODIDE_FILES if f.endswith('.whl')}
+    pyodide = json.loads((PYO / 'package.json').read_text(encoding='utf-8'))['version']
+    python = json.loads((PYO / 'pyodide-lock.json').read_text(encoding='utf-8'))['info']['python']
+    used, listed, body = {}, set(), []
+    for block in json.loads((src / 'components.json').read_text(encoding='utf-8')):
+        rows = []
+        for x in block['items']:
+            whl, npm = x.get('whl'), x.get('npm', [])
+            listed.update([whl] if whl else npm)
+            version = pyodide if x.get('pyodide') else python if x.get('python') else ''
+            if npm:
+                version = ', '.join(sorted({lock['node_modules/' + n]['version'] for n in npm}))
+            elif whl and whl != 'sqlite3':
+                version = wheels[whl].split('-')[1]
+            if x.get('text'):
+                used.setdefault((src / f"{x['text']}.txt").read_text(encoding='utf-8').strip('\n'), []).append(x['name'])
+            elif whl and whl != 'sqlite3':
+                with zipfile.ZipFile(PYO / wheels[whl]) as z:
+                    name = next(n for n in z.namelist() if re.search(r'dist-info/(licenses/)?LICENSE', n))
+                    used.setdefault(z.read(name).decode('utf-8').strip('\n'), []).append(x['name'])
+            by = ' · ' + escape(x['by']) if x.get('by') else ''
+            rows.append(f'<li><b>{escape(x["name"])}</b> {escape(version)}<br>{escape(x["license"])}{by}<br><a href="{escape(x["url"])}">{escape(x["url"])}</a></li>')
+        body.append(f'<h2 data-i18n="lic.{block["group"]}"></h2>\n<ul>' + '\n'.join(rows) + '</ul>')
+    needed = set(wheels) | set(json.loads((APP / 'package.json').read_text(encoding='utf-8'))['dependencies'])
+    if needed != listed:
+        raise SystemExit('tools/licenses/components.json chưa khớp thư viện đang đóng gói: ' + ', '.join(sorted(needed ^ listed)))
+    texts = [f'<details><summary>{escape(", ".join(names))}</summary><pre>{escape(t)}</pre></details>' for t, names in used.items()]
+    page = brand((APP / 'src' / 'licenses.html').read_text(encoding='utf-8'))
+    return page.replace('__COMPONENTS__', '\n'.join(body)).replace('__TEXTS__', '\n'.join(texts))
 
 
 def render_terms(developer='', email=''):

@@ -771,6 +771,7 @@ body.typing .rec{bottom:calc(120px + env(safe-area-inset-bottom))}
 .doc-sheet .card{background:var(--c-surface-2);border:1px solid var(--c-border);border-radius:14px;padding:12px 14px;margin:10px 0}
 .doc-sheet table{width:100%;border-collapse:collapse;font-size:13.5px}.doc-sheet th,.doc-sheet td{border-top:1px solid var(--c-border);padding:7px 5px;text-align:start;vertical-align:top}.doc-sheet th{color:var(--c-muted);font-weight:600}
 .doc-sheet a{color:var(--c-primary)}.doc-sheet ul{padding-inline-start:20px}.doc-sheet li{margin:4px 0}
+.doc-sheet pre{white-space:pre-wrap;font-size:12px;line-height:1.5}.doc-sheet summary{cursor:pointer;padding:10px 0}.doc-sheet details{border-top:1px solid var(--c-border)}
 .doc-sheet .en{margin-top:28px;border-top:2px solid var(--c-border);padding-top:8px}
 .th-opts{display:flex;flex-direction:column;gap:10px}
 .th-opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1.5px solid var(--c-border);border-radius:18px;background:var(--c-surface);color:var(--c-text);text-align:start;min-height:72px;transition:border-color var(--dur),background var(--dur)}

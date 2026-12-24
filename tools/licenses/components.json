@@ -1,0 +1,233 @@
+[
+ {
+  "group": "engine",
+  "items": [
+   {
+    "name": "Pyodide",
+    "pyodide": 1,
+    "license": "MPL-2.0",
+    "by": "Pyodide contributors and Mozilla",
+    "url": "https://github.com/pyodide/pyodide",
+    "text": "MPL-2.0"
+   },
+   {
+    "name": "Python (CPython)",
+    "python": 1,
+    "license": "PSF-2.0",
+    "by": "Python Software Foundation",
+    "url": "https://www.python.org/downloads/source/",
+    "text": "PSF-2.0"
+   },
+   {
+    "name": "SQLite",
+    "whl": "sqlite3",
+    "license": "Public domain",
+    "by": "D. Richard Hipp",
+    "url": "https://www.sqlite.org/copyright.html"
+   },
+   {
+    "name": "Requests",
+    "whl": "requests",
+    "license": "Apache-2.0",
+    "by": "Kenneth Reitz",
+    "url": "https://github.com/psf/requests",
+    "text": "Apache-2.0"
+   },
+   {
+    "name": "urllib3",
+    "whl": "urllib3",
+    "license": "MIT",
+    "url": "https://github.com/urllib3/urllib3"
+   },
+   {
+    "name": "charset-normalizer",
+    "whl": "charset_normalizer",
+    "license": "MIT",
+    "url": "https://github.com/jawah/charset_normalizer"
+   },
+   {
+    "name": "idna",
+    "whl": "idna",
+    "license": "BSD-3-Clause",
+    "url": "https://github.com/kjd/idna"
+   },
+   {
+    "name": "certifi",
+    "whl": "certifi",
+    "license": "MPL-2.0",
+    "by": "Kenneth Reitz",
+    "url": "https://github.com/certifi/python-certifi",
+    "text": "MPL-2.0"
+   },
+   {
+    "name": "pyodide-http",
+    "whl": "pyodide_http",
+    "license": "MIT",
+    "url": "https://github.com/koenvo/pyodide-http"
+   },
+   {
+    "name": "Pillow",
+    "whl": "pillow",
+    "license": "MIT-CMU",
+    "url": "https://github.com/python-pillow/Pillow"
+   }
+  ]
+ },
+ {
+  "group": "inside",
+  "items": [
+   {
+    "name": "Emscripten",
+    "license": "MIT",
+    "by": "Copyright (c) 2010-2014 Emscripten authors",
+    "url": "https://github.com/emscripten-core/emscripten",
+    "text": "MIT"
+   },
+   {
+    "name": "musl libc",
+    "license": "MIT",
+    "by": "Copyright (c) 2005-2020 Rich Felker, et al.",
+    "url": "https://musl.libc.org/",
+    "text": "MIT"
+   },
+   {
+    "name": "libffi",
+    "license": "MIT",
+    "by": "Copyright (c) 1996-2024 Anthony Green, Red Hat, Inc and others",
+    "url": "https://github.com/libffi/libffi",
+    "text": "MIT"
+   },
+   {
+    "name": "Expat",
+    "license": "MIT",
+    "by": "Copyright (c) 1998-2000 Thai Open Source Software Center Ltd and Clark Cooper; Copyright (c) 2001-2025 Expat maintainers",
+    "url": "https://github.com/libexpat/libexpat",
+    "text": "MIT"
+   },
+   {
+    "name": "hiwire",
+    "license": "MPL-2.0",
+    "url": "https://github.com/hoodmane/hiwire",
+    "text": "MPL-2.0"
+   },
+   {
+    "name": "zlib",
+    "license": "Zlib",
+    "url": "https://zlib.net/",
+    "text": "zlib"
+   },
+   {
+    "name": "bzip2",
+    "license": "bzip2-1.0.6",
+    "url": "https://sourceware.org/bzip2/",
+    "text": "bzip2"
+   },
+   {
+    "name": "mpdecimal",
+    "license": "BSD-2-Clause",
+    "url": "https://www.bytereef.org/mpdecimal/",
+    "text": "mpdecimal"
+   },
+   {
+    "name": "libjpeg",
+    "license": "IJG",
+    "url": "https://ijg.org/",
+    "text": "libjpeg"
+   },
+   {
+    "name": "LibTIFF",
+    "license": "libtiff",
+    "url": "https://gitlab.com/libtiff/libtiff",
+    "text": "libtiff"
+   },
+   {
+    "name": "libwebp",
+    "license": "BSD-3-Clause",
+    "url": "https://chromium.googlesource.com/webm/libwebp",
+    "text": "libwebp"
+   },
+   {
+    "name": "FreeType",
+    "license": "FTL",
+    "url": "https://freetype.org/",
+    "text": "freetype"
+   }
+  ]
+ },
+ {
+  "group": "android",
+  "items": [
+   {
+    "name": "Capacitor",
+    "npm": [
+     "@capacitor/core",
+     "@capacitor/android",
+     "@capacitor/cli"
+    ],
+    "license": "MIT",
+    "by": "Copyright (c) 2017-present Drifty Co.",
+    "url": "https://github.com/ionic-team/capacitor",
+    "text": "MIT"
+   },
+   {
+    "name": "Capacitor App, Local Notifications, Share",
+    "npm": [
+     "@capacitor/app",
+     "@capacitor/local-notifications",
+     "@capacitor/share"
+    ],
+    "license": "MIT",
+    "by": "Copyright 2020-present Ionic",
+    "url": "https://github.com/ionic-team/capacitor-plugins",
+    "text": "MIT"
+   },
+   {
+    "name": "Capacitor Filesystem",
+    "npm": [
+     "@capacitor/filesystem"
+    ],
+    "license": "MIT",
+    "by": "Copyright (c) 2025 Ionic",
+    "url": "https://github.com/ionic-team/capacitor-filesystem",
+    "text": "MIT"
+   },
+   {
+    "name": "Capacitor Speech Recognition",
+    "npm": [
+     "@capacitor-community/speech-recognition"
+    ],
+    "license": "MIT",
+    "by": "Priyank Patel and contributors",
+    "url": "https://github.com/capacitor-community/speech-recognition",
+    "text": "MIT"
+   },
+   {
+    "name": "Apache Cordova Android",
+    "license": "Apache-2.0",
+    "by": "The Apache Software Foundation",
+    "url": "https://github.com/apache/cordova-android",
+    "text": "Apache-2.0"
+   },
+   {
+    "name": "AndroidX (Jetpack)",
+    "license": "Apache-2.0",
+    "by": "The Android Open Source Project",
+    "url": "https://github.com/androidx/androidx",
+    "text": "Apache-2.0"
+   },
+   {
+    "name": "Kotlin, kotlinx.coroutines",
+    "license": "Apache-2.0",
+    "by": "JetBrains s.r.o. and contributors",
+    "url": "https://github.com/JetBrains/kotlin",
+    "text": "Apache-2.0"
+   },
+   {
+    "name": "Google Play services: Block Store",
+    "license": "Android SDK License",
+    "by": "Google LLC",
+    "url": "https://developer.android.com/studio/terms"
+   }
+  ]
+ }
+]

@@ -29,7 +29,7 @@
 | Kế hoạch, điểm từng kỹ năng, gợi ý | `bot/system/learning_hub.py`, `bot/system/learning_hub_web.py`, `bot/webapp/learning_events.js` | `test_learning_hub.py` |
 | Giọng đọc và nhận dạng của máy | `src/inpage.js`, `android/app/src/main/java/vn/vozneli/spanish/` | `test_ux.mjs`, `test_packaging.py` |
 | Sao lưu, khôi phục, lưu bền key | `src/backup_pack.js`, `src/persist.js`, `src/app.js`, `bot/system/backup.py`, `android/app/src/main/res/xml/` | `test_backup_pack.mjs`, `test_persist.mjs`, `e2e_vozneli.py` |
-| Hướng dẫn, quyền riêng tư, điều khoản | `src/guide.js`, `src/privacy.html`, `src/terms.html` | `test_i18n.py`, `test_release.py` |
+| Hướng dẫn, quyền riêng tư, điều khoản, giấy phép mã nguồn mở | `src/guide.js`, `src/privacy.html`, `src/terms.html`, `src/licenses.html`, `tools/licenses/`, `render_licenses()` trong `tools/build.py` | `test_i18n.py`, `test_release.py` |
 | Build APK debug, kiểm APK | `.github/workflows/android.yml`, `tools/build.py`, `tools/check_apk.py`, `android/` | `test_packaging.py`, `test_check_apk.py` |
 | Cổng phát hành, trang cửa hàng | `docs/RELEASE.md`, `release_config()` trong `tools/build.py`, `tools/release_check.py`, `tools/store_shots.py`, `store/` | `test_release.py` |
 | Tám rủi ro xuyên tầng (sai câu, sai vùng, sao lưu, trang ẩn, cuộc gọi) | `tools/e2e_audit.py` | `e2e_audit.py` |

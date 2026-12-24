@@ -59,7 +59,7 @@ Nhà phát triển không có máy chủ giữ tiến độ hay API key. Xóa d�
 | Bản dịch | Soạn cho dự án với trợ giúp của AI | Của dự án | Người bản ngữ chưa duyệt |
 | Phông chữ, emoji | Có sẵn trên điện thoại | Không đóng vào app | Được dùng |
 | Giọng đọc | Giọng của điện thoại, hoặc Gemini với key của người học | Điều khoản của từng dịch vụ | Kiểm tra điều khoản Gemini trước khi mở chia sẻ giọng đọc |
-| Pyodide, certifi | `vendor/pyodide/` | MPL-2.0 | Cần trang ghi công trong app trước khi phát hành |
+| Pyodide, certifi | `vendor/pyodide/` | MPL-2.0 | Có ở Cá nhân → Dữ liệu → Giấy phép mã nguồn mở (`tools/licenses/`) |
 | Capacitor và năm plugin, charset-normalizer, urllib3, pyodide-http | npm, `vendor/pyodide/` | MIT | Như trên |
 | CPython, requests, Pillow, idna, SQLite | `vendor/pyodide/` | PSF, Apache-2.0, MIT-CMU, BSD, public domain | Như trên |
 
