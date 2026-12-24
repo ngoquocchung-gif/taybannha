@@ -2517,6 +2517,7 @@
  "vz.m.final_sub": "Một tình huống bạn chưa gặp, dùng những gì đã học.",
  "vz.m.review": "Ôn câu từng sai: {n}",
  "vz.m.not_cert": "Kết quả ở đây giúp bạn chọn bài, không phải chứng chỉ.",
+ "vz.m.unreviewed": "Nội dung soạn với trợ giúp của AI, chưa có giáo viên duyệt.",
  "vz.m.which": "Câu nào làm được việc này?",
  "vz.m.guided": "Có gợi ý",
  "vz.m.try": "Thử dùng: {cue}",

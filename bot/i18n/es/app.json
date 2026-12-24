@@ -2517,6 +2517,7 @@
  "vz.m.final_sub": "Una situación nueva para usar lo aprendido.",
  "vz.m.review": "Repasar errores: {n}",
  "vz.m.not_cert": "Estos resultados te ayudan a elegir qué estudiar. No son un certificado.",
+ "vz.m.unreviewed": "El contenido se preparó con ayuda de IA y ningún profesor lo ha revisado todavía.",
  "vz.m.which": "¿Qué frase sirve para esto?",
  "vz.m.guided": "Con una pista",
  "vz.m.try": "Prueba con: {cue}",

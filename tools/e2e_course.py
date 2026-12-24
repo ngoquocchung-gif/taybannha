@@ -43,6 +43,8 @@ def main():
         run.page.wait_for_timeout(1000)
         f = run.go('/webapp/camino', 'camino.html')
         run.shot('course-1-home')
+        rows = f.evaluate("new Set([...document.querySelectorAll('[data-level]')].map((b) => b.offsetTop)).size")
+        run.check('Sáu nút trình độ nằm một hàng; có lời báo chưa duyệt; mục chưa học không gắn nhãn', rows == 1 and 'chưa có giáo viên duyệt' in f.inner_text('#view') and 'Chưa học' not in f.inner_text('#view'), rows)
         run.check('Có sáu trình độ, sáu mục tiêu, nói rõ không phải chứng chỉ', f.locator('[data-level]').count() == 6 and f.locator('[data-goal]').count() == 6 and 'không phải chứng chỉ' in f.inner_text('#view'))
         for level in LEVELS:
             f.click(f"[data-level={level['level']}]")

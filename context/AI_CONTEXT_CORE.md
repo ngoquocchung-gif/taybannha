@@ -13,7 +13,7 @@
 ### 0.2 Bật tắt tính năng
 
 - `features` trong `bot/product.json`: đang bật `lessons`, `ai_lessons`, `grammar`, `practice`, `speaking`, `listening`, `writing`, `quiz`, `teacher`, `voice`, `interpreter`, `vocab`, `career`, `course`, `community`, `ads`, `pro`, `progress`, `guide`, `backup`, `keys`. Chỉ `chat` đang tắt.
-- `check_release_config()` trong `tools/build.py` dừng build khi `stage` khác `internal` mà thiếu tên nhà phát triển, email, nơi nhận báo cáo, video thưởng hay khóa thanh toán; `course` tự tắt khi chưa có trình độ nào được duyệt. Bảng cấu hình ở `docs/RELEASE.md`.
+- `check_release_config()` trong `tools/build.py` dừng build khi `stage` khác `internal` mà thiếu tên nhà phát triển, email, nơi nhận báo cáo, video thưởng hay khóa thanh toán; `course` tự tắt khi chưa có trình độ nào được duyệt và `showUnreviewedCourse` tắt. Bảng cấu hình ở `docs/RELEASE.md`.
 - `check_live_gate()` trong `tools/build.py` dừng build khi `stage` khác `internal` mà có tính năng Live nhưng thiếu `ADMOB_REWARDED_ID`: chưa có video thưởng thật trước cuộc gọi.
 - Tắt một tính năng có tác dụng ở mọi tầng: `FEATURE_FILES`/`SHARED_FILES` trong `tools/build.py` không đóng tệp vào `www/`; `bot/system/product.py` chặn lệnh, liên kết (`link_enabled`) và gợi ý; `src/app.js` ẩn lối vào và từ chối route; khối `<!--feature:x-->…<!--/feature-->` trong `src/privacy.html`, `src/terms.html` bị cắt khi build.
 - Không bật cờ khi nội dung bên trong còn dạy tiếng Anh. Khi bật, chuyển test tương ứng ra khỏi `tools/pending/` (xem `tools/pending/README.md`).
@@ -72,7 +72,7 @@
 ### 0.4i Lộ trình A1–C2
 
 - `tools/course_src/mcer.txt` → `tools/gen_course.py` → `bot/content/es/course.json`: sáu trình độ, mỗi trình độ sáu mục tiêu, mười hai tình huống, một bài đọc hoặc nghe và một nhiệm vụ mới. Trang `camino.html`, tiến độ `vz_course` trên máy, chấm bằng `gradeKeys` của `es_grader.js`.
-- Trình độ có `reviewed: false` chỉ đóng gói ở `stage: internal`. Nội dung chưa có giáo viên duyệt; không ghi là chứng nhận trình độ.
+- Trình độ có `reviewed: false` vào bản công khai khi `showUnreviewedCourse` trong `bot/product.json` là `true` (đang bật); trang hiện lời báo `vz.m.unreviewed`. Nội dung chưa có giáo viên duyệt; không ghi là chứng nhận trình độ.
 
 ### 0.4f Thư viện cộng đồng
 

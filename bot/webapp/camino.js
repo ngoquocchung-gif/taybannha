@@ -21,12 +21,12 @@
   function home() {
     const L = byLevel(S.level), done = L.goals.filter((g) => S.goals[g.id] === 3).length, bad = Object.keys(S.bad).filter((id) => items.has(id)).length;
     const row = (act, icon, title, sub, tag) => `<li><button type="button" class="vz-row" ${act}><span class="ic" aria-hidden="true">${icon}</span><span class="tx"><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${tag || ''}</span></button></li>`;
-    paint('home', `<p class="vz-muted" id="lv">${esc(t('level'))}</p><div class="vz-chips" role="group" aria-labelledby="lv">${LEVELS.map((x) => `<button type="button" data-level="${x.level}" aria-pressed="${x.level === S.level}">${x.level}</button>`).join('')}</div>
+    paint('home', `<p class="vz-muted" id="lv">${esc(t('level'))}</p><div class="vz-chips even" role="group" aria-labelledby="lv">${LEVELS.map((x) => `<button type="button" data-level="${x.level}" aria-pressed="${x.level === S.level}">${x.level}</button>`).join('')}</div>
       <p>${esc(t('progress', { done, total: L.goals.length, level: L.level }))}</p>
       <div class="vz-acts" style="margin:0 0 14px">${bad ? btn('review', t('review', { n: bad }), true) : ''}${LEVELS.length > 1 ? btn('place', t('find')) : ''}</div>
-      <ul class="vz-rows">${L.goals.map((g, i) => { const s = S.goals[g.id] || 0; return row(`data-goal="${i}"`, ['○', '◔', '◑', '✓'][s], say(g.title), '', `<span class="vz-tag${s === 3 ? '' : ' due'}">${esc(t('s' + s))}</span>`); }).join('')}
+      <ul class="vz-rows">${L.goals.map((g, i) => { const s = S.goals[g.id] || 0; return row(`data-goal="${i}"`, ['○', '◔', '◑', '✓'][s], say(g.title), '', s ? `<span class="vz-tag${s === 3 ? '' : ' due'}">${esc(t('s' + s))}</span>` : ''); }).join('')}
       ${row('data-a="read"', '🎧', t('read'), '', S.read[L.level] ? `<span class="vz-tag">✓ ${esc(tr('l.done_mark'))}</span>` : '')}${row('data-a="final"', '🎯', t('final'), t('final_sub'), S.final[L.level] ? `<span class="vz-tag">✓ ${esc(t('s3'))}</span>` : '')}</ul>
-      <div class="vz-acts"><button type="button" class="vz-btn" data-a="verbs">${esc(tr('home.t_verbs'))}</button></div><p class="vz-muted" style="margin-top:16px">${esc(t('not_cert'))}</p>`);
+      <div class="vz-acts"><button type="button" class="vz-btn" data-a="verbs">${esc(tr('home.t_verbs'))}</button></div><p class="vz-muted" style="margin-top:16px">${esc(t('not_cert'))}${L.reviewed ? '' : ` ${esc(t('unreviewed'))}`}</p>`);
   }
 
   const other = (item) => (item.alt ? `<p class="vz-muted">${esc(t('alt'))}</p>${line(item.alt)}` : '');

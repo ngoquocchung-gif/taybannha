@@ -805,7 +805,7 @@ body.typing .rec{bottom:calc(120px + env(safe-area-inset-bottom))}
 
 .home-soon{margin:0 0 14px}
 .speak-cta{margin-top:10px}
-#vLearn .exam-card+.exam-card{margin-top:10px}
+#vLearn .exam-card+.exam-card,#vLearn .ll-list+.exam-card,#vLearn div[data-feature=course]>.exam-card,#vLearn .ai-grid+div>.exam-card:first-child,#vLearn div[data-feature]+div[data-feature]>.exam-card:first-child{margin-top:10px}
 #vLearn .ll-list .exam-card{margin:0}
 .ob-dots{display:flex;gap:6px;margin:0 0 16px}
 .ob-dots i{flex:1;height:5px;border-radius:3px;background:var(--c-surface-3)}

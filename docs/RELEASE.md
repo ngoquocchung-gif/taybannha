@@ -15,7 +15,7 @@ Trạng thái 23/12/2026: **chưa sẵn sàng phát hành**, chỉ dùng cho th�
 | `COMMUNITY_LIBRARY_URL` | Tắt, app ẩn thư viện | Tùy chọn | Máy chủ chưa triển khai |
 | Khóa ký phát hành | Khóa debug | Bắt buộc | Thiếu. Giữ ngoài repo |
 
-Bản công khai thiếu cấu hình bắt buộc thì `tools/build.py` dừng. Lộ trình A1–C2 chưa duyệt không được đóng vào bản công khai.
+Bản công khai thiếu cấu hình bắt buộc thì `tools/build.py` dừng. Lộ trình A1–C2 chưa duyệt vẫn hiện ở bản công khai kèm lời báo chưa có giáo viên duyệt; đặt `showUnreviewedCourse` trong `bot/product.json` thành `false` để ẩn.
 
 ## 2. Tắt từng phần và quay lại
 

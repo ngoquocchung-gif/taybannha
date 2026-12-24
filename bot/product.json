@@ -3,6 +3,7 @@
   "productId": "vozneli",
   "name": "Vozneli",
   "stage": "internal",
+  "showUnreviewedCourse": true,
   "applicationId": "vn.vozneli.spanish",
   "debugSuffix": ".dev",
   "free": {

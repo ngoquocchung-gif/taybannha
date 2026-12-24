@@ -42,7 +42,7 @@ def pending():
     out = [f'{name}: chưa đặt' for name, needed, ready in build.release_config() if needed and not ready]
     if not vocab['reviewed']:
         out.append(f"{vocab['count']} mục từ vựng: chưa có người bản ngữ duyệt")
-    out += [f"lộ trình {x['level']}: chưa có giáo viên duyệt, không đóng vào bản công khai" for x in course['levels'] if not x['reviewed']]
+    out += [f"lộ trình {x['level']}: chưa có giáo viên duyệt, {'vẫn hiện kèm lời báo' if build.PRODUCT['showUnreviewedCourse'] else 'không đóng vào bản công khai'}" for x in course['levels'] if not x['reviewed']]
     return out
 
 

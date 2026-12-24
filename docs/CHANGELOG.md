@@ -177,6 +177,10 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 - Cá nhân → Dữ liệu có mục Giấy phép mã nguồn mở: tên, phiên bản, nơi lấy mã nguồn và toàn văn giấy phép. Thêm thư viện mà chưa khai trong `tools/licenses/components.json` thì build dừng.
 - Rà toàn bộ nội dung bằng từ điển và quy tắc giống, số, dấu câu: sửa ba câu tiếng Tây Ban Nha; 11 cụm từ có ghi chú chủ yếu dùng ở Tây Ban Nha.
 
+## 24/12/2026 · Lộ trình ở bản công khai
+
+- Lộ trình A1–C2 hiện ở bản công khai, có lời báo nội dung soạn với trợ giúp của AI và chưa có giáo viên duyệt. Sáu nút trình độ nằm một hàng, bỏ nhãn "Chưa học", sửa khoảng cách thẻ ở Học tập.
+
 ## Chưa xác minh
 
 - Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 6000 mục từ vựng chưa có giáo viên duyệt.

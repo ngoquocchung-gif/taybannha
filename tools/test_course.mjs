@@ -27,12 +27,12 @@ const flat = JSON.stringify(C);
 check(!/DELE|SIELE|IELTS/.test(flat), 'không gắn kỳ thi hay chứng chỉ');
 check(new Set(C.levels.flatMap((L) => [L.question.id, L.final.id, ...L.goals.flatMap((g) => [g.pick.id, ...g.tasks.map((x) => x.id)])])).size === 120, 'mã mục không trùng');
 
-const gate = JSON.parse(execFileSync('python3', ['-c', "import sys, json; sys.path.insert(0, sys.argv[1] + 'tools'); import build; L = json.load(open(sys.argv[1] + 'bot/content/es/course.json', encoding='utf-8'))['levels']; print(json.dumps([len(build.ready_levels(L, s)) for s in ('internal', 'public')]))", ROOT], { encoding: 'utf8' }));
+const gate = JSON.parse(execFileSync('python3', ['-c', "import sys, json; sys.path.insert(0, sys.argv[1] + 'tools'); import build; L = json.load(open(sys.argv[1] + 'bot/content/es/course.json', encoding='utf-8'))['levels']; print(json.dumps([len(build.ready_levels(L, *a)) for a in (('internal',), ('public',), ('public', build.PRODUCT['showUnreviewedCourse']))]))", ROOT], { encoding: 'utf8' }));
 console.log('Chấm theo bằng chứng');
 const item = C.levels[0].goals[1].tasks[0];
 check(G.grade(item, 'Quiero una café, por favor').errors[0].code === 'agreement_gender', 'đủ ý nhưng sai giống: ghi nhận ý và chỉ đúng lỗi');
 check(G.grade(item, 'té').need.short === true, 'câu quá ngắn: nhắc viết thêm, không tính là lỗi');
 check(G.grade(item, 'Buenos días, señora Marta').record === false, 'thiếu ý: gợi ý, không ghi vào danh sách lỗi');
-check(C.levels.every((L) => L.reviewed === false) && JSON.stringify(gate) === '[6,0]', 'cấp chưa được duyệt chỉ có trong bản nội bộ');
+check(C.levels.every((L) => L.reviewed === false) && JSON.stringify(gate) === '[6,0,6]', 'cấp chưa duyệt chỉ vào bản công khai khi showUnreviewedCourse bật');
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -26,11 +26,11 @@ PRODUCT = json.loads((APP / 'bot' / 'product.json').read_text(encoding='utf-8'))
 FEATURES = PRODUCT['features']
 
 
-def ready_levels(levels, stage):
-    return [x for x in levels if x['reviewed'] or stage == 'internal']
+def ready_levels(levels, stage, unreviewed=False):
+    return [x for x in levels if x['reviewed'] or stage == 'internal' or unreviewed]
 
 
-if not ready_levels(json.loads((APP / 'bot' / 'content' / 'es' / 'course.json').read_text(encoding='utf-8'))['levels'], PRODUCT['stage']):
+if not ready_levels(json.loads((APP / 'bot' / 'content' / 'es' / 'course.json').read_text(encoding='utf-8'))['levels'], PRODUCT['stage'], PRODUCT['showUnreviewedCourse']):
     FEATURES['course'] = False
 FEATURE_FILES = {
     'vocab': ('palabras',),
@@ -232,7 +232,7 @@ def build_content():
             (WWW / 'webapp' / f"palabras_{topic['id']}.json").write_text(json.dumps(es_content.load(f"vocab/{topic['id']}"), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     if FEATURES.get('course') is True:
         course = es_content.load('course')
-        levels = ready_levels(course['levels'], PRODUCT['stage'])
+        levels = ready_levels(course['levels'], PRODUCT['stage'], PRODUCT['showUnreviewedCourse'])
         (WWW / 'webapp' / 'camino_data.js').write_text('window.COURSE=' + json.dumps(levels, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
     (WWW / 'webapp' / 'es_content.js').write_text('window.ES_CONTENT=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
     log('nội dung tiếng Tây Ban Nha:', len(data['lessons']), 'bài,', len(data['grammar']['topics']), 'chủ điểm,', len(data['bank']['items']), 'câu')

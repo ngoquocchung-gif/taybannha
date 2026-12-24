@@ -2517,6 +2517,7 @@
  "vz.m.final_sub": "Une situation inédite pour utiliser ce que tu as appris.",
  "vz.m.review": "Réviser tes erreurs : {n}",
  "vz.m.not_cert": "Ces résultats t'aident à choisir quoi étudier. Ce n'est pas un certificat.",
+ "vz.m.unreviewed": "Contenu rédigé avec l'aide de l'IA, pas encore relu par un professeur.",
  "vz.m.which": "Quelle phrase convient ?",
  "vz.m.guided": "Avec un indice",
  "vz.m.try": "Essaie avec : {cue}",

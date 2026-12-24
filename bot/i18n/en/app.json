@@ -2517,6 +2517,7 @@
  "vz.m.final_sub": "A situation you have not seen, using what you learned.",
  "vz.m.review": "Review past mistakes: {n}",
  "vz.m.not_cert": "Results here help you choose what to study. They are not a certificate.",
+ "vz.m.unreviewed": "Content was written with the help of AI and has not been reviewed by a teacher.",
  "vz.m.which": "Which sentence does this well?",
  "vz.m.guided": "With a hint",
  "vz.m.try": "Try using: {cue}",
