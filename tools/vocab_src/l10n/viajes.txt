@@ -1,0 +1,424 @@
+@de|it|ja|ko|zh-Hans|zh-Hant|id|th|tr|ru|ar|hi
+w-tren|g|Zug|treno|電車、列車|기차|火车|火車|kereta api|รถไฟ|tren|поезд|قطار|रेलगाड़ी, ट्रेन
+w-tren|e|Der Zug fährt um neun ab.|Il treno parte alle nove.|電車は9時に出ます。|기차는 아홉 시에 출발해요.|火车九点出发。|火車九點出發。|Kereta berangkat jam sembilan.|รถไฟออกตอนเก้าโมง|Tren dokuzda kalkıyor.|Поезд отправляется в девять.|يغادر القطار في التاسعة.|ट्रेन नौ बजे निकलती है।
+w-avion|g|Flugzeug|aereo|飛行機|비행기|飞机|飛機|pesawat|เครื่องบิน|uçak|самолёт|طائرة|हवाई जहाज़
+w-avion|e|Das Flugzeug hat Verspätung.|L'aereo è in ritardo.|飛行機は遅れています。|비행기가 늦어요.|飞机晚点了。|飛機晚點了。|Pesawatnya terlambat.|เครื่องบินมาช้า|Uçak gecikti.|Самолёт опаздывает.|الطائرة متأخرة.|हवाई जहाज़ देर से है।
+w-barco|g|Schiff, Boot|nave, barca|船|배|船|船|kapal|เรือ|gemi, tekne|корабль, судно|سفينة، قارب|जहाज़, नाव
+w-barco|e|Wir fahren mit dem Schiff zur Insel.|Andiamo sull'isola in nave.|船で島へ行きます。|우리는 배를 타고 섬에 가요.|我们坐船去岛上。|我們坐船去島上。|Kami pergi ke pulau naik kapal.|เราไปเกาะด้วยเรือ|Adaya gemiyle gidiyoruz.|Мы едем на остров на корабле.|نذهب إلى الجزيرة بالسفينة.|हम जहाज़ से द्वीप जा रहे हैं।
+w-bicicleta|g|Fahrrad|bicicletta|自転車|자전거|自行车|腳踏車|sepeda|จักรยาน|bisiklet|велосипед|دراجة|साइकिल
+w-bicicleta|e|Mein Fahrrad ist alt.|La mia bicicletta è vecchia.|私の自転車は古いです。|제 자전거는 오래됐어요.|我的自行车很旧。|我的腳踏車很舊。|Sepedaku sudah tua.|จักรยานของฉันเก่า|Bisikletim eski.|Мой велосипед старый.|دراجتي قديمة.|मेरी साइकिल पुरानी है।
+w-moto|g|Motorrad|moto|バイク|오토바이|摩托车|摩托車|sepeda motor|มอเตอร์ไซค์|motosiklet|мотоцикл|دراجة نارية|मोटरसाइकिल
+w-moto|e|Ich fahre mit dem Motorrad zur Arbeit.|Vado al lavoro in moto.|バイクで仕事に行きます。|저는 오토바이로 출근해요.|我骑摩托车上班。|我騎摩托車上班。|Aku pergi kerja naik motor.|ฉันขี่มอเตอร์ไซค์ไปทำงาน|İşe motosikletle gidiyorum.|Я езжу на работу на мотоцикле.|أذهب إلى العمل بالدراجة النارية.|मैं मोटरसाइकिल से काम पर जाता हूँ।
+w-moto|n|Feminin, obwohl es auf -o endet: la moto.|Femminile, anche se finisce in -o: la moto.|-oで終わりますが女性名詞です：la moto。|-o로 끝나지만 여성 명사예요: la moto.|虽以 -o 结尾，却是阴性：la moto。|雖以 -o 結尾，卻是陰性：la moto。|Feminin meski berakhiran -o: la moto.|เป็นเพศหญิงแม้ลงท้ายด้วย -o: la moto|-o ile bitse de dişildir: la moto.|Женского рода, хотя оканчивается на -o: la moto.|مؤنثة رغم انتهائها بـ -o: la moto.|-o पर ख़त्म होने पर भी स्त्रीलिंग: la moto।
+w-taxi|g|Taxi|taxi|タクシー|택시|出租车|計程車|taksi|แท็กซี่|taksi|такси|سيارة أجرة|टैक्सी
+w-taxi|e|Rufen wir ein Taxi?|Chiamiamo un taxi?|タクシーを呼びましょうか？|택시를 부를까요?|我们叫辆出租车吧？|我們叫輛計程車吧？|Kita panggil taksi?|เราเรียกแท็กซี่กันไหม|Taksi çağıralım mı?|Вызовем такси?|هل نطلب سيارة أجرة؟|क्या हम टैक्सी बुलाएँ?
+w-tranvia|g|Straßenbahn|tram|路面電車|트램, 노면 전차|有轨电车|有軌電車|trem|รถราง|tramvay|трамвай|ترام|ट्राम
+w-tranvia|e|Die Straßenbahn fährt durchs Zentrum.|Il tram passa per il centro.|路面電車は中心街を通ります。|트램은 시내를 지나가요.|有轨电车经过市中心。|有軌電車經過市中心。|Trem itu melewati pusat kota.|รถรางผ่านใจกลางเมือง|Tramvay şehir merkezinden geçiyor.|Трамвай идёт через центр.|يمر الترام بوسط المدينة.|ट्राम शहर के बीच से गुज़रती है।
+w-tranvia|n|Maskulin, obwohl es auf -a endet: el tranvía.|Maschile, anche se finisce in -a: el tranvía.|-aで終わりますが男性名詞です：el tranvía。|-a로 끝나지만 남성 명사예요: el tranvía.|虽以 -a 结尾，却是阳性：el tranvía。|雖以 -a 結尾，卻是陽性：el tranvía。|Maskulin meski berakhiran -a: el tranvía.|เป็นเพศชายแม้ลงท้ายด้วย -a: el tranvía|-a ile bitse de erildir: el tranvía.|Мужского рода, хотя оканчивается на -a: el tranvía.|مذكرة رغم انتهائها بـ -a: el tranvía.|-a पर ख़त्म होने पर भी पुल्लिंग: el tranvía।
+w-camion|g|Lastwagen|camion|トラック|트럭|卡车|卡車|truk|รถบรรทุก|kamyon|грузовик|شاحنة|ट्रक
+w-camion|e|Der Lastwagen transportiert Obst.|Il camion trasporta frutta.|トラックは果物を運んでいます。|트럭이 과일을 실어 날라요.|卡车运水果。|卡車運水果。|Truk itu mengangkut buah.|รถบรรทุกขนผลไม้|Kamyon meyve taşıyor.|Грузовик везёт фрукты.|تنقل الشاحنة الفاكهة.|ट्रक फल ले जाता है।
+w-camion|n|In Mexiko heißt camión auch Stadtbus.|In Messico camión è anche l'autobus urbano.|メキシコではcamiónは市内バスも指します。|멕시코에서는 camión이 시내버스도 뜻해요.|在墨西哥，camión 也指市内公交车。|在墨西哥，camión 也指市內公交車。|Di Meksiko, camión juga berarti bus kota.|ในเม็กซิโก camión หมายถึงรถเมล์ด้วย|Meksika'da camión şehir içi otobüs de demektir.|В Мексике camión — это ещё и городской автобус.|في المكسيك تعني camión أيضًا حافلة المدينة.|मेक्सिको में camión का मतलब शहर की बस भी है।
+w-conductor|g|Fahrer|autista, conducente|運転手|운전사|司机|司機|sopir, pengemudi|คนขับ|sürücü, şoför|водитель|سائق|चालक, ड्राइवर
+w-conductor|e|Der Fahrer ist sehr freundlich.|L'autista è molto gentile.|運転手はとても親切です。|운전사가 아주 친절해요.|司机很和气。|司機很和氣。|Sopirnya sangat ramah.|คนขับใจดีมาก|Şoför çok nazik.|Водитель очень любезный.|السائق لطيف جدًا.|ड्राइवर बहुत अच्छा है।
+w-pasajero|g|Fahrgast, Passagier|passeggero|乗客|승객|乘客|乘客|penumpang|ผู้โดยสาร|yolcu|пассажир|راكب|यात्री
+w-pasajero|e|Jeder Fahrgast hat einen Sitzplatz.|Ogni passeggero ha un posto.|乗客はみな席があります。|승객마다 좌석이 있어요.|每位乘客都有座位。|每位乘客都有座位。|Setiap penumpang punya tempat duduk.|ผู้โดยสารทุกคนมีที่นั่ง|Her yolcunun bir koltuğu var.|У каждого пассажира есть место.|لكل راكب مقعد.|हर यात्री की एक सीट है।
+w-asiento|g|Sitz, Platz|posto, sedile|座席|좌석|座位|座位|tempat duduk|ที่นั่ง|koltuk, oturacak yer|место, сиденье|مقعد|सीट
+w-asiento|e|Ist dieser Platz frei?|È libero questo posto?|この席は空いていますか？|이 자리 비어 있어요?|这个座位有人吗？|這個座位有人嗎？|Apakah kursi ini kosong?|ที่นั่งนี้ว่างไหม|Bu koltuk boş mu?|Это место свободно?|هل هذا المقعد شاغر؟|क्या यह सीट ख़ाली है?
+w-parada|g|Haltestelle|fermata|停留所、バス停|정류장|车站（公交）|車站（公交）|halte|ป้ายรถ|durak|остановка|موقف (حافلات)|बस स्टॉप
+w-parada|e|Die Haltestelle ist gegenüber.|La fermata è di fronte.|停留所は向かい側です。|정류장은 길 건너편에 있어요.|车站在对面。|車站在對面。|Haltenya di seberang.|ป้ายรถอยู่ฝั่งตรงข้าม|Durak karşıda.|Остановка напротив.|الموقف في الجهة المقابلة.|बस स्टॉप सामने है।
+w-anden|g|Bahnsteig|binario, banchina|プラットホーム|승강장|站台|站臺|peron|ชานชาลา|peron|платформа, перрон|رصيف القطار|प्लेटफ़ॉर्म
+w-anden|e|Der Zug fährt von Gleis zwei ab.|Il treno parte dal binario due.|電車は2番ホームから出ます。|기차는 2번 승강장에서 출발해요.|火车从二号站台发车。|火車從二號站臺發車。|Kereta berangkat dari peron dua.|รถไฟออกจากชานชาลาสอง|Tren iki numaralı perondan kalkıyor.|Поезд отправляется со второй платформы.|ينطلق القطار من الرصيف الثاني.|ट्रेन प्लेटफ़ॉर्म दो से निकलती है।
+w-horario|g|Fahrplan, Zeitplan|orario|時刻表、時間割|시간표|时刻表，时间表|時刻表，時間表|jadwal|ตารางเวลา|tarife, saat çizelgesi|расписание|جدول المواعيد|समय-सारणी
+w-horario|e|Haben Sie den Zugfahrplan?|Ha l'orario dei treni?|電車の時刻表はありますか？|기차 시간표 있으세요?|您有火车时刻表吗？|您有火車時刻表嗎？|Ada jadwal kereta?|มีตารางเวลารถไฟไหม|Tren tarifesi var mı?|У вас есть расписание поездов?|هل لديك جدول القطارات؟|क्या आपके पास ट्रेनों की समय-सारणी है?
+w-salida|g|Ausgang; Abfahrt|uscita; partenza|出口；出発|출구; 출발|出口；出发|出口；出發|pintu keluar; keberangkatan|ทางออก; การออกเดินทาง|çıkış; kalkış|выход; отправление|مخرج؛ مغادرة|निकास; प्रस्थान
+w-salida|e|Der Ausgang ist hinten.|L'uscita è in fondo.|出口は奥です。|출구는 안쪽 끝에 있어요.|出口在尽头。|出口在盡頭。|Pintu keluar ada di ujung.|ทางออกอยู่ด้านในสุด|Çıkış arka tarafta.|Выход в конце.|المخرج في الآخر.|निकास पीछे की ओर है।
+w-llegada|g|Ankunft|arrivo|到着|도착|到达|到達|kedatangan|การมาถึง|varış|прибытие|وصول|आगमन
+w-llegada|e|Ankunft ist um zehn.|L'arrivo è alle dieci.|到着は10時です。|도착은 열 시예요.|十点到达。|十點到達。|Kedatangannya jam sepuluh.|ถึงตอนสิบโมง|Varış saat onda.|Прибытие в десять.|الوصول في العاشرة.|आगमन दस बजे है।
+w-trafico|g|Verkehr|traffico|交通、渋滞|교통|交通|交通|lalu lintas|การจราจร|trafik|движение, пробки|حركة المرور|यातायात
+w-trafico|e|Heute ist viel Verkehr.|Oggi c'è molto traffico.|今日は渋滞しています。|오늘은 차가 많이 막혀요.|今天很堵车。|今天很堵車。|Hari ini lalu lintas padat.|วันนี้รถติดมาก|Bugün trafik çok.|Сегодня большие пробки.|حركة المرور كثيفة اليوم.|आज बहुत ट्रैफ़िक है।
+w-gasolina|g|Benzin|benzina|ガソリン|휘발유|汽油|汽油|bensin|น้ำมันเบนซิน|benzin|бензин|بنزين|पेट्रोल
+w-gasolina|e|Wir brauchen Benzin.|Ci serve benzina.|ガソリンが必要です。|기름이 필요해요.|我们需要加汽油。|我們需要加汽油。|Kita perlu bensin.|เราต้องเติมน้ำมัน|Benzin lazım.|Нам нужен бензин.|نحتاج إلى بنزين.|हमें पेट्रोल चाहिए।
+w-autopista|g|Autobahn|autostrada|高速道路|고속도로|高速公路|高速公路|jalan tol|ทางด่วน|otoyol|автомагистраль|طريق سريع|राजमार्ग, हाईवे
+w-autopista|e|Wir nehmen die Autobahn.|Prendiamo l'autostrada.|高速道路で行きます。|우리는 고속도로로 가요.|我们走高速公路。|我們走高速公路。|Kita lewat jalan tol.|เราไปทางด่วน|Otoyoldan gidiyoruz.|Мы едем по автомагистрали.|نسلك الطريق السريع.|हम हाईवे से जा रहे हैं।
+w-estacionamiento|g|Parkplatz|parcheggio|駐車場|주차장|停车场|停車場|tempat parkir|ที่จอดรถ|otopark|парковка|موقف سيارات|पार्किंग
+w-estacionamiento|e|Der Parkplatz ist kostenlos.|Il parcheggio è gratis.|駐車場は無料です。|주차장은 무료예요.|停车场免费。|停車場免費。|Tempat parkirnya gratis.|ที่จอดรถฟรี|Otopark ücretsiz.|Парковка бесплатная.|موقف السيارات مجاني.|पार्किंग मुफ़्त है।
+w-vuelo|g|Flug|volo|（飛行機の）便、フライト|항공편, 비행|航班|航班|penerbangan|เที่ยวบิน|uçuş|рейс, полёт|رحلة جوية|उड़ान
+w-vuelo|e|Mein Flug geht morgen.|Il mio volo parte domani.|私の便は明日出ます。|제 비행기는 내일 출발해요.|我的航班明天起飞。|我的航班明天起飛。|Penerbanganku besok.|เที่ยวบินของฉันออกพรุ่งนี้|Uçağım yarın kalkıyor.|Мой рейс завтра.|رحلتي الجوية غدًا.|मेरी उड़ान कल है।
+w-maleta|g|Koffer|valigia|スーツケース|여행 가방|行李箱|行李箱|koper|กระเป๋าเดินทาง|bavul, valiz|чемодан|حقيبة سفر|सूटकेस
+w-maleta|e|Dieser Koffer ist sehr schwer.|Questa valigia pesa molto.|このスーツケースはとても重いです。|이 가방은 아주 무거워요.|这个行李箱很重。|這個行李箱很重。|Koper ini berat sekali.|กระเป๋าใบนี้หนักมาก|Bu bavul çok ağır.|Этот чемодан очень тяжёлый.|هذه الحقيبة ثقيلة جدًا.|यह सूटकेस बहुत भारी है।
+w-mochila|g|Rucksack|zaino|リュックサック|배낭|背包|揹包|ransel|เป้สะพายหลัง|sırt çantası|рюкзак|حقيبة ظهر|पीठ वाला बैग, बैकपैक
+w-mochila|e|Ich habe das Wasser im Rucksack.|Porto l'acqua nello zaino.|水はリュックに入れています。|물은 배낭에 있어요.|我把水放在背包里。|我把水放在揹包裡。|Aku membawa air di ransel.|ฉันใส่น้ำไว้ในเป้|Suyu sırt çantamda taşıyorum.|Вода у меня в рюкзаке.|أحمل الماء في حقيبة الظهر.|मैं पानी बैकपैक में रखता हूँ।
+w-equipaje|g|Gepäck|bagaglio|荷物|짐, 수하물|行李|行李|bagasi|สัมภาระ|bagaj|багаж|أمتعة|सामान
+w-equipaje|e|Wo hole ich mein Gepäck ab?|Dove ritiro il bagaglio?|荷物はどこで受け取りますか？|짐은 어디서 찾아요?|我在哪儿取行李？|我在哪兒取行李？|Di mana aku mengambil bagasi?|ฉันรับสัมภาระที่ไหน|Bagajımı nereden alıyorum?|Где получить багаж?|من أين أستلم أمتعتي؟|मैं अपना सामान कहाँ से लूँ?
+w-pasaporte|g|Reisepass|passaporto|パスポート|여권|护照|護照|paspor|หนังสือเดินทาง|pasaport|паспорт (заграничный)|جواز سفر|पासपोर्ट
+w-pasaporte|e|Ich finde meinen Reisepass nicht.|Non trovo il mio passaporto.|パスポートが見つかりません。|여권을 못 찾겠어요.|我找不到我的护照。|我找不到我的護照。|Aku tidak menemukan pasporku.|ฉันหาหนังสือเดินทางไม่เจอ|Pasaportumu bulamıyorum.|Я не могу найти паспорт.|لا أجد جواز سفري.|मुझे अपना पासपोर्ट नहीं मिल रहा।
+w-visa|g|Visum|visto|ビザ|비자|签证|簽證|visa|วีซ่า|vize|виза|تأشيرة|वीज़ा
+w-visa|e|Brauche ich ein Visum?|Mi serve il visto?|ビザは必要ですか？|비자가 필요해요?|我需要签证吗？|我需要簽證嗎？|Apakah aku perlu visa?|ฉันต้องมีวีซ่าไหม|Vizeye ihtiyacım var mı?|Мне нужна виза?|هل أحتاج إلى تأشيرة؟|क्या मुझे वीज़ा चाहिए?
+w-frontera|g|Grenze|frontiera, confine|国境|국경|边境|邊境|perbatasan|ชายแดน|sınır|граница|حدود|सीमा
+w-frontera|e|Wir haben die Grenze nachts überquert.|Abbiamo passato il confine di notte.|夜に国境を越えました。|우리는 밤에 국경을 넘었어요.|我们夜里过了边境。|我們夜裡過了邊境。|Kami melintasi perbatasan malam hari.|เราข้ามชายแดนตอนกลางคืน|Sınırı gece geçtik.|Мы пересекли границу ночью.|عبرنا الحدود ليلًا.|हमने रात में सीमा पार की।
+w-aduana|g|Zoll|dogana|税関|세관|海关|海關|bea cukai|ศุลกากร|gümrük|таможня|جمارك|सीमा शुल्क, कस्टम
+w-aduana|e|Am Zoll ist eine Schlange.|C'è coda alla dogana.|税関に列ができています。|세관에 줄이 있어요.|海关在排队。|海關在排隊。|Ada antrean di bea cukai.|มีคิวที่ศุลกากร|Gümrükte kuyruk var.|На таможне очередь.|يوجد طابور في الجمارك.|कस्टम पर कतार है।
+w-retraso|g|Verspätung|ritardo|遅れ|지연|延误|延誤|keterlambatan|ความล่าช้า|gecikme, rötar|задержка, опоздание|تأخير|देरी
+w-retraso|e|Der Flug hat Verspätung.|Il volo ha un ritardo.|便が遅れています。|비행기가 지연됐어요.|航班延误了。|航班延誤了。|Penerbangannya tertunda.|เที่ยวบินล่าช้า|Uçuş rötarlı.|Рейс задерживается.|الرحلة متأخرة.|उड़ान में देरी है।
+w-documento|g|Dokument|documento|書類|서류|证件，文件|證件，檔案|dokumen|เอกสาร|belge|документ|وثيقة|दस्तावेज़
+w-documento|e|Hier sind meine Dokumente.|Ecco i miei documenti.|こちらが私の書類です。|여기 제 서류예요.|这是我的证件。|這是我的證件。|Ini dokumenku.|นี่เอกสารของฉัน|Belgelerim burada.|Вот мои документы.|هذه وثائقي.|ये रहे मेरे दस्तावेज़।
+w-firma|g|Unterschrift|firma|署名、サイン|서명|签名|簽名|tanda tangan|ลายเซ็น|imza|подпись|توقيع|हस्ताक्षर
+w-firma|e|Hier fehlt Ihre Unterschrift.|Manca la sua firma qui.|ここに署名がありません。|여기 서명이 빠졌어요.|这里缺您的签名。|這裡缺您的簽名。|Tanda tangan Anda belum ada di sini.|ตรงนี้ขาดลายเซ็นของคุณ|Burada imzanız eksik.|Здесь не хватает вашей подписи.|ينقص توقيعك هنا.|यहाँ आपके हस्ताक्षर नहीं हैं।
+w-direccion|g|Adresse; Richtung|indirizzo; direzione|住所；方向|주소; 방향|地址；方向|地址；方向|alamat; arah|ที่อยู่; ทิศทาง|adres; yön|адрес; направление|عنوان؛ اتجاه|पता; दिशा
+w-direccion|e|Wie ist die Adresse des Hotels?|Qual è l'indirizzo dell'hotel?|ホテルの住所は何ですか？|호텔 주소가 어떻게 돼요?|酒店的地址是什么？|酒店的地址是什麼？|Apa alamat hotelnya?|ที่อยู่ของโรงแรมคืออะไร|Otelin adresi ne?|Какой адрес у отеля?|ما عنوان الفندق؟|होटल का पता क्या है?
+w-numero|g|Nummer|numero|番号、数|번호, 숫자|号码|號碼|nomor|หมายเลข|numara|номер|رقم|संख्या, नंबर
+w-numero|e|Wie ist die Flugnummer?|Qual è il numero del volo?|便名は何番ですか？|항공편 번호가 뭐예요?|航班号是多少？|航班號是多少？|Berapa nomor penerbangannya?|หมายเลขเที่ยวบินคืออะไร|Uçuş numarası kaç?|Какой номер рейса?|ما رقم الرحلة؟|उड़ान संख्या क्या है?
+w-viaje|g|Reise|viaggio|旅行|여행|旅行|旅行|perjalanan|การเดินทาง|yolculuk, seyahat|поездка, путешествие|رحلة، سفر|यात्रा
+w-viaje|e|Die Reise dauert drei Stunden.|Il viaggio dura tre ore.|移動に3時間かかります。|이동하는 데 세 시간 걸려요.|路上要三个小时。|路上要三個小時。|Perjalanannya tiga jam.|การเดินทางใช้เวลาสามชั่วโมง|Yolculuk üç saat sürüyor.|Поездка длится три часа.|تستغرق الرحلة ثلاث ساعات.|यात्रा तीन घंटे की है।
+w-viaje|n|Maskulin: el viaje, los viajes.|Maschile: el viaje, los viajes.|男性名詞です：el viaje, los viajes。|남성 명사예요: el viaje, los viajes.|阳性：el viaje, los viajes。|陽性：el viaje, los viajes。|Maskulin: el viaje, los viajes.|เพศชาย: el viaje, los viajes|Erildir: el viaje, los viajes.|Мужского рода: el viaje, los viajes.|مذكرة: el viaje, los viajes.|पुल्लिंग: el viaje, los viajes।
+w-turista|g|Tourist|turista|観光客|관광객|游客|遊客|turis|นักท่องเที่ยว|turist|турист|سائح|पर्यटक
+w-turista|e|Im August gibt es viele Touristen.|Ad agosto ci sono molti turisti.|8月は観光客が多いです。|8월에는 관광객이 많아요.|八月有很多游客。|八月有很多遊客。|Banyak turis pada bulan Agustus.|เดือนสิงหาคมมีนักท่องเที่ยวเยอะ|Ağustosta çok turist var.|В августе много туристов.|يوجد سياح كثيرون في أغسطس.|अगस्त में बहुत पर्यटक होते हैं।
+w-pais|g|Land|paese|国|나라|国家|國家|negara|ประเทศ|ülke|страна|بلد|देश
+w-pais|e|Mein Land ist klein.|Il mio paese è piccolo.|私の国は小さいです。|우리나라는 작아요.|我的国家很小。|我的國家很小。|Negaraku kecil.|ประเทศของฉันเล็ก|Ülkem küçük.|Моя страна маленькая.|بلدي صغير.|मेरा देश छोटा है।
+w-mundo|g|Welt|mondo|世界|세계|世界|世界|dunia|โลก|dünya|мир|عالم|दुनिया
+w-mundo|e|Ich möchte um die Welt reisen.|Voglio girare il mondo.|世界を旅したいです。|세계를 여행하고 싶어요.|我想环游世界。|我想環遊世界。|Aku ingin keliling dunia.|ฉันอยากเดินทางรอบโลก|Dünyayı gezmek istiyorum.|Я хочу объехать весь мир.|أريد أن أجول العالم.|मैं दुनिया घूमना चाहता हूँ।
+w-extranjero|g|Ausland; Ausländer|estero; straniero|外国；外国人|외국; 외국인|国外；外国人|國外；外國人|luar negeri; orang asing|ต่างประเทศ; ชาวต่างชาติ|yurt dışı; yabancı|заграница; иностранец|الخارج؛ أجنبي|विदेश; विदेशी
+w-extranjero|e|Mein Sohn studiert im Ausland.|Mio figlio studia all'estero.|息子は外国で勉強しています。|제 아들은 외국에서 공부해요.|我儿子在国外学习。|我兒子在國外學習。|Anakku kuliah di luar negeri.|ลูกชายฉันเรียนอยู่ต่างประเทศ|Oğlum yurt dışında okuyor.|Мой сын учится за границей.|يدرس ابني في الخارج.|मेरा बेटा विदेश में पढ़ता है।
+w-cola|g|Schlange, Warteschlange|coda, fila|列|줄|队，排队|隊，排隊|antrean|แถว, คิว|kuyruk, sıra|очередь|طابور|कतार, लाइन
+w-cola|e|Die Schlange ist sehr lang.|La coda è molto lunga.|列がとても長いです。|줄이 아주 길어요.|队排得很长。|隊排得很長。|Antreannya panjang sekali.|แถวยาวมาก|Kuyruk çok uzun.|Очередь очень длинная.|الطابور طويل جدًا.|कतार बहुत लंबी है।
+w-cola|n|In Mexiko sagt man meist fila.|In Messico si dice di solito fila.|メキシコではふつうfilaと言います。|멕시코에서는 보통 fila라고 해요.|墨西哥通常说 fila。|墨西哥通常說 fila。|Di Meksiko orang biasanya bilang fila.|ในเม็กซิโกมักพูดว่า fila|Meksika'da genelde fila denir.|В Мексике обычно говорят fila.|في المكسيك يُقال عادة fila.|मेक्सिको में आम तौर पर fila कहते हैं।
+w-policia|g|Polizei|polizia|警察|경찰|警察|警察|polisi|ตำรวจ|polis|полиция|شرطة|पुलिस
+w-policia|e|Wir müssen die Polizei rufen.|Bisogna chiamare la polizia.|警察を呼ばなければなりません。|경찰을 불러야 해요.|得叫警察。|得叫警察。|Kita harus menelepon polisi.|ต้องเรียกตำรวจ|Polisi aramak lazım.|Нужно вызвать полицию.|يجب الاتصال بالشرطة.|पुलिस को बुलाना होगा।
+w-reserva|g|Reservierung, Buchung|prenotazione|予約|예약|预订|預訂|reservasi|การจอง|rezervasyon|бронь|حجز|आरक्षण, बुकिंग
+w-reserva|e|Ich habe eine Reservierung für heute.|Ho una prenotazione per oggi.|今日の予約があります。|오늘 예약이 있어요.|我有今天的预订。|我有今天的預訂。|Aku punya reservasi untuk hari ini.|ฉันจองไว้สำหรับวันนี้|Bugün için rezervasyonum var.|У меня бронь на сегодня.|لدي حجز لهذا اليوم.|मेरी आज की बुकिंग है।
+w-reserva|n|In weiten Teilen Lateinamerikas: reservación.|In gran parte dell'America Latina: reservación.|中南米の多くの国ではreservaciónです。|중남미 여러 나라에서는 reservación이라고 해요.|拉丁美洲多数地区说 reservación。|拉丁美洲多數地區說 reservación。|Di banyak negara Amerika Latin: reservación.|ในลาตินอเมริกาหลายประเทศใช้ reservación|Latin Amerika'nın çoğunda: reservación.|Во многих странах Латинской Америки: reservación.|في معظم أمريكا اللاتينية: reservación.|लैटिन अमेरिका के ज़्यादातर हिस्सों में: reservación।
+w-recepcion|g|Rezeption|reception|受付、フロント|안내 데스크, 프런트|前台|前臺|resepsionis|แผนกต้อนรับ|resepsiyon|ресепшен|مكتب الاستقبال|रिसेप्शन
+w-recepcion|e|Der Schlüssel ist an der Rezeption.|La chiave è alla reception.|鍵はフロントにあります。|열쇠는 프런트에 있어요.|钥匙在前台。|鑰匙在前臺。|Kuncinya ada di resepsionis.|กุญแจอยู่ที่แผนกต้อนรับ|Anahtar resepsiyonda.|Ключ на ресепшене.|المفتاح في مكتب الاستقبال.|चाबी रिसेप्शन पर है।
+w-albergue|g|Hostel, Herberge|ostello|ホステル|호스텔|青年旅舍|青年旅舍|hostel|โฮสเทล|hostel|хостел|نزل|हॉस्टल
+w-albergue|e|Das Hostel ist voll.|L'ostello è pieno.|ホステルは満室です。|호스텔이 꽉 찼어요.|青年旅舍满员了。|青年旅舍滿員了。|Hostelnya penuh.|โฮสเทลเต็ม|Hostel dolu.|Хостел заполнен.|النزل ممتلئ.|हॉस्टल भरा हुआ है।
+w-piso|g|Stockwerk, Etage|piano|階|층|楼层|樓層|lantai|ชั้น|kat|этаж|طابق|मंज़िल
+w-piso|e|Mein Zimmer ist im dritten Stock.|La mia camera è al terzo piano.|私の部屋は3階です。|제 방은 3층이에요.|我的房间在三楼。|我的房間在三樓。|Kamarku di lantai tiga.|ห้องของฉันอยู่ชั้นสาม|Odam üçüncü katta.|Мой номер на третьем этаже.|غرفتي في الطابق الثالث.|मेरा कमरा तीसरी मंज़िल पर है।
+w-piso|n|In Spanien heißt piso auch Wohnung.|In Spagna piso è anche l'appartamento.|スペインではpisoはマンションの部屋も指します。|스페인에서는 piso가 아파트도 뜻해요.|在西班牙，piso 也指公寓。|在西班牙，piso 也指公寓。|Di Spanyol, piso juga berarti apartemen.|ในสเปน piso หมายถึงอพาร์ตเมนต์ด้วย|İspanya'da piso daire de demektir.|В Испании piso — это ещё и квартира.|في إسبانيا تعني piso أيضًا شقة.|स्पेन में piso का मतलब फ़्लैट भी है।
+w-ascensor|g|Aufzug|ascensore|エレベーター|엘리베이터|电梯|電梯|lift|ลิฟต์|asansör|лифт|مصعد|लिफ़्ट
+w-ascensor|e|Der Aufzug ist außer Betrieb.|L'ascensore non funziona.|エレベーターは動いていません。|엘리베이터가 고장 났어요.|电梯坏了。|電梯壞了。|Liftnya rusak.|ลิฟต์เสีย|Asansör çalışmıyor.|Лифт не работает.|المصعد معطل.|लिफ़्ट काम नहीं कर रही।
+w-ascensor|n|In Mexiko sagt man meist elevador.|In Messico si dice di solito elevador.|メキシコではふつうelevadorと言います。|멕시코에서는 보통 elevador라고 해요.|墨西哥通常说 elevador。|墨西哥通常說 elevador。|Di Meksiko orang biasanya bilang elevador.|ในเม็กซิโกมักพูดว่า elevador|Meksika'da genelde elevador denir.|В Мексике обычно говорят elevador.|في المكسيك يُقال عادة elevador.|मेक्सिको में आम तौर पर elevador कहते हैं।
+w-piscina|g|Schwimmbad, Pool|piscina|プール|수영장|游泳池|游泳池|kolam renang|สระว่ายน้ำ|havuz|бассейн|مسبح|तरणताल, स्विमिंग पूल
+w-piscina|e|Der Pool öffnet um acht.|La piscina apre alle otto.|プールは8時に開きます。|수영장은 여덟 시에 열어요.|游泳池八点开放。|游泳池八點開放。|Kolam renang buka jam delapan.|สระว่ายน้ำเปิดแปดโมง|Havuz sekizde açılıyor.|Бассейн открывается в восемь.|يفتح المسبح في الثامنة.|स्विमिंग पूल आठ बजे खुलता है।
+w-piscina|n|In Mexiko: la alberca.|In Messico: la alberca.|メキシコではla alberca。|멕시코에서는 la alberca.|墨西哥：la alberca。|墨西哥：la alberca。|Di Meksiko: la alberca.|ในเม็กซิโก: la alberca|Meksika'da: la alberca.|В Мексике: la alberca.|في المكسيك: la alberca.|मेक्सिको में: la alberca।
+w-almohada|g|Kissen|cuscino|枕|베개|枕头|枕頭|bantal|หมอน|yastık|подушка|وسادة|तकिया
+w-almohada|e|Können Sie mir noch ein Kissen geben?|Mi dà un altro cuscino?|枕をもう一つもらえますか？|베개 하나 더 주시겠어요?|能再给我一个枕头吗？|能再給我一個枕頭嗎？|Boleh minta satu bantal lagi?|ขอหมอนอีกใบได้ไหม|Bir yastık daha alabilir miyim?|Можно ещё одну подушку?|هل تعطيني وسادة أخرى؟|क्या मुझे एक और तकिया मिल सकता है?
+w-manta|g|Decke|coperta|毛布|담요|毯子|毯子|selimut|ผ้าห่ม|battaniye|одеяло|بطانية|कंबल
+w-manta|e|Mir ist kalt, ich brauche eine Decke.|Ho freddo, mi serve una coperta.|寒いので、毛布が必要です。|추워요, 담요가 필요해요.|我冷，需要一条毯子。|我冷，需要一條毯子。|Aku kedinginan, perlu selimut.|ฉันหนาว ขอผ้าห่มหน่อย|Üşüyorum, bir battaniye lazım.|Мне холодно, нужно одеяло.|أشعر بالبرد، أحتاج إلى بطانية.|मुझे ठंड लग रही है, कंबल चाहिए।
+w-manta|n|In Mexiko: la cobija.|In Messico: la cobija.|メキシコではla cobija。|멕시코에서는 la cobija.|墨西哥：la cobija。|墨西哥：la cobija。|Di Meksiko: la cobija.|ในเม็กซิโก: la cobija|Meksika'da: la cobija.|В Мексике: la cobija.|في المكسيك: la cobija.|मेक्सिको में: la cobija।
+w-sabana|g|Bettlaken|lenzuolo|シーツ|침대 시트|床单|床單|seprai|ผ้าปูที่นอน|çarşaf|простыня|ملاءة|चादर
+w-sabana|e|Die Bettlaken sind sauber.|Le lenzuola sono pulite.|シーツは清潔です。|시트가 깨끗해요.|床单是干净的。|床單是乾淨的。|Sepreinya bersih.|ผ้าปูที่นอนสะอาด|Çarşaflar temiz.|Простыни чистые.|الملاءات نظيفة.|चादरें साफ़ हैं।
+w-ducha|g|Dusche|doccia|シャワー|샤워기, 샤워|淋浴|淋浴|pancuran mandi|ฝักบัว|duş|душ|دُش|शावर
+w-ducha|e|Die Dusche hat kein warmes Wasser.|La doccia non ha acqua calda.|シャワーのお湯が出ません。|샤워기에 뜨거운 물이 안 나와요.|淋浴没有热水。|淋浴沒有熱水。|Pancurannya tidak ada air panas.|ฝักบัวไม่มีน้ำร้อน|Duşta sıcak su yok.|В душе нет горячей воды.|لا يوجد ماء ساخن في الدش.|शावर में गर्म पानी नहीं है।
+w-ducha|n|In Mexiko: la regadera.|In Messico: la regadera.|メキシコではla regadera。|멕시코에서는 la regadera.|墨西哥：la regadera。|墨西哥：la regadera。|Di Meksiko: la regadera.|ในเม็กซิโก: la regadera|Meksika'da: la regadera.|В Мексике: la regadera.|في المكسيك: la regadera.|मेक्सिको में: la regadera।
+w-aire-acondicionado|g|Klimaanlage|aria condizionata|エアコン|에어컨|空调|空調|AC, pendingin ruangan|เครื่องปรับอากาศ|klima|кондиционер|مكيف هواء|एयर कंडीशनर, एसी
+w-aire-acondicionado|e|Gibt es eine Klimaanlage?|C'è l'aria condizionata?|エアコンはありますか？|에어컨 있어요?|有空调吗？|有空調嗎？|Ada AC?|มีเครื่องปรับอากาศไหม|Klima var mı?|Есть кондиционер?|هل يوجد مكيف هواء؟|क्या एसी है?
+w-calefaccion|g|Heizung|riscaldamento|暖房|난방|暖气|暖氣|pemanas ruangan|เครื่องทำความร้อน|ısıtma, kalorifer|отопление|تدفئة|हीटिंग
+w-calefaccion|e|Im Januar schalten wir die Heizung ein.|A gennaio accendiamo il riscaldamento.|1月には暖房をつけます。|1월에는 난방을 켜요.|我们一月开暖气。|我們一月開暖氣。|Kami menyalakan pemanas pada bulan Januari.|เราเปิดเครื่องทำความร้อนในเดือนมกราคม|Ocakta kaloriferi açıyoruz.|В январе мы включаем отопление.|نشغّل التدفئة في يناير.|हम जनवरी में हीटिंग चलाते हैं।
+w-wifi|g|WLAN|wifi|Wi-Fi|와이파이|无线网络|無線網路|wifi|ไวไฟ|wifi, kablosuz internet|вайфай|واي فاي|वाई-फ़ाई
+w-wifi|e|Wie ist das WLAN-Passwort?|Qual è la password del wifi?|Wi-Fiのパスワードは何ですか？|와이파이 비밀번호가 뭐예요?|无线网络密码是什么？|無線網路密碼是什麼？|Apa kata sandi wifinya?|รหัสไวไฟคืออะไร|Wifi şifresi ne?|Какой пароль от вайфая?|ما كلمة مرور الواي فاي؟|वाई-फ़ाई का पासवर्ड क्या है?
+w-contrasena|g|Passwort|password|パスワード|비밀번호|密码|密碼|kata sandi|รหัสผ่าน|şifre|пароль|كلمة المرور|पासवर्ड
+w-contrasena|e|Ich habe das Passwort vergessen.|Ho dimenticato la password.|パスワードを忘れました。|비밀번호를 잊어버렸어요.|我忘了密码。|我忘了密碼。|Aku lupa kata sandinya.|ฉันลืมรหัสผ่าน|Şifreyi unuttum.|Я забыл пароль.|نسيت كلمة المرور.|मैं पासवर्ड भूल गया।
+w-ruido|g|Lärm, Geräusch|rumore|騒音、物音|소음, 소리|噪音|噪音|kebisingan, suara|เสียงดัง|gürültü|шум|ضجيج|शोर
+w-ruido|e|Auf der Straße ist viel Lärm.|C'è molto rumore in strada.|通りがとてもうるさいです。|거리가 아주 시끄러워요.|街上很吵。|街上很吵。|Di jalan bising sekali.|บนถนนเสียงดังมาก|Sokakta çok gürültü var.|На улице очень шумно.|يوجد ضجيج كثير في الشارع.|सड़क पर बहुत शोर है।
+w-vista|g|Aussicht, Blick|vista|眺め|전망|景色，视野|景色，視野|pemandangan|วิว|manzara|вид|إطلالة|दृश्य, नज़ारा
+w-vista|e|Das Zimmer hat Meerblick.|La camera ha la vista sul mare.|部屋から海が見えます。|방에서 바다가 보여요.|房间能看到海景。|房間能看到海景。|Kamarnya menghadap laut.|ห้องมีวิวทะเล|Oda deniz manzaralı.|Номер с видом на море.|تطل الغرفة على البحر.|कमरे से समुद्र दिखता है।
+w-servicio|g|Service, Bedienung|servizio|サービス|서비스|服务|服務|layanan|บริการ|hizmet, servis|обслуживание|خدمة|सेवा
+w-servicio|e|Der Service ist ausgezeichnet.|Il servizio è eccellente.|サービスはすばらしいです。|서비스가 훌륭해요.|服务非常好。|服務非常好。|Layanannya sangat bagus.|บริการดีเยี่ยม|Hizmet mükemmel.|Обслуживание отличное.|الخدمة ممتازة.|सेवा बेहतरीन है।
+w-huesped|g|Gast (im Hotel)|ospite|宿泊客|투숙객|住客|住客|tamu|แขกที่เข้าพัก|konuk, misafir|гость, постоялец|نزيل|मेहमान
+w-huesped|e|Der Gast reist heute ab.|L'ospite parte oggi.|そのお客様は今日出発します。|투숙객이 오늘 떠나요.|住客今天离开。|住客今天離開。|Tamunya pergi hari ini.|แขกจะออกวันนี้|Konuk bugün ayrılıyor.|Гость уезжает сегодня.|يغادر النزيل اليوم.|मेहमान आज जा रहा है।
+w-edificio|g|Gebäude|edificio|建物|건물|大楼，建筑|大樓，建築|gedung|ตึก, อาคาร|bina|здание|مبنى|इमारत
+w-edificio|e|Es ist ein altes Gebäude.|È un edificio antico.|それは古い建物です。|오래된 건물이에요.|这是一座古老的建筑。|這是一座古老的建築。|Itu gedung tua.|เป็นตึกเก่าแก่|Eski bir bina.|Это старинное здание.|إنه مبنى قديم.|यह एक पुरानी इमारत है।
+w-entrada|g|Eingang; Eintrittskarte|entrata; biglietto|入口；入場券|입구; 입장권|入口；门票|入口；門票|pintu masuk; tiket masuk|ทางเข้า; ตั๋ว|giriş; bilet|вход; билет|مدخل؛ تذكرة|प्रवेश द्वार; टिकट
+w-entrada|e|Wir sehen uns am Eingang.|Ci vediamo all'entrata.|入口で会いましょう。|입구에서 만나요.|入口见。|入口見。|Sampai ketemu di pintu masuk.|เจอกันที่ทางเข้า|Girişte görüşürüz.|Увидимся у входа.|نلتقي عند المدخل.|प्रवेश द्वार पर मिलते हैं।
+w-camino|g|Weg|cammino, strada|道|길|路，小路|路，小路|jalan|ทาง, เส้นทาง|yol|дорога, путь|طريق، درب|रास्ता
+w-camino|e|Dieser Weg führt ins Dorf.|Questa strada va al paese.|この道は村に続いています。|이 길은 마을로 가요.|这条路通往村子。|這條路通往村子。|Jalan ini menuju desa.|ทางนี้ไปหมู่บ้าน|Bu yol köye gidiyor.|Эта дорога ведёт в деревню.|يؤدي هذا الطريق إلى القرية.|यह रास्ता गाँव जाता है।
+w-carretera|g|Landstraße|strada|道路、街道|도로|公路|公路|jalan raya|ถนน|karayolu|шоссе, дорога|طريق رئيسي|सड़क
+w-carretera|e|Die Straße ist gesperrt.|La strada è chiusa.|道路は通行止めです。|도로가 막혀 있어요.|公路封闭了。|公路封閉了。|Jalannya ditutup.|ถนนปิด|Yol kapalı.|Дорога закрыта.|الطريق مغلق.|सड़क बंद है।
+w-puente|g|Brücke|ponte|橋|다리|桥|橋|jembatan|สะพาน|köprü|мост|جسر|पुल
+w-puente|e|Gehen Sie über die Brücke und biegen Sie rechts ab.|Attraversi il ponte e giri a destra.|橋を渡って右に曲がってください。|다리를 건너서 오른쪽으로 도세요.|过桥后右转。|過橋後右轉。|Seberangi jembatan lalu belok kanan.|ข้ามสะพานแล้วเลี้ยวขวา|Köprüyü geçip sağa dönün.|Перейдите мост и поверните направо.|اعبر الجسر وانعطف يمينًا.|पुल पार करके दाएँ मुड़ें।
+w-puente|n|Maskulin: el puente.|Maschile: el puente.|男性名詞です：el puente。|남성 명사예요: el puente.|阳性：el puente。|陽性：el puente。|Maskulin: el puente.|เพศชาย: el puente|Erildir: el puente.|Мужского рода: el puente.|مذكرة: el puente.|पुल्लिंग: el puente।
+w-semaforo|g|Ampel|semaforo|信号機|신호등|红绿灯|紅綠燈|lampu lalu lintas|สัญญาณไฟจราจร|trafik ışığı|светофор|إشارة المرور|ट्रैफ़िक लाइट
+w-semaforo|e|Biegen Sie an der Ampel ab.|Giri al semaforo.|信号で曲がってください。|신호등에서 도세요.|在红绿灯处转弯。|在紅綠燈處轉彎。|Belok di lampu lalu lintas.|เลี้ยวตรงไฟแดง|Trafik ışığında dönün.|Поверните на светофоре.|انعطف عند إشارة المرور.|ट्रैफ़िक लाइट पर मुड़ें।
+w-barrio|g|Viertel|quartiere|地区、界隈|동네|街区|街區|lingkungan, kawasan|ย่าน|mahalle|район|حي|मोहल्ला
+w-barrio|e|Ich wohne in einem ruhigen Viertel.|Vivo in un quartiere tranquillo.|静かな地区に住んでいます。|저는 조용한 동네에 살아요.|我住在一个安静的街区。|我住在一個安靜的街區。|Aku tinggal di lingkungan yang tenang.|ฉันอยู่ในย่านที่เงียบสงบ|Sakin bir mahallede yaşıyorum.|Я живу в тихом районе.|أسكن في حي هادئ.|मैं एक शांत मोहल्ले में रहता हूँ।
+w-pueblo|g|Dorf, kleine Stadt|paese, cittadina|村、小さな町|마을|村镇|村鎮|desa, kota kecil|หมู่บ้าน, เมืองเล็ก|köy, kasaba|посёлок, деревня|قرية، بلدة|गाँव, क़स्बा
+w-pueblo|e|Mein Dorf hat tausend Einwohner.|Il mio paese ha mille abitanti.|私の村の人口は千人です。|우리 마을에는 천 명이 살아요.|我的村镇有一千人。|我的村鎮有一千人。|Desaku berpenduduk seribu orang.|หมู่บ้านฉันมีคนหนึ่งพันคน|Kasabamda bin kişi yaşıyor.|В моём посёлке тысяча жителей.|يسكن قريتي ألف شخص.|मेरे गाँव में एक हज़ार लोग हैं।
+w-parque|g|Park|parco|公園|공원|公园|公園|taman|สวนสาธารณะ|park|парк|حديقة عامة|पार्क
+w-parque|e|Die Kinder spielen im Park.|I bambini giocano nel parco.|子どもたちが公園で遊んでいます。|아이들이 공원에서 놀아요.|孩子们在公园玩。|孩子們在公園玩。|Anak-anak bermain di taman.|เด็กๆ เล่นในสวนสาธารณะ|Çocuklar parkta oynuyor.|Дети играют в парке.|يلعب الأطفال في الحديقة.|बच्चे पार्क में खेलते हैं।
+w-iglesia|g|Kirche|chiesa|教会|교회, 성당|教堂|教堂|gereja|โบสถ์|kilise|церковь|كنيسة|गिरजाघर
+w-iglesia|e|Die Kirche ist aus dem zwölften Jahrhundert.|La chiesa è del dodicesimo secolo.|その教会は12世紀のものです。|그 성당은 12세기 건물이에요.|这座教堂建于十二世纪。|這座教堂建於十二世紀。|Gereja itu dari abad kedua belas.|โบสถ์นี้มาจากศตวรรษที่สิบสอง|Kilise on ikinci yüzyıldan kalma.|Церковь двенадцатого века.|تعود الكنيسة إلى القرن الثاني عشر.|गिरजाघर बारहवीं सदी का है।
+w-museo|g|Museum|museo|博物館、美術館|박물관|博物馆|博物館|museum|พิพิธภัณฑ์|müze|музей|متحف|संग्रहालय
+w-museo|e|Das Museum ist montags geschlossen.|Il museo chiude il lunedì.|美術館は月曜日が休みです。|박물관은 월요일에 쉬어요.|博物馆周一闭馆。|博物館週一閉館。|Museumnya tutup hari Senin.|พิพิธภัณฑ์ปิดวันจันทร์|Müze pazartesileri kapalı.|Музей закрыт по понедельникам.|يغلق المتحف يوم الاثنين.|संग्रहालय सोमवार को बंद रहता है।
+w-castillo|g|Burg, Schloss|castello|城|성|城堡|城堡|kastel|ปราสาท|kale, şato|замок|قلعة|क़िला, महल
+w-castillo|e|Wir sind zu Fuß zur Burg hinaufgegangen.|Siamo saliti al castello a piedi.|城まで歩いて登りました。|우리는 성까지 걸어 올라갔어요.|我们步行上了城堡。|我們步行上了城堡。|Kami naik ke kastel dengan berjalan kaki.|เราเดินขึ้นไปที่ปราสาท|Kaleye yürüyerek çıktık.|Мы поднялись к замку пешком.|صعدنا إلى القلعة سيرًا.|हम पैदल क़िले तक चढ़े।
+w-biblioteca|g|Bibliothek|biblioteca|図書館|도서관|图书馆|圖書館|perpustakaan|ห้องสมุด|kütüphane|библиотека|مكتبة عامة|पुस्तकालय
+w-biblioteca|e|Ich lerne in der Bibliothek.|Studio in biblioteca.|図書館で勉強します。|저는 도서관에서 공부해요.|我在图书馆学习。|我在圖書館學習。|Aku belajar di perpustakaan.|ฉันเรียนที่ห้องสมุด|Kütüphanede ders çalışıyorum.|Я занимаюсь в библиотеке.|أدرس في المكتبة العامة.|मैं पुस्तकालय में पढ़ता हूँ।
+w-libreria|g|Buchhandlung|libreria|書店|서점|书店|書店|toko buku|ร้านหนังสือ|kitapçı|книжный магазин|متجر كتب|किताबों की दुकान
+w-libreria|e|Ich habe die Karte in einer Buchhandlung gekauft.|Ho comprato la mappa in una libreria.|地図は書店で買いました。|서점에서 지도를 샀어요.|我在书店买了地图。|我在書店買了地圖。|Aku membeli peta di toko buku.|ฉันซื้อแผนที่ที่ร้านหนังสือ|Haritayı bir kitapçıdan aldım.|Я купил карту в книжном.|اشتريت الخريطة من متجر كتب.|मैंने नक़्शा किताबों की दुकान से ख़रीदा।
+w-correo|g|Post|posta; ufficio postale|郵便；郵便局|우편; 우체국|邮件；邮局|郵件；郵局|pos; kantor pos|ไปรษณีย์; ที่ทำการไปรษณีย์|posta; postane|почта|بريد؛ مكتب بريد|डाक; डाकघर
+w-correo|e|Ich habe die Schlüssel mit der Post geschickt.|Ho mandato le chiavi per posta.|鍵を郵便で送りました。|열쇠를 우편으로 보냈어요.|我把钥匙邮寄了。|我把鑰匙郵寄了。|Aku mengirim kuncinya lewat pos.|ฉันส่งกุญแจทางไปรษณีย์|Anahtarları postayla gönderdim.|Я отправил ключи по почте.|أرسلت المفاتيح بالبريد.|मैंने चाबियाँ डाक से भेजीं।
+w-cajero-automatico|g|Geldautomat|bancomat|ATM|현금 자동 인출기|自动取款机|自動取款機|ATM|ตู้เอทีเอ็ม|bankamatik|банкомат|صراف آلي|एटीएम
+w-cajero-automatico|e|Der Geldautomat ist kaputt.|Il bancomat è rotto.|ATMが故障しています。|현금 자동 인출기가 고장 났어요.|自动取款机坏了。|自動取款機壞了。|ATM-nya rusak.|ตู้เอทีเอ็มเสีย|Bankamatik bozuk.|Банкомат сломан.|الصراف الآلي معطل.|एटीएम ख़राब है।
+w-panaderia|g|Bäckerei|panetteria|パン屋|빵집|面包店|麵包店|toko roti|ร้านขนมปัง|fırın|булочная|مخبز|बेकरी
+w-panaderia|e|Die Bäckerei öffnet früh.|La panetteria apre presto.|パン屋は早く開きます。|빵집은 일찍 열어요.|面包店开门很早。|麵包店開門很早。|Toko roti buka pagi-pagi.|ร้านขนมปังเปิดเช้า|Fırın erken açılıyor.|Булочная открывается рано.|يفتح المخبز مبكرًا.|बेकरी जल्दी खुलती है।
+w-supermercado|g|Supermarkt|supermercato|スーパーマーケット|슈퍼마켓|超市|超市|supermarket|ซูเปอร์มาร์เก็ต|süpermarket|супермаркет|سوبرماركت|सुपरमार्केट
+w-supermercado|e|Der Supermarkt ist in der Nähe.|Il supermercato è vicino.|スーパーは近くにあります。|슈퍼마켓이 가까이 있어요.|超市在附近。|超市在附近。|Supermarketnya dekat.|ซูเปอร์มาร์เก็ตอยู่ใกล้ๆ|Süpermarket yakın.|Супермаркет рядом.|السوبرماركت قريب.|सुपरमार्केट पास में है।
+w-cerca|g|nah, in der Nähe|vicino|近くに|가까이|近，附近|近，附近|dekat|ใกล้|yakın|близко, рядом|قريب|पास, नज़दीक
+w-cerca|e|Das Meer ist ganz nah.|Il mare è molto vicino.|海はすぐ近くです。|바다가 아주 가까워요.|大海离得很近。|大海離得很近。|Lautnya dekat sekali.|ทะเลอยู่ใกล้มาก|Deniz çok yakın.|Море совсем близко.|البحر قريب جدًا.|समुद्र बहुत पास है।
+w-lejos|g|weit weg|lontano|遠くに|멀리|远|遠|jauh|ไกล|uzak|далеко|بعيد|दूर
+w-lejos|e|Der Flughafen ist weit weg.|L'aeroporto è lontano.|空港は遠いです。|공항은 멀어요.|机场很远。|機場很遠。|Bandaranya jauh.|สนามบินอยู่ไกล|Havaalanı uzak.|Аэропорт далеко.|المطار بعيد.|हवाई अड्डा दूर है।
+w-todo-recto|g|geradeaus|sempre dritto|まっすぐ|똑바로, 직진|一直走|一直走|lurus terus|ตรงไป|dümdüz, düz|прямо|على طول، إلى الأمام مباشرة|सीधे
+w-todo-recto|e|Gehen Sie geradeaus bis zum Platz.|Vada sempre dritto fino alla piazza.|広場までまっすぐ行ってください。|광장까지 직진하세요.|一直走到广场。|一直走到廣場。|Jalan lurus terus sampai alun-alun.|เดินตรงไปจนถึงจัตุรัส|Meydana kadar dümdüz gidin.|Идите прямо до площади.|امشِ إلى الأمام حتى الساحة.|चौक तक सीधे जाएँ।
+w-todo-recto|n|In Mexiko: todo derecho.|In Messico: todo derecho.|メキシコではtodo derecho。|멕시코에서는 todo derecho.|墨西哥：todo derecho。|墨西哥：todo derecho。|Di Meksiko: todo derecho.|ในเม็กซิโก: todo derecho|Meksika'da: todo derecho.|В Мексике: todo derecho.|في المكسيك: todo derecho.|मेक्सिको में: todo derecho।
+w-enfrente|g|gegenüber|di fronte|向かいに|맞은편에|对面|對面|di seberang|ฝั่งตรงข้าม|karşıda, karşısında|напротив|مقابل|सामने
+w-enfrente|e|Ich wohne gegenüber der Schule.|Abito di fronte alla scuola.|学校の向かいに住んでいます。|저는 학교 맞은편에 살아요.|我住在学校对面。|我住在學校對面。|Aku tinggal di seberang sekolah.|ฉันอยู่ตรงข้ามโรงเรียน|Okulun karşısında oturuyorum.|Я живу напротив школы.|أسكن مقابل المدرسة.|मैं स्कूल के सामने रहता हूँ।
+w-mar|g|Meer|mare|海|바다|大海|大海|laut|ทะเล|deniz|море|بحر|समुद्र
+w-mar|e|Das Meer ist heute ruhig.|Oggi il mare è calmo.|今日は海が穏やかです。|오늘은 바다가 잔잔해요.|今天海面平静。|今天海面平靜。|Lautnya tenang hari ini.|วันนี้ทะเลสงบ|Bugün deniz sakin.|Море сегодня спокойное.|البحر هادئ اليوم.|आज समुद्र शांत है।
+w-playa|g|Strand|spiaggia|浜辺、ビーチ|해변|海滩|海灘|pantai|ชายหาด|plaj, sahil|пляж|شاطئ|समुद्र तट
+w-playa|e|Wir haben den Tag am Strand verbracht.|Abbiamo passato la giornata in spiaggia.|一日中ビーチで過ごしました。|우리는 하루를 해변에서 보냈어요.|我们在海滩待了一天。|我們在海灘待了一天。|Kami menghabiskan hari di pantai.|เราใช้เวลาทั้งวันที่ชายหาด|Günü plajda geçirdik.|Мы провели день на пляже.|قضينا اليوم على الشاطئ.|हमने दिन समुद्र तट पर बिताया।
+w-arena|g|Sand|sabbia|砂|모래|沙子|沙子|pasir|ทราย|kum|песок|رمل|रेत
+w-arena|e|Der Sand brennt unter den Füßen.|La sabbia scotta i piedi.|砂で足が熱いです。|모래가 발이 델 만큼 뜨거워요.|沙子烫脚。|沙子燙腳。|Pasirnya panas di kaki.|ทรายร้อนจนลวกเท้า|Kum ayakları yakıyor.|Песок обжигает ноги.|الرمل يحرق القدمين.|रेत से पैर जलते हैं।
+w-ola|g|Welle|onda|波|파도|海浪|海浪|ombak|คลื่น|dalga|волна|موجة|लहर
+w-ola|e|Die Wellen sind sehr hoch.|Le onde sono molto alte.|波がとても高いです。|파도가 아주 높아요.|海浪很高。|海浪很高。|Ombaknya tinggi sekali.|คลื่นสูงมาก|Dalgalar çok yüksek.|Волны очень высокие.|الأمواج عالية جدًا.|लहरें बहुत ऊँची हैं।
+w-isla|g|Insel|isola|島|섬|岛|島|pulau|เกาะ|ada|остров|جزيرة|द्वीप, टापू
+w-isla|e|Auf der Insel gibt es keine Autos.|Sull'isola non ci sono auto.|島には車がありません。|섬에는 차가 없어요.|岛上没有汽车。|島上沒有汽車。|Di pulau itu tidak ada mobil.|บนเกาะไม่มีรถยนต์|Adada araba yok.|На острове нет машин.|لا توجد سيارات في الجزيرة.|द्वीप पर कारें नहीं हैं।
+w-montana|g|Berg|montagna|山|산|山|山|gunung|ภูเขา|dağ|гора|جبل|पहाड़
+w-montana|e|Auf dem Berg liegt Schnee.|C'è neve in montagna.|山には雪があります。|산에 눈이 있어요.|山上有雪。|山上有雪。|Ada salju di gunung.|บนภูเขามีหิมะ|Dağda kar var.|В горах снег.|يوجد ثلج على الجبل.|पहाड़ पर बर्फ़ है।
+w-rio|g|Fluss|fiume|川|강|河|河|sungai|แม่น้ำ|nehir|река|نهر|नदी
+w-rio|e|Wir baden im Fluss.|Facciamo il bagno nel fiume.|川で泳ぎます。|우리는 강에서 수영해요.|我们在河里游泳。|我們在河裡游泳。|Kami berenang di sungai.|เราเล่นน้ำในแม่น้ำ|Nehirde yüzüyoruz.|Мы купаемся в реке.|نسبح في النهر.|हम नदी में नहाते हैं।
+w-lago|g|See (der)|lago|湖|호수|湖|湖|danau|ทะเลสาบ|göl|озеро|بحيرة|झील
+w-lago|e|Der See ist sehr tief.|Il lago è molto profondo.|湖はとても深いです。|호수가 아주 깊어요.|湖很深。|湖很深。|Danaunya sangat dalam.|ทะเลสาบลึกมาก|Göl çok derin.|Озеро очень глубокое.|البحيرة عميقة جدًا.|झील बहुत गहरी है।
+w-bosque|g|Wald|bosco|森|숲|森林|森林|hutan|ป่า|orman|лес|غابة|जंगल
+w-bosque|e|Wir gehen durch den Wald.|Camminiamo nel bosco.|森の中を歩きます。|우리는 숲을 걸어요.|我们在森林里走。|我們在森林裡走。|Kami berjalan di hutan.|เราเดินในป่า|Ormanda yürüyoruz.|Мы идём по лесу.|نمشي في الغابة.|हम जंगल में चलते हैं।
+w-arbol|g|Baum|albero|木|나무|树|樹|pohon|ต้นไม้|ağaç|дерево|شجرة|पेड़
+w-arbol|e|Wir essen unter einem Baum.|Mangiamo sotto un albero.|木の下で食べます。|우리는 나무 아래에서 먹어요.|我们在树下吃饭。|我們在樹下吃飯。|Kami makan di bawah pohon.|เรากินข้าวใต้ต้นไม้|Bir ağacın altında yemek yiyoruz.|Мы едим под деревом.|نأكل تحت شجرة.|हम पेड़ के नीचे खाते हैं।
+w-flor|g|Blume|fiore|花|꽃|花|花|bunga|ดอกไม้|çiçek|цветок|زهرة|फूल
+w-flor|e|Ich habe dir Blumen mitgebracht.|Ti ho portato dei fiori.|花を持ってきたよ。|너에게 꽃을 가져왔어.|我给你带了花。|我給你帶了花。|Aku membawakanmu bunga.|ฉันเอาดอกไม้มาให้คุณ|Sana çiçek getirdim.|Я принёс тебе цветы.|أحضرت لك زهورًا.|मैं तुम्हारे लिए फूल लाया हूँ।
+w-piedra|g|Stein|pietra|石|돌|石头|石頭|batu|หิน|taş|камень|حجر|पत्थर
+w-piedra|e|Das Haus ist aus Stein.|La casa è di pietra.|家は石造りです。|그 집은 돌로 지었어요.|房子是石头建的。|房子是石頭建的。|Rumahnya dari batu.|บ้านสร้างด้วยหิน|Ev taştan.|Дом каменный.|البيت من الحجر.|घर पत्थर का है।
+w-campo|g|Land (auf dem Land); Feld|campagna; campo|田舎；畑|시골; 들판|乡村；田野|鄉村；田野|pedesaan; ladang|ชนบท; ทุ่งนา|kırsal; tarla|сельская местность; поле|ريف؛ حقل|देहात; खेत
+w-campo|e|Meine Tante und mein Onkel wohnen auf dem Land.|I miei zii vivono in campagna.|おじとおばは田舎に住んでいます。|제 삼촌과 숙모는 시골에 살아요.|我的叔叔婶婶住在乡下。|我的叔叔嬸嬸住在鄉下。|Paman dan bibiku tinggal di pedesaan.|ลุงกับป้าของฉันอยู่ชนบท|Teyzemle eniştem kırsalda yaşıyor.|Мои дядя и тётя живут в деревне.|يعيش عمي وزوجته في الريف.|मेरे चाचा-चाची देहात में रहते हैं।
+w-cielo|g|Himmel|cielo|空|하늘|天空|天空|langit|ท้องฟ้า|gökyüzü|небо|سماء|आसमान
+w-cielo|e|Der Himmel ist grau.|Il cielo è grigio.|空は灰色です。|하늘이 회색이에요.|天空是灰色的。|天空是灰色的。|Langitnya kelabu.|ท้องฟ้าเป็นสีเทา|Gökyüzü gri.|Небо серое.|السماء رمادية.|आसमान धूसर है।
+w-estrella|g|Stern|stella|星|별|星星|星星|bintang|ดาว|yıldız|звезда|نجمة|तारा
+w-estrella|e|Hier sieht man viele Sterne.|Qui si vedono molte stelle.|ここでは星がたくさん見えます。|여기서는 별이 많이 보여요.|这里能看到很多星星。|這裡能看到很多星星。|Di sini terlihat banyak bintang.|ที่นี่เห็นดาวเยอะมาก|Burada çok yıldız görünüyor.|Здесь видно много звёзд.|تُرى هنا نجوم كثيرة.|यहाँ बहुत तारे दिखते हैं।
+w-luna|g|Mond|luna|月|달|月亮|月亮|bulan|ดวงจันทร์|ay|луна|قمر|चाँद
+w-luna|e|Heute ist Vollmond.|Stanotte c'è la luna piena.|今夜は満月です。|오늘 밤은 보름달이에요.|今晚是满月。|今晚是滿月。|Malam ini bulan purnama.|คืนนี้พระจันทร์เต็มดวง|Bu gece dolunay var.|Сегодня полнолуние.|القمر بدر الليلة.|आज रात पूरा चाँद है।
+w-animal|g|Tier|animale|動物|동물|动物|動物|hewan|สัตว์|hayvan|животное|حيوان|जानवर
+w-animal|e|Was für ein Tier ist das?|Che animale è quello?|あれは何の動物ですか？|저건 무슨 동물이에요?|那是什么动物？|那是什麼動物？|Hewan apa itu?|นั่นสัตว์อะไร|O hangi hayvan?|Что это за животное?|ما هذا الحيوان؟|वह कौन-सा जानवर है?
+w-perro|g|Hund|cane|犬|개|狗|狗|anjing|หมา, สุนัข|köpek|собака|كلب|कुत्ता
+w-perro|e|Der Hund schläft neben der Tür.|Il cane dorme vicino alla porta.|犬がドアのそばで寝ています。|개가 문 옆에서 자요.|狗睡在门边。|狗睡在門邊。|Anjing itu tidur di dekat pintu.|หมานอนอยู่ข้างประตู|Köpek kapının yanında uyuyor.|Собака спит у двери.|ينام الكلب بجانب الباب.|कुत्ता दरवाज़े के पास सोता है।
+w-gato|g|Katze|gatto|猫|고양이|猫|貓|kucing|แมว|kedi|кот, кошка|قط|बिल्ली
+w-gato|e|Die Katze ist auf dem Dach.|Il gatto è sul tetto.|猫が屋根の上にいます。|고양이가 지붕 위에 있어요.|猫在屋顶上。|貓在屋頂上。|Kucingnya di atap.|แมวอยู่บนหลังคา|Kedi çatıda.|Кот на крыше.|القط على السطح.|बिल्ली छत पर है।
+w-pajaro|g|Vogel|uccello|鳥|새|鸟|鳥|burung|นก|kuş|птица|عصفور، طائر|चिड़िया, पक्षी
+w-pajaro|e|Die Vögel wecken mich.|Gli uccelli mi svegliano.|鳥の声で目が覚めます。|새들이 저를 깨워요.|鸟儿把我吵醒。|鳥兒把我吵醒。|Burung-burung membangunkanku.|นกปลุกฉันให้ตื่น|Kuşlar beni uyandırıyor.|Меня будят птицы.|توقظني العصافير.|चिड़ियाँ मुझे जगाती हैं।
+w-sol|g|Sonne|sole|太陽|해, 태양|太阳|太陽|matahari|ดวงอาทิตย์|güneş|солнце|شمس|सूरज
+w-sol|e|Heute scheint die Sonne.|Oggi c'è il sole.|今日は晴れています。|오늘은 해가 나요.|今天出太阳。|今天出太陽。|Hari ini cerah.|วันนี้แดดออก|Bugün hava güneşli.|Сегодня солнечно.|الجو مشمس اليوم.|आज धूप है।
+w-lluvia|g|Regen|pioggia|雨|비|雨|雨|hujan|ฝน|yağmur|дождь|مطر|बारिश
+w-lluvia|e|Ich mag keinen Regen.|Non mi piace la pioggia.|雨は好きではありません。|저는 비를 안 좋아해요.|我不喜欢雨。|我不喜歡雨。|Aku tidak suka hujan.|ฉันไม่ชอบฝน|Yağmuru sevmiyorum.|Я не люблю дождь.|لا أحب المطر.|मुझे बारिश पसंद नहीं।
+w-nieve|g|Schnee|neve|雪|눈|雪|雪|salju|หิมะ|kar|снег|ثلج|बर्फ़
+w-nieve|e|Der Schnee bedeckt das Auto.|La neve copre la macchina.|雪が車を覆っています。|눈이 차를 덮고 있어요.|雪盖住了汽车。|雪蓋住了汽車。|Salju menutupi mobil.|หิมะปกคลุมรถ|Kar arabayı kaplıyor.|Машину засыпало снегом.|يغطي الثلج السيارة.|बर्फ़ ने कार को ढक लिया है।
+w-viento|g|Wind|vento|風|바람|风|風|angin|ลม|rüzgâr|ветер|ريح|हवा
+w-viento|e|An der Küste ist es sehr windig.|Sulla costa c'è molto vento.|海岸は風が強いです。|해안에는 바람이 많이 불어요.|海边风很大。|海邊風很大。|Di pesisir anginnya kencang.|ที่ชายฝั่งลมแรงมาก|Kıyıda çok rüzgâr var.|На побережье сильный ветер.|الرياح قوية على الساحل.|तट पर बहुत हवा है।
+w-nube|g|Wolke|nuvola|雲|구름|云|雲|awan|เมฆ|bulut|облако, туча|سحابة|बादल
+w-nube|e|Es ist keine einzige Wolke da.|Non c'è neanche una nuvola.|雲ひとつありません。|구름 한 점 없어요.|一朵云也没有。|一朵雲也沒有。|Tidak ada awan sama sekali.|ไม่มีเมฆสักก้อน|Tek bir bulut yok.|Нет ни облачка.|لا توجد أي سحابة.|एक भी बादल नहीं है।
+w-tormenta|g|Gewitter, Sturm|temporale, tempesta|嵐|폭풍우|暴风雨|暴風雨|badai|พายุ|fırtına|гроза, буря|عاصفة|तूफ़ान
+w-tormenta|e|Es kommt ein Gewitter.|Arriva un temporale.|嵐が来ます。|폭풍우가 와요.|暴风雨要来了。|暴風雨要來了。|Badai akan datang.|พายุกำลังมา|Fırtına geliyor.|Надвигается гроза.|ثمة عاصفة قادمة.|तूफ़ान आ रहा है।
+w-calor|g|Hitze|caldo|暑さ、熱|더위, 열|热，炎热|熱，炎熱|panas|ความร้อน|sıcak, sıcaklık|жара, тепло|حر، حرارة|गर्मी
+w-calor|e|Im Juli ist es heiß.|A luglio fa caldo.|7月は暑いです。|7월에는 더워요.|七月很热。|七月很熱。|Bulan Juli panas.|เดือนกรกฎาคมอากาศร้อน|Temmuzda hava sıcak.|В июле жарко.|الجو حار في يوليو.|जुलाई में गर्मी होती है।
+w-calor|n|Maskulin. Hace calor für das Wetter, tengo calor für eine Person.|Maschile. Hace calor per il tempo, tengo calor per una persona.|男性名詞です。天気にはhace calor、人にはtengo calorを使います。|남성 명사예요. 날씨는 hace calor, 사람은 tengo calor라고 해요.|阳性。说天气用 hace calor，说人用 tengo calor。|陽性。說天氣用 hace calor，說人用 tengo calor。|Maskulin. Hace calor untuk cuaca, tengo calor untuk orang.|เพศชาย ใช้ hace calor กับอากาศ และ tengo calor กับคน|Erildir. Hava için hace calor, kişi için tengo calor.|Мужского рода. О погоде — hace calor, о человеке — tengo calor.|مذكرة. للطقس hace calor وللشخص tengo calor.|पुल्लिंग। मौसम के लिए hace calor, इंसान के लिए tengo calor।
+w-frio|g|Kälte|freddo|寒さ|추위|寒冷|寒冷|dingin|ความหนาว|soğuk|холод|برد|ठंड
+w-frio|e|Mach zu, es ist kalt.|Chiudi, fa freddo.|閉めて、寒いから。|닫아 줘, 추워.|关上吧，很冷。|關上吧，很冷。|Tutup, dingin.|ปิดหน่อย มันหนาว|Kapat, hava soğuk.|Закрой, холодно.|أغلقه، الجو بارد.|बंद कर दो, ठंड है।
+w-temperatura|g|Temperatur|temperatura|気温、温度|온도, 기온|温度，气温|溫度，氣溫|suhu|อุณหภูมิ|sıcaklık derecesi, ısı|температура|درجة الحرارة|तापमान
+w-temperatura|e|Nachts sinkt die Temperatur.|Di notte la temperatura scende.|夜は気温が下がります。|밤에는 기온이 내려가요.|夜里气温下降。|夜裡氣溫下降。|Suhunya turun pada malam hari.|อุณหภูมิลดลงตอนกลางคืน|Geceleri sıcaklık düşüyor.|Ночью температура падает.|تنخفض الحرارة ليلًا.|रात में तापमान गिरता है।
+w-grado|g|Grad|grado|度|도|度|度|derajat|องศา|derece|градус|درجة|डिग्री
+w-grado|e|Es sind dreißig Grad.|Ci sono trenta gradi.|30度です。|30도예요.|现在三十度。|現在三十度。|Suhunya tiga puluh derajat.|อุณหภูมิสามสิบองศา|Hava otuz derece.|Тридцать градусов.|الحرارة ثلاثون درجة.|तापमान तीस डिग्री है।
+w-paraguas|g|Regenschirm|ombrello|傘|우산|雨伞|雨傘|payung|ร่ม|şemsiye|зонт|مظلة|छाता
+w-paraguas|e|Nimm für alle Fälle den Regenschirm mit.|Prendi l'ombrello, per sicurezza.|念のため傘を持って行って。|혹시 모르니 우산 가져가.|带上雨伞，以防万一。|帶上雨傘，以防萬一。|Bawa payung, untuk jaga-jaga.|เอาร่มไปด้วย เผื่อไว้|Ne olur ne olmaz, şemsiyeyi al.|Возьми зонт на всякий случай.|خذ المظلة احتياطًا.|छाता ले जाओ, शायद ज़रूरत पड़े।
+w-paraguas|n|Der Plural ist gleich: los paraguas.|Il plurale è uguale: los paraguas.|複数形も同じです：los paraguas。|복수형도 같아요: los paraguas.|复数形式相同：los paraguas。|複數形式相同：los paraguas。|Bentuk jamaknya sama: los paraguas.|รูปพหูพจน์เหมือนเดิม: los paraguas|Çoğulu aynıdır: los paraguas.|Множественное число такое же: los paraguas.|الجمع بالصيغة نفسها: los paraguas.|बहुवचन भी यही है: los paraguas।
+w-primavera|g|Frühling|primavera|春|봄|春天|春天|musim semi|ฤดูใบไม้ผลิ|ilkbahar|весна|ربيع|वसंत
+w-primavera|e|Im Frühling gibt es Blumen.|In primavera ci sono i fiori.|春には花が咲きます。|봄에는 꽃이 피어요.|春天有花。|春天有花。|Pada musim semi ada bunga.|ฤดูใบไม้ผลิมีดอกไม้|İlkbaharda çiçekler olur.|Весной есть цветы.|توجد زهور في الربيع.|वसंत में फूल होते हैं।
+w-verano|g|Sommer|estate|夏|여름|夏天|夏天|musim panas|ฤดูร้อน|yaz|лето|صيف|गर्मी का मौसम
+w-verano|e|Diesen Sommer fliege ich nach Peru.|Quest'estate vado in Perù.|今年の夏はペルーに行きます。|이번 여름에 페루에 가요.|今年夏天我去秘鲁。|今年夏天我去秘魯。|Musim panas ini aku ke Peru.|หน้าร้อนนี้ฉันจะไปเปรู|Bu yaz Peru'ya gidiyorum.|Этим летом я еду в Перу.|سأسافر إلى بيرو هذا الصيف.|इस गर्मी में मैं पेरू जा रहा हूँ।
+w-otono|g|Herbst|autunno|秋|가을|秋天|秋天|musim gugur|ฤดูใบไม้ร่วง|sonbahar|осень|خريف|पतझड़
+w-otono|e|Im Herbst regnet es ziemlich viel.|In autunno piove parecchio.|秋はかなり雨が降ります。|가을에는 비가 꽤 와요.|秋天雨水挺多。|秋天雨水挺多。|Musim gugur cukup sering hujan.|ฤดูใบไม้ร่วงฝนตกค่อนข้างมาก|Sonbaharda epey yağmur yağar.|Осенью довольно много дождей.|تمطر كثيرًا في الخريف.|पतझड़ में काफ़ी बारिश होती है।
+w-invierno|g|Winter|inverno|冬|겨울|冬天|冬天|musim dingin|ฤดูหนาว|kış|зима|شتاء|सर्दी का मौसम
+w-invierno|e|Der Winter ist hier mild.|Qui l'inverno è mite.|ここの冬は穏やかです。|여기 겨울은 온화해요.|这里的冬天很温和。|這裡的冬天很溫和。|Musim dingin di sini tidak terlalu dingin.|ฤดูหนาวที่นี่ไม่หนาวมาก|Burada kış ılıman.|Зима здесь мягкая.|الشتاء هنا معتدل.|यहाँ सर्दी हल्की होती है।
+w-llover|g|regnen|piovere|雨が降る|비가 오다|下雨|下雨|hujan turun|ฝนตก|yağmur yağmak|идти (о дожде)|تمطر (السماء)|बारिश होना
+w-llover|e|Heute Nachmittag wird es regnen.|Oggi pomeriggio pioverà.|今日の午後は雨が降ります。|오늘 오후에 비가 올 거예요.|今天下午要下雨。|今天下午要下雨。|Sore ini akan hujan.|บ่ายนี้ฝนจะตก|Bu öğleden sonra yağmur yağacak.|Сегодня днём будет дождь.|ستمطر بعد ظهر اليوم.|आज दोपहर बाद बारिश होगी।
+w-llover|n|Nur in der dritten Person: llueve.|Si usa solo alla terza persona: llueve.|三人称だけで使います：llueve。|3인칭으로만 써요: llueve.|只用第三人称：llueve。|只用第三人稱：llueve。|Hanya dipakai dalam orang ketiga: llueve.|ใช้เฉพาะบุรุษที่สาม: llueve|Yalnızca üçüncü kişide kullanılır: llueve.|Только в третьем лице: llueve.|يُستخدم مع الغائب فقط: llueve.|सिर्फ़ अन्य पुरुष में: llueve।
+w-nevar|g|schneien|nevicare|雪が降る|눈이 오다|下雪|下雪|salju turun|หิมะตก|kar yağmak|идти (о снеге)|تثلج (السماء)|बर्फ़ गिरना
+w-nevar|e|Im Januar schneit es hier meistens.|Qui di solito nevica a gennaio.|ここでは1月によく雪が降ります。|여기는 1월에 보통 눈이 와요.|这里一月常下雪。|這裡一月常下雪。|Di sini biasanya turun salju bulan Januari.|ที่นี่หิมะมักตกเดือนมกราคม|Burada ocakta genelde kar yağar.|Здесь в январе обычно идёт снег.|تثلج هنا عادة في يناير.|यहाँ आम तौर पर जनवरी में बर्फ़ गिरती है।
+w-nublado|g|bewölkt|nuvoloso|曇りの|흐린|多云的，阴的|多雲的，陰的|berawan, mendung|มีเมฆมาก|bulutlu|облачный, пасмурный|غائم|बादलों भरा
+w-nublado|e|Heute ist es bewölkt.|Oggi è nuvoloso.|今日は曇りです。|오늘은 흐려요.|今天多云。|今天多雲。|Hari ini mendung.|วันนี้มีเมฆมาก|Bugün hava bulutlu.|Сегодня пасмурно.|الجو غائم اليوم.|आज बादल छाए हैं।
+w-seco|g|trocken|secco, asciutto|乾いた|마른, 건조한|干的|乾的|kering|แห้ง|kuru|сухой|جاف|सूखा
+w-seco|e|Die Wäsche ist schon trocken.|I vestiti sono già asciutti.|服はもう乾いています。|옷이 벌써 말랐어요.|衣服已经干了。|衣服已經幹了。|Bajunya sudah kering.|เสื้อผ้าแห้งแล้ว|Çamaşırlar kurudu.|Одежда уже сухая.|الملابس جافة الآن.|कपड़े सूख गए हैं।
+w-mojado|g|nass|bagnato|ぬれた|젖은|湿的|溼的|basah|เปียก|ıslak|мокрый|مبلل|गीला
+w-mojado|e|Meine Schuhe sind nass.|Ho le scarpe bagnate.|靴がぬれています。|제 신발이 젖었어요.|我的鞋湿了。|我的鞋溼了。|Sepatuku basah.|รองเท้าฉันเปียก|Ayakkabılarım ıslak.|У меня мокрые ботинки.|حذائي مبلل.|मेरे जूते गीले हैं।
+w-foto|g|Foto|foto|写真|사진|照片|照片|foto|รูปถ่าย|fotoğraf|фото, фотография|صورة|फ़ोटो, तस्वीर
+w-foto|e|Können Sie ein Foto von uns machen?|Ci fa una foto?|写真を撮っていただけますか？|저희 사진 좀 찍어 주시겠어요?|能给我们拍张照吗？|能給我們拍張照嗎？|Bisa tolong foto kami?|ช่วยถ่ายรูปให้เราหน่อยได้ไหม|Fotoğrafımızı çeker misiniz?|Сфотографируете нас?|هل تلتقط لنا صورة؟|क्या आप हमारी फ़ोटो खींचेंगे?
+w-foto|n|Feminin: la foto, von fotografía.|Femminile: la foto, da fotografía.|女性名詞です：la foto（fotografíaの略）。|여성 명사예요: la foto, fotografía의 줄임말.|阴性：la foto，来自 fotografía。|陰性：la foto，來自 fotografía。|Feminin: la foto, dari fotografía.|เพศหญิง: la foto มาจาก fotografía|Dişildir: la foto, fotografía'dan gelir.|Женского рода: la foto, от fotografía.|مؤنثة: la foto، من fotografía.|स्त्रीलिंग: la foto, fotografía से बना।
+w-camara|g|Kamera|macchina fotografica|カメラ|카메라|相机|相機|kamera|กล้องถ่ายรูป|fotoğraf makinesi, kamera|фотоаппарат, камера|كاميرا|कैमरा
+w-camara|e|Ich habe die Kamera im Zug vergessen.|Ho lasciato la macchina fotografica sul treno.|カメラを電車に忘れました。|카메라를 기차에 두고 내렸어요.|我把相机落在火车上了。|我把相機落在火車上了。|Kameraku tertinggal di kereta.|ฉันลืมกล้องไว้บนรถไฟ|Kamerayı trende unuttum.|Я оставил камеру в поезде.|نسيت الكاميرا في القطار.|मैं कैमरा ट्रेन में भूल गया।
+w-recuerdo|g|Andenken; Erinnerung|souvenir; ricordo|おみやげ；思い出|기념품; 추억|纪念品；回忆|紀念品；回憶|oleh-oleh; kenangan|ของที่ระลึก; ความทรงจำ|hediyelik eşya; anı|сувенир; воспоминание|تذكار؛ ذكرى|यादगार वस्तु; याद
+w-recuerdo|e|Ich habe meiner Mutter ein Andenken gekauft.|Ho comprato un souvenir per mia madre.|母におみやげを買いました。|어머니께 드릴 기념품을 샀어요.|我给妈妈买了纪念品。|我給媽媽買了紀念品。|Aku membeli oleh-oleh untuk ibuku.|ฉันซื้อของที่ระลึกให้แม่|Anneme bir hediyelik eşya aldım.|Я купил сувенир маме.|اشتريت تذكارًا لأمي.|मैंने माँ के लिए एक यादगार चीज़ ख़रीदी।
+w-regalo|g|Geschenk|regalo|プレゼント|선물|礼物|禮物|hadiah|ของขวัญ|hediye|подарок|هدية|तोहफ़ा, उपहार
+w-regalo|e|Dieses Geschenk ist für dich.|Questo regalo è per te.|このプレゼントはあなたに。|이 선물은 너를 위한 거야.|这份礼物是给你的。|這份禮物是給你的。|Hadiah ini untukmu.|ของขวัญนี้ให้คุณ|Bu hediye senin için.|Этот подарок тебе.|هذه الهدية لك.|यह तोहफ़ा तुम्हारे लिए है।
+w-fiesta|g|Party; Fest|festa|パーティー；祭り|파티; 축제|聚会；节日|聚會；節日|pesta; perayaan|งานปาร์ตี้; เทศกาล|parti; şenlik|вечеринка; праздник|حفلة؛ عيد|पार्टी; उत्सव
+w-fiesta|e|Die Party ist am Samstag.|La festa è sabato.|パーティーは土曜日です。|파티는 토요일이에요.|聚会在星期六。|聚會在星期六。|Pestanya hari Sabtu.|งานปาร์ตี้วันเสาร์|Parti cumartesi günü.|Вечеринка в субботу.|الحفلة يوم السبت.|पार्टी शनिवार को है।
+w-concierto|g|Konzert|concerto|コンサート|콘서트|音乐会，演唱会|音樂會，演唱會|konser|คอนเสิร์ต|konser|концерт|حفلة موسيقية|संगीत कार्यक्रम, कॉन्सर्ट
+w-concierto|e|Das Konzert beginnt um zehn.|Il concerto comincia alle dieci.|コンサートは10時に始まります。|콘서트는 열 시에 시작해요.|音乐会十点开始。|音樂會十點開始。|Konsernya mulai jam sepuluh.|คอนเสิร์ตเริ่มสี่ทุ่ม|Konser onda başlıyor.|Концерт начинается в десять.|يبدأ الحفل في العاشرة.|कॉन्सर्ट दस बजे शुरू होता है।
+w-cine|g|Kino|cinema|映画館|영화관|电影院|電影院|bioskop|โรงภาพยนตร์|sinema|кинотеатр, кино|سينما|सिनेमाघर
+w-cine|e|Gehen wir heute Abend ins Kino.|Andiamo al cinema stasera.|今夜、映画館に行きましょう。|오늘 밤에 영화관에 가요.|今晚我们去看电影吧。|今晚我們去看電影吧。|Ayo ke bioskop malam ini.|คืนนี้ไปโรงหนังกัน|Bu akşam sinemaya gidelim.|Пойдём сегодня вечером в кино.|لنذهب إلى السينما الليلة.|आज रात सिनेमा चलते हैं।
+w-pelicula|g|Film|film|映画|영화|电影|電影|film|หนัง, ภาพยนตร์|film|фильм|فيلم|फ़िल्म
+w-pelicula|e|Der Film dauert zwei Stunden.|Il film dura due ore.|映画は2時間です。|영화는 두 시간이에요.|电影有两个小时。|電影有兩個小時。|Filmnya dua jam.|หนังยาวสองชั่วโมง|Film iki saat sürüyor.|Фильм идёт два часа.|مدة الفيلم ساعتان.|फ़िल्म दो घंटे की है।
+w-teatro|g|Theater|teatro|劇場、演劇|극장, 연극|剧院，戏剧|劇院，戲劇|teater|โรงละคร|tiyatro|театр|مسرح|नाट्यशाला, थिएटर
+w-teatro|e|Das Theater ist voll.|Il teatro è pieno.|劇場は満員です。|극장이 꽉 찼어요.|剧院坐满了。|劇院坐滿了。|Teaternya penuh.|โรงละครเต็ม|Tiyatro dolu.|Театр полон.|المسرح ممتلئ.|थिएटर भरा हुआ है।
+w-musica|g|Musik|musica|音楽|음악|音乐|音樂|musik|ดนตรี, เพลง|müzik|музыка|موسيقى|संगीत
+w-musica|e|Ich mag kubanische Musik.|Mi piace la musica cubana.|キューバの音楽が好きです。|저는 쿠바 음악을 좋아해요.|我喜欢古巴音乐。|我喜歡古巴音樂。|Aku suka musik Kuba.|ฉันชอบดนตรีคิวบา|Küba müziğini severim.|Мне нравится кубинская музыка.|أحب الموسيقى الكوبية.|मुझे क्यूबा का संगीत पसंद है।
+w-baile|g|Tanz|ballo|踊り、ダンス|춤|舞蹈|舞蹈|tarian|การเต้นรำ|dans|танец|رقص|नृत्य, नाच
+w-baile|e|Cumbia ist ein fröhlicher Tanz.|La cumbia è un ballo allegro.|cumbiaは陽気な踊りです。|cumbia는 흥겨운 춤이에요.|cumbia 是一种欢快的舞蹈。|cumbia 是一種歡快的舞蹈。|Cumbia adalah tarian yang ceria.|cumbia เป็นการเต้นที่สนุกสนาน|Cumbia neşeli bir danstır.|Cumbia — весёлый танец.|cumbia رقصة مرحة.|cumbia एक ख़ुशमिज़ाज नृत्य है।
+w-partido|g|Spiel (Sport)|partita|試合|경기|比赛|比賽|pertandingan|การแข่งขัน|maç|матч|مباراة|मैच
+w-partido|e|Wir sehen das Spiel in einer Bar.|Guardiamo la partita in un bar.|バーで試合を見ます。|우리는 바에서 경기를 봐요.|我们在酒吧看比赛。|我們在酒吧看比賽。|Kami menonton pertandingan di bar.|เราดูการแข่งขันที่บาร์|Maçı bir barda izliyoruz.|Мы смотрим матч в баре.|نشاهد المباراة في مقهى.|हम बार में मैच देखते हैं।
+w-futbol|g|Fußball|calcio|サッカー|축구|足球|足球|sepak bola|ฟุตบอล|futbol|футбол|كرة القدم|फ़ुटबॉल
+w-futbol|e|Sonntags spiele ich Fußball.|La domenica gioco a calcio.|日曜日にサッカーをします。|저는 일요일마다 축구를 해요.|我星期天踢足球。|我星期天踢足球。|Aku main sepak bola setiap Minggu.|ฉันเล่นฟุตบอลทุกวันอาทิตย์|Pazarları futbol oynarım.|По воскресеньям я играю в футбол.|ألعب كرة القدم أيام الأحد.|मैं रविवार को फ़ुटबॉल खेलता हूँ।
+w-guia|g|Reiseführer, Guide (Person)|guida (persona)|ガイド（人）|가이드 (사람)|导游|導遊|pemandu wisata|ไกด์, มัคคุเทศก์|rehber (kişi)|гид, экскурсовод|مرشد سياحي|गाइड (व्यक्ति)
+w-guia|e|Der Guide spricht drei Sprachen.|La guida parla tre lingue.|ガイドは3か国語を話します。|가이드는 3개 국어를 해요.|导游会说三种语言。|導遊會說三種語言。|Pemandunya bisa tiga bahasa.|ไกด์พูดได้สามภาษา|Rehber üç dil konuşuyor.|Гид говорит на трёх языках.|يتحدث المرشد ثلاث لغات.|गाइड तीन भाषाएँ बोलता है।
+w-guia|n|El guía ist eine Person, la guía ein Reiseführer (Buch) oder eine Frau.|El guía è una persona, la guía è un libro o una donna.|el guíaは人、la guíaはガイドブックか女性ガイドです。|el guía는 사람, la guía는 안내서나 여자 가이드예요.|el guía 是人，la guía 是指南书或女导游。|el guía 是人，la guía 是指南書或女導遊。|El guía adalah orang, la guía adalah buku panduan atau pemandu perempuan.|el guía คือคน ส่วน la guía คือหนังสือนำเที่ยวหรือไกด์ผู้หญิง|El guía kişidir, la guía rehber kitap ya da kadın rehberdir.|El guía — человек, la guía — путеводитель или женщина-гид.|el guía شخص، أما la guía فدليل مطبوع أو مرشدة.|el guía व्यक्ति है; la guía गाइडबुक या महिला गाइड।
+w-excursion|g|Ausflug|gita, escursione|日帰り旅行、遠足|당일 여행, 소풍|一日游，短途旅行|一日遊，短途旅行|tamasya, wisata sehari|ทัศนศึกษา, เที่ยวแบบไปเช้าเย็นกลับ|günübirlik gezi|экскурсия, поездка на день|رحلة قصيرة، نزهة|सैर, एक दिन की यात्रा
+w-excursion|e|Der Ausflug ist inklusive Mittagessen.|La gita comprende il pranzo.|日帰り旅行は昼食付きです。|당일 여행에는 점심이 포함돼요.|一日游包午餐。|一日遊包午餐。|Wisata sehari itu termasuk makan siang.|ทริปนี้รวมอาหารกลางวัน|Geziye öğle yemeği dahil.|В экскурсию входит обед.|تشمل الرحلة الغداء.|सैर में दोपहर का खाना शामिल है।
+w-las-vacaciones|g|Urlaub, Ferien|vacanze|休暇、バカンス|휴가, 방학|假期|假期|liburan|วันหยุดพักผ่อน|tatil|отпуск, каникулы|عطلة، إجازة|छुट्टियाँ
+w-las-vacaciones|e|Der Urlaub beginnt am Montag.|Le vacanze cominciano lunedì.|休暇は月曜日に始まります。|휴가는 월요일에 시작해요.|假期从星期一开始。|假期從星期一開始。|Liburannya mulai hari Senin.|วันหยุดเริ่มวันจันทร์|Tatil pazartesi başlıyor.|Отпуск начинается в понедельник.|تبدأ العطلة يوم الاثنين.|छुट्टियाँ सोमवार से शुरू होती हैं।
+w-las-vacaciones|n|Im Spanischen immer Plural.|In spagnolo sempre al plurale.|スペイン語では常に複数形です。|스페인어에서는 항상 복수예요.|西班牙语中总用复数。|西班牙語中總用複數。|Selalu jamak dalam bahasa Spanyol.|ในภาษาสเปนใช้พหูพจน์เสมอ|İspanyolcada hep çoğuldur.|В испанском всегда во множественном числе.|بالجمع دائمًا في الإسبانية.|स्पैनिश में हमेशा बहुवचन।
+w-paseo|g|Spaziergang|passeggiata|散歩|산책|散步|散步|jalan-jalan|การเดินเล่น|yürüyüş, gezinti|прогулка|نزهة، تمشية|टहलना, सैर
+w-paseo|e|Nach dem Abendessen machen wir einen Spaziergang.|Dopo cena facciamo una passeggiata.|夕食の後に散歩します。|우리는 저녁 먹고 산책해요.|晚饭后我们去散步。|晚飯後我們去散步。|Kami jalan-jalan setelah makan malam.|เราเดินเล่นหลังอาหารเย็น|Akşam yemeğinden sonra yürüyüş yapıyoruz.|После ужина мы гуляем.|نتمشى بعد العشاء.|हम रात के खाने के बाद टहलते हैं।
+w-arte|g|Kunst|arte|芸術、美術|예술, 미술|艺术|藝術|seni|ศิลปะ|sanat|искусство|فن|कला
+w-arte|e|Sie studiert Kunstgeschichte.|Studia storia dell'arte.|彼女は美術史を勉強しています。|그녀는 미술사를 공부해요.|她学艺术史。|她學藝術史。|Dia belajar sejarah seni.|เธอเรียนประวัติศาสตร์ศิลปะ|O, sanat tarihi okuyor.|Она изучает историю искусства.|تدرس تاريخ الفن.|वह कला का इतिहास पढ़ती है।
+w-cuadro|g|Gemälde, Bild|quadro|絵|그림|画|畫|lukisan|ภาพวาด|tablo, resim|картина|لوحة|चित्र, पेंटिंग
+w-cuadro|e|Dieses Gemälde ist von Goya.|Quel quadro è di Goya.|あの絵はGoyaの作品です。|저 그림은 Goya의 작품이에요.|那幅画是 Goya 的。|那幅畫是 Goya 的。|Lukisan itu karya Goya.|ภาพนั้นเป็นของ Goya|O tablo Goya'nın.|Эта картина — Goya.|تلك اللوحة لـ Goya.|वह चित्र Goya का है।
+w-historia|g|Geschichte|storia|歴史；物語|역사; 이야기|历史；故事|歷史；故事|sejarah; cerita|ประวัติศาสตร์; เรื่องราว|tarih; hikâye|история|تاريخ؛ قصة|इतिहास; कहानी
+w-historia|e|Das ist eine sehr lustige Geschichte.|È una storia molto divertente.|とても面白い話です。|아주 재미있는 이야기예요.|这是个很有趣的故事。|這是個很有趣的故事。|Itu cerita yang sangat lucu.|เป็นเรื่องที่ตลกมาก|Çok komik bir hikâye.|Это очень смешная история.|إنها قصة مضحكة جدًا.|यह बहुत मज़ेदार कहानी है।
+w-cuanto-cuesta|g|wie viel kostet das?|quanto costa?|いくらですか|얼마예요?|多少钱？|多少錢？|berapa harganya?|ราคาเท่าไร|ne kadar?|сколько стоит?|كم الثمن؟|कितने का है?
+w-cuanto-cuesta|e|Wie viel kostet das? Zehn.|Quanto costa? Dieci.|いくらですか？ 10です。|얼마예요? 10이요.|多少钱？十块。|多少錢？十塊。|Berapa harganya? Sepuluh.|ราคาเท่าไร สิบ|Ne kadar? On.|Сколько стоит? Десять.|كم الثمن؟ عشرة.|कितने का है? दस।
+w-no-entiendo|g|ich verstehe nicht|non capisco|わかりません|이해가 안 돼요|我不明白|我不明白|aku tidak mengerti|ฉันไม่เข้าใจ|anlamıyorum|я не понимаю|لا أفهم|मुझे समझ नहीं आया
+w-no-entiendo|e|Entschuldigung, ich verstehe die Frage nicht.|Scusi, non capisco la domanda.|すみません、質問がわかりません。|죄송해요, 질문이 이해가 안 돼요.|抱歉，我不明白这个问题。|抱歉，我不明白這個問題。|Maaf, aku tidak mengerti pertanyaannya.|ขอโทษ ฉันไม่เข้าใจคำถาม|Pardon, soruyu anlamıyorum.|Извините, я не понимаю вопрос.|عذرًا، لا أفهم السؤال.|माफ़ कीजिए, मुझे सवाल समझ नहीं आया।
+w-mas-despacio|g|langsamer|più lentamente|もっとゆっくり|더 천천히|慢一点|慢一點|lebih pelan|ช้ากว่านี้|daha yavaş|медленнее|ببطء أكثر|और धीरे
+w-mas-despacio|e|Können Sie langsamer sprechen?|Può parlare più lentamente?|もっとゆっくり話していただけますか？|더 천천히 말씀해 주시겠어요?|您能说慢一点吗？|您能說慢一點嗎？|Bisa bicara lebih pelan?|พูดช้ากว่านี้ได้ไหม|Daha yavaş konuşabilir misiniz?|Можете говорить медленнее?|هل يمكنك التحدث ببطء أكثر؟|क्या आप और धीरे बोल सकते हैं?
+w-puede-repetir|g|können Sie das wiederholen?|può ripetere?|もう一度言っていただけますか|다시 말씀해 주시겠어요?|您能再说一遍吗？|您能再說一遍嗎？|bisa diulangi?|ช่วยพูดอีกครั้งได้ไหม|tekrar eder misiniz?|можете повторить?|هل يمكنك الإعادة؟|क्या आप दोहरा सकते हैं?
+w-puede-repetir|e|Entschuldigung, können Sie das wiederholen?|Scusi, può ripetere?|すみません、もう一度言っていただけますか？|죄송하지만 다시 말씀해 주시겠어요?|抱歉，您能再说一遍吗？|抱歉，您能再說一遍嗎？|Maaf, bisa diulangi?|ขอโทษ ช่วยพูดอีกครั้งได้ไหม|Pardon, tekrar eder misiniz?|Извините, можете повторить?|عذرًا، هل يمكنك الإعادة؟|माफ़ कीजिए, क्या आप दोहरा सकते हैं?
+w-lo-siento|g|es tut mir leid|mi dispiace|すみません、残念です|미안해요, 유감이에요|对不起，很遗憾|對不起，很遺憾|maaf|ขอโทษ, เสียใจด้วย|üzgünüm|мне жаль, извините|أنا آسف|मुझे खेद है, माफ़ कीजिए
+w-lo-siento|e|Es tut mir leid, ich bin zu spät.|Mi dispiace, sono in ritardo.|すみません、遅刻しました。|미안해요, 늦었어요.|对不起，我迟到了。|對不起，我遲到了。|Maaf, aku terlambat.|ขอโทษ ฉันมาสาย|Üzgünüm, geç kaldım.|Извините, я опоздал.|أنا آسف، لقد تأخرت.|माफ़ कीजिए, मुझे देर हो गई।
+w-claro|g|natürlich, klar|certo|もちろん|물론이에요|当然|當然|tentu|แน่นอน|tabii, elbette|конечно|بالطبع|बिल्कुल, ज़रूर
+w-claro|e|Natürlich, kommen Sie hier entlang.|Certo, venga di qua.|もちろん、こちらへどうぞ。|물론이죠, 이쪽으로 오세요.|当然，请走这边。|當然，請走這邊。|Tentu, silakan lewat sini.|แน่นอน เชิญทางนี้|Tabii, buradan buyurun.|Конечно, проходите сюда.|بالطبع، تفضل من هنا.|ज़रूर, इधर से आइए।
+w-de-acuerdo|g|einverstanden, in Ordnung|d'accordo|わかりました、了解|좋아요, 알겠어요|好的，同意|好的，同意|baiklah, setuju|ตกลง|tamam, anlaştık|хорошо, договорились|حسنًا، موافق|ठीक है, सहमत
+w-de-acuerdo|e|In Ordnung, wir sehen uns dort.|D'accordo, ci vediamo lì.|了解、そこで会いましょう。|좋아요, 거기서 만나요.|好的，那儿见。|好的，那兒見。|Baiklah, sampai ketemu di sana.|ตกลง เจอกันที่นั่น|Tamam, orada görüşürüz.|Хорошо, увидимся там.|حسنًا، نلتقي هناك.|ठीक है, वहीं मिलते हैं।
+w-quiza|g|vielleicht|forse|たぶん、もしかすると|아마, 어쩌면|也许|也許|mungkin|บางที, อาจจะ|belki|может быть|ربما|शायद
+w-quiza|e|Vielleicht regnet es morgen.|Forse domani piove.|明日は雨かもしれません。|내일 비가 올지도 몰라요.|明天也许下雨。|明天也許下雨。|Mungkin besok hujan.|พรุ่งนี้ฝนอาจตก|Belki yarın yağmur yağar.|Может быть, завтра будет дождь.|ربما تمطر غدًا.|शायद कल बारिश हो।
+w-tambien|g|auch|anche|〜も|역시, 또한|也|也|juga|ด้วย, เช่นกัน|de, da (olumlu)|тоже|أيضًا|भी
+w-tambien|e|Ich gehe auch.|Vado anch'io.|私も行きます。|저도 가요.|我也去。|我也去。|Aku juga pergi.|ฉันก็ไปด้วย|Ben de gidiyorum.|Я тоже иду.|سأذهب أنا أيضًا.|मैं भी जा रहा हूँ।
+w-tampoco|g|auch nicht|neanche, nemmeno|〜も（…ない）|역시 (…않다)|也不|也不|juga tidak|ก็ไม่เหมือนกัน|de, da (olumsuz)|тоже не|ولا ... أيضًا|भी नहीं
+w-tampoco|e|Ich weiß es auch nicht.|Neanch'io lo so.|私も知りません。|저도 몰라요.|我也不知道。|我也不知道。|Aku juga tidak tahu.|ฉันก็ไม่รู้เหมือนกัน|Ben de bilmiyorum.|Я тоже не знаю.|ولا أنا أعرف.|मुझे भी नहीं पता।
+w-muy|g|sehr|molto|とても|매우, 아주|很，非常|很，非常|sangat|มาก|çok|очень|جدًا|बहुत
+w-muy|e|Das Hotel ist sehr sauber.|L'hotel è molto pulito.|ホテルはとても清潔です。|호텔이 아주 깨끗해요.|酒店很干净。|酒店很乾淨。|Hotelnya sangat bersih.|โรงแรมสะอาดมาก|Otel çok temiz.|Отель очень чистый.|الفندق نظيف جدًا.|होटल बहुत साफ़ है।
+w-demasiado|g|zu, zu viel|troppo|〜すぎる|너무|太，过于|太，過於|terlalu|เกินไป|fazla, aşırı|слишком|أكثر من اللازم|बहुत ज़्यादा
+w-demasiado|e|Der Zug ist zu langsam.|Il treno va troppo piano.|電車は遅すぎます。|기차가 너무 느려요.|火车太慢了。|火車太慢了。|Keretanya terlalu lambat.|รถไฟช้าเกินไป|Tren fazla yavaş.|Поезд слишком медленный.|القطار أبطأ من اللازم.|ट्रेन बहुत ज़्यादा धीमी है।
+w-bastante|g|ziemlich; genug|abbastanza|かなり；十分に|꽤; 충분히|相当；足够|相當；足夠|cukup|ค่อนข้าง; เพียงพอ|oldukça; yeterince|довольно; достаточно|إلى حد ما؛ كافٍ|काफ़ी
+w-bastante|e|Du sprichst ziemlich gut.|Parli abbastanza bene.|かなり上手に話しますね。|말을 꽤 잘하네요.|你说得相当好。|你說得相當好。|Bicaramu cukup bagus.|คุณพูดได้ค่อนข้างดี|Oldukça iyi konuşuyorsun.|Ты говоришь довольно хорошо.|أنت تتحدث جيدًا إلى حد ما.|तुम काफ़ी अच्छा बोलते हो।
+w-casi|g|fast|quasi|ほとんど、もう少しで|거의|几乎，差不多|幾乎，差不多|hampir|เกือบ|neredeyse|почти|تقريبًا|लगभग
+w-casi|e|Wir sind fast da.|Siamo quasi arrivati.|もうすぐ着きます。|거의 다 왔어요.|我们快到了。|我們快到了。|Kita hampir sampai.|เราเกือบถึงแล้ว|Neredeyse geldik.|Мы почти приехали.|كدنا نصل.|हम लगभग पहुँच गए।
+w-solo|g|nur|solo|〜だけ|오직, 만|只|只|hanya|เท่านั้น|sadece, yalnızca|только|فقط|सिर्फ़, केवल
+w-solo|e|Ich habe nur einen Koffer.|Ho solo una valigia.|スーツケースは一つだけです。|저는 가방이 하나뿐이에요.|我只有一个行李箱。|我只有一個行李箱。|Aku hanya punya satu koper.|ฉันมีกระเป๋าใบเดียวเท่านั้น|Sadece bir bavulum var.|У меня только один чемодан.|لدي حقيبة واحدة فقط.|मेरे पास सिर्फ़ एक सूटकेस है।
+w-juntos|g|zusammen|insieme|一緒に|함께|一起|一起|bersama|ด้วยกัน|birlikte|вместе|معًا|साथ-साथ
+w-juntos|e|Wir verreisen jedes Jahr zusammen.|Viaggiamo insieme ogni anno.|毎年一緒に旅行します。|우리는 매년 함께 여행해요.|我们每年一起旅行。|我們每年一起旅行。|Kami bepergian bersama tiap tahun.|เราเดินทางด้วยกันทุกปี|Her yıl birlikte seyahat ediyoruz.|Мы каждый год путешествуем вместе.|نسافر معًا كل عام.|हम हर साल साथ यात्रा करते हैं।
+w-idioma|g|Sprache|lingua|言語|언어|语言|語言|bahasa|ภาษา|dil|язык|لغة|भाषा
+w-idioma|e|Welche Sprachen sprichst du?|Che lingue parli?|何語を話しますか？|어떤 언어를 할 줄 알아요?|你会说什么语言？|你會說什麼語言？|Kamu bisa bahasa apa saja?|คุณพูดภาษาอะไรได้บ้าง|Hangi dilleri konuşuyorsun?|На каких языках ты говоришь?|ما اللغات التي تتحدثها؟|तुम कौन-सी भाषाएँ बोलते हो?
+w-idioma|n|Maskulin, obwohl es auf -a endet: el idioma.|Maschile, anche se finisce in -a: el idioma.|-aで終わりますが男性名詞です：el idioma。|-a로 끝나지만 남성 명사예요: el idioma.|虽以 -a 结尾，却是阳性：el idioma。|雖以 -a 結尾，卻是陽性：el idioma。|Maskulin meski berakhiran -a: el idioma.|เป็นเพศชายแม้ลงท้ายด้วย -a: el idioma|-a ile bitse de erildir: el idioma.|Мужского рода, хотя оканчивается на -a: el idioma.|مذكرة رغم انتهائها بـ -a: el idioma.|-a पर ख़त्म होने पर भी पुल्लिंग: el idioma।
+w-palabra|g|Wort|parola|単語、言葉|단어, 말|词，单词|詞，單詞|kata|คำ|kelime|слово|كلمة|शब्द
+w-palabra|e|Ich kenne dieses Wort nicht.|Non conosco questa parola.|この単語を知りません。|이 단어를 몰라요.|我不认识这个词。|我不認識這個詞。|Aku tidak tahu kata ini.|ฉันไม่รู้จักคำนี้|Bu kelimeyi bilmiyorum.|Я не знаю этого слова.|لا أعرف هذه الكلمة.|मैं यह शब्द नहीं जानता।
+w-pregunta|g|Frage|domanda|質問|질문|问题|問題|pertanyaan|คำถาม|soru|вопрос|سؤال|सवाल, प्रश्न
+w-pregunta|e|Ich habe eine Frage.|Ho una domanda.|質問があります。|질문이 있어요.|我有一个问题。|我有一個問題。|Aku punya pertanyaan.|ฉันมีคำถาม|Bir sorum var.|У меня вопрос.|لدي سؤال.|मेरा एक सवाल है।
+w-respuesta|g|Antwort|risposta|答え、返事|대답, 답장|回答，答复|回答，答覆|jawaban|คำตอบ|cevap|ответ|إجابة، رد|जवाब, उत्तर
+w-respuesta|e|Ich warte auf Ihre Antwort.|Aspetto la sua risposta.|お返事をお待ちしています。|답장을 기다리겠습니다.|期待您的答复。|期待您的答覆。|Saya menunggu jawaban Anda.|ฉันรอคำตอบของคุณ|Cevabınızı bekliyorum.|Жду вашего ответа.|أنتظر ردك.|मैं आपके जवाब का इंतज़ार कर रहा हूँ।
+w-viajar|g|reisen|viaggiare|旅行する|여행하다|旅行|旅行|bepergian|เดินทาง, ท่องเที่ยว|seyahat etmek|путешествовать|يسافر|यात्रा करना
+w-viajar|e|Ich reise gern allein.|Mi piace viaggiare da solo.|一人で旅行するのが好きです。|저는 혼자 여행하는 걸 좋아해요.|我喜欢独自旅行。|我喜歡獨自旅行。|Aku suka bepergian sendiri.|ฉันชอบเดินทางคนเดียว|Yalnız seyahat etmeyi severim.|Я люблю путешествовать один.|أحب السفر وحدي.|मुझे अकेले यात्रा करना पसंद है।
+w-llegar|g|ankommen|arrivare|着く|도착하다|到达|到達|tiba, sampai|มาถึง|varmak, gelmek|приезжать, прибывать|يصل|पहुँचना
+w-llegar|e|Ich möchte vor sechs ankommen.|Voglio arrivare prima delle sei.|6時前に着きたいです。|여섯 시 전에 도착하고 싶어요.|我想六点前到。|我想六點前到。|Aku ingin tiba sebelum jam enam.|ฉันอยากไปถึงก่อนหกโมง|Altıdan önce varmak istiyorum.|Я хочу приехать до шести.|أريد أن أصل قبل السادسة.|मैं छह बजे से पहले पहुँचना चाहता हूँ।
+w-salir|g|hinausgehen, abfahren, ausgehen|uscire, partire|出る、出発する、出かける|나가다, 출발하다|出去，出发|出去，出發|keluar, berangkat|ออกไป|çıkmak, yola çıkmak|выходить, отправляться|يخرج، يغادر|निकलना, बाहर जाना
+w-salir|e|Wir müssen früh losfahren.|Dobbiamo partire presto.|早く出なければなりません。|우리는 일찍 나가야 해요.|我们得早点出发。|我們得早點出發。|Kita harus berangkat pagi-pagi.|เราต้องออกเช้า|Erken çıkmamız lazım.|Нам нужно выйти рано.|علينا أن نخرج مبكرًا.|हमें जल्दी निकलना है।
+w-entrar|g|hineingehen, eintreten|entrare|入る|들어가다|进入|進入|masuk|เข้าไป|girmek|входить|يدخل|अंदर जाना
+w-entrar|e|Darf ich hereinkommen?|Posso entrare?|入ってもいいですか？|들어가도 돼요?|我可以进来吗？|我可以進來嗎？|Boleh aku masuk?|ขอเข้าไปได้ไหม|Girebilir miyim?|Можно войти?|هل يمكنني الدخول؟|क्या मैं अंदर आ सकता हूँ?
+w-subir|g|hinaufgehen, einsteigen|salire|上がる、乗る|오르다, 타다|上去，上车|上去，上車|naik|ขึ้น|çıkmak, binmek|подниматься, садиться (в транспорт)|يصعد، يركب|चढ़ना, ऊपर जाना
+w-subir|e|Wir steigen auf den Turm.|Saliamo sulla torre.|塔に上ります。|우리는 탑에 올라갈 거예요.|我们要上塔。|我們要上塔。|Kami akan naik ke menara.|เราจะขึ้นหอคอย|Kuleye çıkacağız.|Мы поднимемся на башню.|سنصعد إلى البرج.|हम मीनार पर चढ़ेंगे।
+w-bajar|g|hinuntergehen, aussteigen|scendere|下りる、降りる|내려가다, 내리다|下去，下车|下去，下車|turun|ลง|inmek|спускаться, выходить (из транспорта)|ينزل|उतरना, नीचे जाना
+w-bajar|e|Wir müssen an der nächsten Haltestelle aussteigen.|Dobbiamo scendere alla prossima fermata.|次の停留所で降ります。|다음 정류장에서 내려야 해요.|我们得在下一站下车。|我們得在下一站下車。|Kita harus turun di halte berikutnya.|เราต้องลงป้ายหน้า|Sonraki durakta inmeliyiz.|Нам выходить на следующей остановке.|علينا النزول في الموقف التالي.|हमें अगले स्टॉप पर उतरना है।
+w-volver|g|zurückkommen|tornare|戻る、帰る|돌아오다|回来，返回|回來，返回|kembali|กลับมา|dönmek, geri gelmek|возвращаться|يعود|लौटना
+w-volver|e|Ich möchte nächstes Jahr wiederkommen.|Voglio tornare l'anno prossimo.|来年また来たいです。|내년에 다시 오고 싶어요.|我想明年再来。|我想明年再來。|Aku ingin kembali tahun depan.|ฉันอยากกลับมาปีหน้า|Gelecek yıl yine gelmek istiyorum.|Я хочу вернуться в следующем году.|أريد أن أعود العام المقبل.|मैं अगले साल लौटना चाहता हूँ।
+w-esperar|g|warten; hoffen|aspettare; sperare|待つ；期待する|기다리다; 바라다|等待；希望|等待；希望|menunggu; berharap|รอ; หวัง|beklemek; ummak|ждать; надеяться|ينتظر؛ يأمل|इंतज़ार करना; आशा करना
+w-esperar|e|Können Sie einen Moment warten?|Può aspettare un momento?|少し待っていただけますか？|잠깐 기다려 주시겠어요?|您能等一下吗？|您能等一下嗎？|Bisa tunggu sebentar?|รอสักครู่ได้ไหม|Biraz bekler misiniz?|Можете подождать минутку?|هل يمكنك الانتظار لحظة؟|क्या आप एक पल रुक सकते हैं?
+w-buscar|g|suchen|cercare|探す|찾다 (찾아보다)|寻找|尋找|mencari|หา, ค้นหา|aramak|искать|يبحث عن|ढूँढना, तलाश करना
+w-buscar|e|Ich suche ein Taxi.|Vado a cercare un taxi.|タクシーを探してきます。|택시를 찾아볼게요.|我去找辆出租车。|我去找輛計程車。|Aku mau mencari taksi.|ฉันจะไปหาแท็กซี่|Bir taksi arayacağım.|Я поищу такси.|سأبحث عن سيارة أجرة.|मैं टैक्सी ढूँढने जा रहा हूँ।
+w-buscar|n|Ohne Präposition: busco un hotel, nicht busco por.|Senza preposizione: busco un hotel, non busco por.|前置詞は不要です：busco un hotel。busco porとは言いません。|전치사가 없어요: busco un hotel, busco por가 아니에요.|不加介词：busco un hotel，不说 busco por。|不加介詞：busco un hotel，不說 busco por。|Tanpa preposisi: busco un hotel, bukan busco por.|ไม่ใช้บุพบท: busco un hotel ไม่ใช่ busco por|Edat almaz: busco un hotel, busco por değil.|Без предлога: busco un hotel, а не busco por.|دون حرف جر: busco un hotel وليس busco por.|बिना संबंधसूचक: busco un hotel, busco por नहीं।
+w-encontrar|g|finden|trovare|見つける|찾아내다, 발견하다|找到|找到|menemukan|เจอ, พบ|bulmak|находить|يجد|पाना, मिल जाना
+w-encontrar|e|Ich kann die Straße nicht finden.|Non riesco a trovare la via.|その通りが見つかりません。|그 거리를 못 찾겠어요.|我找不到那条街。|我找不到那條街。|Aku tidak bisa menemukan jalannya.|ฉันหาถนนไม่เจอ|Sokağı bulamıyorum.|Я не могу найти улицу.|لا أستطيع إيجاد الشارع.|मुझे वह गली नहीं मिल रही।
+w-perder|g|verlieren; verpassen|perdere|失くす；乗り遅れる|잃어버리다; 놓치다|丢失；错过|丟失；錯過|kehilangan; ketinggalan|ทำหาย; พลาด|kaybetmek; kaçırmak|терять; опаздывать на|يفقد؛ يفوته|खोना; छूट जाना
+w-perder|e|Ich will den Zug nicht verpassen.|Non voglio perdere il treno.|電車に乗り遅れたくありません。|기차를 놓치고 싶지 않아요.|我不想误了火车。|我不想誤了火車。|Aku tidak mau ketinggalan kereta.|ฉันไม่อยากพลาดรถไฟ|Treni kaçırmak istemiyorum.|Я не хочу опоздать на поезд.|لا أريد أن يفوتني القطار.|मैं ट्रेन छोड़ना नहीं चाहता।
+w-llevar|g|tragen, mitnehmen, bringen|portare; indossare|持って行く、運ぶ；着ている|가져가다, 데려가다; 입다|带，带去；穿戴|帶，帶去；穿戴|membawa, mengantar; memakai|พาไป, เอาไป; สวมใส่|götürmek, taşımak; giymek|нести, везти; носить|يحمل، يأخذ؛ يرتدي|ले जाना; पहनना
+w-llevar|e|Können Sie mich ins Zentrum bringen?|Può portarmi in centro?|中心街まで連れて行ってもらえますか？|시내까지 데려다주시겠어요?|您能送我去市中心吗？|您能送我去市中心嗎？|Bisa antar aku ke pusat kota?|พาฉันไปใจกลางเมืองได้ไหม|Beni şehir merkezine götürür müsünüz?|Отвезёте меня в центр?|هل يمكنك أن تأخذني إلى وسط المدينة؟|क्या आप मुझे शहर के बीच ले जा सकते हैं?
+w-traer|g|mitbringen, herbringen|portare (qui)|持って来る|가져오다|带来，拿来|帶來，拿來|membawakan|เอามา, นำมา|getirmek|приносить|يُحضر|लाना
+w-traer|e|Können Sie mir Wasser bringen?|Può portarmi dell'acqua?|お水を持ってきてもらえますか？|물 좀 갖다주시겠어요?|您能给我拿点水吗？|您能給我拿點水嗎？|Bisa bawakan aku air?|เอาน้ำมาให้ฉันได้ไหม|Bana su getirir misiniz?|Можете принести мне воды?|هل يمكنك أن تحضر لي ماءً؟|क्या आप मुझे पानी ला सकते हैं?
+w-pagar|g|bezahlen|pagare|払う|지불하다, 내다|付款|付款|membayar|จ่ายเงิน|ödemek|платить|يدفع|भुगतान करना
+w-pagar|e|Ich möchte mit Karte zahlen.|Voglio pagare con la carta.|カードで払いたいです。|카드로 계산하고 싶어요.|我想刷卡付款。|我想刷卡付款。|Aku mau bayar dengan kartu.|ฉันอยากจ่ายด้วยบัตร|Kartla ödemek istiyorum.|Я хочу заплатить картой.|أريد الدفع بالبطاقة.|मैं कार्ड से भुगतान करना चाहता हूँ।
+w-reservar|g|reservieren, buchen|prenotare|予約する|예약하다|预订|預訂|memesan|จอง|rezervasyon yapmak, ayırtmak|бронировать|يحجز|आरक्षित करना, बुक करना
+w-reservar|e|Wir müssen einen Tisch reservieren.|Bisogna prenotare un tavolo.|席を予約しなければなりません。|테이블을 예약해야 해요.|得订张桌子。|得訂張桌子。|Kita harus memesan meja.|เราต้องจองโต๊ะ|Masa ayırtmak lazım.|Нужно забронировать столик.|يجب حجز طاولة.|मेज़ बुक करनी होगी।
+w-visitar|g|besuchen, besichtigen|visitare|訪れる|방문하다|参观，拜访|參觀，拜訪|mengunjungi|เยี่ยม, ไปเที่ยวชม|ziyaret etmek|посещать, навещать|يزور|मिलने जाना, घूमने जाना
+w-visitar|e|Wir besuchen meine Großeltern.|Andiamo a trovare i miei nonni.|祖父母を訪ねます。|우리는 조부모님을 뵈러 갈 거예요.|我们要去看我的祖父母。|我們要去看我的祖父母。|Kami akan mengunjungi kakek dan nenekku.|เราจะไปเยี่ยมปู่ย่าของฉัน|Büyükannemle büyükbabamı ziyaret edeceğiz.|Мы навестим моих бабушку и дедушку.|سنزور جدي وجدتي.|हम मेरे दादा-दादी से मिलने जा रहे हैं।
+w-visitar|n|Bei Personen mit a: visitar a mis abuelos.|Con le persone si aggiunge a: visitar a mis abuelos.|人にはaをつけます：visitar a mis abuelos。|사람 앞에는 a를 붙여요: visitar a mis abuelos.|宾语是人时加 a：visitar a mis abuelos。|賓語是人時加 a：visitar a mis abuelos。|Untuk orang, tambahkan a: visitar a mis abuelos.|ถ้าเป็นคนให้เติม a: visitar a mis abuelos|Kişilerde a eklenir: visitar a mis abuelos.|С людьми нужен предлог a: visitar a mis abuelos.|مع الأشخاص أضف a: visitar a mis abuelos.|लोगों के साथ a लगता है: visitar a mis abuelos।
+w-caminar|g|gehen, zu Fuß gehen|camminare|歩く|걷다|走路|走路|berjalan kaki|เดิน|yürümek|идти пешком, ходить|يمشي|पैदल चलना
+w-caminar|e|Ich gehe lieber am Strand entlang.|Preferisco camminare sulla spiaggia.|浜辺を歩くほうが好きです。|저는 해변을 걷는 게 더 좋아요.|我更喜欢在海滩上走。|我更喜歡在海灘上走。|Aku lebih suka berjalan di pantai.|ฉันชอบเดินที่ชายหาดมากกว่า|Sahilde yürümeyi tercih ederim.|Я предпочитаю ходить по пляжу.|أفضل المشي على الشاطئ.|मुझे समुद्र तट पर चलना ज़्यादा पसंद है।
+w-cruzar|g|überqueren|attraversare|渡る|건너다|穿过，过（马路）|穿過，過（馬路）|menyeberang|ข้าม|karşıya geçmek|переходить, пересекать|يعبر|पार करना
+w-cruzar|e|Vorsicht beim Überqueren der Straße.|Attenzione ad attraversare la strada.|道を渡るときは気をつけて。|길을 건널 때 조심하세요.|过马路小心。|過馬路小心。|Hati-hati saat menyeberang jalan.|ระวังตอนข้ามถนน|Sokağı geçerken dikkat et.|Осторожно, переходя улицу.|احذر عند عبور الشارع.|सड़क पार करते समय सावधान रहना।
+w-girar|g|abbiegen, drehen|girare|曲がる|돌다, 방향을 틀다|转弯|轉彎|berbelok|เลี้ยว|dönmek (sapmak)|поворачивать|ينعطف|मुड़ना
+w-girar|e|Man muss an der Ecke abbiegen.|Bisogna girare all'angolo.|角を曲がらなければなりません。|모퉁이에서 돌아야 해요.|得在拐角处转弯。|得在拐角處轉彎。|Harus belok di sudut jalan.|ต้องเลี้ยวตรงหัวมุม|Köşeden dönmek lazım.|Нужно повернуть на углу.|يجب الانعطاف عند الزاوية.|कोने पर मुड़ना है।
+w-descansar|g|sich ausruhen|riposare|休む|쉬다|休息|休息|beristirahat|พักผ่อน|dinlenmek|отдыхать|يستريح|आराम करना
+w-descansar|e|Ich muss mich kurz ausruhen.|Ho bisogno di riposare un po'.|少し休まないといけません。|잠깐 쉬어야겠어요.|我需要休息一会儿。|我需要休息一會兒。|Aku perlu beristirahat sebentar.|ฉันต้องพักสักหน่อย|Biraz dinlenmem lazım.|Мне нужно немного отдохнуть.|أحتاج إلى أن أستريح قليلًا.|मुझे थोड़ी देर आराम करना है।
+w-bonito|g|hübsch, schön|carino, bello|きれいな、かわいい|예쁜|漂亮的|漂亮的|cantik, indah|สวย|güzel, hoş|красивый, милый|جميل|सुंदर
+w-bonito|e|Es ist ein sehr hübsches Dorf.|È un paese molto carino.|とてもきれいな村です。|아주 예쁜 마을이에요.|这是个很漂亮的小镇。|這是個很漂亮的小鎮。|Desa itu cantik sekali.|เป็นหมู่บ้านที่สวยมาก|Çok güzel bir kasaba.|Это очень красивый посёлок.|إنها قرية جميلة جدًا.|यह बहुत सुंदर क़स्बा है।
+w-feo|g|hässlich|brutto|醜い|못생긴, 보기 싫은|丑的|醜的|jelek|น่าเกลียด|çirkin|некрасивый, уродливый|قبيح|बदसूरत
+w-feo|e|Das neue Gebäude ist hässlich.|Il nuovo edificio è brutto.|新しい建物は醜いです。|새 건물은 보기 싫어요.|新楼很丑。|新樓很醜。|Gedung barunya jelek.|ตึกใหม่น่าเกลียด|Yeni bina çirkin.|Новое здание некрасивое.|المبنى الجديد قبيح.|नई इमारत बदसूरत है।
+w-antiguo|g|alt, antik|antico|古い、古代の|오래된, 고대의|古老的|古老的|kuno, tua|เก่าแก่, โบราณ|eski, antik|старинный, древний|قديم|पुराना, प्राचीन
+w-antiguo|e|Die Brücke ist sehr alt.|Il ponte è molto antico.|橋はとても古いです。|다리가 아주 오래됐어요.|这座桥很古老。|這座橋很古老。|Jembatannya sangat tua.|สะพานเก่าแก่มาก|Köprü çok eski.|Мост очень старый.|الجسر قديم جدًا.|पुल बहुत पुराना है।
+w-moderno|g|modern|moderno|現代的な|현대적인|现代的|現代的|modern|ทันสมัย|modern|современный|حديث|आधुनिक
+w-moderno|e|Moderne Kunst gefällt mir besser.|Preferisco l'arte moderna.|私は現代美術のほうが好きです。|저는 현대 미술이 더 좋아요.|我更喜欢现代艺术。|我更喜歡現代藝術。|Aku lebih suka seni modern.|ฉันชอบศิลปะสมัยใหม่มากกว่า|Modern sanatı tercih ederim.|Я предпочитаю современное искусство.|أفضل الفن الحديث.|मुझे आधुनिक कला ज़्यादा पसंद है।
+w-tranquilo|g|ruhig|tranquillo|静かな、穏やかな|조용한, 평온한|安静的，平静的|安靜的，平靜的|tenang|เงียบสงบ|sakin|тихий, спокойный|هادئ|शांत
+w-tranquilo|e|Ich suche einen ruhigen Ort.|Cerco un posto tranquillo.|静かな場所を探しています。|조용한 곳을 찾고 있어요.|我在找一个安静的地方。|我在找一個安靜的地方。|Aku mencari tempat yang tenang.|ฉันกำลังหาที่เงียบๆ|Sakin bir yer arıyorum.|Я ищу тихое место.|أبحث عن مكان هادئ.|मैं एक शांत जगह ढूँढ रहा हूँ।
+w-ruidoso|g|laut|rumoroso|騒がしい|시끄러운|吵闹的|吵鬧的|bising|เสียงดัง, หนวกหู|gürültülü|шумный|صاخب|शोरगुल वाला
+w-ruidoso|e|Diese Bar ist sehr laut.|Questo bar è molto rumoroso.|このバーはとても騒がしいです。|이 바는 아주 시끄러워요.|这家酒吧很吵。|這家酒吧很吵。|Bar ini bising sekali.|บาร์นี้เสียงดังมาก|Bu bar çok gürültülü.|Этот бар очень шумный.|هذا المقهى صاخب جدًا.|इस बार में बहुत शोर है।
+w-limpio|g|sauber|pulito|清潔な|깨끗한|干净的|乾淨的|bersih|สะอาด|temiz|чистый|نظيف|साफ़
+w-limpio|e|Das Bad ist sauber.|Il bagno è pulito.|お風呂場は清潔です。|욕실이 깨끗해요.|卫生间很干净。|衛生間很乾淨。|Kamar mandinya bersih.|ห้องน้ำสะอาด|Banyo temiz.|Ванная чистая.|الحمام نظيف.|बाथरूम साफ़ है।
+w-sucio|g|schmutzig|sporco|汚い|더러운|脏的|髒的|kotor|สกปรก|kirli|грязный|متسخ|गंदा
+w-sucio|e|Der Boden ist schmutzig.|Il pavimento è sporco.|床が汚いです。|바닥이 더러워요.|地板很脏。|地板很髒。|Lantainya kotor.|พื้นสกปรก|Yer kirli.|Пол грязный.|الأرضية متسخة.|फ़र्श गंदा है।
+w-lleno|g|voll|pieno|いっぱいの|가득 찬|满的|滿的|penuh|เต็ม|dolu|полный|ممتلئ|भरा हुआ
+w-lleno|e|Der Bus ist voll.|L'autobus è pieno.|バスは満員です。|버스가 꽉 찼어요.|公交车满了。|公交車滿了。|Busnya penuh.|รถเมล์เต็ม|Otobüs dolu.|Автобус полный.|الحافلة ممتلئة.|बस भरी हुई है।
+w-vacio|g|leer|vuoto|空の|빈, 텅 빈|空的|空的|kosong|ว่างเปล่า|boş|пустой|فارغ|ख़ाली
+w-vacio|e|Das Restaurant ist leer.|Il ristorante è vuoto.|レストランはがらがらです。|식당이 텅 비었어요.|餐馆空无一人。|餐館空無一人。|Restorannya kosong.|ร้านอาหารไม่มีคนเลย|Restoran boş.|Ресторан пустой.|المطعم فارغ.|रेस्तराँ ख़ाली है।
+w-abierto|g|geöffnet, offen|aperto|開いている|열린|开着的|開著的|buka, terbuka|เปิดอยู่|açık|открытый|مفتوح|खुला
+w-abierto|e|Ist das Museum geöffnet?|Il museo è aperto?|美術館は開いていますか？|박물관 열었어요?|博物馆开门了吗？|博物館開門了嗎？|Museumnya buka?|พิพิธภัณฑ์เปิดไหม|Müze açık mı?|Музей открыт?|هل المتحف مفتوح؟|क्या संग्रहालय खुला है?
+w-cerrado|g|geschlossen|chiuso|閉まっている|닫힌|关着的|關著的|tutup, tertutup|ปิดอยู่|kapalı|закрытый|مغلق|बंद
+w-cerrado|e|Das Geschäft ist geschlossen.|Il negozio è chiuso.|店は閉まっています。|가게가 닫혔어요.|商店关门了。|商店關門了。|Tokonya tutup.|ร้านปิด|Dükkân kapalı.|Магазин закрыт.|المتجر مغلق.|दुकान बंद है।
+w-libre|g|frei|libero|空いている、自由な|비어 있는, 자유로운|空闲的，自由的|空閒的，自由的|kosong, bebas|ว่าง, อิสระ|boş, serbest|свободный|شاغر، حر|ख़ाली, उपलब्ध
+w-libre|e|Ist ein Zimmer frei?|C'è una camera libera?|空いている部屋はありますか？|빈방 있어요?|有空房间吗？|有空房間嗎？|Ada kamar kosong?|มีห้องว่างไหม|Boş oda var mı?|Есть свободный номер?|هل توجد غرفة شاغرة؟|क्या कोई कमरा ख़ाली है?
+w-ocupado|g|besetzt, beschäftigt|occupato|ふさがっている、忙しい|사용 중인, 바쁜|有人的，忙的|有人的，忙的|terisi, sibuk|ไม่ว่าง|dolu, meşgul|занятый|مشغول|भरा हुआ, व्यस्त
+w-ocupado|e|Der Platz ist besetzt.|Il posto è occupato.|その席はふさがっています。|자리에 사람이 있어요.|座位有人了。|座位有人了。|Kursinya sudah terisi.|ที่นั่งมีคนแล้ว|Koltuk dolu.|Место занято.|المقعد مشغول.|सीट भरी हुई है।
+w-rapido|g|schnell|veloce|速い|빠른|快的|快的|cepat|เร็ว|hızlı|быстрый|سريع|तेज़
+w-rapido|e|Der Zug ist schneller.|Il treno è più veloce.|電車のほうが速いです。|기차가 더 빨라요.|火车更快。|火車更快。|Kereta lebih cepat.|รถไฟเร็วกว่า|Tren daha hızlı.|Поезд быстрее.|القطار أسرع.|ट्रेन ज़्यादा तेज़ है।
+w-lento|g|langsam|lento|遅い|느린|慢的|慢的|lambat|ช้า|yavaş|медленный|بطيء|धीमा
+w-lento|e|Das Internet ist sehr langsam.|Internet è molto lento.|インターネットがとても遅いです。|인터넷이 아주 느려요.|网络很慢。|網路很慢。|Internetnya lambat sekali.|อินเทอร์เน็ตช้ามาก|İnternet çok yavaş.|Интернет очень медленный.|الإنترنت بطيء جدًا.|इंटरनेट बहुत धीमा है।
+w-largo|g|lang|lungo|長い|긴|长的|長的|panjang|ยาว|uzun|длинный, долгий|طويل|लंबा
+w-largo|e|Es war eine lange Reise.|È stato un viaggio lungo.|長い旅でした。|긴 여행이었어요.|那是一段漫长的旅程。|那是一段漫長的旅程。|Itu perjalanan yang panjang.|เป็นการเดินทางที่ยาวนาน|Uzun bir yolculuktu.|Это была долгая поездка.|كانت رحلة طويلة.|वह एक लंबी यात्रा थी।
+w-largo|n|largo heißt „lang“, nicht „groß“ oder „breit“.|Falso amico: largo vuol dire “lungo”, non “largo”.|largoは「長い」で、「大きい」ではありません。|largo는 “긴”이라는 뜻이고 “큰”이 아니에요.|largo 意为“长”，不是“大”。|largo 意為“長”，不是“大”。|largo berarti “panjang”, bukan “besar”.|largo แปลว่า “ยาว” ไม่ใช่ “ใหญ่”|largo “uzun” demektir, “büyük” değil.|largo — «длинный», а не «большой».|تعني largo «طويل» لا «كبير».|largo यानी “लंबा”, “बड़ा” नहीं।
+w-corto|g|kurz|corto|短い|짧은|短的|短的|pendek|สั้น|kısa|короткий|قصير|छोटा (लंबाई में)
+w-corto|e|Der Flug ist sehr kurz.|Il volo è molto corto.|フライトはとても短いです。|비행이 아주 짧아요.|航程很短。|航程很短。|Penerbangannya singkat sekali.|เที่ยวบินสั้นมาก|Uçuş çok kısa.|Перелёт очень короткий.|الرحلة الجوية قصيرة جدًا.|उड़ान बहुत छोटी है।
+w-peligroso|g|gefährlich|pericoloso|危険な|위험한|危险的|危險的|berbahaya|อันตราย|tehlikeli|опасный|خطير|ख़तरनाक
+w-peligroso|e|Hier zu baden ist gefährlich.|È pericoloso nuotare qui.|ここで泳ぐのは危険です。|여기서 수영하면 위험해요.|在这里游泳很危险。|在這裡游泳很危險。|Berbahaya berenang di sini.|ว่ายน้ำที่นี่อันตราย|Burada yüzmek tehlikeli.|Здесь опасно купаться.|السباحة هنا خطيرة.|यहाँ तैरना ख़तरनाक है।
+w-seguro|g|sicher|sicuro|安全な；確かな|안전한; 확실한|安全的；确定的|安全的；確定的|aman; yakin|ปลอดภัย; แน่ใจ|güvenli; emin|безопасный; уверенный|آمن؛ متأكد|सुरक्षित; पक्का
+w-seguro|e|Das Viertel ist nachts sicher.|Il quartiere è sicuro di notte.|この地区は夜も安全です。|이 동네는 밤에도 안전해요.|这个街区夜里很安全。|這個街區夜裡很安全。|Lingkungan ini aman pada malam hari.|ย่านนี้ปลอดภัยตอนกลางคืน|Mahalle geceleri güvenli.|Ночью в районе безопасно.|الحي آمن ليلًا.|मोहल्ला रात में सुरक्षित है।
