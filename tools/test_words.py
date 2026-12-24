@@ -47,7 +47,7 @@ PLAN = words.plan()
 D = {**PLAN, 'items': [x for t in PLAN['topics'] for x in words.topic_items(t['id'])]}
 ITEMS = D['items']
 by = {x['id']: x for x in ITEMS}
-TOTAL, LAST = 5200, 260
+TOTAL, LAST = 6000, 300
 
 print('Kho từ')
 check(subprocess.run([sys.executable, str(APP / 'tools' / 'gen_vocab.py'), '--check']).returncode == 0, 'vocab.json khớp bản nguồn')
@@ -99,7 +99,7 @@ except ValueError:
 check(refused, 'số nhiều ghi sai vẫn bị chặn')
 check(by['w-trabajador']['adj']['f'] == 'trabajadora' and by['w-innovador']['adj']['f'] == 'innovadora' and 'f' not in by['w-mayor']['adj'], 'tính từ đuôi -dor có dạng giống cái, mayor thì không')
 check('stress' not in by['w-software'] and 'stress' not in by['w-influencer'] and not [i for i, x in by.items() if 'adj' in x and isinstance(x['es'], dict)], 'từ gốc Anh đọc khác quy tắc thì không hiện trọng âm; tính từ không trộn hai vùng')
-raw = json.dumps(D, ensure_ascii=False)
+raw = json.dumps({k: v for k, v in D.items() if k != 'count'}, ensure_ascii=False)
 check(not re.search(r'"ipa|zipf|"frequency"\s*:|CEFR-J|IELTS|6\.?000', raw, re.I) and D['reviewed'] is False and D['topics'][0]['rights'] and D['topics'][0]['source'], 'không gắn IPA, tần suất hay nhãn chính thức; có nguồn, quyền và trạng thái chưa duyệt')
 text = unicodedata.normalize('NFC', raw)
 check(text == raw, 'chữ có dấu ở dạng chuẩn')
@@ -108,7 +108,7 @@ print('Lô và danh mục 30 chủ đề')
 book, report = gen_vocab.catalog(), vocab_batches.survey()
 check(len(book['topics']) == len({t['id'] for t in book['topics']}) == 30 and report['target'] == 6000 == 300 * D['perDay'], '30 chủ đề × 200 mục = 300 ngày × 20 mục')
 check(not report['problems'] and sum(b['active'] for b in report['batches']) == report['active'] == TOTAL, 'báo cáo lô: không trùng, không thiếu dịch, đủ nguồn và quyền', report['problems'][:5])
-check(all(b['read'] == b['active'] == b['unreviewed'] == 20 for b in report['batches']) and report['next']['topic'] == 'educacion-avanzada' and report['next']['batch'] == 1, 'mỗi lô 20 mục, ghi đúng số chưa duyệt và lô kế', report['next'])
+check(all(b['read'] == b['active'] == b['unreviewed'] == 20 for b in report['batches']) and report['next'] is None and report['active'] == report['target'], 'mỗi lô 20 mục, ghi đúng số chưa duyệt; đủ danh mục thì không còn lô kế', report['next'])
 check(len({b['id'] for t in D['topics'] for b in t['branches']}) == len(report['batches']), 'mã nhánh không trùng giữa các chủ đề')
 broken = TMP / 'broken.txt'
 good = 'el puerto | noun | harbor | cảng | port | porto | Lugar para barcos. | El *puerto* es grande. | The harbor is big. | Cảng rất lớn. | Le port est grand. | O porto é grande. |'
@@ -122,7 +122,7 @@ first = json.loads(json.dumps(D))
 first['days'][0][0], first['days'][0][1] = first['days'][0][1], first['days'][0][0]
 check(len(gen_vocab.moved(first, D)) == 2 and gen_vocab.moved({'days': D['days'][:10]}, D) == [] and len(gen_vocab.moved(D, {'days': D['days'][:10]})) == TOTAL - 200, 'thêm vào cuối thì được; đổi ngày, đổi ID hay bớt mục đã phát hành thì bị chặn')
 opening = [i for day in D['days'][:10] for i in day]
-check(opening[:3] == ['w-hola', 'w-buenos-dias', 'w-buenas-tardes'] and opening[-1] == 'w-saber' and [D['days'][n][0] for n in (10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250)] == ['w-tren', 'w-fresa', 'w-techo', 'w-cara', 'w-abogado', 'w-escuela', 'w-prenda', 'w-pasatiempo', 'w-dispositivo', 'w-sentimiento', 'w-pariente', 'w-euro', 'w-apartamento', 'w-basquetbol', 'w-vaca', 'w-contaminacion', 'w-noticia', 'w-oferta-de-trabajo', 'w-celebracion', 'w-argumento', 'w-sede', 'w-investigador', 'w-sociedad', 'w-obra-maestra', 'w-constitucion'], '200 mục đầu giữ nguyên ID và ngày, chủ đề mới nối tiếp từ ngày 11, 21, 31, 41, 51, 61, 71, 81, 91, 101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 201, 211, 221, 231, 241 và 251')
+check(opening[:3] == ['w-hola', 'w-buenos-dias', 'w-buenas-tardes'] and opening[-1] == 'w-saber' and [D['days'][n][0] for n in (10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290)] == ['w-tren', 'w-fresa', 'w-techo', 'w-cara', 'w-abogado', 'w-escuela', 'w-prenda', 'w-pasatiempo', 'w-dispositivo', 'w-sentimiento', 'w-pariente', 'w-euro', 'w-apartamento', 'w-basquetbol', 'w-vaca', 'w-contaminacion', 'w-noticia', 'w-oferta-de-trabajo', 'w-celebracion', 'w-argumento', 'w-sede', 'w-investigador', 'w-sociedad', 'w-obra-maestra', 'w-constitucion', 'w-catedra', 'w-ser-pan-comido', 'w-ironico', 'w-acontecer'], '200 mục đầu giữ nguyên ID và ngày, chủ đề mới nối tiếp từ ngày 11, 21, 31, 41, 51, 61, 71, 81, 91, 101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 201, 211, 221, 231, 241, 251, 261, 271, 281 và 291')
 check(by['w-freir']['verb'] == {'end': '-ir', 'present': ['frío', 'fríes', 'fríe', 'freímos', 'freís', 'fríen']} and by['w-freir']['stress'] == {'s': ['fre', 'ír'], 'i': 1}, 'động từ đuôi -ír: freír')
 packs = wa.catalog()
 check(all([p['ids'] for p in packs[loc]] == D['days'] and len({p['key'] for p in packs[loc]}) == LAST for loc in packs), 'mỗi ngày ở mỗi vùng có đúng một mã gói âm thanh khớp danh sách mục')
@@ -155,12 +155,12 @@ check(s['started'] == TOTAL and s['finished'] and s['new'] == [] and s['plan_day
 s = words.session(V, now + 86400)
 check(s['finished'] and s['new'] == [] and s['quota'] == 0 and len(s['due']) > 0 and s['days'] == LAST, 'học hết kho: không có mục mới, không lỗi, còn lịch ôn')
 refused = []
-for day in (LAST + 1, 300, 301, 0):
+for day in (LAST + 1, LAST + 50, 0):
     try:
         words.day_items(day)
     except ValueError:
         refused.append(day)
-check(refused == [LAST + 1, 300, 301, 0], 'hỏi ngày chưa có dữ liệu, kể cả ngày 300: từ chối rõ ràng, không trả nhầm ngày', refused)
+check(refused == [LAST + 1, LAST + 50, 0], 'hỏi ngày ngoài kho: từ chối rõ ràng, không trả nhầm ngày', refused)
 check(words.streak(V, now) == spent and words.streak(V, now + 2 * 86400) == 0, 'chuỗi ngày học')
 check(words.quota(20, 61, 0, None)[0] == 0 and words.quota(20, 41, 0, None)[0] == 10 and words.quota(20, 0, 0, 0.6)[0] == 10 and words.quota(20, 5, 0, 0.9) == (20, ''), 'nhiều từ đến hạn hoặc hay quên thì giảm từ mới')
 N = 910003

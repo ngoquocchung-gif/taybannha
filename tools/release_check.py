@@ -29,11 +29,11 @@ def listing():
     return out
 
 
-def problems(texts):
-    bad = []
+def problems(texts, words=None):
+    bad, real = [], str(words if words is not None else facts()['words'])
     for lang, text in texts.items():
         bad += [f'{lang}/{k}: {len(text[k])} ký tự, tối đa {n}' for k, n in LIMITS.items() if not 0 < len(text[k]) <= n]
-        bad += [f'{lang}/{k}: lời hứa không kiểm chứng được "{m.group(0)}"' for k in LIMITS if (m := CLAIMS.search(text[k]))]
+        bad += [f'{lang}/{k}: lời hứa không kiểm chứng được "{m.group(0)}"' for k in LIMITS if (m := next((x for x in CLAIMS.finditer(text[k]) if re.sub(r'[.,]', '', x.group(0)) != real), None))]
     return bad
 
 

@@ -156,9 +156,25 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 
 - Thêm chủ đề Pháp luật và chính trị: 200 mục B2, năm ngôn ngữ. Tổng 5200 mục trong 260 ngày; ID và ngày của 5000 mục cũ giữ nguyên.
 
+## 24/12/2026 · Từ vựng học thuật (S23)
+
+- Thêm chủ đề Học thuật: 200 mục C1, năm ngôn ngữ. Tổng 5400 mục trong 270 ngày; ID và ngày của 5200 mục cũ giữ nguyên.
+
+## 24/12/2026 · Từ vựng thành ngữ thường gặp (S23)
+
+- Thêm chủ đề Thành ngữ thường gặp: 200 mục C1, năm ngôn ngữ. Tổng 5600 mục trong 280 ngày; ID và ngày của 5400 mục cũ giữ nguyên.
+
+## 24/12/2026 · Từ vựng sắc thái và giọng điệu (S23)
+
+- Thêm chủ đề Sắc thái và giọng điệu: 200 mục C1, năm ngôn ngữ. Tổng 5800 mục trong 290 ngày; ID và ngày của 5600 mục cũ giữ nguyên.
+
+## 24/12/2026 · Từ vựng diễn đạt chính xác (S23)
+
+- Thêm chủ đề Diễn đạt chính xác: 200 mục C2, năm ngôn ngữ. Tổng 6000 mục trong 300 ngày; ID và ngày của 5800 mục cũ giữ nguyên.
+
 ## Chưa xác minh
 
-- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 5200 mục từ vựng chưa có giáo viên duyệt.
+- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 6000 mục từ vựng chưa có giáo viên duyệt.
 
 - Cài và mở APK, cài cạnh Engmio. GitHub đã build, kiểm APK và đưa bản debug 0.1.15 (21 MB) lên Releases ngày 23/12/2026; chưa có kết quả thử trên máy thật.
 - Tên Vozneli chưa tra cứu xong nhãn hiệu; quyền dùng ảnh Lily, Leo chưa được chủ dự án xác nhận.

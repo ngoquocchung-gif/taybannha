@@ -32,6 +32,8 @@ check(all(re.search(rf'\b{known["words"]}\b', t['full']) and '{' not in t['full'
 check(all(str(known['minutes']) in t['full'] and 'API key' in t['full'] and ('18' in t['full']) for t in texts.values()), 'nói rõ 4 phút mỗi cuộc gọi, cần API key, tuổi 18')
 check(not any(re.search(r'A1.{0,6}C2|C1|C2', t['full']) for t in texts.values()), 'không quảng cáo lộ trình A1–C2 khi chưa được duyệt')
 check(bool(release_check.problems({'en': {'title': 'V' * 31, 'short': 'The best app', 'full': 'x'}})) and len(release_check.problems({'en': {'title': 'V' * 31, 'short': 'The best app', 'full': 'x'}})) == 2, 'kiểm tra bắt được tiêu đề dài và lời hứa quá mức')
+claim = {'en': {'title': 'V', 'short': 's', 'full': '6,000 words'}}
+check(not release_check.problems(claim, 6000) and len(release_check.problems(claim, 5800)) == 1, 'chỉ được ghi 6.000 từ khi kho có đúng 6.000 mục')
 
 print('Chính sách quyền riêng tư khớp với app')
 kinds = {'form': build.render_privacy('A', 'a@b.c', reports=True), 'none': build.render_privacy('A', 'a@b.c')}
