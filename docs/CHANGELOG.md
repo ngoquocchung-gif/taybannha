@@ -144,9 +144,21 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 
 - Thêm chủ đề Khoa học: 200 mục B2, năm ngôn ngữ. Tổng 4600 mục trong 230 ngày; ID và ngày của 4400 mục cũ giữ nguyên.
 
+## 24/12/2026 · Từ vựng xã hội (S23)
+
+- Thêm chủ đề Xã hội: 200 mục B2, năm ngôn ngữ. Tổng 4800 mục trong 240 ngày; ID và ngày của 4600 mục cũ giữ nguyên.
+
+## 24/12/2026 · Từ vựng nghệ thuật và văn học (S23)
+
+- Thêm chủ đề Nghệ thuật và văn học: 200 mục B2, năm ngôn ngữ. Tổng 5000 mục trong 250 ngày; ID và ngày của 4800 mục cũ giữ nguyên.
+
+## 24/12/2026 · Từ vựng pháp luật và chính trị (S23)
+
+- Thêm chủ đề Pháp luật và chính trị: 200 mục B2, năm ngôn ngữ. Tổng 5200 mục trong 260 ngày; ID và ngày của 5000 mục cũ giữ nguyên.
+
 ## Chưa xác minh
 
-- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 4600 mục từ vựng chưa có giáo viên duyệt.
+- Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 5200 mục từ vựng chưa có giáo viên duyệt.
 
 - Cài và mở APK, cài cạnh Engmio. GitHub đã build, kiểm APK và đưa bản debug 0.1.15 (21 MB) lên Releases ngày 23/12/2026; chưa có kết quả thử trên máy thật.
 - Tên Vozneli chưa tra cứu xong nhãn hiệu; quyền dùng ảnh Lily, Leo chưa được chủ dự án xác nhận.
