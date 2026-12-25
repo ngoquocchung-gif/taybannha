@@ -189,7 +189,7 @@ console.log('\nĐối soát và chuyển đổi dữ liệu');
 }
 check(fs.readFileSync(path.join(W, 'src', 'locales.js'), 'utf8') === render(JSON.parse(fs.readFileSync(path.join(ROOT, 'bot', 'i18n', 'registry.json'), 'utf8'))), 'locales.js khớp registry');
 const all = ['src/worker.js', 'src/db.js', 'src/util.js', 'src/config.js', 'src/reconcile.js', 'wrangler.toml', 'package.json'].map((f) => fs.readFileSync(path.join(W, f), 'utf8')).join('\n');
-check(!/'en-US'|'us'|'uk'|IELTS/i.test(all) && /CHUA_TAO/.test(all), 'tên dịch vụ, D1 và R2 tách khỏi app cũ, chưa gắn tài khoản thật');
+check(!/'en-US'|'us'|'uk'|IELTS/i.test(all) && /database_id = "15c160bb-5d26-4a3c-b84b-b1167c50f645"/.test(all), 'tên dịch vụ, D1 và R2 tách khỏi app cũ, D1 đúng của Vozneli');
 
 console.log('\nPhía app');
 function client(url, e, prefs = {}) {

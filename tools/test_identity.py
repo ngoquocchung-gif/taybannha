@@ -63,7 +63,7 @@ for p in APP.rglob('*'):
 check(not hits, 'mã nguồn không còn mã ứng dụng, mã quảng cáo hay tên app cũ', hits[:10])
 for w in ('community-library-worker',):
     toml = read(f'tools/{w}/wrangler.toml')
-    check('vozneli' in toml and not re.search(r'database_id\s*=\s*"[0-9a-f]{8}-', toml), f'{w}: không trỏ tới máy chủ của app cũ')
+    check('vozneli' in toml and set(re.findall(r'database_id\s*=\s*"([0-9a-f]{8}-[^"]*)"', toml)) <= {'15c160bb-5d26-4a3c-b84b-b1167c50f645'}, f'{w}: không trỏ tới máy chủ của app cũ')
 secret = re.compile(r'AIza[0-9A-Za-z_\-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY|gsk_[A-Za-z0-9]{20}|goog_[A-Za-z0-9]{20}')
 leaks = [p.relative_to(APP).as_posix() for p in APP.rglob('*') if p.is_file() and not SKIP & set(p.relative_to(APP).parts) and p.stat().st_size < 3_000_000 and 'test' not in p.name and secret.search(p.read_text(encoding='utf-8', errors='replace'))]
 check(not leaks, 'không có khóa bí mật trong mã nguồn', leaks)

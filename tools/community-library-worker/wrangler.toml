@@ -1,7 +1,7 @@
 name = "vozneli-community-library-dev"
 main = "src/worker.js"
 compatibility_date = "2026-11-01"
-workers_dev = false
+workers_dev = true
 
 [vars]
 BUCKET_NAME = "vozneli-community-library-dev"
@@ -15,7 +15,7 @@ bucket_name = "vozneli-community-library-dev"
 [[d1_databases]]
 binding = "DB"
 database_name = "vozneli-community-library-dev"
-database_id = "CHUA_TAO"
+database_id = "15c160bb-5d26-4a3c-b84b-b1167c50f645"
 migrations_dir = "migrations"
 
 [triggers]
