@@ -9,7 +9,7 @@ import build
 import release_check
 
 APP = Path(__file__).resolve().parent.parent
-RELEASED = ('en', 'vi', 'es', 'fr', 'pt-BR')
+RELEASED = json.loads((APP / 'bot/i18n/registry.json').read_text(encoding='utf-8'))['uiReleased']
 passed = failed = 0
 
 
@@ -44,7 +44,7 @@ for lang in RELEASED:
     google = c['priv.d_backup'] + c['priv.keep']
     check('Google' in c['priv.d_backup'] and 'API' in c['priv.d_backup'] and 'Block Store' in google and c['priv.keep'].count('<li>') == 4 and 'API' in c['priv.keep'], f'{lang}: nói rõ API key nằm trong bản sao lưu Google và cách xóa')
     check('Google' in c['vz.ip.history_sub'] and 'Google' in c['priv.keep'].split('</li>')[1], f'{lang}: lịch sử phiên dịch có trong bản sao lưu Google')
-    check(re.search(r'\b20\b', c['priv.gemini_data']) and 'vz.report_local' in c, f'{lang}: có audio từ vựng, lời giải thích kế hoạch; báo cáo chưa gửi được thì nói thật')
+    check(re.search(r'(?<!\d)20(?!\d)', c['priv.gemini_data']) and 'vz.report_local' in c, f'{lang}: có audio từ vựng, lời giải thích kế hoạch; báo cáo chưa gửi được thì nói thật')
 used = '\n'.join(p.read_text(encoding='utf-8') for p in [*(APP / 'src').glob('*.js'), *(APP / 'bot/webapp').glob('*.js')])
 hosts = {h for h in re.findall(r'(?:https|wss)://([a-z0-9.-]+\.[a-z]{2,})', used)} - {'aistudio.google.com', 'play.google.com', 'www.revenuecat.com'}
 check(hosts <= {'generativelanguage.googleapis.com', 'docs.google.com', 'api.cloudflare.com', 'ai.google.dev', 'policies.google.com'}, 'mọi máy chủ app gọi tới đều có trong chính sách', sorted(hosts))

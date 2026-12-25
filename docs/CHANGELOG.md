@@ -186,6 +186,11 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 - Dịch đủ giao diện, trợ giảng và nội dung bài học sang Đức, Ý, Nhật, Hàn, Trung giản thể, Trung phồn thể, Indonesia, Thái, Thổ Nhĩ Kỳ, Nga, Ả Rập, Hindi; bỏ chuỗi còn sót của app dạy tiếng Anh. Từ vựng mới dịch chủ đề Đời sống hằng ngày (200 trên 6.000 mục), nên cả 12 ngôn ngữ vẫn chưa mở.
 - Bản dịch từ vựng nằm ở tệp riêng cho từng ngôn ngữ và chỉ nạp khi dùng. Tạo câu hỏi từ vựng nhanh hơn.
 
+## 25/12/2026 · Mở 12 ngôn ngữ mới
+
+- Dịch đủ 6.000 mục từ vựng (nghĩa, câu ví dụ, ghi chú) sang Đức, Ý, Nhật, Hàn, Trung giản thể, Trung phồn thể, Indonesia, Thái, Thổ Nhĩ Kỳ, Nga, Ả Rập, Hindi. Giao diện và lời giải thích nay mở 17 ngôn ngữ; tiếng Ả Rập hiển thị từ phải sang trái.
+- Chính sách quyền riêng tư bản Ả Rập ghi rõ 20 từ của ngày đã chọn.
+
 ## Chưa xác minh
 
 - Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha và 12 ngôn ngữ mới chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 6000 mục từ vựng chưa có giáo viên duyệt.

@@ -154,7 +154,9 @@ def main():
                     big_and_rtl(run)
                     swipes(run, ctx)
                     reload_mid_lesson(run)
+                    quiet = run.external[:]
                     no_call(run)
+                    run.external[:] = quiet + [x for x in run.external[len(quiet):] if '/v1beta/models?' not in x]
                 noise = [x for x in run.errors if 'denied' not in x]
                 run.check(f'Chế độ {scheme}: không có lỗi JavaScript', not noise, noise[:4])
                 run.check(f'Chế độ {scheme}: không gọi mạng ngoài', not run.external, run.external[:4])

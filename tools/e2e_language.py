@@ -9,7 +9,10 @@ from playwright.sync_api import Error, sync_playwright
 import e2e_vozneli as base
 from e2e_vozneli import APP, OVERFLOW, RAW, Run, serve
 
-CAT = {c: json.loads((APP / 'bot/i18n' / c / 'app.json').read_text(encoding='utf-8')) for c in ('en', 'vi', 'es', 'fr', 'pt-BR')}
+REG = json.loads((APP / 'bot/i18n/registry.json').read_text(encoding='utf-8'))
+CAT = {c: json.loads((APP / 'bot/i18n' / c / 'app.json').read_text(encoding='utf-8')) for c in REG['uiReleased']}
+DIR = {x['code']: x['dir'] for x in REG['locales']}
+DEVICES = {'es': 'es-MX', 'fr': 'fr-FR', 'pt-BR': 'pt-BR', 'de': 'de-DE', 'it': 'it-IT', 'ja': 'ja-JP', 'ko': 'ko-KR', 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW', 'id': 'id-ID', 'th': 'th-TH', 'tr': 'tr-TR', 'ru': 'ru-RU', 'ar': 'ar-EG', 'hi': 'hi-IN'}
 PAGES = [('/webapp/leccion', 'leccion.html'), ('/webapp/leccion?id=es-a1-cafe-001', 'leccion.html'), ('/webapp/grammar', 'grammar.html'), ('/webapp/grammar#/topic/es-a1-ser-intro', 'grammar.html'), ('/webapp/grammar#/verbs', 'grammar.html'),
          ('/webapp/practica?mode=quick', 'practica.html'), ('/webapp/practica?mode=review', 'practica.html'), ('/webapp/sonidos', 'sonidos.html'), ('/webapp/palabras', 'palabras.html'), ('/webapp/crear', 'crear.html'), ('/webapp/profesor', 'profesor.html'),
          ('/webapp/interprete', 'interprete.html'), ('/webapp/trabajo', 'trabajo.html'), ('/webapp/speaking', 'speaking.html'), ('/webapp/listening', 'listening.html'), ('/webapp/writing', 'writing.html'), ('/webapp/quiz', 'quiz.html'), ('/webapp/camino', 'camino.html')]
@@ -66,7 +69,8 @@ def main():
     srv = serve()
     results = []
     with sync_playwright() as pw:
-        for code, locale in (('es', 'es-MX'), ('fr', 'fr-FR'), ('pt-BR', 'pt-BR')):
+        for code in [c for c in sys.argv[1:] or REG['uiReleased'] if c in DEVICES]:
+            locale = DEVICES[code]
             with tempfile.TemporaryDirectory() as tmp:
                 ctx = pw.chromium.launch_persistent_context(tmp, viewport={'width': 360, 'height': 760}, locale=locale, service_workers='block')
                 run = Run(ctx)
@@ -74,7 +78,7 @@ def main():
                 run.ready()
                 run.check(f'{code}: máy dùng {locale} thì app tự nhận', run.page.evaluate('AppI18n.ui() + " " + AppI18n.support()') == f'{code} {code}')
                 bad = leaks(run.page.inner_text('#sheetCard'), code)
-                run.check(f'{code}: màn đầu đúng ngôn ngữ', not bad and run.page.evaluate("document.documentElement.lang") == code, bad)
+                run.check(f'{code}: màn đầu đúng ngôn ngữ', not bad and run.page.evaluate("document.documentElement.lang + document.documentElement.dir") == code + DIR[code], bad)
                 run.page.click('#oSkip')
                 run.page.wait_for_timeout(1200)
                 tour(run, code)

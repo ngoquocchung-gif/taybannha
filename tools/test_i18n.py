@@ -52,7 +52,7 @@ dirs = {p.name for p in I18N.iterdir() if p.is_dir() and p.name != 'l1'}
 check(dirs <= set(codes), 'mọi thư mục catalog đều có trong registry (trừ l1/ – hồ sơ tiếng mẹ đẻ)', sorted(dirs - set(codes)))
 
 released, waiting = reg['uiReleased'], [c for c in full if c not in reg['uiReleased']]
-check(sorted(released) == sorted(reg['supportReleased']) == ['en', 'es', 'fr', 'pt-BR', 'vi'], 'giao diện và lời giải thích cùng mở en, es, fr, pt-BR, vi', (released, reg['supportReleased']))
+check(sorted(released) == sorted(reg['supportReleased']) == sorted(full), 'giao diện và lời giải thích cùng mở đúng 17 ngôn ngữ đã dịch đủ', (released, reg['supportReleased']))
 CHAT_ONLY = re.compile(r'^bot\.(app_runtime\.text|chat|common|home|language\.settings_text|listening\.cb_menu|review_coach\.prompt_text|roleplay|settings|speaking\.start_picture|writing\.task_text|teacher\.guide_)')
 check(json.loads((APP / 'bot' / 'product.json').read_text(encoding='utf-8'))['features']['chat'] is False, 'gia sư chat đang tắt nên chuỗi riêng của nó được phép lùi về English')
 print('Bản dịch đang mở (đủ khóa, giữ placeholder / thẻ HTML / nút [[...]] / **)')

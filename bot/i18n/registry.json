@@ -9,8 +9,8 @@
  },
  "modes": ["support", "balanced", "immersion"],
  "levels": ["A1", "A2", "B1", "B2", "C1", "C2"],
- "uiReleased": ["en", "vi", "es", "fr", "pt-BR"],
- "supportReleased": ["vi", "en", "es", "fr", "pt-BR"],
+ "uiReleased": ["en", "vi", "es", "fr", "pt-BR", "de", "it", "ja", "ko", "zh-Hans", "zh-Hant", "id", "th", "tr", "ru", "ar", "hi"],
+ "supportReleased": ["vi", "en", "es", "fr", "pt-BR", "de", "it", "ja", "ko", "zh-Hans", "zh-Hant", "id", "th", "tr", "ru", "ar", "hi"],
  "locales": [
   {
    "code": "vi",

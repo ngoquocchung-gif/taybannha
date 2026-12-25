@@ -55,7 +55,7 @@ console.log('Chọn tay, mở lại, đổi từng phần');
   check(last.changed.join() === 'ui' && last.ui === 'en' && last.support === 'es', 'sự kiện cho biết phần nào vừa đổi', JSON.stringify(last));
   const b = await boot({ languages: ['vi-VN'], store });
   check(state(b.I) === 'en,es,fr,es-ES', 'mở lại giữ đúng cả bốn lựa chọn', state(b.I));
-  await b.I.setLang('ja'); await b.I.setSupport('ja'); await b.I.setTargetLocale('es-AR');
+  await b.I.setLang('pl'); await b.I.setSupport('pl'); await b.I.setTargetLocale('es-AR');
   check(state(b.I) === 'en,es,fr,es-ES', 'ngôn ngữ hoặc vùng chưa mở bị bỏ qua', state(b.I));
   const c = await boot({ languages: ['vi-VN'] });
   await c.I.setLang('en', { follow: true });
@@ -72,7 +72,8 @@ console.log('Chọn tay, mở lại, đổi từng phần');
 console.log('Danh sách và bản dịch');
 {
   const { I } = await boot({ languages: ['vi-VN'] });
-  check(I.locales().map((l) => l.code).join() === 'en,vi,es,fr,pt-BR' && I.supportLocales().map((l) => l.code).join() === 'vi,en,es,fr,pt-BR' && I.target() === 'es', 'giao diện và giải thích mở en, es, fr, pt-BR, vi, đích luôn là tiếng Tây Ban Nha');
+  const full = read('bot/i18n/registry.json').locales.filter((l) => l.status === 'full').map((l) => l.code).sort().join();
+  check([I.locales(), I.supportLocales()].every((x) => x.map((l) => l.code).sort().join() === full) && I.target() === 'es', 'giao diện và giải thích mở đúng 17 ngôn ngữ đã dịch đủ, đích luôn là tiếng Tây Ban Nha');
   check(I.targetLocales().map((l) => l.code).join() === 'es-MX,es-ES' && I.targetLocales().every((l) => l.native), 'hai vùng Mexico và Tây Ban Nha có tên bản địa');
   check(I.t('app.lang.search') === VI['app.lang.search'] && I.t('vz.home.t_quick') === 'Luyện nhanh', 'chuỗi tiếng Việt');
   const miss = I.t('app.khong_co.khoa_nay');
