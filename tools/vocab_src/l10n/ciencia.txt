@@ -123,7 +123,7 @@ w-celula|g|Zelle|cellula|細胞|세포|细胞|細胞|sel|เซลล์|hücre|
 w-celula|e|Jede Zelle hat eine Aufgabe.|Ogni cellula ha una funzione.|どの細胞にも役割があります。|세포마다 기능이 있어요.|每个细胞都有自己的功能。|每個細胞都有自己的功能。|Setiap sel punya fungsi.|เซลล์แต่ละเซลล์มีหน้าที่|Her hücrenin bir görevi vardır.|У каждой клетки своя функция.|لكل خلية وظيفة.|हर कोशिका का एक काम होता है।
 w-gen|g|Gen|gene|遺伝子|유전자|基因|基因|gen|ยีน|gen|ген|جين|जीन
 w-gen|e|Dieses Gen bestimmt die Augenfarbe.|Quel gene decide il colore degli occhi.|その遺伝子が目の色を決めます。|그 유전자가 눈 색깔을 결정해요.|那个基因决定眼睛的颜色。|那個基因決定眼睛的顏色。|Gen itu menentukan warna mata.|ยีนนั้นกำหนดสีตา|O gen göz rengini belirler.|Этот ген определяет цвет глаз.|يحدّد ذلك الجين لون العينين.|वह जीन आँखों का रंग तय करता है।
-w-adn|g|DNA, DNS|DNA|DNA|DNA, 유전자 정보|DNA，脱氧核糖核酸|DNA，脫氧核糖核酸|DNA|ดีเอ็นเอ|DNA|ДНК|الحمض النووي|डीएनए
+w-adn|g|DNA, DNS|DNA|DNA、デオキシリボ核酸|DNA, 유전자 정보|DNA，脱氧核糖核酸|DNA，脫氧核糖核酸|DNA|ดีเอ็นเอ|DNA|ДНК|الحمض النووي|डीएनए
 w-adn|e|Die Polizei hat die DNA untersucht.|La polizia ha analizzato il DNA.|警察はDNAを分析しました。|경찰이 DNA를 분석했어요.|警方分析了DNA。|警方分析了DNA。|Polisi menganalisis DNA-nya.|ตำรวจวิเคราะห์ดีเอ็นเอ|Polis DNA'yı analiz etti.|Полиция исследовала ДНК.|حلّلت الشرطة الحمض النووي.|पुलिस ने डीएनए की जाँच की।
 w-bacteria|g|Bakterie|batterio|細菌、バクテリア|세균, 박테리아|细菌|細菌|bakteri|แบคทีเรีย|bakteri|бактерия|بكتيريا|जीवाणु
 w-bacteria|e|Joghurt enthält gute Bakterien.|Lo yogurt ha batteri buoni.|ヨーグルトには良い細菌がいます。|요구르트에는 좋은 세균이 있어요.|酸奶里有有益的细菌。|酸奶裡有有益的細菌。|Yoghurt mengandung bakteri baik.|โยเกิร์ตมีแบคทีเรียดี|Yoğurtta iyi bakteriler var.|В йогурте есть полезные бактерии.|في اللبن الزبادي بكتيريا نافعة.|दही में अच्छे जीवाणु होते हैं।
