@@ -79,7 +79,7 @@
 
 - Chỉ chia sẻ bài học (chữ, hình, giọng) và gói audio từ vựng. Mặc định riêng tư; chỉ gửi sau khi người học đồng ý (`vz_cl_share`) hoặc bấm Chia sẻ ở từng bài, rút lại được.
 - Một bản gốc tiếng Tây Ban Nha cho mỗi bài và vùng (`es_mx_…`, `es_es_…`, băm theo nội dung); lời giảng từng ngôn ngữ tách riêng. Giọng khóa theo băm lời thoại, vùng, giọng, phiên bản.
-- `bot/system/community_library.py` lọc thông tin riêng rồi đóng, mở gói; `src/community.js` là nơi duy nhất gọi mạng; máy chủ ở `tools/community-library-worker/`. Không có `COMMUNITY_LIBRARY_URL` thì app ẩn mọi lối vào.
+- `bot/system/community_library.py` lọc thông tin riêng rồi đóng, mở gói; `src/community.js` là nơi duy nhất gọi mạng; máy chủ ở `tools/community-library-worker/`. Máy chủ đang chạy, địa chỉ đặt ở `COMMUNITY_LIBRARY_URL` trong `.github/workflows/android.yml`; Cloudflare tự triển khai bằng `npm run release` khi thư mục máy chủ trên `main` đổi. Không có `COMMUNITY_LIBRARY_URL` thì app ẩn mọi lối vào.
 
 ### 0.4g Free, PRO, video thưởng
 

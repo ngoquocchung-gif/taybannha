@@ -1,6 +1,6 @@
 # Thư viện cộng đồng của Vozneli
 
-Máy chủ Cloudflare (Worker, D1, R2) cho người học chia sẻ bài học và audio từ vựng. App chạy đủ chức năng khi không có máy chủ này; lúc đó mọi lối vào Cộng đồng được ẩn. Hiện chưa triển khai.
+Máy chủ Cloudflare (Worker, D1, R2) cho người học chia sẻ bài học và audio từ vựng. App chạy đủ chức năng khi không có máy chủ này; lúc đó mọi lối vào Cộng đồng được ẩn. Đang chạy ở `https://vozneli-community-library-dev.kythuatso1.workers.dev`.
 
 ## Lưu gì
 
@@ -16,26 +16,15 @@ Không nhận: API key, tên người học, ghi âm, lịch sử cuộc gọi, 
 
 ## Triển khai
 
-Dùng tài nguyên riêng của Vozneli, không dùng chung với Engmio. Các lệnh sau tạo tài nguyên thật trên tài khoản Cloudflare của bạn.
+Tài khoản Cloudflare riêng của Vozneli, không dùng chung với Engmio. D1 và R2 cùng tên `vozneli-community-library-dev`. Cloudflare Workers Builds nối với nhánh `main` của repo này, chạy khi `tools/community-library-worker/*` thay đổi: thư mục gốc `/tools/community-library-worker`, lệnh triển khai `npm run release`, không có lệnh build.
 
-```bash
-cd tools/community-library-worker
-npx wrangler r2 bucket create vozneli-community-library-dev
-npx wrangler d1 create vozneli-community-library-dev
-```
+`npm run release` tạo bảng còn thiếu, đưa máy chủ lên, rồi `ensure_salt.mjs` tạo `INSTALL_SALT` ngẫu nhiên nếu chưa có. Đã có thì không bao giờ thay, vì đổi chuỗi này làm mất liên kết giữa máy và bài đã chia sẻ.
 
-Chép `database_id` vừa in ra vào `wrangler.toml`, đổi `workers_dev` thành `true`, rồi:
+`ADMIN_TOKEN` là tùy chọn. Chưa đặt thì mọi đường dẫn quản trị bị khóa. Khi cần duyệt báo cáo, chủ dự án tự đặt ở Settings → Runtime variables and secrets, loại Secret, ít nhất 24 ký tự.
 
-```bash
-npx wrangler d1 migrations apply vozneli-community-library-dev --remote
-npx wrangler secret put INSTALL_SALT
-npx wrangler secret put ADMIN_TOKEN
-npx wrangler deploy
-```
+`/health` phải có `db`, `bucket`, `salt` là `true`; `admin` là `true` khi đã đặt `ADMIN_TOKEN`.
 
-`INSTALL_SALT` là chuỗi ngẫu nhiên, đặt một lần và không đổi. `ADMIN_TOKEN` dài ít nhất 24 ký tự. Mở `/health` của địa chỉ vừa in ra: `db`, `bucket`, `salt`, `admin` phải là `true`.
-
-Khi build app, đặt biến môi trường `COMMUNITY_LIBRARY_URL` bằng địa chỉ đó. Địa chỉ phải là `https` và có chữ `vozneli`; địa chỉ khác bị bỏ qua để không gửi nhầm sang máy chủ của app khác.
+Khi build app, biến môi trường `COMMUNITY_LIBRARY_URL` là địa chỉ trên. Địa chỉ phải là `https` và có chữ `vozneli`; địa chỉ khác làm build dừng để không gửi nhầm sang máy chủ của app khác.
 
 ## Thử trên máy
 

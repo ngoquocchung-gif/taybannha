@@ -191,6 +191,10 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 - Dịch đủ 6.000 mục từ vựng (nghĩa, câu ví dụ, ghi chú) sang Đức, Ý, Nhật, Hàn, Trung giản thể, Trung phồn thể, Indonesia, Thái, Thổ Nhĩ Kỳ, Nga, Ả Rập, Hindi. Giao diện và lời giải thích nay mở 17 ngôn ngữ; tiếng Ả Rập hiển thị từ phải sang trái.
 - Chính sách quyền riêng tư bản Ả Rập ghi rõ 20 từ của ngày đã chọn.
 
+## 25/12/2026 · Máy chủ thư viện cộng đồng
+
+- Đưa máy chủ thư viện lên tài khoản Cloudflare riêng của Vozneli (Worker, D1, R2). Bản APK build từ GitHub hiện mục Cộng đồng.
+
 ## Chưa xác minh
 
 - Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha và 12 ngôn ngữ mới chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 6000 mục từ vựng chưa có giáo viên duyệt.
@@ -204,5 +208,5 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 - Bài do Gemini thật viết: tỉ lệ đạt kiểm tra, thời gian chờ, chất lượng. Mới thử với câu trả lời giả lập.
 - Nội dung tiếng Tây Ban Nha chưa được người bản ngữ duyệt.
 - Video thưởng thật, mua PRO thật, khôi phục gói: chưa có tài khoản AdMob và RevenueCat riêng của Vozneli. Mới thử với bản giả lập.
-- Máy chủ thư viện cộng đồng chưa triển khai lên Cloudflare; mới chạy trên máy kiểm thử.
+- Chia sẻ và tải bài qua máy chủ thư viện cộng đồng thật từ app trên điện thoại.
 - Audio 10 từ mỗi lượt với Gemini thật: tỉ lệ tách đúng từng từ.

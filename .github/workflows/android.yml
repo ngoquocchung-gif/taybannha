@@ -14,6 +14,7 @@ jobs:
       APP_VERSION_CODE: ${{ github.run_number }}
       APP_VERSION_NAME: 0.1.${{ github.run_number }}
       STRICT_PATCHES: '1'
+      COMMUNITY_LIBRARY_URL: https://vozneli-community-library-dev.kythuatso1.workers.dev
     steps:
       - uses: actions/checkout@v5
         with:

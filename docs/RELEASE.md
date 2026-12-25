@@ -12,7 +12,7 @@ Trạng thái 23/12/2026: **chưa sẵn sàng phát hành**, chỉ dùng cho th�
 | `ADMOB_REWARDED_ID` | Video giả lập | Bắt buộc | Thiếu, cần tài khoản AdMob riêng. Gradle chưa có thư viện AdMob |
 | `REVENUECAT_ANDROID_KEY`, `PRO_ENTITLEMENT` | Công tắc Dùng thử PRO | Bắt buộc | Thiếu, cần gói `m3`, `m12` trên Play Console. Gradle chưa có thư viện RevenueCat |
 | `ADMOB_BANNER_ID`, `ADMOB_INTERSTITIAL_ID`, `ADMOB_APP_OPEN_ID`, `ADMOB_NATIVE_ID` | Không dùng | Tùy chọn | Thiếu |
-| `COMMUNITY_LIBRARY_URL` | Tắt, app ẩn thư viện | Tùy chọn | Máy chủ chưa triển khai |
+| `COMMUNITY_LIBRARY_URL` | Địa chỉ máy chủ Vozneli trong `android.yml`; để trống thì app ẩn thư viện | Tùy chọn | Máy chủ đã chạy, chưa đặt `ADMIN_TOKEN` để duyệt báo cáo |
 | Khóa ký phát hành | Khóa debug | Bắt buộc | Thiếu. Giữ ngoài repo |
 
 Bản công khai thiếu cấu hình bắt buộc thì `tools/build.py` dừng. Lộ trình A1–C2 chưa duyệt vẫn hiện ở bản công khai kèm lời báo chưa có giáo viên duyệt; đặt `showUnreviewedCourse` trong `bot/product.json` thành `false` để ẩn.

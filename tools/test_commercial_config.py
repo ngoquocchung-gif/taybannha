@@ -25,7 +25,8 @@ def check(ok, msg, extra=''):
 
 wf = (APP / '.github/workflows/android.yml').read_text(encoding='utf-8')
 print('Bản nội bộ: không có dịch vụ bán hàng')
-check(not re.search(r'ADMOB|REVENUECAT|PRO_QUOTA|COMMUNITY_LIBRARY|KEYSTORE|secrets\.', wf), 'workflow không dùng khóa quảng cáo, thanh toán, ký ứng dụng hay secrets')
+check(not re.search(r'ADMOB|REVENUECAT|PRO_QUOTA|KEYSTORE|secrets\.', wf), 'workflow không dùng khóa quảng cáo, thanh toán, ký ứng dụng hay secrets')
+check(re.findall(r'COMMUNITY_LIBRARY\w*:\s*(\S+)', wf) == ['https://vozneli-community-library-dev.kythuatso1.workers.dev'], 'workflow chỉ nối với máy chủ thư viện riêng của Vozneli')
 product = json.loads((APP / 'bot/product.json').read_text(encoding='utf-8'))
 check(product['stage'] == 'internal' and product['free'] == FREE, 'Free: không giới hạn số cuộc gọi, tối đa 4 phút mỗi cuộc, một nguồn cấu hình', product.get('free'))
 
