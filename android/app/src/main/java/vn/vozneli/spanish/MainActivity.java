@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(DeviceTtsPlugin.class);
         registerPlugin(PersistStorePlugin.class);
         registerPlugin(AdsSwitchPlugin.class);
+        registerPlugin(KeyClipboardPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

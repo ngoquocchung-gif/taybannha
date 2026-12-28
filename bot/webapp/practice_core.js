@@ -62,18 +62,18 @@
   PX.keyBanner = function () {
     let none = false; try { none = !!(window.AppWebView && AppWebView.keys && AppWebView.keys.count && AppWebView.keys.count() === 0); } catch (_) {}
     let open = false; try { open = localStorage.getItem('vz_keyban_open') === '1'; } catch (_) {}
-    return none ? '<div class="ex-warn ex-fold' + (open ? ' open' : '') + '"><button type="button" class="ex-fold-h" data-fold aria-expanded="' + open + '"><b>' + Hx('wp.key_title') + '</b><i aria-hidden="true">▾</i></button><span>' + Hx('wp.key_text') + '</span><div class="ex-keys"><button class="ex-btn pri sm" data-keys>' + Hx('wp.key_btn') + '</button><button class="ex-btn soft sm" data-studio>🌐 ' + Hx('app.key_sheet.mo_google_ai_studio') + '</button></div></div>' : '';
+    return none ? '<div class="ex-warn ex-fold' + (open ? ' open' : '') + '"><button type="button" class="ex-fold-h" data-fold aria-expanded="' + open + '"><b>' + Hx('wp.key_title') + '</b><i aria-hidden="true">▾</i></button><span>' + Hx('wp.key_text') + '</span><div class="ex-keys"><button class="ex-btn pri sm" data-studio>🔑 ' + Hx('app.key_sheet.get') + '</button><button class="ex-btn soft sm" data-guide>' + Hx('app.key_sheet.xem_huong_dan_chi_tiet_co') + '</button></div></div>' : '';
   };
   PX.bindKeys = function (root) {
-    const b = (root || PX.view).querySelector('[data-keys]'); if (!b) return;
+    const b = (root || PX.view).querySelector('[data-studio]'); if (!b) return;
     const fold = (root || PX.view).querySelector('[data-fold]');
     fold.onclick = () => {
       const open = fold.parentNode.classList.toggle('open');
       fold.setAttribute('aria-expanded', String(open));
       try { localStorage.setItem('vz_keyban_open', open ? '1' : '0'); } catch (_) {}
     };
-    b.parentNode.querySelector('[data-studio]').onclick = () => window.AppWebView.openLink('https://aistudio.google.com/apikey');
-    b.onclick = () => { try { if (window.AppWebView && AppWebView.openKeys && AppWebView.openKeys(document.title.split(' · ')[0])) return; } catch (_) {} EX.toast(Lx('wp.key_hint')); };
+    b.onclick = () => window.AppWebView.getKey(document.title.split(' · ')[0]);
+    b.parentNode.querySelector('[data-guide]').onclick = () => window.parent.AppGuide('key');
   };
 
   PX.date = (ts) => { try { return window.AppI18n.fmt.date(Number(ts) * 1000, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (_) { return ''; } };

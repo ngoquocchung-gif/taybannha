@@ -22,7 +22,7 @@
     { id: 'work', f: 'career', ic: '💼', c: '#4d7c0f', t: K('work'), s: K('work_s'), blocks: [{ list: list('work', 1, 3) }, { acts: [['@@pro.title_career', 'webapp:/webapp/trabajo']] }] },
     { id: 'lang', ic: '🌎', c: '#0e7490', t: K('lang'), s: K('lang_s'), blocks: [{ list: list('lang', 1, 3) }] },
     { id: 'backup', ic: '💾', c: '#475569', t: K('backup'), s: K('backup_s'), blocks: [{ steps: steps('backup', 2) }, { note: K('backup_note') }] },
-    { id: 'key', ic: '🔑', c: '#d97706', t: K('key'), s: K('key_s'), blocks: [{ p: K('key_p') }, { steps: steps('key', 3) }, { warn: K('key_warn') }, { acts: [[K('key_open'), 'url:' + AISTUDIO], [K('key_enter'), 'keys']] }] },
+    { id: 'key', ic: '🔑', c: '#d97706', t: K('key'), s: K('key_s'), blocks: [{ dyn: 'keystatus' }, { p: K('key_is') }, { p: K('key_p') }, { acts: [[K('key_open'), 'getkey'], [K('key_copy'), 'copy:' + AISTUDIO]] }, { steps: steps('key', 5).map((st, i) => (i === 2 ? { ...st, mock: true } : st)) }, { acts: [['@@app.key_sheet.get', 'getkey']] }, { tip: '@@app.key_sheet.goi_y_nhieu_key' }, { warn: K('key_warn') }, { note: K('key_note') }, { qa: [[K('key_1q'), K('key_1a')], [K('key_2q'), K('key_2a')]] }] },
     { id: 'faq', ic: '🛠️', c: '#b91c1c', t: K('faq'), s: K('faq_s'), blocks: [{ qa: [1, 2, 3, 4].map((n) => [K(`faq_${n}q`), K(`faq_${n}a`)]) }] },
   ]);
 
@@ -32,15 +32,23 @@
     .replace(/\[\[(.+?)\]\]/g, '<span class="ui">$1</span>')
     .replace(/`(.+?)`/g, '<code>$1</code>');
 
-  function block(b) {
+  const mock = () => `<div class="gmock" aria-hidden="true"><div class="gm-bar" dir="ltr"><span>☰</span><b>API Keys</b><span class="gm-btn">Create API key</span></div>
+      <div class="gm-row" dir="ltr"><div><b>Gemini API Key</b><small>Default Gemini Project</small></div><code>AQ.Ab8R••••••3xQ</code><span class="gm-copy">⧉</span></div>
+      <div class="gm-cap">${Lx('guide.mocks.minh_hoa_don_gian_giao_dien')}</div></div>`;
+
+  function block(b, ctx) {
     if (b.p) return `<p class="gp">${inline(b.p)}</p>`;
     if (b.h) return `<h4 class="gh">${inline(b.h)}</h4>`;
     if (b.tip) return `<div class="gbox tip"><span>💡</span><div>${inline(b.tip)}</div></div>`;
     if (b.warn) return `<div class="gbox warn"><span>⚠️</span><div>${inline(b.warn)}</div></div>`;
     if (b.note) return `<div class="gbox note"><span>ℹ️</span><div>${inline(b.note)}</div></div>`;
     if (b.list) return `<ul class="glist">${b.list.map((x) => `<li>${inline(x)}</li>`).join('')}</ul>`;
-    if (b.steps) return `<ol class="gsteps">${b.steps.map((st, i) => `<li><span class="gn">${i + 1}</span><div><b>${inline(st.t)}</b><p>${inline(st.d)}</p></div></li>`).join('')}</ol>`;
+    if (b.steps) return `<ol class="gsteps">${b.steps.map((st, i) => `<li><span class="gn">${i + 1}</span><div><b>${inline(st.t)}</b><p>${inline(st.d)}</p>${st.mock ? mock() : ''}</div></li>`).join('')}</ol>`;
     if (b.qa) return `<div class="gqa">${b.qa.map(([q, a]) => `<details><summary>${inline(q)}</summary><p>${inline(a)}</p></details>`).join('')}</div>`;
+    if (b.dyn === 'keystatus') {
+      const n = ctx.keyCount ? ctx.keyCount() : 0;
+      return n ? `<div class="gstat ok">${Lx('guide.block.ban_dang_co_key_tren_may', { n })}</div>` : Lx('guide.block.ban_chua_nhap_key_nao_lam');
+    }
     if (b.acts) return `<div class="gacts">${b.acts.map(([l, a], i) => `<button class="gbtn${i === 0 ? ' pri' : ''}" data-act="${esc(a)}">${esc(l)}</button>`).join('')}</div>`;
     return '';
   }
@@ -53,7 +61,7 @@
       <div class="gchips">${rows.map((s) => `<button data-go="${s.id}">${s.ic} ${esc(s.t.split(' (')[0])}</button>`).join('')}</div>
       ${rows.map((s) => `<details class="gsec" id="g-${s.id}" style="--gc:${s.c}"${s.id === open ? ' open' : ''}>
         <summary><span class="gi">${s.ic}</span><span class="gt"><b>${esc(s.t)}</b><small>${esc(s.s)}</small></span><span class="gx">⌄</span></summary>
-        <div class="gbody">${s.blocks.map(block).join('')}</div></details>`).join('')}
+        <div class="gbody">${s.blocks.map((b) => block(b, ctx)).join('')}</div></details>`).join('')}
       <p class="gfoot">${Lx('guide.render.can_ho_tro_them_chup_man')}</p>`;
     el.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => go(el, b.dataset.go); });
     el.querySelectorAll('[data-act]').forEach((b) => { b.onclick = () => ctx.act && ctx.act(b.dataset.act, b); });

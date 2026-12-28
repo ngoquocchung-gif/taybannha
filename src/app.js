@@ -137,7 +137,7 @@
   function keyBannerHtml() {
     return `<button class="kb-head" type="button" data-kb="toggle" aria-expanded="false"><span class="kb-ico"><svg class="ic"><use href="#i-key"/></svg></span>
       <span class="kb-tx">${Lx('app.key_banner_html.chua_co_api_key')}</span><svg class="ic sm kb-chev"><use href="#i-chev"/></svg></button>
-      <div class="kb-body"><small>${Lx('app.key_banner_html.why')}</small><div class="kb-act"><button class="btn btn-primary btn-sm" type="button" data-kb="enter"><svg class="ic sm"><use href="#i-key"/></svg><span>${Lx('app.key_banner_html.nhap_api_key')}</span></button><button class="btn btn-soft btn-sm" type="button" data-kb="studio"><svg class="ic sm"><use href="#i-globe"/></svg><span>${Lx('app.key_sheet.mo_google_ai_studio')}</span></button></div></div>`;
+      <div class="kb-body"><small>${Lx('app.key_banner_html.why')}</small><div class="kb-act"><button class="btn btn-primary btn-sm kb-get" type="button" data-kb="studio"><svg class="ic sm"><use href="#i-key"/></svg><span>${Lx('app.key_sheet.get')}</span></button><button class="btn btn-soft btn-sm" type="button" data-kb="guide"><span>${Lx('app.key_sheet.xem_huong_dan_chi_tiet_co')}</span></button></div></div>`;
   }
   const KEYBAN_OPEN = 'vz_keyban_open';
   function renderKeyBanners() {
@@ -155,8 +155,8 @@
           e.stopPropagation();
           const k = b.dataset.kb;
           if (k === 'toggle') { try { localStorage.setItem(KEYBAN_OPEN, el.classList.contains('open') ? '0' : '1'); } catch (_) {} renderKeyBanners(); }
-          else if (k === 'enter') KeySheet.open();
-          else openExternal(AISTUDIO_URL);
+          else if (k === 'studio') KeySheet.getKey();
+          else openGuide('key');
         };
       });
     });
@@ -671,10 +671,9 @@
       else if (/không tìm được|no unique|unique|empty|rỗng|json|parse|trùng/i.test(t)) why = Lx('app.lesson.ai_tra_ve_noi_dung_chua');
       const d = document.createElement('div'); d.className = 'perr';
       d.innerHTML = `<div class="pe-ico">😕</div>${Lx('app.lesson.chua_lam_duoc_viec_nay')}<p>${esc(why)}</p>
-        <div class="pe-act"><button class="pbtn primary pe-retry"><span class="bi">↻</span><span>${Lx('app.lesson.thu_lai')}</span></button>${key ? Lx('app.lesson.nhap_api_key_cach_lay_key') : ''}</div>`;
+        <div class="pe-act"><button class="pbtn primary pe-retry"><span class="bi">↻</span><span>${Lx('app.lesson.thu_lai')}</span></button>${key ? `<button class="pbtn pe-studio"><span class="bi">🔑</span><span class="bl">${esc(Lx('app.key_sheet.get'))}</span></button>` : ''}</div>`;
       d.querySelector('.pe-retry').onclick = () => { Chat.page.error = null; Chat.retry(err.last); };
-      const k = d.querySelector('.pe-key'); if (k) k.onclick = () => KeySheet.open();
-      const s = d.querySelector('.pe-studio'); if (s) s.onclick = () => openExternal(AISTUDIO_URL);
+      const s = d.querySelector('.pe-studio'); if (s) s.onclick = () => KeySheet.getKey();
       return d;
     },
   };
@@ -1214,6 +1213,7 @@
     if (kind === 'url') openExternal(arg);
     else if (kind === 'copy') copyText(arg);
     else if (kind === 'keys') KeySheet.open();
+    else if (kind === 'getkey') KeySheet.getKey();
     else if (kind === 'tile') Chat.tile(arg);
     else if (kind === 'cmd') Chat.command(arg);
     else if (kind === 'webapp') WebApp.open(arg);
@@ -1630,6 +1630,7 @@
     webAppTitle: (t) => WebApp.title(t), webAppBack: () => WebApp.back(),
     session: { admit: (feature) => SessionGate.admit(feature), commit: (id) => window.AppPro && window.AppPro.tickets.commit(id), release: (id) => window.AppPro && window.AppPro.tickets.release(id) },
     openKeys(opts) { KeySheet.open({ from: String((opts && opts.from) || '').slice(0, 40), reload: true }); return true; },
+    getKey(opts) { KeySheet.getKey({ from: String((opts && opts.from) || '').slice(0, 40), reload: true }); return true; },
     setTheme(m) { if (window.AppTheme) window.AppTheme.set(m); },
     teacherChanged() { Teacher.apply(); },
     theme: () => (window.AppTheme ? { mode: window.AppTheme.mode(), resolved: window.AppTheme.resolved() } : { mode: 'auto', resolved: 'light' }),
@@ -1939,7 +1940,7 @@
         <div class="ai-status ${nKeys ? 'ok' : 'no'}"><span class="ri" style="--k:${nKeys ? 'var(--c-success)' : 'var(--c-warning)'}">${ico('i-key')}</span>
           <span class="rt"><b>${nKeys ? Lx('app.render_settings.gia_su_ai_da_san_sang') : Lx('app.render_settings.chua_co_api_key_2')}</b><small>${nKeys ? Lx('app.render_settings.dang_dung_n_api_key', { n_keys: nKeys, gemini: esc(maskKey(k.gemini[0])) }) : Lx('app.render_settings.can_api_key_de_giao_vien')}${Server.ready ? '' : ' ' + Lx('app.render_settings.gia_su_dang_khoi_dong')}</small></span></div>
         <button class="btn pri wide" id="fKeys">${ico('i-key', 'sm')}${nKeys ? Lx('app.render_settings.quan_ly_api_key') : Lx('app.render_settings.them_api_key')}</button>
-        <div class="btn2"><button class="btn" id="fKeyCheck">${Lx('app.render_settings.kiem_tra_key_2')}</button><button class="btn" id="fKeyStudio">${Lx('app.key_sheet.mo_google_ai_studio')}</button></div>
+        <div class="btn2"><button class="btn" id="fKeyCheck">${Lx('app.render_settings.kiem_tra_key_2')}</button><button class="btn" id="fKeyStudio">${Lx('app.key_sheet.get')}</button></div>
         <div class="small muted key-tip">💡 ${Lx('app.key_sheet.goi_y_nhieu_key')}${nKeys ? ' ' + Lx('app.render_settings.ban_dang_co_n_key', { n_keys: nKeys }) : ''}</div>
         <div id="fKeyRes"></div>
         ${TUTOR_ON || enabled('ai_lessons') ? '' : `<div class="note">${Lx('vz.set.ai_later')}</div>`}
@@ -2001,7 +2002,7 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
       b.disabled = false; b.textContent = Lx('app.render_settings.kiem_tra_key_2');
     });
     on('fKeys', () => KeySheet.open());
-    on('fKeyStudio', () => openExternal(AISTUDIO_URL));
+    on('fKeyStudio', () => KeySheet.getKey());
     on('fKeyGuide', () => openGuide('key'));
     on('fGuide', () => openGuide(null));
     on('fStart', () => openGuide('start'));
@@ -2072,7 +2073,7 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
   }
   const KEY_RE = /(AIza[0-9A-Za-z_\-]{30,}|AQ\.[0-9A-Za-z_\-.]{20,})/g;
   const KeySheet = {
-    verdicts: {}, opts: {}, changed: false, busy: false, msg: null, confirm: '',
+    verdicts: {}, opts: {}, changed: false, busy: false, msg: null, confirm: '', first: false, misses: 0,
     list() {
       let x = []; try { x = JSON.parse(localStorage.getItem('vz_gemini_keys') || '[]'); } catch (_) { x = []; }
       return Array.isArray(x) ? [...new Set(x.map((v) => String(v).trim()).filter(Boolean))] : [];
@@ -2080,11 +2081,44 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
     store(keys) { try { localStorage.setItem('vz_gemini_keys', JSON.stringify(keys)); } catch (_) {} this.changed = true; window.AppTts.resume(); pushKeys(true); },
     isOpen() { return !$('sheet').hidden && $('sheetCard').dataset.kind === 'keys'; },
     open(opts) {
-      this.opts = opts || {}; this.changed = false; this.busy = false; this.msg = null; this.confirm = '';
+      this.opts = opts || {}; this.changed = false; this.busy = false; this.msg = null; this.confirm = ''; this.first = !this.list().length; this.misses = 0;
       sheet('<div class="ks"></div>', () => this.render(), { cls: 'tall', kind: 'keys', onClose: () => this.closed() });
     },
+    WAIT: 'vz_key_wait', looking: false,
+    getKey(opts) {
+      if (!this.isOpen()) this.open(opts);
+      LS.set(this.WAIT, Date.now());
+      openExternal(AISTUDIO_URL);
+    },
+    waiting() { return Date.now() - Number(LS.get(this.WAIT, 0)) < 1800000; },
+    async clip() {
+      const P = isNative ? plugin('KeyClipboard') : null;
+      if (P) return String((await P.read()).text || '');
+      if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error('no clipboard');
+      return navigator.clipboard.readText();
+    },
+    async returned() {
+      if (this.looking || this.busy || !this.isOpen() || !this.waiting()) return;
+      this.looking = true;
+      let blocked = false;
+      try {
+        for (let i = 0; i < 3 && this.isOpen(); i++) {
+          await new Promise((r) => setTimeout(r, 500));
+          const found = this.extract(await this.clip().catch(() => { blocked = true; return ''; }));
+          if (!found.length || !this.isOpen()) continue;
+          LS.set(this.WAIT, 0);
+          await this.addFrom(found.join(' '));
+          return;
+        }
+        if (this.isOpen()) { this.misses += blocked ? 2 : 1; this.say('hint', Lx('app.key_sheet.get_none')); }
+      } finally { this.looking = false; }
+    },
+    resume() {
+      if (!this.waiting() || this.list().length) return;
+      this.open(); this.returned();
+    },
     closed() {
-      this.confirm = '';
+      this.confirm = ''; LS.set(this.WAIT, 0);
       if (!this.changed) return;
       this.changed = false;
       renderKeyBanners();
@@ -2118,23 +2152,26 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
           : `<button class="btn btn-sm" type="button" data-k="del" data-i="${i}">${Lx('app.key_sheet.xoa')}</button>`;
         return `<div class="ks-key"><span class="ri" style="--k:var(--c-success)">${ico('i-key')}</span><span class="rt"><b>Key ${i + 1} · ${esc(maskKey(k))}</b>${v ? `<small>${esc(v)}</small>` : ''}</span><span class="ks-act">${act}</span></div>`;
       };
-      box.innerHTML = `${sheetHead('i-key', n ? 'var(--c-success)' : 'var(--c-warning)', n ? Lx('app.key_sheet.da_co_api_key', { n: n }) : Lx('app.key_sheet.chua_co_api_key'),
+      const got = this.first && n && this.changed && !this.busy;
+      box.innerHTML = got ? `<div class="ks-got" role="status"><span class="ks-got-ico" aria-hidden="true">✓</span><h2>${esc(Lx('app.key_sheet.got'))}</h2>${this.msg && this.msg.cls !== 'ok' ? msg : ''}</div>
+        <button class="btn pri wide ks-done-btn" type="button" data-sheet-close>${done}</button>` : `${sheetHead('i-key', n ? 'var(--c-success)' : 'var(--c-warning)', n ? Lx('app.key_sheet.da_co_api_key', { n: n }) : Lx('app.key_sheet.chua_co_api_key'),
           !n ? '' : Lx('app.key_sheet.gia_su_ai_da_chay_duoc'))}
-        ${from ? `<div class="ks-from">${ico('i-info', 'sm')}<span>${Lx('app.key_sheet.nap_key_xong_bam_de_ve', { xong: n && this.changed ? done : Lx('app.key_sheet.xong'), from: esc(from) })}</span></div>` : ''}
-        <div class="ks-bar" aria-live="polite"><div class="ks-top">${Lx('app.key_sheet.da_nap_key', { n: n })}</div>
-          <small>${Lx('app.key_sheet.goi_y_nhieu_key')}</small></div>
+        ${n ? `<div class="ks-bar" aria-live="polite"><div class="ks-top">${Lx('app.key_sheet.da_nap_key', { n: n })}</div>
+          <small>${Lx('app.key_sheet.goi_y_nhieu_key')}</small></div>` : `<button class="btn pri wide ks-get" type="button" data-k="get">${ico('i-key')}<span>${esc(Lx('app.key_sheet.get'))}</span></button>
+        <ol class="ks-how">${['get_1', 'get_2', 'get_3'].map((x) => `<li>${esc(Lx('app.key_sheet.' + x))}</li>`).join('')}</ol>`}
         <div class="ks-form">
-          <button class="btn pri wide" type="button" data-k="paste">${Lx('app.key_sheet.dan_key_vua_sao_chep')}</button>
-          <label class="field"><span>${Lx('app.key_sheet.hoac_cham_giu_o_nay_dan')}</span><input id="ksInput" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${Lx('app.key_sheet.aiza_hoac_aq')}"></label>
-          <button class="btn wide" type="button" data-k="add">${Lx('app.key_sheet.luu_key')}</button>${msg}
+          ${msg}${n ? `<button class="btn wide" type="button" data-k="get">${esc(Lx('app.key_sheet.get'))}</button>` : ''}
+          ${this.misses ? `<button class="btn wide" type="button" data-k="retry">${Lx('app.lesson.thu_lai')}</button>` : ''}
+          ${this.misses > 1 ? `<label class="field"><span>${Lx('app.key_sheet.hoac_cham_giu_o_nay_dan')}</span><input id="ksInput" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${Lx('app.key_sheet.aiza_hoac_aq')}"></label>
+          <button class="btn wide" type="button" data-k="add">${Lx('app.key_sheet.luu_key')}</button>` : ''}
         </div>
         ${n ? `<div class="vh-cap">${Lx('app.key_sheet.key_dang_luu_tren_may')}</div>
         <div class="ks-list">${keys.map(keyRow).join('')}</div>
-        <div class="btn2"><button class="btn" type="button" data-k="check"${this.busy ? ' disabled' : ''}>${Lx('app.key_sheet.kiem_tra_key')}</button>${Lx('app.key_sheet.them_key_tu_gmail_khac')}</div>
+        <div class="btn2"><button class="btn" type="button" data-k="check"${this.busy ? ' disabled' : ''}>${Lx('app.key_sheet.kiem_tra_key')}</button></div>
         ${this.confirm === '*' ? `<div class="ks-confirm"><span>${Lx('app.key_sheet.xoa_toan_bo_api_key_khoi')}</span><div class="btnrow"><button class="btn" type="button" data-k="clear-no">${Lx('app.key_sheet.giu_lai')}</button><button class="btn danger" type="button" data-k="clear-yes">${Lx('app.key_sheet.xoa_tat_ca')}</button></div></div>`
           : Lx('app.key_sheet.xoa_tat_ca_key')}
         <div class="small muted ks-note">${Lx('app.key_sheet.key_chi_nam_tren_dien_thoai')}</div>` : ''}
-        <button class="btn pri wide ks-done-btn" type="button" data-sheet-close>${done}</button>`;
+        ${n ? `<button class="btn pri wide ks-done-btn" type="button" data-sheet-close>${done}</button>` : ''}`;
       box.querySelectorAll('[data-sheet-close]').forEach((b) => { b.onclick = () => closeSheet(); });
       box.onclick = (e) => { const b = e.target.closest && e.target.closest('[data-k]'); if (b && box.contains(b)) this.act(b.dataset.k, b); };
       const inp = box.querySelector('#ksInput');
@@ -2145,16 +2182,10 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
     },
     async act(k, b) {
       const keys = this.list();
-      if (k === 'paste') {
-        try { if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error('no clipboard'); const t = await navigator.clipboard.readText(); if (!t || !t.trim()) throw new Error('empty'); this.addFrom(t); }
-        catch (_) {
-          this.say('hint', Lx('app.key_sheet.dien_thoai_chua_cho_doc_bo'));
-          const i = $('ksInput'); if (i) { i.focus(); i.classList.add('pulse'); setTimeout(() => i.classList.remove('pulse'), 3600); }
-        }
-      }
+      if (k === 'get') this.getKey();
+      else if (k === 'retry') { LS.set(this.WAIT, Date.now()); this.returned(); }
       else if (k === 'add') { const i = $('ksInput'); this.addFrom(i ? i.value : ''); }
       else if (k === 'check') this.checkAll();
-      else if (k === 'more') { this.msg = null; this.render(); const i = $('ksInput'); if (i) { i.scrollIntoView({ behavior: 'smooth', block: 'center' }); i.focus(); } }
       else if (k === 'del') { this.confirm = keys[Number(b.dataset.i)] || ''; this.render(); }
       else if (k === 'del-yes') { const x = keys[Number(b.dataset.i)]; this.confirm = ''; this.msg = null; this.store(keys.filter((y) => y !== x)); this.render(); toast(Lx('app.key_sheet.da_xoa_key')); }
       else if (k === 'del-no' || k === 'clear-no') { this.confirm = ''; this.render(); }
@@ -2173,11 +2204,10 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
       const added = [], bad = [];
       fresh.forEach((k, i) => { this.verdicts[k] = res[i].msg; if (res[i].ok === false) bad.push(maskKey(k) + ': ' + res[i].msg); else added.push(k); });
       if (added.length) { const cur = this.list(); this.store([...cur.filter((k) => !added.includes(k)), ...added]); }
-      const nextTip = '\n' + Lx('app.key_sheet.goi_y_them_key');
       if (added.length && !bad.length) {
         const r0 = res[fresh.indexOf(added[0])];
-        this.say(r0.ok ? 'ok' : 'hint', (r0.ok ? Lx('app.key_sheet.xong_key_dung_duoc_va_da') : Lx('app.key_sheet.da_luu_key_ban_van_co', { msg: r0.msg })) + nextTip);
-      } else if (added.length) this.say('hint', Lx('app.key_sheet.da_luu_key_co_key_khong', { added: added.length, n: bad.join('\n'), next_tip: nextTip }));
+        this.say(r0.ok ? 'ok' : 'hint', r0.ok ? Lx('app.key_sheet.xong_key_dung_duoc_va_da') : Lx('app.key_sheet.da_luu_key_ban_van_co', { msg: r0.msg }));
+      } else if (added.length) this.say('hint', Lx('app.key_sheet.da_luu_key_co_key_khong', { added: added.length, n: bad.join('\n') }));
       else this.say('no', Lx('app.key_sheet.key_chua_duoc_luu_sao_chep', { n: bad.join('\n') }));
     },
     async checkAll() {
@@ -2637,6 +2667,8 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
     if (window.AppPersist) { window.AppPersist.arm(); pushKeys(true); }
     setTimeout(() => persistContent(false), 120000);
     const fresh = Onboard.open();
+    if (!fresh) KeySheet.resume();
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') KeySheet.returned(); });
     if (!fresh && enabled('chat') && !Chat.msgs.length) Server.update({ kind: 'message', text: '/start' }).then(() => Home.refresh()).catch(() => {});
     if (window.Ads) window.Ads.start({ toast }).catch((e) => console.warn('ads', e));
     const App = plugin('App');
@@ -2657,7 +2689,7 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
     if (App && App.addListener) {
       App.addListener('backButton', hardwareBack);
       App.addListener('pause', () => Server.call('flush').catch(() => {}));
-      App.addListener('resume', () => { pushKeys(); if (UI.view === 'home') Home.refresh(); else if (UI.view === 'progress') Progress.render(); });
+      App.addListener('resume', () => { pushKeys(); KeySheet.returned(); if (UI.view === 'home') Home.refresh(); else if (UI.view === 'progress') Progress.render(); });
     }
   }
 

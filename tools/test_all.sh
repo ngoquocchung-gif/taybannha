@@ -44,7 +44,7 @@ done
 if [ "${RUN_PYODIDE_TESTS:-1}" != "0" ]; then step "test_pyodide (môi trường Python thật)"; run node tools/test_pyodide.mjs; fi
 if [ "${RUN_E2E:-0}" = "1" ]; then step "e2e_vozneli (trọn buổi học ngoại tuyến trên Chromium)"; run python3 tools/e2e_vozneli.py; fi
 if [ "${RUN_E2E:-0}" = "1" ]; then step "e2e_ai_lesson (tạo bài bằng AI, Gemini giả lập)"; run python3 tools/e2e_ai_lesson.py; fi
-if [ "${RUN_E2E:-0}" = "1" ]; then for t in skills live words community pro language course audit device; do step "e2e_$t"; run python3 "tools/e2e_$t.py"; done; fi
+if [ "${RUN_E2E:-0}" = "1" ]; then for t in skills live words community pro language course audit device key; do step "e2e_$t"; run python3 "tools/e2e_$t.py"; done; fi
 
 echo
 if [ "$FAIL" = 0 ]; then echo "✅ test_all: tất cả đều đạt"; else echo "❌ test_all: có bước lỗi"; fi

@@ -40,8 +40,6 @@ kbd{font-family:inherit;font-weight:700;font-size:13.5px;padding:1px 7px;border-
 .row2 button{margin:0}
 details{margin-top:12px}summary{cursor:pointer;font-weight:700;padding:6px 0}
 details li{margin:6px 0;line-height:1.5}
-.tipbox{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--c-primary-soft,#fdeef3);border:1px solid var(--c-primary-line,#c7d2fe);font-size:14px;line-height:1.55}
-.tipbox b{display:block;font-size:15px;margin-bottom:2px}
 .kbar{margin-top:12px}.kbar .kb-top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
 .kbar .kb-top b{font-size:15px}
 [hidden]{display:none!important}
@@ -53,8 +51,6 @@ details li{margin:6px 0;line-height:1.5}
 <section class="card" id="stepsCard">
   <h2 id="stepsTitle"></h2>
   <div class="muted" id="stepsSub"></div>
-  <div class="tipbox" id="multiTip"><b data-i18n="ak.tip_title">💡 Gợi ý: thêm key của nhiều Gmail</b>
-    <div data-i18n="app.key_sheet.goi_y_nhieu_key">Một key là đã dùng được. Nếu bạn còn tài khoản Gmail khác, nên thêm key của các tài khoản đó để AI ít phải chờ hơn.</div></div>
   <ol class="flow">
     <li id="st1" class="now"><span class="num">1</span><div class="bd"><div data-i18n-html="app.key_sheet.mo_trang_lay_key_cua_google"><b>Mở trang lấy key của Google</b></div>
       <div class="muted" id="signIn"></div>
@@ -136,9 +132,8 @@ async function addFrom(text){
   fresh.forEach((k,i)=>{verdicts[k]=res[i].msg;if(res[i].ok===false)bad.push(plain(k)+': '+res[i].msg);else added.push(k)});
   if(added.length){keys=[...keys.filter(k=>!added.includes(k)),...added];save();step(4)}
   busy=false;
-  const nextTip='\n'+Kx('goi_y_them_key');
-  if(added.length&&!bad.length){const r0=res[fresh.indexOf(added[0])];status(r0.ok?'ok':'hint',(r0.ok?Kx('xong_key_dung_duoc_va_da'):Kx('da_luu_key_ban_van_co',{msg:r0.msg}))+nextTip);saved=true;paintBack();$('back').classList.add('pulse');if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred('success')}
-  else if(added.length)status('hint',Kx('da_luu_key_co_key_khong',{added:added.length,n:'\n'+bad.join('\n'),next_tip:nextTip}));
+  if(added.length&&!bad.length){const r0=res[fresh.indexOf(added[0])];status(r0.ok?'ok':'hint',r0.ok?Kx('xong_key_dung_duoc_va_da'):Kx('da_luu_key_ban_van_co',{msg:r0.msg}));saved=true;paintBack();$('back').classList.add('pulse');if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred('success')}
+  else if(added.length)status('hint',Kx('da_luu_key_co_key_khong',{added:added.length,n:'\n'+bad.join('\n')}));
   else status('no',Kx('key_chua_duoc_luu_sao_chep',{n:bad.join('\n')+'\n\n'}));
 }
 $('add').onclick=()=>addFrom($('keys').value);

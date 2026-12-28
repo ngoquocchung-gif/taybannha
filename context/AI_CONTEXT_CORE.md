@@ -118,6 +118,7 @@
 - localStorage tiền tố `vz_`; IndexedDB `vozneli_chat`, `vozneli_lessons`, `vozneli_lesson_files`, `vozneli_vocab`, `vozneli_word_audio`; SQLite `vozneli.db`; thư mục lưu bền `vozneli_persist`.
 - Sao lưu tay: `.vozbackup` có `productId`, `target`, `schemaVersion`. Kiểm tra xong mới ghi, lỗi giữa chừng thì trả lại trạng thái cũ. Từ chối `.eatbackup` và gói thiếu định danh. Không bao giờ chứa API key. Khôi phục là **thay thế**, không gộp. Một kho không đọc được thì `buildFullPack()` báo lỗi, không tạo gói thiếu.
 - Khôi phục tự động sau cài lại mà không đọc được gói: đặt `vz_restore_held`, `persistContent()` không ghi đè `content.vozbackup` cho tới khi người học thử lại thành công hoặc chọn bỏ bản cũ (`askHeld()` trong `src/app.js`).
+- Lấy key: app chỉ đọc bộ nhớ tạm sau khi người học bấm lấy key (`vz_key_wait`, 30 phút) và chỉ nhận chuỗi đúng dạng key (`KeySheet.returned`, plugin `KeyClipboard`).
 - API key: `PersistStore` (Block Store, tối đa 4096 byte) và `keys.json` trong `vozneli_persist` (Auto Backup). Quá 4096 byte thì ghi dấu tràn và dùng `keys.json`. Người học xóa key trong app thì bản lưu bền cũng rỗng. Việc khôi phục sau gỡ app còn tùy tài khoản Google và cài đặt sao lưu của máy.
 
 > Tài liệu định hướng đọc mã cho AI/Claude Code, phản ánh trạng thái hiện tại của source.

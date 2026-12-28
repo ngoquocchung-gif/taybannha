@@ -29,6 +29,7 @@
 | Kế hoạch, điểm từng kỹ năng, gợi ý | `bot/system/learning_hub.py`, `bot/system/learning_hub_web.py`, `bot/webapp/learning_events.js` | `test_learning_hub.py` |
 | Giọng đọc và nhận dạng của máy | `src/inpage.js`, `android/app/src/main/java/vn/vozneli/spanish/` | `test_ux.mjs`, `test_packaging.py` |
 | Sao lưu, khôi phục, lưu bền key | `src/backup_pack.js`, `src/persist.js`, `src/app.js`, `bot/system/backup.py`, `android/app/src/main/res/xml/` | `test_backup_pack.mjs`, `test_persist.mjs`, `e2e_vozneli.py` |
+| Lấy và nhập API key, hướng dẫn có hình | `KeySheet`, `renderKeyBanners` trong `src/app.js`, mục `key` trong `src/guide.js`, `keyBanner` trong `src/inpage.js`, `PX.keyBanner`, `KeyClipboardPlugin.java` | `e2e_key.py` |
 | Hướng dẫn, quyền riêng tư, điều khoản, giấy phép mã nguồn mở | `src/guide.js`, `src/privacy.html`, `src/terms.html`, `src/licenses.html`, `tools/licenses/`, `render_licenses()` trong `tools/build.py` | `test_i18n.py`, `test_release.py` |
 | Build APK debug, kiểm APK | `.github/workflows/android.yml`, `tools/build.py`, `tools/check_apk.py`, `android/` | `test_packaging.py`, `test_check_apk.py` |
 | Cổng phát hành, trang cửa hàng | `docs/RELEASE.md`, `release_config()` trong `tools/build.py`, `tools/release_check.py`, `tools/store_shots.py`, `store/` | `test_release.py` |
@@ -54,6 +55,7 @@ python3 tools/e2e_community.py
 python3 tools/e2e_pro.py
 python3 tools/e2e_audit.py
 python3 tools/e2e_device.py
+python3 tools/e2e_key.py
 ```
 
 `test_all.sh` không cần trình duyệt, mạng hay key. `e2e_vozneli.py` cần Playwright và Chromium, chặn mọi địa chỉ ngoài máy. Test của tính năng đang tắt nằm ở `tools/pending/`, không chạy trong CI; bảng bước mở lại ở `tools/pending/README.md`.
@@ -269,7 +271,9 @@ src/app.js WebApp.open(url)
 | Kho bài đã học | `#vLibrary` | `.lib-top` dính trên cùng (`#libSearch #libChips #libDays`) → `#libList` | `Library`/`Store` trong `src/app.js`; IndexedDB |
 | Hướng dẫn | `#vGuide` | Không đổi cấu trúc (chữ đường đi cập nhật theo bố cục mới) | `src/guide.js`, `renderGuide()` trong `src/app.js` |
 
-**Thông báo chưa có API key:** mọi phần tử `[data-keyban="home|learn|tutor|lesson"]` được `renderKeyBanners()` (`src/app.js`, gần `appKeys()`) vẽ bằng `keyBannerHtml()`: dòng tiêu đề bấm được `.kb-head` (`data-kb="toggle"`), mặc định thu gọn; mở rộng (`.keyban.open`) mới hiện `.kb-body` gồm 1 câu lý do, 2 nút cạnh nhau `data-kb="enter|studio"` (`KeySheet.open()` / mở `AISTUDIO_URL` bằng `openExternal`) và nút `data-kb="video"` chiếm cả hàng bên dưới (`KeyVideo.open()`); hướng dẫn chi tiết nằm ở trang hướng dẫn mục `key` (Cá nhân → Lấy API key). Thẻ lỗi key của Gia sư AI (`app.lesson.nhap_api_key_cach_lay_key`, `.pe-studio`) và Cá nhân → Dịch vụ AI (`#fKeyStudio`) cũng dùng nút mở Google AI Studio. Gọi lại ở `UI.show()`, `Home.refresh()`, `pushKeys()` và sự kiện `storage`; có key → `hidden`. CSS `.keyban` trong `src/app.css` (cạnh `.notice`). Popup `KeySheet` chỉ có ô dán/nhập key (`.ks-form`: nút Dán, `#ksInput`, nút Lưu key) + thanh tiến độ 0/3; khi đã có key thì thêm danh sách key.
+**Thông báo chưa có API key:** mọi phần tử `[data-keyban="home|learn|tutor|lesson"]` được `renderKeyBanners()` (`src/app.js`, gần `appKeys()`) vẽ bằng `keyBannerHtml()`: dòng tiêu đề bấm được `.kb-head` (`data-kb="toggle"`), mặc định thu gọn; mở rộng (`.keyban.open`) mới hiện `.kb-body` gồm 1 câu lý do, nút `data-kb="studio"` “Lấy API key miễn phí” (`KeySheet.getKey()`) và nút `data-kb="guide"` mở Hướng dẫn mục `key` (`openGuide('key')`). Thẻ lỗi key (`.pe-studio`), Cá nhân → Dịch vụ AI (`#fKeyStudio`), nút `getkey` trong Hướng dẫn, `inpage.js` và `PX.keyBanner` cũng gọi `getKey`. Gọi lại ở `UI.show()`, `Home.refresh()`, `pushKeys()` và sự kiện `storage`; có key → `hidden`. CSS `.keyban` trong `src/app.css`.
+
+**Lấy API key một chạm (`KeySheet.getKey/returned/resume`, `src/app.js`):** mở bảng key, ghi `vz_key_wait`, mở `AISTUDIO_URL`. Quay lại trong 30 phút khi bảng còn mở thì app đọc bộ nhớ tạm và tự `addFrom()`; app bị đóng giữa chừng thì `resume()` mở lại bảng lúc khởi động. Không bấm nút thì không bao giờ tự đọc. Android đọc bằng plugin `KeyClipboard` (`KeyClipboardPlugin.java`, chỉ trả chuỗi đúng dạng key, mẫu phải khớp `KEY_RE`); trình duyệt dùng `navigator.clipboard`. `misses` ≥ 1 hiện nút Thử lại, ≥ 2 hoặc không đọc được bộ nhớ tạm thì hiện ô `#ksInput`. WebApp gọi `AppWebView.getKey(tên)`. Test: `tools/e2e_key.py`. Plugin CHƯA XÁC MINH trên máy thật.
 
 **Design System:** `src/tokens.css` giữ nguyên mọi giá trị cũ (WebApp dùng chung), chỉ **thêm** biến: `--k-streak`, `--r-2xl`, `--sh-soft`, `--sh-lift`, `--g-hero` (gradient indigo → tím cho khối nổi bật), `--g-night` (nền đêm cho giáo viên/Live), `--c-on-hero*`, `--c-hero-*`. `src/app.css` viết lại phần 1–4 (thành phần, khung app, từng màn) và mục 10 (màn hình lớn/nhỏ); phần 5–9 (màn học `pretty.js`, trả lời/ghi âm, lớp phủ, Hướng dẫn, báo cáo/quảng cáo) giữ nguyên class, chỉ chỉnh bo góc/bóng.
 

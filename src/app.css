@@ -138,7 +138,7 @@ body.answering #vLesson{padding-bottom:180px}
 .keyban .kb-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .key-tip{margin:10px 2px 2px;line-height:1.5}
 .keyban .kb-act .btn{flex:1 1 130px;margin:0;justify-content:center}
-.keyban .kb-act .kb-video{flex-basis:100%;background:transparent;color:var(--c-danger);border:1.5px solid color-mix(in srgb,var(--c-danger) 35%,transparent)}
+.keyban .kb-act .kb-get{flex-basis:100%}
 
 .card-row .rt,.g-row .rt,.feature .rt,.exam-card .rt{flex:1;min-width:0;display:flex;flex-direction:column}
 .card-row{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--c-border);background:var(--c-surface);border-radius:var(--card-r);padding:12px 14px;margin:12px 0 0;text-align:start;color:var(--c-text);box-shadow:var(--sh-soft)}
@@ -746,7 +746,9 @@ body.typing .rec{bottom:calc(120px + env(safe-area-inset-bottom))}
 .sh-foot{margin:12px 2px 0;line-height:1.5}
 .cfres{white-space:pre-wrap}
 .cfres.hint{background:var(--c-warning-soft);color:var(--c-text)}.cfres.wait{background:var(--c-surface-2);color:var(--c-text-2)}
-.ks-from{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--c-info-soft);font-size:13.5px;line-height:1.45;margin-bottom:12px}.ks-from .ic{flex:none;margin-top:1px}
+.ks-got{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 8px 18px;text-align:center}.ks-got h2{margin:0;font-size:22px;line-height:1.3}.ks-got-ico{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--c-success-soft);color:var(--c-success);font-size:46px;font-weight:800;line-height:1}
+.ks-get{min-height:56px;font-size:17px}
+.ks-how{margin:12px 0 16px;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px;color:var(--c-text-2);font-size:15px;line-height:1.45}
 .ks-form{margin-top:12px}.ks-form .btn.wide{margin-top:10px}.ks-form .field{margin:10px 0 0}
 .kv-stage{display:flex;justify-content:center;margin:2px 0 12px}
 .kv-frame{position:relative;width:min(100%,calc(min(62vh,620px) * 9 / 16));width:min(100%,calc(min(62dvh,620px) * 9 / 16));aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--c-surface-2);border:1px solid var(--c-border)}

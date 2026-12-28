@@ -202,7 +202,14 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 - Người gửi chia sẻ lại được bài đã ngừng chia sẻ; bài bị quản trị ẩn hay xóa thì không.
 - Từ vựng: học lại thẻ khi chưa đến hạn không còn đẩy lịch ôn đi xa.
 
+## 28/12/2026 · Lấy API key một chạm và hướng dẫn có hình
+
+- Tab Gia sư AI có hộp báo thiếu key. Mọi nơi báo thiếu key có nút "Lấy API key miễn phí": mở trang Google, người dùng sao chép key rồi quay lại là app tự nhận, kiểm tra và lưu; app bị đóng giữa chừng vẫn làm tiếp. Máy không cho đọc bộ nhớ tạm thì hiện ô dán tay.
+- Mục Hướng dẫn "Lấy API key" có năm bước, hình minh họa, trạng thái key và hai câu hỏi thường gặp, đủ 17 ngôn ngữ. Bỏ lời khuyên thêm key từ Gmail khác.
+
 ## Chưa xác minh
+
+- Tự nhận key qua plugin `KeyClipboard` trên máy Android thật.
 
 - Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha và 12 ngôn ngữ mới chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 6000 mục từ vựng chưa có giáo viên duyệt.
 
