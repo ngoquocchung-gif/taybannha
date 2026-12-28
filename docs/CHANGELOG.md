@@ -195,6 +195,10 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 
 - Đưa máy chủ thư viện lên tài khoản Cloudflare riêng của Vozneli (Worker, D1, R2). Bản APK build từ GitHub hiện mục Cộng đồng.
 
+## 28/12/2026 · Không hiện mã lỗi cho người học
+
+- Gọi giáo viên không được: chỉ còn câu dễ hiểu (mất mạng, AI quá tải, key, hết lượt), không còn mã lỗi, tên model hay nội dung lỗi của máy chủ. Lỗi bất ngờ ở các trang con cũng dùng câu chung; chi tiết chỉ ghi vào nhật ký kỹ thuật.
+
 ## Chưa xác minh
 
 - Bản dịch Pháp, Bồ Đào Nha, Tây Ban Nha và 12 ngôn ngữ mới chưa có người bản ngữ đọc lại. Lộ trình A1–C2 và 6000 mục từ vựng chưa có giáo viên duyệt.

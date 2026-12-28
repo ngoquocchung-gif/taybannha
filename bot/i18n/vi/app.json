@@ -1630,8 +1630,6 @@
  "tc.language": "Ngôn ngữ:",
  "lt.err_key": "API key không hợp lệ hoặc chưa được cấp quyền Live.",
  "lt.err_quota": "API key đã hết hạn mức (quota). Hãy thử key khác hoặc chờ một lúc.",
- "lt.closed": "Kết nối AI Live bị đóng",
- "lt.code": "mã",
  "lt.timeout": "Máy chủ phản hồi quá chậm (timeout). Hãy thử lại.",
  "lt.no_key": "Chưa có API key. Hãy thêm key trong phần quản lý API Key.",
  "lt.preparing": "Đang chuẩn bị giáo viên…",

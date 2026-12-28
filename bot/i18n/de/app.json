@@ -1630,8 +1630,6 @@
  "tc.language": "Sprache:",
  "lt.err_key": "Der API-Key ist ungültig oder hat keinen Live-Zugriff.",
  "lt.err_quota": "Das Kontingent des API-Schlüssels ist aufgebraucht. Nimm einen anderen Schlüssel oder warte etwas.",
- "lt.closed": "Die AI-Live-Verbindung wurde geschlossen",
- "lt.code": "Code",
  "lt.timeout": "Der Server hat zu lange gebraucht (Timeout). Bitte versuch es erneut.",
  "lt.no_key": "Noch kein API-Key. Füge einen in der API-Key-Verwaltung hinzu.",
  "lt.preparing": "Dein Lehrer wird vorbereitet…",

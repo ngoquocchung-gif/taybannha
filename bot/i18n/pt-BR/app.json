@@ -1630,8 +1630,6 @@
  "tc.language": "Idioma:",
  "lt.err_key": "A API key é inválida ou não tem acesso ao Live.",
  "lt.err_quota": "A cota da API key acabou. Tente outra chave ou espere um pouco.",
- "lt.closed": "A conexão do AI Live foi encerrada",
- "lt.code": "código",
  "lt.timeout": "O servidor demorou demais para responder (timeout). Tente novamente.",
  "lt.no_key": "Ainda não há API key. Adicione uma no gerenciamento de API Key.",
  "lt.preparing": "Preparando seu professor…",

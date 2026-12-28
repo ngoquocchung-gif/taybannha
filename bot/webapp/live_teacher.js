@@ -106,7 +106,9 @@
     var reason = (ev && ev.reason) ? String(ev.reason) : '';
     if (/api key|API_KEY|permission|PERMISSION_DENIED|unauthori/i.test(reason)) return Lx('lt.err_key');
     if (/quota|RESOURCE_EXHAUSTED|rate/i.test(reason)) return Lx('lt.err_quota');
-    return Lx('lt.closed') + (ev && ev.code ? ' (' + Lx('lt.code') + ' ' + ev.code + ')' : '') + (reason ? ': ' + reason.slice(0, 160) : '.');
+    console.warn('[LiveTeacher] closed', ev && ev.code, reason);
+    if (/overloaded|unavailable|high demand/i.test(reason)) return Lx('vc.kind.overloaded');
+    return Lx(reason ? 'wp.error' : 'vc.kind.network');
   }
 
 
@@ -564,7 +566,7 @@
     return new Promise(function (resolve, reject) {
       var key = self.keys[self.keyIndex % self.keys.length];
       var ws;
-      try { ws = new WebSocket(WS_URL + '?key=' + encodeURIComponent(key)); } catch (e) { reject(e); return; }
+      try { ws = new WebSocket(WS_URL + '?key=' + encodeURIComponent(key)); } catch (e) { console.warn('[LiveTeacher] socket', e); reject(new Error(Lx('vc.kind.network'))); return; }
       var settled = false;
       self.ws = ws;
       self.setupDone = false;
@@ -599,7 +601,7 @@
             self.connect(false).then(resolve, reject);
             return;
           }
-          reject(new Error(closeReason(ev) + ' (model: ' + (self.activeModel || 'unknown') + ')'));
+          reject(new Error(closeReason(ev)));
           return;
         }
         self.onClose(ev);

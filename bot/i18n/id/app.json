@@ -1630,8 +1630,6 @@
  "tc.language": "Bahasa:",
  "lt.err_key": "API key tidak valid atau belum punya akses Live.",
  "lt.err_quota": "Kuota kunci API habis. Coba kunci lain atau tunggu sebentar.",
- "lt.closed": "Koneksi AI Live ditutup",
- "lt.code": "kode",
  "lt.timeout": "Server terlalu lama merespons (timeout). Coba lagi.",
  "lt.no_key": "Belum ada API key. Tambahkan di pengelolaan API Key.",
  "lt.preparing": "Menyiapkan gurumu…",

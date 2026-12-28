@@ -1630,8 +1630,6 @@
  "tc.language": "언어:",
  "lt.err_key": "API 키가 잘못되었거나 Live 권한이 없어요.",
  "lt.err_quota": "API 키의 할당량을 다 썼어요. 다른 키를 쓰거나 잠시 기다리세요.",
- "lt.closed": "AI Live 연결이 종료됐어요",
- "lt.code": "코드",
  "lt.timeout": "서버 응답이 너무 느려요(시간 초과). 다시 시도해 주세요.",
  "lt.no_key": "API 키가 아직 없어요. API Key 관리에서 추가해 주세요.",
  "lt.preparing": "선생님을 준비하고 있어요…",

@@ -1630,8 +1630,6 @@
  "tc.language": "语言：",
  "lt.err_key": "API 密钥无效或没有 Live 权限。",
  "lt.err_quota": "API 密钥的配额已用完。请换一个密钥或等一会儿。",
- "lt.closed": "AI Live 连接已关闭",
- "lt.code": "代码",
  "lt.timeout": "服务器响应超时。请重试。",
  "lt.no_key": "还没有 API 密钥。请在 API Key 管理中添加。",
  "lt.preparing": "正在准备老师…",

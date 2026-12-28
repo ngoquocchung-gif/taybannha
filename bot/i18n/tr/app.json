@@ -1630,8 +1630,6 @@
  "tc.language": "Dil:",
  "lt.err_key": "API anahtarı geçersiz veya Live erişimi yok.",
  "lt.err_quota": "API anahtarının kotası bitti. Başka bir anahtar dene veya biraz bekle.",
- "lt.closed": "AI Live bağlantısı kapatıldı",
- "lt.code": "kod",
  "lt.timeout": "Sunucu çok geç yanıt verdi (zaman aşımı). Tekrar dene.",
  "lt.no_key": "Henüz API anahtarı yok. API Key yönetiminden ekle.",
  "lt.preparing": "Öğretmenin hazırlanıyor…",

@@ -221,7 +221,11 @@
     else if (b instanceof FormData) { const o = {}; b.forEach((v, k) => { if (typeof v !== 'string') console.warn(Lx('inpage.local_fetch.appwebview_formdata_co_file_ban_app', { k: k })); o[k] = typeof v === 'string' ? v : ''; }); bodyText = JSON.stringify(o); headers['content-type'] = 'application/json'; }
     if (init.signal && init.signal.aborted) throw new DOMException('Aborted', 'AbortError');
     const abs = new URL(url, location.href);
-    const p = host.apiFetch({ method: (init.method || 'GET').toUpperCase(), url: abs.pathname + abs.search, headers, bodyText, bodyBytes });
+    const p = host.apiFetch({ method: (init.method || 'GET').toUpperCase(), url: abs.pathname + abs.search, headers, bodyText, bodyBytes }).catch((e) => {
+      if (e && e.ui) throw e;
+      console.warn('[api]', abs.pathname, e);
+      throw new Error(Lx('wp.error'));
+    });
     const res = init.signal ? await Promise.race([p, new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(new DOMException('Aborted', 'AbortError')), { once: true }))]) : await p;
     return new Response(res.status === 204 ? null : res.body, { status: res.status, headers: res.headers });
   }

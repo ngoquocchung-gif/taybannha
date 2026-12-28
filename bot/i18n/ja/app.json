@@ -1630,8 +1630,6 @@
  "tc.language": "言語：",
  "lt.err_key": "APIキーが無効か、Liveの利用権限がありません。",
  "lt.err_quota": "APIキーの割り当てを使い切りました。別のキーを試すか、しばらく待ってください。",
- "lt.closed": "AI Liveの接続が切れました",
- "lt.code": "コード",
  "lt.timeout": "サーバーの応答が遅すぎます（タイムアウト）。もう一度お試しください。",
  "lt.no_key": "APIキーがありません。API Keyの管理で追加してください。",
  "lt.preparing": "先生を準備しています…",

@@ -24,7 +24,7 @@ function world(o = {}) {
   const node = () => ({ connect() {}, disconnect() {}, gain: { value: 0 }, threshold: {}, knee: {}, ratio: {}, attack: {}, release: {} });
   class Ctx { constructor() { this.sampleRate = 16000; this.currentTime = 0; this.destination = {}; } resume() { return Promise.resolve(); } close() { return Promise.resolve(); } createGain() { return node(); } createDynamicsCompressor() { return node(); }
     createMediaStreamSource() { return node(); } createScriptProcessor() { return node(); } createBuffer(a, n, r) { return { duration: n / r, getChannelData: () => new Float32Array(n) }; } createBufferSource() { return Object.assign(node(), { start() {}, stop() {} }); } }
-  class Sock { constructor(url) { this.url = url; this.readyState = 0; this.sent = []; w.sockets.push(this); setImmediate(() => { if (o.refuse && o.refuse(w.sockets.length)) { this.readyState = 3; this.onclose({ code: 1006 }); return; } this.readyState = 1; this.onopen(); }); }
+  class Sock { constructor(url) { this.url = url; this.readyState = 0; this.sent = []; w.sockets.push(this); setImmediate(() => { if (o.refuse && o.refuse(w.sockets.length)) { this.readyState = 3; this.onclose({ code: o.code || 1006, reason: o.reason }); return; } this.readyState = 1; this.onopen(); }); }
     send(x) { const m = JSON.parse(x); this.sent.push(m); if (m.setup) setImmediate(() => this.say({ setupComplete: {} })); }
     say(m) { if (this.readyState === 1) this.onmessage({ data: JSON.stringify(m) }); }
     close() { this.readyState = 3; } die(code = 1006) { this.readyState = 3; this.onclose({ code }); } }
@@ -118,6 +118,12 @@ for (const kind of ['voice', 'interp']) {
   const alive = !c.closed; await w.pass(1000);
   check(alive && c.closed && ended >= 240000 && ended < 240300, `${kind}: giây 239 còn, giây 240 kết thúc, chỉ tính từ lúc kết nối`, ended);
   const n = w.box.LiveCall.begin(kind); check(await n.admit() && n.left() === 240000, `${kind}: gọi lại được ngay`);
+}
+
+for (const [code, reason, want] of [[1006, '', 'vc.kind.network'], [1007, 'Request contains an invalid argument. models/gemini-3.8-live', 'wp.error'], [1011, 'The model is overloaded. 503', 'vc.kind.overloaded'], [1008, 'API key not valid', 'lt.err_key'], [1011, 'RESOURCE_EXHAUSTED 429', 'lt.err_quota']]) {
+  w = world({ refuse: () => true, code, reason });
+  await w.dial(); await w.pass(5000);
+  check(w.error === want, `gọi không được (${code}): người học không thấy mã lỗi hay tên model`, w.error);
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

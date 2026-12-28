@@ -1630,8 +1630,6 @@
  "tc.language": "Language:",
  "lt.err_key": "The API key is invalid or has no Live access.",
  "lt.err_quota": "The API key has run out of quota. Try another key or wait a while.",
- "lt.closed": "The AI Live connection was closed",
- "lt.code": "code",
  "lt.timeout": "The server took too long to respond (timeout). Please try again.",
  "lt.no_key": "No API key yet. Add one in API Key management.",
  "lt.preparing": "Preparing your teacher…",
