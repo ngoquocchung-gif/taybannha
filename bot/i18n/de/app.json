@@ -2434,6 +2434,7 @@
  "cl.similar": "Eine sehr ähnliche Lektion gibt es in der Bibliothek schon, es muss nichts hinzugefügt werden.",
  "cl.full": "Die Bibliothek ist voll. Die Lektion bleibt auf deinem Handy gespeichert.",
  "cl.offline": "Du bist offline. Heruntergeladene Lektionen funktionieren weiter.",
+ "cl.later": "Noch nicht vollständig gesendet. Die App macht weiter, sobald du online bist und die Lektionen öffnest.",
  "cl.has_private": "Die Lektion enthält einen Namen oder private Angaben und wurde deshalb nicht geteilt.",
  "cl.not_ok": "Diese Lektion kann nicht geteilt oder heruntergeladen werden.",
  "cl.failed": "Das hat nicht geklappt. Bitte versuche es später noch einmal.",

@@ -2434,6 +2434,7 @@
  "cl.similar": "La libreria ha già una lezione molto simile, quindi non c'è nulla da aggiungere.",
  "cl.full": "La libreria è piena. La lezione resta salvata sul telefono.",
  "cl.offline": "Sei offline. Le lezioni scaricate funzionano comunque.",
+ "cl.later": "Invio non completato. L'app continuerà quando sarai online e aprirai le lezioni.",
  "cl.has_private": "La lezione contiene un nome o dati privati, quindi non è stata condivisa.",
  "cl.not_ok": "Questa lezione non si può condividere né scaricare.",
  "cl.failed": "Non ha funzionato. Riprova più tardi.",

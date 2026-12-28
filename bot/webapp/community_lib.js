@@ -1,11 +1,12 @@
 (function () {
   'use strict';
-  const U = window.EsUI, I = window.AppI18n, app = window.AppWebView, Files = window.LessonFiles, V = window.LessonVoice, SENT = 'vz_cl_sent';
+  const U = window.EsUI, I = window.AppI18n, app = window.AppWebView, Files = window.LessonFiles, V = window.LessonVoice, SENT = 'vz_cl_sent', WAIT = 'vz_cl_wait';
   const T = (k, v) => I.t('cl.' + k, v);
   const state = () => (app.community ? app.community.state() : { enabled: false, consent: false });
   const call = (name, ...args) => app.community.call(name, ...args).catch(() => ({ ok: false, error: 'network_error' }));
   const FULL = /quota_full$/, LATER = ['network_error', 'rate_limited', 'daily_limit', 'paused', 'slot_busy', 'server_error', 'upload_failed'];
-  const running = new Map();
+  const running = new Map(), RETRY_MS = 90000, SLOW_MS = 30 * 60000;
+  let timer = 0;
 
   async function py(path, body) {
     const r = await fetch('/api/community/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-App-Session': app.initData || 'app-local' }, body: JSON.stringify(body) });
@@ -18,6 +19,7 @@
 
   function message(r) {
     const e = String((r && r.error) || '');
+    if (r && r.waiting) return T('later');
     return T(FULL.test(e) ? 'full' : e === 'network_error' ? 'offline' : /^private_/.test((r && r.reason) || '') ? 'has_private' : e === 'invalid_content' ? 'not_ok' : 'failed');
   }
 
@@ -35,7 +37,7 @@
       const r = rec ? await call('texts', rec.id, { support, texts: p.payload.texts, content_version: rec.version }) : await call('publish', p.payload);
       if (!r.ok && r.error !== 'duplicate') return r;
       if (r.semantic) return { ok: true, similar: true };
-      rec = mark(lessonId, { id: r.id || rec.id, version: r.content_version || (rec && rec.version) || 1, texts: ((rec && rec.texts) || []).concat(support) });
+      rec = mark(lessonId, { off: false, id: r.id || rec.id, version: r.content_version || (rec && rec.version) || 1, texts: ((rec && rec.texts) || []).concat(support) });
     }
     if (lesson.imageBlob && !rec.image) {
       for (let n = 0; n < 2 && !rec.image; n++) {
@@ -58,8 +60,27 @@
     return { ok: true, id: rec.id };
   }
   function share(lessonId, chosen) {
-    if (!running.has(lessonId)) running.set(lessonId, send(lessonId, chosen).finally(() => running.delete(lessonId)));
+    if (!running.has(lessonId)) running.set(lessonId, send(lessonId, chosen || waiting()[lessonId] === true).then((r) => queue(lessonId, chosen, r)).finally(() => running.delete(lessonId)));
     return running.get(lessonId);
+  }
+  const waiting = () => U.store.get(WAIT, {});
+  function unqueue(id) { const all = waiting(); if (!(id in all)) return false; delete all[id]; U.store.set(WAIT, all); return true; }
+  function queue(id, chosen, r) {
+    if (!r.ok && LATER.includes(r.error)) {
+      const all = waiting(); all[id] = all[id] === true || !!chosen; U.store.set(WAIT, all);
+      plan(['network_error', 'slot_busy', 'upload_failed', 'server_error'].includes(r.error) ? RETRY_MS : SLOW_MS);
+      return Object.assign({}, r, { waiting: true });
+    }
+    if (unqueue(id) && r.ok) window.dispatchEvent(new CustomEvent('cl-sent', { detail: id }));
+    return r;
+  }
+  function plan(ms) { clearTimeout(timer); timer = setTimeout(resume, ms); }
+  async function resume() {
+    for (const [id, chosen] of Object.entries(waiting())) {
+      if (!(await Files.get(id))) { unqueue(id); continue; }
+      const r = await share(id, chosen).catch((e) => { console.warn('[community] resume', e); return { ok: false }; });
+      if (r.waiting) return;
+    }
   }
   async function shareAll() { for (const x of await Files.all()) { const r = await share(x.lessonId); if (!r.ok && LATER.includes(r.error)) return; } }
 
@@ -68,6 +89,7 @@
     app.showPopup({ title: T('ask_title'), message: T('ask_text'), buttons: [{ id: 'yes', type: 'ok', text: T('ask_yes') }, { id: 'cancel', type: 'cancel' }] }, (id) => { if (id === 'yes') go(); });
   }
   async function withdraw(lessonId) {
+    unqueue(lessonId);
     const rec = sentOf(lessonId), r = await call('withdraw', rec.id);
     if (r.ok || r.error === 'not_found' || r.error === 'forbidden') { forget(lessonId); mark(lessonId, { off: true }); return { ok: true }; }
     return r;
@@ -100,6 +122,9 @@
     await assets(lesson, m, support);
     return !had && !!((await Files.get(lesson.lessonId)) || {}).imageBlob;
   }
+
+  window.addEventListener('online', () => plan(2000));
+  if (Object.keys(waiting()).length) plan(3000);
 
   window.CommunityLib = { state, call, share, shareAll, ask, withdraw, download, refresh, isShared, message };
 })();

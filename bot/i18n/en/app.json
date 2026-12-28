@@ -2434,6 +2434,7 @@
  "cl.similar": "The library already has a very similar lesson, so there is nothing to add.",
  "cl.full": "The library is full. The lesson is still saved on your phone.",
  "cl.offline": "You are offline. Downloaded lessons still work.",
+ "cl.later": "Not fully sent yet. The app will continue when you are online and open your lessons.",
  "cl.has_private": "The lesson contains a name or private details, so it was not shared.",
  "cl.not_ok": "This lesson cannot be shared or downloaded.",
  "cl.failed": "That did not work. Please try again later.",

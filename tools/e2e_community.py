@@ -39,7 +39,7 @@ SEED = r"""async (lesson) => {
 
 class ShareRun(Run):
     def __init__(self, ctx, url=LIB):
-        self.url, self.sent = url, []
+        self.url, self.sent, self.cut = url, [], ''
         super().__init__(ctx)
 
     def route(self, route):
@@ -55,6 +55,8 @@ class ShareRun(Run):
         cors = {'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': 'etag'}
         if req.method == 'OPTIONS':
             return route.fulfill(status=204, headers=cors)
+        if self.cut and self.cut in req.url:
+            return route.abort('internetdisconnected')
         data = req.post_data_buffer
         self.sent.append((req.method, req.url[len(LIB):], data or b'', req.headers))
         head = {k: v for k, v in req.headers.items() if k in ('x-install-id', 'content-type', 'idempotency-key', 'if-none-match')}
@@ -98,7 +100,15 @@ def author(run):
     p.wait_for_timeout(400)
     run.shot('c-2-ask')
     run.check('Hỏi trước khi chia sẻ, nói rõ gửi gì', 'API key' in p.locator('#dialogs, .dialog, [role=dialog], [role=alertdialog]').last.inner_text())
+    run.cut = '/upload/'
     p.get_by_role('button', name='Chia sẻ', exact=True).last.click()
+    run.wait(f, "/tự gửi tiếp/.test(document.querySelector('#shareBox').innerText)", 40)
+    run.shot('c-3-waiting')
+    run.check('Mất mạng lúc gửi ảnh: nói rõ sẽ tự gửi tiếp', not any(s[1].endswith('/assets/contribute') for s in run.sent))
+    run.cut = ''
+    run.close_app()
+    f = run.go('/webapp/leccion?id=ai-share', 'leccion.html')
+    run.wait(f, "!localStorage.getItem('vz_cl_wait') || localStorage.getItem('vz_cl_wait') === '{}'", 130)
     run.wait(f, "!!document.querySelector('[data-share=off]')", 40)
     run.shot('c-3-shared')
     paths = [s[1] for s in run.sent if s[0] != 'GET']
@@ -188,6 +198,14 @@ def stop_sharing(run):
     n = [s[1] for s in run.sent if s[1].endswith('/lessons') and s[0] == 'POST']
     run.check('Bật tự chia sẻ không gửi lại bài đã ngừng', len(n) == 1, n)
     run.close_app()
+    f = run.go('/webapp/leccion?id=ai-share', 'leccion.html')
+    run.wait(f, "!!document.querySelector('[data-share=on]')")
+    f.locator('[data-share=on]').click()
+    run.page.wait_for_timeout(400)
+    run.page.get_by_role('button', name='Chia sẻ', exact=True).last.click()
+    run.wait(f, "!!document.querySelector('[data-share=off]')", 40)
+    run.check('Chia sẻ lại được bài đã ngừng', True)
+    run.close_app()
 
 
 def main():
@@ -210,7 +228,7 @@ def main():
                 f = three.go('/webapp/leccion', 'leccion.html')
                 three.check('Không có cấu hình kho: không hiện phần cộng đồng, không gọi mạng', f.locator('[data-community]').count() == 0 and not three.sent and not three.external)
                 for r in (one, two, three):
-                    r.check('Không có lỗi JavaScript, không gọi máy chủ lạ', not [e for e in r.errors if not re.search('40[0-9]|507|status of', e)] and not r.external, f'{r.errors[:3]} {r.external[:3]}')
+                    r.check('Không có lỗi JavaScript, không gọi máy chủ lạ', not [e for e in r.errors if not re.search('40[0-9]|507|status of|INTERNET_DISCONNECTED', e)] and not r.external, f'{r.errors[:3]} {r.external[:3]}')
                     results += r.results
                 for x in (a, b, c):
                     x.close()

@@ -198,6 +198,9 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 ## 28/12/2026 · Không hiện mã lỗi cho người học
 
 - Gọi giáo viên không được: chỉ còn câu dễ hiểu (mất mạng, AI quá tải, key, hết lượt), không còn mã lỗi, tên model hay nội dung lỗi của máy chủ. Lỗi bất ngờ ở các trang con cũng dùng câu chung; chi tiết chỉ ghi vào nhật ký kỹ thuật.
+- Thư viện cộng đồng: gửi ảnh hoặc giọng đọc mà mất mạng thì app nhớ lại và tự gửi tiếp; máy chủ dọn lượt gửi dở của chính máy đó sau 1 phút, của máy khác khi hết hạn 15 phút.
+- Người gửi chia sẻ lại được bài đã ngừng chia sẻ; bài bị quản trị ẩn hay xóa thì không.
+- Từ vựng: học lại thẻ khi chưa đến hạn không còn đẩy lịch ôn đi xa.
 
 ## Chưa xác minh
 

@@ -2434,6 +2434,7 @@
  "cl.similar": "Perpustakaan sudah punya pelajaran yang sangat mirip, jadi tidak ada yang ditambahkan.",
  "cl.full": "Perpustakaan penuh. Pelajaran tetap tersimpan di HP-mu.",
  "cl.offline": "Kamu sedang offline. Pelajaran yang sudah diunduh tetap bisa dipakai.",
+ "cl.later": "Belum selesai terkirim. Aplikasi akan melanjutkan saat kamu online dan membuka pelajaran.",
  "cl.has_private": "Pelajaran berisi nama atau data pribadi, jadi tidak dibagikan.",
  "cl.not_ok": "Pelajaran ini tidak bisa dibagikan atau diunduh.",
  "cl.failed": "Tidak berhasil. Silakan coba lagi nanti.",

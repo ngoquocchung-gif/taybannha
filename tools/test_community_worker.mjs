@@ -174,6 +174,25 @@ await call(env, 'POST', '/v1/admin/moderate', { admin: true, body: { target_type
 const end = await usage(env);
 check(end.total.used_bytes === 0 && end.total.reserved_bytes === 0 && end.lessons.used_bytes === 0 && end.locales.vi.used_bytes === 0 && end.word_audio.used_bytes === 0 && end.levels.lesson.A1.used === 0, 'xóa hết thì dung lượng về đúng 0', end.total);
 
+console.log('\nMất mạng giữa chừng, chia sẻ lại');
+{
+  const e = makeEnv(), t0 = T, x = await publish(e, P.vi, 'a'), p1 = png(9), ask = (as) => call(e, 'POST', `${L}/${x.id}/assets/reserve`, { as, body: imgBody(p1) });
+  const first = await ask('a'); T += 30000;
+  check((await ask('a')).error === 'slot_busy', 'lượt gửi vừa xong ít giây vẫn được giữ chỗ');
+  T += 31000; const mine = await ask('a');
+  check(mine.ok && (await call(e, 'PUT', first.upload_url, { as: 'a', raw: p1, ctype: 'image/png' })).ok !== true, 'chính máy đó gửi lại được sau 1 phút, lượt cũ bị bỏ', mine);
+  check((await call(e, 'PUT', mine.upload_url, { as: 'a', raw: p1, ctype: 'image/png' })).ok, 'gửi được file nhưng mất mạng trước bước cuối');
+  T += 16 * 60000; const other = await image(e, x.id, 'b', 9);
+  check(other.ok && (await usage(e)).total.reserved_bytes === 0 && [...e.BUCKET._store.keys()].filter((k) => k.includes('/assets/')).length === 1, 'quá hạn thì máy khác gửi được, không giữ dung lượng, không thừa file', other);
+  check((await call(e, 'POST', `${L}/${x.id}/withdraw`, { as: 'a' })).ok && (await publish(e, P.vi, 'b')).reason === 'hidden', 'bài đã ngừng chia sẻ: máy khác không mở lại được');
+  const back = await publish(e, P.vi, 'a');
+  check(back.error === 'duplicate' && back.id === x.id && back.content_version === 1 && (await call(e, 'GET', `${L}/${x.id}?support=vi`)).ok, 'chính người gửi chia sẻ lại được, còn đủ ảnh', back);
+  await call(e, 'POST', `${L}/${x.id}/withdraw`, { as: 'a' });
+  await call(e, 'POST', '/v1/admin/moderate', { admin: true, body: { target_type: 'master', target_id: x.id, action: 'hide' } });
+  check((await publish(e, P.vi, 'a')).reason === 'hidden', 'bài bị quản trị ẩn thì người gửi không tự mở lại được');
+  T = t0;
+}
+
 console.log('\nĐối soát và chuyển đổi dữ liệu');
 {
   const e = makeEnv(); await publish(e, P.vi, 'a'); const p1 = png(8);

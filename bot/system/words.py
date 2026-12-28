@@ -141,7 +141,7 @@ def answer(chat_id, word_id, grade, mode='card', now=None):
     try:
         row = _row(c, chat_id, word_id)
         fresh, before = not row['reviews'], float(row['interval_days'] or 0)
-        early = mode != 'card' and ok and not fresh and (row['next_review'] or 0) > now
+        early = ok and not fresh and (row['next_review'] or 0) > now and (mode != 'card' or before >= 1)
         if not early:
             row.update(sm2(row, grade, now))
         row['reviews'] += 1

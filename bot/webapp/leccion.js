@@ -224,6 +224,7 @@
     if (x('[data-localize]')) { location.href = 'crear.html?localize=' + encodeURIComponent(L.lessonId); return; }
     const g = x('[data-grammar]'); if (g) location.href = 'grammar.html?topic=' + encodeURIComponent(g.dataset.grammar);
   });
+  window.addEventListener('cl-sent', (e) => { const box = view.querySelector('#shareBox'); if (box && L && L.lessonId === e.detail) box.innerHTML = shareHtml(); });
   U.back(() => { quiet(); return false; });
   app.pro.onChange(() => { if (L && isWork() && app.pro.locked('career')) location.replace(new URL('trabajo.html', location.href).href); });
   const id = new URLSearchParams(location.search).get('id');

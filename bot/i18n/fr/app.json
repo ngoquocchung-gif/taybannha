@@ -2434,6 +2434,7 @@
  "cl.similar": "La bibliothèque a déjà une leçon très proche, il n'y a donc rien à ajouter.",
  "cl.full": "La bibliothèque est pleine. La leçon reste enregistrée sur ton téléphone.",
  "cl.offline": "Tu es hors ligne. Les leçons téléchargées fonctionnent toujours.",
+ "cl.later": "L'envoi n'est pas terminé. L'app continuera quand tu seras en ligne et que tu ouvriras les leçons.",
  "cl.has_private": "La leçon contient un nom ou des informations privées, elle n'a donc pas été partagée.",
  "cl.not_ok": "Cette leçon ne peut pas être partagée ni téléchargée.",
  "cl.failed": "Ça n'a pas marché. Réessaie plus tard.",

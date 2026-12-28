@@ -5,6 +5,7 @@ export const ACTIVE = ['reserved', 'uploading', 'uploaded'];
 export const WORD_AUDIO_KEY = 'shared:word_audio';
 export const LESSON_KEY = 'shared:lessons';
 
+const SWEEP_LIMIT = 5, OWN_IDLE_MS = 60000;
 export const WRITE_COST = { master: 18, texts: 10, asset: 10, audio: 10, report: 4, reserve: 6 };
 
 export async function loadSettings(db) {
@@ -68,8 +69,23 @@ function fits(row, cfg, key, bytes, count) {
   return true;
 }
 
+async function drop(env, res, now) {
+  if (!(await release(env, res, now, 'expired'))) return;
+  const keys = [res.object_key, res.extra_key].filter(Boolean);
+  if (keys.length) { try { await env.BUCKET.delete(keys); } catch (_) {} }
+}
+
+async function clearStale(env, slot, install, now) {
+  const r = await env.DB.prepare(`SELECT * FROM library_reservations WHERE state IN ('reserved', 'uploading', 'uploaded') AND expires_at < ? ORDER BY expires_at LIMIT ${SWEEP_LIMIT}`).bind(now).all();
+  for (const res of r.results || []) await drop(env, res, now);
+  if (!slot || !install) return;
+  const held = await env.DB.prepare("SELECT * FROM library_reservations WHERE slot_key = ? AND state IN ('reserved', 'uploading', 'uploaded')").bind(slot).first();
+  if (held && (held.expires_at < now || (held.install_hash === install && held.state !== 'uploading' && now - held.updated_at >= OWN_IDLE_MS))) await drop(env, held, now);
+}
+
 export async function reserve(env, cfg, plan, now) {
   const db = env.DB;
+  await clearStale(env, plan.reservation.slot_key, plan.reservation.install_hash, now);
   const pick = plan.keys, all = [...pick, ...(plan.countKey ? [plan.countKey] : [])];
   for (let attempt = 0; attempt < 2; attempt++) {
     const rows = await readRows(db, all);
@@ -147,7 +163,8 @@ export function freeStmts(db, quotaKeys, countKey, bytes, now, count = 1) {
 }
 
 export async function release(env, res, now, state = 'released') {
-  await env.DB.batch(releaseStmts(env.DB, res, now, state));
+  const out = await env.DB.batch(releaseStmts(env.DB, res, now, state)), last = out[out.length - 1];
+  return !!(last && last.meta && last.meta.changes > 0);
 }
 
 export async function getReservation(db, id) {

@@ -129,6 +129,17 @@ async function similar(env, cfg, v, sim) {
   return null;
 }
 
+async function reopen(env, who, now, row) {
+  if (row.contributor_hash !== who.install) return false;
+  const last = await env.DB.prepare("SELECT action FROM library_moderation_log WHERE target_type = 'master' AND target_id = ? ORDER BY rowid DESC LIMIT 1").bind(row.master_lesson_id).first();
+  if (!last || last.action !== 'withdraw') return false;
+  await env.DB.batch([
+    env.DB.prepare("UPDATE master_lessons SET status = 'published', updated_at = ? WHERE master_lesson_id = ? AND status = 'hidden'").bind(now, row.master_lesson_id),
+    env.DB.prepare("INSERT INTO library_moderation_log (action, target_type, target_id, actor, created_at) VALUES ('reopen', 'master', ?, 'contributor', ?)").bind(row.master_lesson_id, now),
+  ]);
+  return true;
+}
+
 async function publishLesson(env, request, cfg, who, now) {
   const blocked = await gate(env, cfg, who, 'master', now);
   if (blocked) return blocked;
@@ -137,7 +148,8 @@ async function publishLesson(env, request, cfg, who, now) {
   const v = validateLesson(cfg, body);
   if (v.error) return fail(v.error, { reason: v.reason, fields: v.fields });
   const hash = await sha256Hex(v.text), id = `es_${v.region.slice(3).toLowerCase()}_${hash.slice(0, 24)}`;
-  const old = await getLesson(env, id);
+  let old = await getLesson(env, id);
+  if (old && old.status === 'hidden' && (await reopen(env, who, now, old))) old = await getLesson(env, id);
   if (old) {
     if (old.status !== 'published') return fail(old.status === 'pending_review' ? 'pending_review' : 'invalid_content', { reason: old.status, id });
     return addTexts(env, cfg, who, now, old, v.texts);
@@ -372,7 +384,7 @@ async function upload(env, request, cfg, who, now, rid) {
   try {
     await env.BUCKET.put(res.object_key, request.body, { httpMetadata: { contentType: res.mime_type, cacheControl: 'public, max-age=31536000, immutable' }, sha256: res.sha256 });
   } catch (e) {
-    await env.DB.prepare("UPDATE library_reservations SET state = 'reserved', updated_at = ? WHERE reservation_id = ?").bind(now, rid).run();
+    await env.DB.prepare("UPDATE library_reservations SET state = 'reserved', updated_at = ? WHERE reservation_id = ? AND state = 'uploading'").bind(now, rid).run();
     return fail('upload_failed', { reason: 'checksum_or_storage' });
   }
   const head = await env.BUCKET.get(res.object_key, { range: { offset: 0, length: res.kind === 'asset' ? 65536 : 16 } });
@@ -383,7 +395,8 @@ async function upload(env, request, cfg, who, now, rid) {
     await release(env, res, now);
     return fail('invalid_content', { reason: bad });
   }
-  await env.DB.prepare("UPDATE library_reservations SET state = 'uploaded', updated_at = ? WHERE reservation_id = ?").bind(now, rid).run();
+  const kept = await env.DB.prepare("UPDATE library_reservations SET state = 'uploaded', updated_at = ? WHERE reservation_id = ? AND state = 'uploading'").bind(now, rid).run();
+  if (!((kept.meta && kept.meta.changes) > 0)) return fail('slot_busy', { reason: 'state' });
   return ok({ status: 'uploaded', reservation_id: rid });
 }
 

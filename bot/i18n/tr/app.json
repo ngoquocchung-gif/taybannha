@@ -2434,6 +2434,7 @@
  "cl.similar": "Kitaplıkta çok benzer bir ders zaten var, eklenecek bir şey yok.",
  "cl.full": "Kitaplık dolu. Ders telefonunda kayıtlı kalır.",
  "cl.offline": "Çevrimdışısın. İndirilen dersler çalışmaya devam eder.",
+ "cl.later": "Gönderim henüz bitmedi. Çevrimiçi olup dersleri açtığında uygulama devam eder.",
  "cl.has_private": "Ders bir ad veya özel bilgi içerdiği için paylaşılmadı.",
  "cl.not_ok": "Bu ders paylaşılamaz veya indirilemez.",
  "cl.failed": "Olmadı. Lütfen daha sonra tekrar dene.",

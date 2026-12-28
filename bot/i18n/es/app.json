@@ -2434,6 +2434,7 @@
  "cl.similar": "La biblioteca ya tiene una lección muy parecida, así que no hace falta añadirla.",
  "cl.full": "La biblioteca está llena. La lección sigue guardada en tu teléfono.",
  "cl.offline": "No tienes conexión. Las lecciones descargadas siguen funcionando.",
+ "cl.later": "Aún no se ha enviado todo. La app continuará cuando tengas conexión y abras las lecciones.",
  "cl.has_private": "La lección contiene un nombre o datos privados, así que no se compartió.",
  "cl.not_ok": "Esta lección no se puede compartir ni descargar.",
  "cl.failed": "No funcionó. Inténtalo más tarde.",

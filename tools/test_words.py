@@ -139,6 +139,12 @@ r = words.answer(U, 'w-hola', 'good', now=T0 + 7 * 86400)
 check(r['interval_days'] == 15.0 and r['status'] == 'review', 'khoảng ôn giãn dần như thuật toán cũ', r)
 early = words.answer(U, 'w-hola', 'good', 'quiz', T0 + 7 * 86400 + 60)
 check(early['next_review'] == r['next_review'] and early['correct'] == 4, 'kiểm tra sớm mà đúng: không đẩy lịch ôn đi xa')
+again = words.answer(U, 'w-hola', 'easy', 'card', T0 + 7 * 86400 + 90)
+check(again['next_review'] == r['next_review'] and again['status'] == 'review', 'học lại thẻ khi chưa đến hạn: không bị tính là đã thuộc', again)
+W = 910010
+words.answer(W, 'w-hola', 'good', now=T0)
+words.answer(W, 'w-hola', 'again', now=T0 + 60)
+check(words.answer(W, 'w-hola', 'good', now=T0 + 120)['interval_days'] == 1.0, 'vừa quên rồi nhớ lại trong cùng buổi: hẹn ôn ngày mai')
 wrong = words.answer(U, 'w-hola', 'again', 'quiz', T0 + 7 * 86400 + 120)
 check(wrong['next_review'] == T0 + 7 * 86400 + 720 and wrong['lapses'] == 1, 'sai: ôn lại sau 10 phút')
 V, now = 910002, T0

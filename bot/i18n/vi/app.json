@@ -2434,6 +2434,7 @@
  "cl.similar": "Thư viện đã có một bài gần giống nên không cần gửi thêm.",
  "cl.full": "Thư viện đã đầy. Bài vẫn lưu trên máy bạn.",
  "cl.offline": "Không có mạng. Bài đã tải vẫn học được.",
+ "cl.later": "Chưa gửi xong. App sẽ tự gửi tiếp khi có mạng, lúc bạn mở phần bài học.",
  "cl.has_private": "Bài có tên hoặc thông tin riêng nên không được chia sẻ.",
  "cl.not_ok": "Bài này không chia sẻ hoặc tải về được.",
  "cl.failed": "Chưa làm được lúc này. Hãy thử lại sau.",

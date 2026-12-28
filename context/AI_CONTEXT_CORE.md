@@ -77,7 +77,8 @@
 
 ### 0.4f Thư viện cộng đồng
 
-- Chỉ chia sẻ bài học (chữ, hình, giọng) và gói audio từ vựng. Mặc định riêng tư; chỉ gửi sau khi người học đồng ý (`vz_cl_share`) hoặc bấm Chia sẻ ở từng bài, rút lại được.
+- Chỉ chia sẻ bài học (chữ, hình, giọng) và gói audio từ vựng. Mặc định riêng tư; chỉ gửi sau khi người học đồng ý (`vz_cl_share`) hoặc bấm Chia sẻ ở từng bài, rút lại được, chính máy đã gửi chia sẻ lại được.
+- Gửi dở được ghi ở `vz_cl_wait` và gửi tiếp khi mở trang có `community_lib.js` hoặc khi có mạng lại. Máy chủ dọn chỗ giữ trong `clearStale()` (`src/db.js`) trước mỗi lần giữ chỗ mới, không cần lịch chạy.
 - Một bản gốc tiếng Tây Ban Nha cho mỗi bài và vùng (`es_mx_…`, `es_es_…`, băm theo nội dung); lời giảng từng ngôn ngữ tách riêng. Giọng khóa theo băm lời thoại, vùng, giọng, phiên bản.
 - `bot/system/community_library.py` lọc thông tin riêng rồi đóng, mở gói; `src/community.js` là nơi duy nhất gọi mạng; máy chủ ở `tools/community-library-worker/`. Máy chủ đang chạy, địa chỉ đặt ở `COMMUNITY_LIBRARY_URL` trong `.github/workflows/android.yml`; Cloudflare tự triển khai bằng `npm run release` khi thư mục máy chủ trên `main` đổi. Không có `COMMUNITY_LIBRARY_URL` thì app ẩn mọi lối vào.
 

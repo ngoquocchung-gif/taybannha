@@ -2434,6 +2434,7 @@
  "cl.similar": "A biblioteca já tem uma lição muito parecida, então não há nada a acrescentar.",
  "cl.full": "A biblioteca está cheia. A lição continua salva no seu celular.",
  "cl.offline": "Você está sem internet. As lições baixadas continuam funcionando.",
+ "cl.later": "O envio ainda não terminou. O app continua quando você estiver online e abrir as lições.",
  "cl.has_private": "A lição tem um nome ou dados privados, então não foi compartilhada.",
  "cl.not_ok": "Esta lição não pode ser compartilhada nem baixada.",
  "cl.failed": "Não deu certo. Tente mais tarde.",
