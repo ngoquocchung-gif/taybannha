@@ -99,7 +99,7 @@ def author(run):
     f.locator('[data-share]').click()
     p.wait_for_timeout(400)
     run.shot('c-2-ask')
-    run.check('Hỏi trước khi chia sẻ, nói rõ gửi gì', 'API key' in p.locator('#dialogs, .dialog, [role=dialog], [role=alertdialog]').last.inner_text())
+    run.check('Hỏi trước khi chia sẻ, nói rõ gửi gì', 'chìa khóa AI' in p.locator('#dialogs, .dialog, [role=dialog], [role=alertdialog]').last.inner_text())
     run.cut = '/upload/'
     p.get_by_role('button', name='Chia sẻ', exact=True).last.click()
     run.wait(f, "/tự gửi tiếp/.test(document.querySelector('#shareBox').innerText)", 40)

@@ -457,7 +457,7 @@ Dán nguyên chỉ thị sau vào đầu yêu cầu sửa app:
 
 ### 4.15 Chữ "Gemini" trên giao diện
 
-- Văn bản người dùng nhìn thấy (tiêu đề, thông báo, lỗi tiếng Việt, Hướng dẫn) dùng "API key", "AI", "AI của Google", "giọng đọc AI" thay cho "Gemini".
+- Văn bản người dùng nhìn thấy (tiêu đề, thông báo, lỗi tiếng Việt, Hướng dẫn) dùng "chìa khóa AI" (tiếng Việt; hướng dẫn, chính sách và điều khoản nói rõ Google gọi là API key), "AI", "AI của Google", "giọng đọc AI" thay cho "Gemini".
 
 ### 4.18 AI Learning Brain – Learning Hub
 

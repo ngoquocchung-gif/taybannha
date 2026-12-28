@@ -88,7 +88,7 @@ check(!h.includes('ngày dùng thử'), 'Không hiện ưu đãi dùng thử khi
 const row = (name) => (new RegExp('<td>' + name + '</td><td>(.*?)</td><td><b>(.*?)</b>').exec(h) || []).slice(1).map((x) => x.replace(/<[^>]+>/g, ' ').trim());
 for (const name of ['Số cuộc gọi nói chuyện với giáo viên', 'Số cuộc gọi Hội thoại Live', 'Số cuộc gọi Phiên dịch Live']) check(row(name)[0] === 'Không giới hạn Tối đa 4 phút' && row(name)[1] === 'Không giới hạn', `Bảng quyền lợi: ${name} – Không giới hạn – Tối đa 4 phút`, row(name));
 check(!/còn \d|\d+ lượt|chu kỳ|làm mới|IELTS|THPT|tiếng Anh/i.test(h), 'Không nhắc số lượt còn lại, ngày đặt lại, luyện thi hay tiếng Anh');
-check(h.includes('Tiếng Tây Ban Nha cho công việc') && h.includes('PRO không bao gồm API key'), 'PRO: có phần cho công việc, nói rõ không gồm API key');
+check(h.includes('Tiếng Tây Ban Nha cho công việc') && h.includes('PRO không bao gồm chìa khóa AI'), 'PRO: có phần cho công việc, nói rõ không gồm API key');
 await click({ plan: 'm3' });
 check(html().includes('mỗi 3 tháng, tự động gia hạn') && html().includes('hủy bất cứ lúc nào trên Google Play'), 'Gói 3 tháng: thuê bao tự gia hạn, có thể hủy qua Google Play');
 P.closePaywall();

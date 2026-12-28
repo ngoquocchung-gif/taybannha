@@ -70,7 +70,7 @@ def teacher(run):
     run.check('Chủ đề có câu mẫu đúng vùng và hội thoại', 'leche de soya' in f.inner_text('#view') and f.locator('.vz-chat .vz-bub').count() == 6)
     f.click('[data-a=call]')
     f.wait_for_timeout(200)
-    run.check('Chưa có key: nói rõ, không mở micro', 'API key' in f.inner_text('#view') and not run.mic() and f.evaluate('__ws.length') == 0)
+    run.check('Chưa có key: nói rõ, không mở micro', 'chìa khóa AI' in f.inner_text('#view') and not run.mic() and f.evaluate('__ws.length') == 0)
     p.evaluate("(k) => localStorage.setItem('vz_gemini_keys', JSON.stringify([k]))", KEY)
     p.close()
     run.open()

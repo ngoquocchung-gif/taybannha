@@ -206,6 +206,7 @@ Tách từ mã nguồn Engmio. Lịch sử của app gốc không mang sang.
 
 - Tab Gia sư AI có hộp báo thiếu key. Mọi nơi báo thiếu key có nút "Lấy API key miễn phí": mở trang Google, người dùng sao chép key rồi quay lại là app tự nhận, kiểm tra và lưu; app bị đóng giữa chừng vẫn làm tiếp. Máy không cho đọc bộ nhớ tạm thì hiện ô dán tay.
 - Mục Hướng dẫn "Lấy API key" có năm bước, hình minh họa, trạng thái key và hai câu hỏi thường gặp, đủ 17 ngôn ngữ. Bỏ lời khuyên thêm key từ Gmail khác.
+- Người học thấy "chìa khóa mở lớp học với giáo viên AI" thay cho "API key"; hướng dẫn nói rõ Google gọi nó là API key. Chính sách và điều khoản giữ tên API key.
 
 ## Chưa xác minh
 

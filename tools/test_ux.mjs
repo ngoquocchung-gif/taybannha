@@ -39,7 +39,7 @@ vm.runInContext([redactSrc, between('function friendlyGeminiError', 'function bl
 const F = ctx.F;
 const gerr = (code, status, message, reason) => JSON.stringify({ error: { code, status, message, details: reason ? [{ '@type': 'type.googleapis.com/google.rpc.ErrorInfo', reason }] : [] } });
 const cases = [
-  ['400 API_KEY_INVALID → key không đúng', F(400, gerr(400, 'INVALID_ARGUMENT', 'API key not valid. Please pass a valid API key.', 'API_KEY_INVALID')), /key không đúng/],
+  ['400 API_KEY_INVALID → key không đúng', F(400, gerr(400, 'INVALID_ARGUMENT', 'API key not valid. Please pass a valid API key.', 'API_KEY_INVALID')), /khóa AI không đúng/],
   ['400 key hết hạn → báo hết hạn', F(400, gerr(400, 'INVALID_ARGUMENT', 'API key expired. Please renew the API key.', 'API_KEY_INVALID')), /hết hạn/],
   ['400 chặn vùng (User location is not supported)', F(400, gerr(400, 'FAILED_PRECONDITION', 'User location is not supported for the API use.')), /khu vực|vùng/],
   ['400 khác → câu chung, không in lại lý do thô của Google', F(400, gerr(400, 'INVALID_ARGUMENT', 'Invalid JSON payload received.')), /AI chưa trả lời được/],
@@ -53,7 +53,7 @@ const cases = [
   ['500 → máy chủ lỗi tạm thời', F(500, 'Internal error'), /Máy chủ AI của Google/],
   ['503 → quá tải', F(503, gerr(503, 'UNAVAILABLE', 'The model is overloaded.')), /quá tải/],
   ['status 0 + online → không kết nối được', F(0, 'Failed to fetch'), /Không kết nối/],
-  ['body là object (đã parse) vẫn đọc được', F(400, { error: { message: 'API key not valid', status: 'INVALID_ARGUMENT' } }), /key không đúng/],
+  ['body là object (đã parse) vẫn đọc được', F(400, { error: { message: 'API key not valid', status: 'INVALID_ARGUMENT' } }), /khóa AI không đúng/],
   ['body rỗng/null không ném lỗi', F(418, null), /Có lỗi xảy ra/],
 ];
 for (const [name, out, re] of cases) check(re.test(out), name, out);
@@ -79,7 +79,7 @@ check(url === 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=
 check(!url.includes(KEY) && init.headers['x-goog-api-key'] === KEY && !init.method, 'key đi trong header x-goog-api-key, không nằm trên URL; phương thức GET');
 fetchImpl = async () => ({ ok: false, status: 400, text: async () => gerr(400, 'INVALID_ARGUMENT', 'API key not valid.', 'API_KEY_INVALID') });
 r = await ctx.checkGeminiKey(KEY);
-check(!r.ok && r.status === 400 && /key không đúng/.test(r.message), '400 API_KEY_INVALID → ❌ + lý do tiếng Việt', r.message);
+check(!r.ok && r.status === 400 && /khóa AI không đúng/.test(r.message), '400 API_KEY_INVALID → ❌ + lý do tiếng Việt', r.message);
 fetchImpl = async () => { throw new TypeError('Failed to fetch'); };
 r = await ctx.checkGeminiKey(KEY);
 check(!r.ok && r.status === 0 && /Không kết nối/.test(r.message), 'lỗi mạng → ❌ không kết nối được', r.message);

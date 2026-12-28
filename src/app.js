@@ -1998,7 +1998,7 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
       if (blockOffline(Lx('app.render_settings.kiem_tra_key'))) return;
       b.disabled = true; b.textContent = Lx('app.render_settings.dang_kiem_tra'); out.innerHTML = '';
       const res = await Promise.all(keys.map((k) => checkGeminiKey(k)));
-      out.innerHTML = Lx('app.render_settings.chi_hoi_danh_sach_model_1', { div: res.map((r, i) => `<div class="cfres ${r.ok ? 'ok' : 'no'}">${r.ok ? '✅' : '❌'} Key ${i + 1} (${esc(maskKey(keys[i]))}): ${esc(r.message)}</div>`).join('') });
+      out.innerHTML = Lx('app.render_settings.chi_hoi_danh_sach_model_1', { div: res.map((r, i) => `<div class="cfres ${r.ok ? 'ok' : 'no'}">${r.ok ? '✅' : '❌'} ${i + 1} · ${esc(maskKey(keys[i]))}: ${esc(r.message)}</div>`).join('') });
       b.disabled = false; b.textContent = Lx('app.render_settings.kiem_tra_key_2');
     });
     on('fKeys', () => KeySheet.open());
@@ -2150,12 +2150,12 @@ ${!enabled('community') || !window.AppCommunity.enabled() ? '' : setRow('fShare'
         const act = this.confirm === k
           ? `<button class="btn btn-sm danger" type="button" data-k="del-yes" data-i="${i}">${Lx('app.key_sheet.xoa')}</button><button class="btn btn-sm" type="button" data-k="del-no">${Lx('app.key_sheet.giu')}</button>`
           : `<button class="btn btn-sm" type="button" data-k="del" data-i="${i}">${Lx('app.key_sheet.xoa')}</button>`;
-        return `<div class="ks-key"><span class="ri" style="--k:var(--c-success)">${ico('i-key')}</span><span class="rt"><b>Key ${i + 1} · ${esc(maskKey(k))}</b>${v ? `<small>${esc(v)}</small>` : ''}</span><span class="ks-act">${act}</span></div>`;
+        return `<div class="ks-key"><span class="ri" style="--k:var(--c-success)">${ico('i-key')}</span><span class="rt"><b>${i + 1} · ${esc(maskKey(k))}</b>${v ? `<small>${esc(v)}</small>` : ''}</span><span class="ks-act">${act}</span></div>`;
       };
       const got = this.first && n && this.changed && !this.busy;
       box.innerHTML = got ? `<div class="ks-got" role="status"><span class="ks-got-ico" aria-hidden="true">✓</span><h2>${esc(Lx('app.key_sheet.got'))}</h2>${this.msg && this.msg.cls !== 'ok' ? msg : ''}</div>
         <button class="btn pri wide ks-done-btn" type="button" data-sheet-close>${done}</button>` : `${sheetHead('i-key', n ? 'var(--c-success)' : 'var(--c-warning)', n ? Lx('app.key_sheet.da_co_api_key', { n: n }) : Lx('app.key_sheet.chua_co_api_key'),
-          !n ? '' : Lx('app.key_sheet.gia_su_ai_da_chay_duoc'))}
+          Lx(n ? 'app.key_sheet.gia_su_ai_da_chay_duoc' : 'app.key_sheet.what'))}
         ${n ? `<div class="ks-bar" aria-live="polite"><div class="ks-top">${Lx('app.key_sheet.da_nap_key', { n: n })}</div>
           <small>${Lx('app.key_sheet.goi_y_nhieu_key')}</small></div>` : `<button class="btn pri wide ks-get" type="button" data-k="get">${ico('i-key')}<span>${esc(Lx('app.key_sheet.get'))}</span></button>
         <ol class="ks-how">${['get_1', 'get_2', 'get_3'].map((x) => `<li>${esc(Lx('app.key_sheet.' + x))}</li>`).join('')}</ol>`}
